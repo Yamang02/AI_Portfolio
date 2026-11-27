@@ -1,0 +1,17 @@
+method_route_template,requests,notes
+OPTIONS,480,CORS preflight; not an API endpoint
+GET /api/admin/auth/session,390,
+GET /api/tech-stack,279,
+GET /api/admin/articles,75,
+POST /api/admin/upload/image,67,
+GET /api/admin/projects,65,
+GET /api/data/certifications,59,
+GET /api/profile-introduction,59,
+GET /api/data/education,58,
+GET /api/data/experiences,58,
+GET /api/articles,54,
+GET /api/admin/cloud-usage/aws/trend/30days,44,
+GET /api/admin/cloud-usage/gcp/trend/30days,44,
+GET /api/data/projects,32,
+GET /api/admin/articles/series/search,30,
+UNMATCHED,392,Path template not mapped; raw path not retained

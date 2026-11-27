@@ -1,0 +1,80 @@
+{
+  "audit_date": "2026-11-27",
+  "window_utc": {
+    "start": "2026-10-28T10:00:00Z",
+    "end": "2026-11-27T10:00:00Z",
+    "duration_days": 30
+  },
+  "sources_and_methods": {
+    "request_counts": "Cloud Monitoring run.googleapis.com/request_count, hourly aligned sum",
+    "request_logs": "Cloud Logging run.googleapis.com/requests; 2392 entries; hourly status/latency/route template aggregates; _Default bucket retention 30d",
+    "runtime_utilization": "Cloud Monitoring Cloud Run revision distribution metrics; per-series hourly ALIGN_PERCENTILE_95; reports mean/max of hourly P95 values",
+    "cloud_sql": "Cloud Monitoring Cloud SQL metrics; hourly alignment over 720 points where present",
+    "privacy": "No raw URLs, query strings, request bodies, cookies, identifiers, or credentials retained"
+  },
+  "units": {
+    "latency": "milliseconds",
+    "cpu_memory_utilization": "fraction of configured capacity",
+    "network": "bytes",
+    "billable_instance_time": "seconds",
+    "request_concurrency": "concurrent requests"
+  },
+  "cloud_run": {
+    "production": {
+      "monitoring_requests": 2320,
+      "logged_requests": 2320,
+      "statuses": {"200": 2192, "401": 83, "500": 45},
+      "latency_all_status_p50_p95_p99_ms": [201.78, 1852.83, 6498.08],
+      "latency_2xx_p50_p95_p99_ms": [203.25, 1989.22, 6520.52],
+      "billable_instance_time_seconds": 2592892.9,
+      "configured_cpu_vcpu": 1,
+      "configured_memory_gib": 1,
+      "configured_concurrency": 80,
+      "configured_max_instances": 20,
+      "configured_min_instances": 1,
+      "hourly_p95_cpu_utilization_mean_max": [0.01, 0.0685],
+      "hourly_p95_memory_utilization_mean_max": [0.4566, 0.5098],
+      "hourly_p95_max_request_concurrency_max": 11.8,
+      "startup_latency_hourly_p95_samples": 17,
+      "startup_latency_hourly_p95_mean_max_ms": [63995, 63995],
+      "observed_instance_count_max": 2,
+      "network_received_sent_bytes": [77290058, 152438800]
+    },
+    "staging": {
+      "monitoring_requests": 71,
+      "logged_requests": 72,
+      "statuses": {"302": 1, "500": 10, "503": 61},
+      "latency_all_status_p50_p95_p99_ms": [14106.75, 17406.49, 20318.21],
+      "latency_2xx_samples": 0,
+      "billable_instance_time_seconds": 692.2,
+      "configured_cpu_vcpu": 1,
+      "configured_memory_gib": 1,
+      "configured_concurrency": 80,
+      "configured_max_instances": 20,
+      "configured_min_instances": 0,
+      "hourly_p95_cpu_utilization_samples": 15,
+      "hourly_p95_cpu_utilization_mean_max": [0.5015, 0.7895],
+      "hourly_p95_memory_utilization_mean_max": [0.1601, 0.2495],
+      "hourly_p95_max_request_concurrency_max": 1.95,
+      "startup_latency_hourly_p95_samples": 38,
+      "startup_latency_hourly_p95_mean_max_ms": [15688.87, 19925.35],
+      "observed_instance_count_max": 2,
+      "network_received_sent_bytes": [14886, 13421]
+    }
+  },
+  "cloud_sql_production": {
+    "instance_type": "db-f1-micro",
+    "cpu_utilization_mean_max_hourly_mean": [0.078913, 0.108481],
+    "memory_utilization_hourly_points": 720,
+    "memory_utilization_value": 1.0,
+    "disk_bytes_used_mean_max": [77947273, 78401536],
+    "postgres_num_backends_mean_max": [3.1267, 20],
+    "network_received_sent_bytes": [41029028806, 100484916697],
+    "logical_database_size": "UNKNOWN"
+  },
+  "coverage_caveats": [
+    "Request log coverage begins 2026-10-29T02:13:25Z, not the requested 30-day start; end coverage is 2026-11-27T04:34:07Z.",
+    "Cloud Run route metric label is empty; endpoint path template counts come from sanitized request logs and mapping is partial.",
+    "Staging 5xx root cause, Redis usage, and public Internet egress are UNKNOWN."
+  ]
+}
