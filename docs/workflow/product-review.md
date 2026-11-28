@@ -29,12 +29,12 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 
 2026-11-05 스키마·Admin 조사 기준으로 Project의 기존 description/overview/readme, 기술 카드 및 Article을 신규 Metadata/Overview/Writing에 매핑한다. E17의 overview 이관 내용과 기존 공개 Article URL을 확인한 후 원본 중복 및 손실을 방지한다. 기존 팀 규모·성과 관련 값은 새 정형 정보에서 제외되더라도 이관 전 별도 보존·처분을 검토한다. Article의 Project/Series 단일 참조는 신규 복수 관계로 확장 가능하다. 기관 문자열의 동일 기관 판별은 자동 병합을 전제하지 않는다. 기존 Tech의 ID/이름 참조와 스크린샷 이중 표현의 정본을 검증한다. 기존 조회수, 분류 값, 공개 상태 및 식별자 매핑을 확인한다.
 
-운영 DB 실제 schema, 행 수, 데이터 분포, 공개 URL 인벤토리, 복원 가능성은 미검증이다. 실제 데이터 삭제·이관은 별도 승인 대상이다.
+2026-11-28 읽기 전용 Production audit에서 실제 schema, 행 수, 데이터 분포, 공개 API 및 sitemap 인벤토리를 확인했다. 복원 가능성은 restore rehearsal이 없어 미검증이다. 실제 데이터 삭제·이관은 별도 승인 대상이다. 조사 결과와 한계는 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)에 기록했다.
 
 
 ### 이관 인벤토리 — Repository 기준
 
-기준: `817ed43`의 [V001 baseline](../../backend/src/main/resources/db/migration/V001__baseline.sql), [As-Is 스키마 조사](../technical/architecture/portfolio-schema-admin-current-state.md), [11월 27일 애플리케이션 의존성 감사](../technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md). baseline에서 17개 테이블을 직접 확인했다. 실제 운영 DB의 테이블 존재와 값 분포를 확인한 것은 아니다.
+기준: `817ed43`의 [V001 baseline](../../backend/src/main/resources/db/migration/V001__baseline.sql), [As-Is 스키마 조사](../technical/architecture/portfolio-schema-admin-current-state.md), [11월 27일 애플리케이션 의존성 감사](../technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md). baseline의 17개 테이블과 2026-11-28 Production schema 및 값 분포를 읽기 전용으로 대조했다. 실제 비교 결과는 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)을 참조한다.
 
 | 기존 테이블 | Target 의미 | 이관 검토 |
 |---|---|---|
@@ -67,19 +67,19 @@ Teaching, Activity, Event, Session, Settlement, Organization, Skill, Audience, R
 | `backend/src/main/java/com/aiportfolio/backend/application/common/util/BusinessIdGenerator.java` | prj-, exp-, edu-, cer- 접두사와 숫자 포맷을 사용하는 유틸리티 존재 | 모든 실제 식별자 형식·충돌·사용처 확인; 기존 ID 재발급 금지 |
 | `frontend/src/main/pages/ProjectDetailPage/ProjectDetailPage.tsx` | projectOverviewArticle.content 우선, description 대체 사용 | 기존 overview Article과 Project 설명·readme 비교, 기존 Article 공개 URL 보존 |
 
-Project의 공개 경로 파라미터 이름이 id라는 사실만으로 실제 DB PK 사용을 단정하지 않는다. 운영 주소 목록과 실제 데이터의 대응을 검증해야 한다.
+Production API와 현재 route 구현을 확인한 결과 Project 경로에는 business ID가 사용된다. `/projects/:id`의 `id`라는 파라미터 이름은 numeric DB PK를 뜻하지 않는다. 현재 API와 sitemap의 ID 집합 차이는 [Public Identity 및 URL 조사](../technical/infrastructure/audits/2026-11-28-portfolio-data/04-public-identity-and-urls.md)에 기록했다.
 
 ### 다음 검증 Gate
 
-- [ ] 운영 DB의 실제 schema, 제약, 테이블별 행 수 및 baseline 차이를 읽기 전용으로 확인
-- [ ] 공개 Project/Writing 식별자와 현재 공개 URL 목록 확인
-- [ ] Project Overview Article, 기술 카드, 스크린샷의 정본 및 중복·고아 참조 확인
-- [ ] 기존 상태·유형·분류 값의 분포, 기관 문자열 중복, 누락 값 확인
-- [ ] 외부 Asset 참조 및 Markdown 참조 인벤토리 확인
+- [x] 운영 DB의 실제 schema, 제약, 테이블별 행 수 및 baseline 차이를 읽기 전용으로 확인 — [Schema audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/01-production-schema.md)
+- [x] 공개 Project/Writing 식별자와 현재 공개 URL 목록 확인 — API와 sitemap 집합 차이도 기록함: [URL audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/04-public-identity-and-urls.md)
+- [x] Project Overview Article, 기술 카드, 스크린샷의 정본 및 중복·고아 참조 확인 — screenshot 데이터가 없어 이중 표현의 정본은 판별 불가: [Content audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md)
+- [x] 기존 상태·유형·분류 값의 분포, 기관 문자열 중복, 누락 값 확인 — [Data inventory](../technical/infrastructure/audits/2026-11-28-portfolio-data/02-domain-data-inventory.md)
+- [x] 외부 Asset 참조 및 Markdown 참조 인벤토리 확인 — 활성 Asset 목록과의 불일치 및 한계를 기록함: [Content audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md)
 - [ ] 이관하지 않는 정보의 보존·처분 정책 확정
 - [ ] 백업 및 복원 검증, 이관 전후 개수·참조·공개 주소 비교 기준 수립
 
-이 목록은 읽기 전용 조사 및 후속 검증 범위다. 실제 운영 데이터에 접근하거나 데이터를 변경하지 않았다. 운영 DB 검증 및 복원 rehearsal 전까지 Phase 2의 데이터 이관 가능성을 확정하지 않는다.
+읽기 전용 Production 조사는 2026-11-28 완료했고, 이관·삭제·설정 변경 및 backup/restore는 실행하지 않았다. sitemap에는 API에 있는 Project 1개와 Published Article 18개가 누락되어 있다. 비채택 정보의 보존·처분 정책과 backup/restore 및 이관 전후 비교 기준은 미확정이므로 Phase 2의 데이터 이관 가능성을 아직 확정하지 않는다. 상세 증거와 잔여 조건은 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)을 참조한다.
 
 ## 잔여 검토 및 후속 단계
 
