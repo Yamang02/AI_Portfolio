@@ -4,7 +4,7 @@
 
 ## 콘텐츠 관리
 
-Admin에서 Resume 구성, Project, Writing, Experience, Education, Teaching, Activity, Event, Certification, Organization(담당자 포함), 분류, Asset, Session 및 Settlement를 관리한다. Profile은 코드에서 관리한다.
+Admin에서 Resume 구성, Project, Writing, Work Experience, Education, Teaching, Activity, Event, Certification, Organization(담당자 포함), 분류, Asset, Session 및 Settlement를 관리한다. Profile은 코드에서 관리한다.
 
 Project는 정형 정보와 Markdown 본문을 함께 편집한다. Writing은 Markdown 본문을 지원한다. Asset은 기존 자산 선택 또는 신규 업로드로 참조할 수 있다. 외부 리소스 참조를 지원한다. 외부 URL의 독립 Entity 여부는 미정이다.
 
@@ -20,13 +20,13 @@ Project는 정형 정보와 Markdown 본문을 함께 편집한다. Writing은 M
 
 공개 조건을 충족한 콘텐츠와 참조 대상만 노출한다. 명시적으로 연결된 공개 콘텐츠를 탐색할 수 있다. Series는 해당 Series의 순서에 따라 이전·다음 글을 탐색한다. 관계 그래프 및 자동 추천은 제공하지 않는다. 전체 통합 검색은 제공하지 않는다. Project, Writing 및 Admin은 각 콘텐츠 특성에 맞는 검색·필터링을 제공한다.
 
-기본 정렬은 도메인별로 정의한다. Experience/Education은 최근 이력, Teaching/Activity는 최근 수행, Certification은 최근 취득, Writing은 최근 발행, Project/Series/Resume는 사용자 지정 순서를 기본안으로 둔다. Project와 Writing은 Featured를 지정할 수 있다.
+기본 정렬은 도메인별로 정의한다. Work Experience/Education은 최근 이력, Teaching/Activity는 최근 수행, Certification은 최근 취득, Writing은 최근 발행, Project/Series/Resume는 사용자 지정 순서를 기본안으로 둔다. Project와 Writing은 Featured를 지정할 수 있다.
 
 ## Resume
 
 공개 Resume는 하나의 저장된 구성을 제공한다. Admin에서 Summary, 섹션 추가·제거, 순서 및 항목 선택·정렬을 관리한다. 동일 기관의 경력 또는 동일 행사의 활동을 묶거나 개별적으로 표현할 수 있다. 활동 수준의 수행 기간, 횟수, 누적 시간을 선택적으로 표시할 수 있다.
 
-출력용 Resume는 Admin에서 구성하고 미리보기 및 PDF 출력을 지원한다. Composition Preset은 Summary 및 선택·구성 설정을 저장하며 원본 이력 데이터를 복제하지 않는다. 원본 수정은 다음 출력에 반영된다. 표준 Layout Template 하나를 제공하며 출력 이력은 관리하지 않는다. 공개 구성과 복수 출력 Preset은 독립적으로 Summary, 섹션 및 선택·정렬을 저장한다. PDF는 웹 비공개 이력도 선택할 수 있으며 원본의 공개 상태를 변경하지 않는다. 개별 Session은 Resume에 포함하지 않고 활동 요약 실적만 선택적으로 포함한다. 비공개 운영 정보는 모든 Resume에서 제외한다.
+출력용 Resume는 Admin에서 구성하고 미리보기 및 PDF 출력을 지원한다. Resume Preset은 Summary 및 선택·구성 설정을 저장하며 원본 이력 데이터를 복제하지 않는다. 원본 수정은 다음 출력에 반영된다. 표준 Layout Template 하나를 제공하며 출력 이력은 관리하지 않는다. 공개 구성과 복수 Resume Preset은 독립적으로 Summary, 섹션 및 선택·정렬을 저장한다. PDF는 웹 비공개 이력도 선택할 수 있으며 원본의 공개 상태를 변경하지 않는다. 개별 Session은 Resume에 포함하지 않고 활동 요약 실적만 선택적으로 포함한다. 비공개 운영 정보는 모든 Resume에서 제외한다.
 
 ## 개인 업무 관리
 
@@ -55,14 +55,14 @@ AI Chatbot은 유지한다. 역할, 사용자 흐름, 정보 활용 및 배포 �
 | Mutation | 결과 |
 |---|---|
 | Unpublish | 공개를 중단하여 Private 상태로 전환; 원본 및 구성 참조 유지, 공개 조회에서 제외 |
-| Delete Project/Writing/Series/Event/Experience/Education/Certification | 독립 대상은 유지하고 해당 관계 및 Resume 참조 제거 |
+| Delete Project/Writing/Series/Event/Work Experience/Education/Certification | 독립 대상은 유지하고 해당 관계 및 Resume 참조 제거 |
 | Delete Teaching/Activity | 정산 관계가 존재하면 차단; 그 외에는 종속 Session과 해당 관계를 삭제하기 전에 영향을 안내 |
 | Delete Settlement | 활동은 유지; 실제 수령 기록을 포함한 삭제 영향을 안내하고 명시적으로 확인 |
 | Delete Session | 활동은 유지; 자동 실적 재산출, 직접 기록 실적 유지 |
 | Delete Organization/담당자 | 활동과 정산 자체는 유지; 기존 연결 및 협업 사실에 미치는 영향 안내, 정산 주체로 참조 중인 기관은 정산 관계 정리 전 삭제 차단 |
 | Delete 분류 | 사용 중이면 먼저 참조 해제 또는 대체하도록 안내 |
 | Delete Asset | Draft·Private 및 Markdown 포함 참조가 존재하면 차단; 관리 권한과 참조 검증이 불충분해도 차단 |
-| Delete Resume 구성/Preset | 원본 이력은 유지 |
+| Delete Resume 구성/Resume Preset | 원본 이력은 유지 |
 | 원본 비공개 전환 | 공개 Resume·Home·관련 탐색에서 제외; 구성 선택은 유지. 재공개 시 기존 선택에 따라 노출 |
 | 원본 영구 삭제 | 저장된 모든 구성에서 해당 참조 제거 |
 

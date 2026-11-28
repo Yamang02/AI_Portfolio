@@ -15,7 +15,7 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 | 신규 Project의 기존 Project 참조 | 독립 관계, 원본 삭제 시 참조만 제거 |
 | 여러 Series의 Writing | Series별 독립 순서 |
 | 공개 Resume 원본 비공개 | 공개 노출 제외, 선택 유지 |
-| Preset 원본 삭제 | 해당 참조 제거 |
+| Resume Preset 원본 삭제 | 해당 참조 제거 |
 | Draft 참조 Asset 삭제 | 차단 |
 | Cloudinary 미사용 정리 | 관리 범위·참조 검증 후 명시 삭제 |
 | 부분 Session | 직접 실적과 상세 기록 중복 합산 금지 |
@@ -27,7 +27,7 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 
 ## 데이터 이관 검토
 
-2026-11-05 스키마·Admin 조사 기준으로 Project의 기존 description/overview/readme, 기술 카드 및 Article을 신규 Metadata/Overview/Writing에 매핑한다. E17의 overview 이관 내용과 기존 공개 Article URL을 확인한 후 원본 중복 및 손실을 방지한다. 기존 팀 규모·성과 관련 값은 새 정형 정보에서 제외되더라도 이관 전 별도 보존·처분을 검토한다. Article의 Project/Series 단일 참조는 신규 복수 관계로 확장 가능하다. 기관 문자열의 동일 기관 판별은 자동 병합을 전제하지 않는다. Tech의 ID/이름 참조와 스크린샷 이중 표현의 정본을 검증한다. 기존 조회수, 분류 값, 공개 상태 및 식별자 매핑을 확인한다.
+2026-11-05 스키마·Admin 조사 기준으로 Project의 기존 description/overview/readme, 기술 카드 및 Article을 신규 Metadata/Overview/Writing에 매핑한다. E17의 overview 이관 내용과 기존 공개 Article URL을 확인한 후 원본 중복 및 손실을 방지한다. 기존 팀 규모·성과 관련 값은 새 정형 정보에서 제외되더라도 이관 전 별도 보존·처분을 검토한다. Article의 Project/Series 단일 참조는 신규 복수 관계로 확장 가능하다. 기관 문자열의 동일 기관 판별은 자동 병합을 전제하지 않는다. 기존 Tech의 ID/이름 참조와 스크린샷 이중 표현의 정본을 검증한다. 기존 조회수, 분류 값, 공개 상태 및 식별자 매핑을 확인한다.
 
 운영 DB 실제 schema, 행 수, 데이터 분포, 공개 URL 인벤토리, 복원 가능성은 미검증이다. 실제 데이터 삭제·이관은 별도 승인 대상이다.
 
