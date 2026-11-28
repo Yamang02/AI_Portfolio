@@ -120,6 +120,71 @@ Event는 선택적 행사 문맥이며 Teaching/Activity의 필수 상위 소유
 
 관계의 양방향 조회는 별도 의미의 관계를 추가하지 않는다. 명시적 관련 Project/Writing 참조는 작성자가 선택한 방향을 보존한다.
 
+
+### 논리적 관계도
+
+아래 Mermaid 관계도는 기존 관계 정책을 시각화한다. 물리 테이블이나 기술적 Aggregate를 정의하지 않는다. 표와 본문의 불변식을 함께 읽는다.
+
+#### 활동 및 운영 기록
+
+```mermaid
+flowchart TD
+    E["Event"]
+    T["Teaching"]
+    A["Activity"]
+    S["Session"]
+    O["Organization"]
+    C["Contact Person"]
+    ST["Settlement"]
+    R["Payment Receipt"]
+    E ---|"0..N ↔ 0..N"| T
+    E ---|"0..N ↔ 0..N"| A
+    E ---|"0..N ↔ 0..N"| O
+    T ---|"0..N ↔ 0..N"| O
+    A ---|"0..N ↔ 0..N"| O
+    T -->|"0..N · XOR"| S
+    A -->|"0..N · XOR"| S
+    T ---|"다대다"| ST
+    A ---|"다대다"| ST
+    O -->|"0..N"| C
+    ST -->|"수령 내역"| R
+```
+
+Session은 정확히 하나의 Teaching 또는 Activity에 귀속한다(XOR). Settlement는 두 활동 유형을 통틀어 하나 이상의 활동을 대상으로 한다. Contact Person은 Organization에 종속되며, 활동 및 Event의 기관 관계에서 순서 있게 선택한다. 첫 번째 담당자가 Primary Contact다. Event 간 연관은 위 관계 표를 따른다.
+
+#### 콘텐츠 및 Resume
+
+```mermaid
+flowchart LR
+    P["Project"]
+    M["Metadata"]
+    V["Overview"]
+    W["Writing"]
+    SR["Series"]
+    RP["Related Project"]
+    WE["Work Experience"]
+    ED["Education"]
+    T["Teaching"]
+    A["Activity"]
+    C["Certification"]
+    R["Resume"]
+    PR["Resume Preset"]
+    P --> M
+    P --> V
+    P ---|"관련 콘텐츠"| W
+    P ---|"관련 콘텐츠"| RP
+    W ---|"0..N ↔ 0..N"| SR
+    P -.-> R
+    WE -.-> R
+    ED -.-> R
+    T -.-> R
+    A -.-> R
+    C -.-> R
+    R ---|"출력용 구성"| PR
+```
+
+점선은 Resume 구성에서 원본 정보를 선택·조합하는 관계를 표현한다. Resume Preset도 원본 정보를 참조하며 공개 Resume와 독립적인 구성이다. Related Project는 별도 도메인이 아닌 Project의 자기 참조를 나타낸다. Writing 간 참조 및 분류·Asset의 선택적 관계는 위 표를 따른다.
+
 ## 최소 정보와 발행 기준
 
 다음 기준은 개인 운영 원칙에 따른 기본안이다. 명칭은 도메인 식별에 필요한 정보이며 나머지는 명시적 필수 조건이 없는 한 선택이다. 초안 작성은 최소 정보로 가능하고 공개 상태 전환은 아래 조건 및 Constraints를 따른다.

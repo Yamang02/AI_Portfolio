@@ -31,6 +31,56 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 
 운영 DB 실제 schema, 행 수, 데이터 분포, 공개 URL 인벤토리, 복원 가능성은 미검증이다. 실제 데이터 삭제·이관은 별도 승인 대상이다.
 
+
+### 이관 인벤토리 — Repository 기준
+
+기준: `817ed43`의 [V001 baseline](../../backend/src/main/resources/db/migration/V001__baseline.sql), [As-Is 스키마 조사](../technical/architecture/portfolio-schema-admin-current-state.md), [11월 27일 애플리케이션 의존성 감사](../technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md). baseline에서 17개 테이블을 직접 확인했다. 실제 운영 DB의 테이블 존재와 값 분포를 확인한 것은 아니다.
+
+| 기존 테이블 | Target 의미 | 이관 검토 |
+|---|---|---|
+| projects | Project Metadata/Overview | business_id, 제목, 설명, 기간, 링크, 역할, 기여, 분류, 상태, 대표 이미지, 정렬·Featured 보존. readme 정본 확인. source/team_size 등 미채택 값 별도 보존·처분 검토 |
+| project_screenshots | Project — Asset 참조 | public ID, URL, 순서, alt text 보존. projects.screenshots와 비교 |
+| project_technical_cards | Project Related Content / Writing | 연결 Article 우선 확인, 독립 내용은 Writing 이관 후보. 기존 순서·고정·ID의 사용 여부 확인 |
+| project_tech_stack | Project — Technology | 기존 연결 및 is_primary/usage_description 보존·처분 검토 |
+| experiences | Work Experience | business_id, 경력 정보, 기간, 기관, 업무·성과 보존. 교육 활동에 해당하는 행은 내용 확인 후 분류 |
+| experience_projects | Work Experience — Project | 기존 관계·역할·기여 설명·정렬 보존 검토 |
+| experience_tech_stack | Work Experience — Technology | 관계와 보조 정보 보존 검토 |
+| education | Education | business_id, 학력·교육 수강 정보, 기간·기관·유형 보존 |
+| education_projects | Education — Project | 관계·grade·project_type·순서 보존 검토 |
+| education_tech_stack | Education — Technology | 관계와 보조 정보 보존 검토 |
+| certifications | Certification | business_id, 명칭, 발급기관, 취득·만료일, 검증 정보 보존. 식별번호 공개 조건 검증 |
+| articles | Writing / Project Overview 후보 | business_id, 본문, 제목, Summary, 상태, 발행일, 태그, Featured, 정렬 보존. category 유형 매핑 및 overview 분리 검증. view_count는 기존 값 별도 보존·처분 검토 |
+| article_series | Series | series_id, 제목, 소개, 대표 이미지, 순서 보존 |
+| article_tech_stack | Writing — Technology | tech_name과 기술 마스터의 대응 확인 |
+| tech_stack_metadata | Technology | 명칭·표시명·분류·설명 및 참조 보존. level/is_core/is_active/icon/color 등 미채택 정보 보존·처분 검토 |
+| profile_introduction | 기존 소개 콘텐츠 | 실제 사용처 확인 후 Profile 또는 Portfolio Summary 이관 후보 검토. 자동 통합 금지 |
+| admin_users | Admin 인증 정보 | Product 도메인 이관 대상 아님. 계정 유지 및 인증 이전은 Dev에서 별도 검증 |
+
+Teaching, Activity, Event, Session, Settlement, Organization, Skill, Audience, Resume Preset의 독립 저장 구조는 baseline에서 확인되지 않는다. 기존 경력·교육·콘텐츠에 관련 사실이 존재할 수 있으므로 실제 값 확인 없이 신규 도메인으로 자동 분리하지 않는다.
+
+### 공개 식별자 및 주소
+
+| 확인한 코드 | 확인된 사실 | 이관 검증 |
+|---|---|---|
+| `frontend/src/main/app/MainAppRoutes.tsx` | `/projects/:id`, `/articles/:businessId`, `/profile`, `/projects`, `/articles`, `/chat` 경로 존재 | 기존 공개 상세 주소의 접근 가능성 및 동일 콘텐츠 대응 |
+| `frontend/scripts/generate-sitemap-routes.mjs` | Project 응답의 id와 Article 응답의 businessId를 사용해 주소 생성 | 운영 응답과 sitemap의 실제 식별자 집합 비교 |
+| `backend/src/main/java/com/aiportfolio/backend/application/common/util/BusinessIdGenerator.java` | prj-, exp-, edu-, cer- 접두사와 숫자 포맷을 사용하는 유틸리티 존재 | 모든 실제 식별자 형식·충돌·사용처 확인; 기존 ID 재발급 금지 |
+| `frontend/src/main/pages/ProjectDetailPage/ProjectDetailPage.tsx` | projectOverviewArticle.content 우선, description 대체 사용 | 기존 overview Article과 Project 설명·readme 비교, 기존 Article 공개 URL 보존 |
+
+Project의 공개 경로 파라미터 이름이 id라는 사실만으로 실제 DB PK 사용을 단정하지 않는다. 운영 주소 목록과 실제 데이터의 대응을 검증해야 한다.
+
+### 다음 검증 Gate
+
+- [ ] 운영 DB의 실제 schema, 제약, 테이블별 행 수 및 baseline 차이를 읽기 전용으로 확인
+- [ ] 공개 Project/Writing 식별자와 현재 공개 URL 목록 확인
+- [ ] Project Overview Article, 기술 카드, 스크린샷의 정본 및 중복·고아 참조 확인
+- [ ] 기존 상태·유형·분류 값의 분포, 기관 문자열 중복, 누락 값 확인
+- [ ] 외부 Asset 참조 및 Markdown 참조 인벤토리 확인
+- [ ] 이관하지 않는 정보의 보존·처분 정책 확정
+- [ ] 백업 및 복원 검증, 이관 전후 개수·참조·공개 주소 비교 기준 수립
+
+이 목록은 읽기 전용 조사 및 후속 검증 범위다. 실제 운영 데이터에 접근하거나 데이터를 변경하지 않았다. 운영 DB 검증 및 복원 rehearsal 전까지 Phase 2의 데이터 이관 가능성을 확정하지 않는다.
+
 ## 잔여 검토 및 후속 단계
 
 - Home Summary와 Resume Summary의 독립 편집 필요성, 관리형 분류 자체의 공개 범위, 외부 URL의 별도 도메인 필요성은 실제 사용 요구를 기준으로 검토한다.
