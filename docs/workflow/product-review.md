@@ -1,6 +1,6 @@
 # Product 정합성 검토
 
-상태: Q01~Q09 합의 반영 및 논리 모델 보완. Product SSOT는 [Domain](../product/domain.md), [Behavior](../product/behavior.md), [Constraints](../product/constraints.md), [Experience](../product/experience/README.md)다.
+상태: Q01~Q09 및 운영 감사 후 추가 합의 반영. 논리적 Domain Design 종료, 실제 이관 검증은 후속 실행 Gate로 이관. Product SSOT는 [Domain](../product/domain.md), [Behavior](../product/behavior.md), [Constraints](../product/constraints.md), [Experience](../product/experience/README.md)다.
 
 ## 검토 처리
 
@@ -27,7 +27,7 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 
 ## 데이터 이관 검토
 
-2026-11-05 스키마·Admin 조사 기준으로 Project의 기존 description/overview/readme, 기술 카드 및 Article을 신규 Metadata/Overview/Writing에 매핑한다. E17의 overview 이관 내용과 기존 공개 Article URL을 확인한 후 원본 중복 및 손실을 방지한다. 기존 팀 규모·성과 관련 값은 새 정형 정보에서 제외되더라도 이관 전 별도 보존·처분을 검토한다. Article의 Project/Series 단일 참조는 신규 복수 관계로 확장 가능하다. 기관 문자열의 동일 기관 판별은 자동 병합을 전제하지 않는다. 기존 Tech의 ID/이름 참조와 스크린샷 이중 표현의 정본을 검증한다. 기존 조회수, 분류 값, 공개 상태 및 식별자 매핑을 확인한다.
+2026-11-05 스키마·Admin 조사 기준으로 Project의 기존 description/overview/readme, 기술 카드 및 Article을 신규 Metadata/Overview/Writing에 매핑한다. 운영 감사 후 확정한 아래 이관 정책을 적용한다. 미채택 정보는 사용자 담당의 기존 DB 전체 백업에 보존하고 신규 모델에 이관하지 않는다. Article의 Project/Series 단일 참조는 신규 복수 관계로 확장 가능하다. 기관 문자열의 동일 기관 판별은 자동 병합을 전제하지 않는다. 기존 Tech의 ID/이름 참조와 스크린샷 이중 표현의 정본을 검증한다. 기존 조회수, 분류 값, 공개 상태 및 식별자 매핑을 확인한다.
 
 2026-11-28 읽기 전용 Production audit에서 실제 schema, 행 수, 데이터 분포, 공개 API 및 sitemap 인벤토리를 확인했다. 복원 가능성은 restore rehearsal이 없어 미검증이다. 실제 데이터 삭제·이관은 별도 승인 대상이다. 조사 결과와 한계는 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)에 기록했다.
 
@@ -38,21 +38,21 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 
 | 기존 테이블 | Target 의미 | 이관 검토 |
 |---|---|---|
-| projects | Project Metadata/Overview | business_id, 제목, 설명, 기간, 링크, 역할, 기여, 분류, 상태, 대표 이미지, 정렬·Featured 보존. readme 정본 확인. source/team_size 등 미채택 값 별도 보존·처분 검토 |
-| project_screenshots | Project — Asset 참조 | public ID, URL, 순서, alt text 보존. projects.screenshots와 비교 |
-| project_technical_cards | Project Related Content / Writing | 연결 Article 우선 확인, 독립 내용은 Writing 이관 후보. 기존 순서·고정·ID의 사용 여부 확인 |
+| projects | Project Metadata/Overview | business_id, 제목, 설명, 기간, 링크, 역할, 기여, 개인·팀 구분, 상태, 대표 이미지, 정렬·Featured 보존. 기존 Type/source/team_size는 미이관 |
+| project_screenshots | Project — Asset 참조 | 운영 테이블과 배열 모두 비어 있음. 신규 모델은 Asset 참조 사용 |
+| project_technical_cards | Project Related Content / Writing | 연결 Article 2건은 통합 검토, 미연결 7건은 Writing으로 전환. 문제 정의·분석·해결 본문 보존 |
 | project_tech_stack | Project — Technology | 기존 연결 및 is_primary/usage_description 보존·처분 검토 |
 | experiences | Work Experience | business_id, 경력 정보, 기간, 기관, 업무·성과 보존. 교육 활동에 해당하는 행은 내용 확인 후 분류 |
 | experience_projects | Work Experience — Project | 기존 관계·역할·기여 설명·정렬 보존 검토 |
 | experience_tech_stack | Work Experience — Technology | 관계와 보조 정보 보존 검토 |
-| education | Education | business_id, 학력·교육 수강 정보, 기간·기관·유형 보존 |
+| education | Education | BOOTCAMP 2건은 Course, 사용자 확인 OTHER 3건은 Teaching으로 이관. 기존 식별자·내용·관계 보존 |
 | education_projects | Education — Project | 관계·grade·project_type·순서 보존 검토 |
 | education_tech_stack | Education — Technology | 관계와 보조 정보 보존 검토 |
 | certifications | Certification | business_id, 명칭, 발급기관, 취득·만료일, 검증 정보 보존. 식별번호 공개 조건 검증 |
-| articles | Writing / Project Overview 후보 | business_id, 본문, 제목, Summary, 상태, 발행일, 태그, Featured, 정렬 보존. category 유형 매핑 및 overview 분리 검증. view_count는 기존 값 별도 보존·처분 검토 |
+| articles | Writing / Project Overview 후보 | business_id, 본문, 제목, Summary, 상태, 발행일, 태그, Featured, 정렬 보존. 일반 Article은 Writing Type 매핑. Overview Article 6건은 Project Overview에 통합. view_count 미이관 |
 | article_series | Series | series_id, 제목, 소개, 대표 이미지, 순서 보존 |
 | article_tech_stack | Writing — Technology | tech_name과 기술 마스터의 대응 확인 |
-| tech_stack_metadata | Technology | 명칭·표시명·분류·설명 및 참조 보존. level/is_core/is_active/icon/color 등 미채택 정보 보존·처분 검토 |
+| tech_stack_metadata | Technology | 명칭·표시명·분류·설명 및 참조 보존. level 미이관. 나머지 부가 정보는 신규 모델 채택 범위에 한해 이관 |
 | profile_introduction | 기존 소개 콘텐츠 | 실제 사용처 확인 후 Profile 또는 Portfolio Summary 이관 후보 검토. 자동 통합 금지 |
 | admin_users | Admin 인증 정보 | Product 도메인 이관 대상 아님. 계정 유지 및 인증 이전은 Dev에서 별도 검증 |
 
@@ -76,10 +76,35 @@ Production API와 현재 route 구현을 확인한 결과 Project 경로에는 b
 - [x] Project Overview Article, 기술 카드, 스크린샷의 정본 및 중복·고아 참조 확인 — screenshot 데이터가 없어 이중 표현의 정본은 판별 불가: [Content audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md)
 - [x] 기존 상태·유형·분류 값의 분포, 기관 문자열 중복, 누락 값 확인 — [Data inventory](../technical/infrastructure/audits/2026-11-28-portfolio-data/02-domain-data-inventory.md)
 - [x] 외부 Asset 참조 및 Markdown 참조 인벤토리 확인 — 활성 Asset 목록과의 불일치 및 한계를 기록함: [Content audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md)
-- [ ] 이관하지 않는 정보의 보존·처분 정책 확정
-- [ ] 백업 및 복원 검증, 이관 전후 개수·참조·공개 주소 비교 기준 수립
+- [x] 이관하지 않는 정보의 보존·처분 정책 확정 — 사용자 담당 전체 DB 백업에 보존하고 신규 모델에는 미이관
+- [ ] 실제 이관 실행 Gate: 사용자 담당 DB 백업 확인, 복원 가능성 및 이관 전후 개수·참조·공개 주소 비교 검증
 
-읽기 전용 Production 조사는 2026-11-28 완료했고, 이관·삭제·설정 변경 및 backup/restore는 실행하지 않았다. sitemap에는 API에 있는 Project 1개와 Published Article 18개가 누락되어 있다. 비채택 정보의 보존·처분 정책과 backup/restore 및 이관 전후 비교 기준은 미확정이므로 Phase 2의 데이터 이관 가능성을 아직 확정하지 않는다. 상세 증거와 잔여 조건은 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)을 참조한다.
+읽기 전용 Production 조사는 2026-11-28 완료했고, 이관·삭제·설정 변경 및 backup/restore는 실행하지 않았다. sitemap에는 API에 있는 Project 1개와 Published Article 18개가 누락되어 있다. 비채택 정보의 보존·처분 정책은 확정했다. 논리적 Domain Design은 종료하고 Target Architecture 설계로 진행할 수 있다. 백업·복원 및 이관 전후 비교는 실제 이관 실행 전후의 Gate로 유지한다. 이관 준비 완료 또는 실행 완료를 뜻하지 않는다. 상세 증거와 잔여 조건은 [Production Data Audit](../technical/infrastructure/audits/2026-11-28-portfolio-data/README.md)을 참조한다.
+
+## 운영 감사 후 확정한 이관 정책
+
+감사 보고서의 D1~D19는 조사 당시의 판단 목록이며 원문은 수정하지 않는다. 아래는 사용자와 추가 합의한 처리 방향이다.
+
+| 항목 | 확정 정책 또는 후속 처리 |
+|---|---|
+| D1 Project 상태 | In Progress / Completed / On Hold. MAINTENANCE 1건은 결과물 완성 여부에 따라 매핑 |
+| D2 Education | Academic / Course. BOOTCAMP 2건은 Course, 사용자 확인 OTHER 3건은 Teaching |
+| D3 기존 경력 | 실제 이관 시 원문 기준 Work Experience/Teaching/Activity 분류 |
+| D4 Technical Card | 독립 개념 제거. 미연결 7건 Writing 전환, 연결 2건 기존 Writing 통합 검토. 문제 정의·분석·해결 내용 보존 |
+| D5–D8 기존 정보 | 개인·팀 구분 유지. team_size, source, Technology level, view_count 미이관 |
+| D9 기존 소개 | 실제 이관 시 사용처 및 Summary 대응 확인. 정적 Profile과 자동 병합 금지 |
+| D10 Overview | 기존 description은 Summary, Overview Article 6건 본문은 Project Overview로 통합. 동일 summary 중복 제거. 나머지 9건은 Summary만 유지. 기존 Article 공개 주소는 Project 상세로 연결 |
+| D11 Asset | Cloudinary를 신규 제품 구조에 맞게 디렉터리 및 참조 정비·이관. 현재 목록 불일치는 유실로 단정하지 않음. 소유권·전달 가능성·공개/비공개 참조 검증은 Dev 및 이관 단계 |
+| D12 Sitemap | 누락 경로 및 공개 기준 정합성 검증은 Dev/이관 단계 |
+| D13 Organization | 실제 원문 기준 동일 기관 판별. 자동 병합 금지 |
+| D14 공개 ID | 기존 공개 식별자와 URL 보존. Overview 통합 시 기존 주소에서 동일 콘텐츠 접근 보장. 구체 연결 방식은 Dev |
+| D15 Writing | Draft 9건 비공개 유지. 일반 Article 유형·태그는 실제 내용 기준 매핑 |
+| D16 Series | 기존 구성 및 순서 보존 |
+| D17 Screenshot | 현재 운영 데이터 없음. 별도 목록 모델 미도입 |
+| D18 E17 보존 여부 | 과거 전량 보존 여부 미확인. 현재 원본 및 참조 기준 검증 |
+| D19 백업 | 사용자가 직접 이관 직전 기존 DB 전체 백업 하나 보존. 백업 수행 및 복원 검증은 아직 확인되지 않음 |
+
+Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별도의 레거시 관리 기능이나 저장소를 도입하지 않는다. 미채택 데이터는 기존 DB 백업에만 보존한다. Cloudinary 자산은 DB 백업과 별개로 관리한다.
 
 ## 잔여 검토 및 후속 단계
 

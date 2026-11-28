@@ -6,7 +6,7 @@
 
 Admin에서 Resume 구성, Project, Writing, Work Experience, Education, Teaching, Activity, Event, Certification, Organization(담당자 포함), 분류, Asset, Session 및 Settlement를 관리한다. Profile은 코드에서 관리한다.
 
-Project는 정형 정보와 Markdown 본문을 함께 편집한다. Writing은 Markdown 본문을 지원한다. Asset은 기존 자산 선택 또는 신규 업로드로 참조할 수 있다. 외부 리소스 참조를 지원한다. 외부 URL의 독립 Entity 여부는 미정이다.
+Project는 Metadata와 Overview를 함께 편집하고 Related Content를 연결한다. Publication, Featured, Sort Order는 Project 관리에서 함께 설정할 수 있다. 별도 Technical Card는 제공하지 않는다. 기술적 문제 해결 과정은 Writing으로 작성한다. Writing은 Markdown 본문을 지원한다. Asset은 기존 자산 선택 또는 신규 업로드로 참조할 수 있다. 외부 리소스 참조를 지원한다. 외부 URL의 독립 Entity 여부는 미정이다.
 
 ## 발행과 삭제
 
@@ -20,7 +20,7 @@ Project는 정형 정보와 Markdown 본문을 함께 편집한다. Writing은 M
 
 공개 조건을 충족한 콘텐츠와 참조 대상만 노출한다. 명시적으로 연결된 공개 콘텐츠를 탐색할 수 있다. Series는 해당 Series의 순서에 따라 이전·다음 글을 탐색한다. 관계 그래프 및 자동 추천은 제공하지 않는다. 전체 통합 검색은 제공하지 않는다. Project, Writing 및 Admin은 각 콘텐츠 특성에 맞는 검색·필터링을 제공한다.
 
-기본 정렬은 도메인별로 정의한다. Work Experience/Education은 최근 이력, Teaching/Activity는 최근 수행, Certification은 최근 취득, Writing은 최근 발행, Project/Series/Resume는 사용자 지정 순서를 기본안으로 둔다. Project와 Writing은 Featured를 지정할 수 있다.
+기본 정렬은 도메인별로 정의한다. Work Experience/Education은 최근 이력, Teaching/Activity는 최근 수행, Certification은 최근 취득, Writing은 최근 발행, Project/Series/Resume는 사용자 지정 순서를 기본안으로 둔다. Project와 Writing은 Featured를 지정할 수 있다. Featured는 발행 상태와 독립적이며 비공개 콘텐츠를 공개시키지 않는다.
 
 ## Resume
 
