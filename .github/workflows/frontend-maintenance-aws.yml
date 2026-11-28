@@ -1,0 +1,45 @@
+name: "[Production] Frontend Maintenance Page → AWS S3 + CloudFront"
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type MAINTENANCE to replace the production site with the maintenance page'
+        required: true
+        type: string
+
+jobs:
+  deploy-maintenance:
+    if: github.event.inputs.confirm == 'MAINTENANCE'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Assemble maintenance bundle
+      run: |
+        mkdir -p dist-maintenance/favicons
+        cp frontend/maintenance/index.html dist-maintenance/index.html
+        cp frontend/public/favicons/*.png frontend/public/favicons/favicon.ico dist-maintenance/favicons/
+        printf 'User-agent: *\nAllow: /\n' > dist-maintenance/robots.txt
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ vars.AWS_REGION }}
+
+    - name: Replace S3 contents with maintenance bundle
+      run: |
+        BUCKET="${{ vars.AWS_S3_NAME }}"
+        aws s3 sync dist-maintenance/ "s3://$BUCKET" --delete --cache-control "public, max-age=86400"
+        aws s3 cp dist-maintenance/index.html "s3://$BUCKET/index.html" --cache-control "public, max-age=0, must-revalidate" --content-type "text/html"
+
+    - name: Invalidate CloudFront cache
+      run: |
+        aws cloudfront create-invalidation \
+          --distribution-id ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }} \
+          --paths "/*"
