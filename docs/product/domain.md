@@ -74,7 +74,7 @@ Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 �
 다음은 논리적 정보와 관계의 기준이다. 저장 구조는 Dev에서 정의한다.
 
 - Work Experience: 기관, 경력명/직위, 직무, 고용 형태, 의미 있는 기간, 주요 업무와 성과. 관련 Project, Teaching, Activity, Skill, Technology를 연결할 수 있다. 동일 기관의 경력은 Resume에서 묶어 표현할 수 있다. 별도 직무 변경 모델은 없다.
-- Education: Academic(정규 학력), Course(비학위 공식 교육과정: 부트캠프, 직업훈련, 온라인 교육 등). 공식 교육과정 수강과 공식 역량 인증 취득은 각각 Education과 Certification으로 기록할 수 있다. 단순 독학 및 튜토리얼 실습은 Education에 포함하지 않는다. 교육 제공 활동은 Teaching에 기록한다. 교육기관, 과정명, 학습 기간, 학습 내용 및 결과. 학위·전공·학점 등은 유형별 특화 정보다. 관련 Project, Skill, Technology, 증빙 Asset을 고려한다.
+- Education: Academic(정규 학력), Course(비학위 공식 교육과정: 부트캠프, 직업훈련, 온라인 교육 등). 공식 교육과정 수강과 공식 역량 인증 취득은 각각 Education과 Certification으로 기록할 수 있다. 단순 독학 및 튜토리얼 실습은 Education에 포함하지 않는다. 교육 제공 활동은 Teaching에 기록한다. 교육기관, 과정명, 학습 기간, 학습 내용 및 결과. 학위·전공·학점은 별도 정형 정보로 관리하지 않으며 필요한 경우 과정명 또는 학습 내용에 서술한다. 관련 Project, Skill, Technology, 증빙 Asset을 고려한다.
 - Teaching: Course, Lecture, Workshop, Mentoring, Tutoring을 초기 유형으로 사용한다. 활동명, 설명, 복수 역할, 관련 기관, Skill, Technology, Tag, Asset, Project, Writing을 활용한다. 교육과정 및 강의자료 운영은 Company의 책임이다.
 - Activity: Judging, Consulting, Speaking, Organizing, Community, Volunteering, Other는 초기 유형 예시다. 활동명, 설명, 복수 역할, 수행 시점, 관련 기관·역량·기술·콘텐츠를 표현한다.
 - Event: 행사명, 관련 기관 및 필요에 따른 시점/기간. 복수 Teaching/Activity와 연결 가능하며 연결은 선택이다. Event 간 연관 관계를 지원한다. 별도 Event Series는 없다.
@@ -228,7 +228,7 @@ flowchart LR
 | Writing | 유형, 제목 또는 본문 | Summary, 분류, 참조; Note는 제목 없이 본문으로 식별 가능 |
 | Series | 명칭 | 소개, 대표 Asset, 글 목록 |
 | Work Experience | 경력명 또는 직위 | 기관, 고용 형태, 기간, 업무·성과, 관계 |
-| Education | 과정명, 유형 | 기관, 기간, 학위·전공·학점 및 학습 결과 |
+| Education | 과정명, 유형 | 기관, 기간, 학습 내용 및 결과 |
 | Teaching/Activity | 활동명, 유형 | 역할, 기관, 기간, 실적, 콘텐츠 및 Session |
 | Event | 행사명 | 기간, 기관, 활동 참조 |
 | Certification | 명칭 | 발급기관, 취득·만료일, 인증번호, 검증 링크, 증빙 |
