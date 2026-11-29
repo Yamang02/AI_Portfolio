@@ -158,7 +158,7 @@ Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-co
 |---|---|---|
 | S01 | PerformedSession | 합의: 단일 수행 기록 Table, Teaching/Activity XOR FK, 실제 수행 시간 분 단위 정본, 회차 파생, 독립 공개 ID 및 발행 상태 없음; 공개/비공개 Column 접근은 최종 권한 검증 |
 | S02 | Settlement / Payment Receipt | 합의: 정산·수령 사실·대상 활동·실제 수령 배분의 4개 Table, 대상 XOR FK, 선택적 예상/실제 배분, numeric 금액 및 조회 시 집계. 복합 통계 필터는 Product Behavior/Admin Surface에 반영. 동일 정산 참조·배분 상한·동시성은 최종 검증 |
-| S03 | Asset / Related Content | 정형·Markdown 참조, 방향 및 삭제 보호 |
+| S03 | Asset / Related Content | Asset 합의: 독립 등록, 최소 외부 식별 정보, 대표 자산 직접 FK, 복수·Markdown 참조 공통 Table 및 실제 FK, 원문과 참조 동일 Transaction 갱신, 참조 해제와 자산 삭제 분리. 참조 추출 방식·외부 전달·삭제 경쟁 검증 및 Related Content의 최종 관계 구조는 후속 결정 |
 | S04 | Resume / Resume Preset | 원본 FK 및 표시 설정 JSONB의 경계 |
 
 Event, Certification, Organization, Contact Person, Classification, Home/Featured, Personal Information, Operations Cost, Account의 기본 구조는 기존 정책으로 작성하고 정합성 검토에서 필요한 미결 사항만 확인한다. 설계 확정 이후 사용자 승인으로 Private Admin Repository를 생성하고 전체 물리 Schema 정본을 이관한다. 공개 가능한 설계 결정은 현재 브랜치에 지속 반영한다.
