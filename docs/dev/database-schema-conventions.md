@@ -39,7 +39,7 @@
 ## Access Boundary
 
 - 단일 DB에서 공개 조회 대상 포함 Namespace와 Admin 전용 Namespace를 분리한다. Public/Admin/Migration 역할은 분리한다. API 역할은 소유권·Superuser 권한 없이 필요한 접근만 갖는다.
-- Public은 명시적 Table/Column SELECT allowlist, 신규 Column 권한 자동 부여 금지, SELECT * 금지. 공개 상태와 참조 조건은 Application Query 및 명시적 DTO로 적용한다. RLS, View, Materialized View, Read Replica는 도입하지 않는다.
+- Public은 명시적 Table/Column SELECT allowlist, 신규 Column 권한 자동 부여 금지, SELECT * 금지. 공개 상태와 참조 조건은 Application Query 및 명시적 DTO로 적용한다. RLS, Materialized View, Read Replica는 도입하지 않는다. 공개 Resume 구성에 한해 일반 View를 허용한다. Public Role에는 구성 원본 Table 권한을 부여하지 않고 공개 Resume 및 해당 Section/Item만 필터링한 명시적 Column의 View에 SELECT를 부여한다. View 소유자는 최소 권한의 별도 역할을 사용하고 기본 소유자 권한 기반 조회 및 필요시 security_barrier를 검증한다. Preset 전용 Settings 및 개인정보는 View에 포함하지 않는다.
 - 허용 Column에 대한 비공개 상태 Row 접근 가능성은 Application 공개 Query 및 통합 테스트로 통제한다. 항상 비공개인 정보는 DB 권한으로 제한한다.
 - Railway Role/Schema 권한, Drizzle Kit 생성 명칭·Enum 변경, 독립 Schema 계약 및 실제 권한 차단은 구현 검증 조건이다.
 
