@@ -10,6 +10,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Cross-stack coding rules | [conventions.md](./conventions.md) |
 | Target database schema conventions | [database-schema-conventions.md](./database-schema-conventions.md) |
 | Target database schema contract (review) | [database-schema-contract.md](./database-schema-contract.md) |
+| Target database migration mapping (review) | [database-migration-mapping.md](./database-migration-mapping.md) |
 | Frontend / Main / Admin / Profile | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
 | Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
 | Commands, verification, runtime setup | [development.md](./development.md) |
