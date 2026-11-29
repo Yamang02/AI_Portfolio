@@ -145,3 +145,7 @@ Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별�
 - Cloudinary 계정 Folder Mode, 관리 범위, 외부·Markdown 참조, 삭제 경쟁 및 실패, 비공개 Asset 접근, 외부 장애 보장 및 GA4 본인 방문 제외 실효성은 Dev에서 검증한다.
 - Profile 영어 콘텐츠와 Company 공유 정책은 별도 검토한다.
 - 이전 발행 이력의 증거가 부족한 기존 비공개 콘텐츠와 기존 공개 주소의 구체 매핑은 이관 단계에서 검증한다.
+
+## 2026-11-29 Physical Schema 설계 체크포인트
+
+Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-conventions.md)에 확정했다. Phase 2의 Project, Writing, Series, Work Experience, Education, Teaching, Activity 기본 모델을 사용자와 논의했다. 전체 물리 정의는 Private Admin Repository에 이관할 설계 기록이며 Public Repository에 게시하지 않는다. Education의 학위·전공·학점 독립 정형 정보는 제거하고 필요한 원문을 서술 정보로 보존한다. Event부터 다음 논의를 진행한다. 관계의 최종 물리 구조, Featured, Asset, 권한 및 이관 검증은 후속 Phase로 유지한다. 실제 DB 복원·Migration·구현은 실행하지 않았다.
