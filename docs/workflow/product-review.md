@@ -4,7 +4,7 @@
 
 ## 검토 처리
 
-Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, 관계 cardinality, 부분 Session 집계 기준, 정산 상태 산출, 삭제 세부 규칙 및 Series 탐색 문맥은 개인 운영 원칙에 따라 도출한 기본안이다. 물리 모델 검증 및 추가 제품 요구에 따라 재검토할 수 있다.
+Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, 관계 cardinality, 부분 Session 집계 기준, 삭제 세부 규칙 및 Series 탐색 문맥은 개인 운영 원칙에 따라 도출한 기본안이다. 물리 모델 검증 및 추가 제품 요구에 따라 재검토할 수 있다.
 
 | 시나리오 | 논리 검토 결과 |
 |---|---|
@@ -56,7 +56,7 @@ Q01~Q09의 승인된 방향은 Product에 반영했다. 최소 필수 정보, �
 | profile_introduction | 기존 소개 콘텐츠 | 실제 사용처 확인 후 Profile 또는 Portfolio Summary 이관 후보 검토. 자동 통합 금지 |
 | admin_users | Admin 인증 정보 | Product 도메인 이관 대상 아님. 계정 유지 및 인증 이전은 Dev에서 별도 검증 |
 
-Teaching, Activity, Event, Session, Settlement, Organization, Skill, Audience, Resume Preset의 독립 저장 구조는 baseline에서 확인되지 않는다. 기존 경력·교육·콘텐츠에 관련 사실이 존재할 수 있으므로 실제 값 확인 없이 신규 도메인으로 자동 분리하지 않는다.
+Teaching, Activity, Event, Session, Settlement, Organization, Skill, Resume Preset의 독립 저장 구조는 baseline에서 확인되지 않는다. 기존 경력·교육·콘텐츠에 관련 사실이 존재할 수 있으므로 실제 값 확인 없이 신규 도메인으로 자동 분리하지 않는다.
 
 ### 공개 식별자 및 주소
 
@@ -102,15 +102,27 @@ Production API와 현재 route 구현을 확인한 결과 Project 경로에는 b
 | D16 Series | 기존 구성 및 순서 보존 |
 | D17 Screenshot | 현재 운영 데이터 없음. 별도 목록 모델 미도입 |
 | D18 E17 보존 여부 | 과거 전량 보존 여부 미확인. 현재 원본 및 참조 기준 검증 |
-| D19 백업 | 사용자가 직접 이관 직전 기존 DB 전체 백업 하나 보존. 백업 수행 및 복원 검증은 아직 확인되지 않음 |
+| D19 백업 | 사용자가 직접 이관 직전 기존 DB 전체 백업 하나 보존. 2026-11-29 사용자 보고 기준 최신 SQL gzip 백업 완료 및 무결성 확인; 실제 복원 미검증 |
 
 Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별도의 레거시 관리 기능이나 저장소를 도입하지 않는다. 미채택 데이터는 기존 DB 백업에만 보존한다. Cloudinary 자산은 DB 백업과 별개로 관리한다.
 
+## 2026-11-29 Product / Experience 재검토
+
+사용자와 추가 합의한 변경을 Product SSOT 및 [IA](../product/experience/ia.md), [Flow](../product/experience/flow.md)에 반영했다. 이전 Q01~Q09 및 D1~D19 기록은 역사적 맥락으로 유지하며 충돌 시 최신 Product 정책을 따른다.
+
+- Teaching L1 독립, Profile 목적별 직접 진입, Home 병행. Activity/Event는 보조 상세 탐색.
+- Home Summary와 Resume Summary 독립, Featured 수동 지정 및 Recent 최초 발행일 집계.
+- Audience, AI Chatbot, GitHub Integration, Infrastructure Monitoring 폐기. 담당자 마스킹 유지 및 연락처 제거.
+- Draft/Published/Unpublished 상태, 저장·발행·공개 중단 정책 정비. 공개 조회 정책과 발행 검증 분리.
+- Resume 고정/구성 영역, Admin 전용 복제·Preset PDF 출력. 공개 Resume 열람 전용.
+- Settlement 상태 제거, 예상/실수령 분리. Operations 비용 기록 및 GA4 Analytics 관리.
+- Cloudinary 폴더 외부 관리, 분류·기관 병합, Admin IA 및 기본 편집 흐름 합의.
+
 ## 잔여 검토 및 후속 단계
 
-- Home Summary와 Resume Summary의 독립 편집 필요성, 관리형 분류 자체의 공개 범위, 외부 URL의 별도 도메인 필요성은 실제 사용 요구를 기준으로 검토한다.
-- 담당자 삭제/소속 변경 시 과거 협업 사실의 보존 방법, 정산 주체 및 금액 배분의 구체 표현은 Dev 모델 설계에서 검증한다. 제품 의미 변경이 필요하면 재논의한다.
-- Cloudinary 관리 범위, 외부 참조, Markdown 참조 식별, 삭제 경쟁 및 실패, 비공개 Asset 접근 방식은 Dev에서 검증한다.
-- GitHub 연동, AI Chatbot 경험, 공개 조회수, GA4 본인 방문 제외, 인프라 API 가용성은 미확정이다.
-- Profile 영어 콘텐츠 처리, Company 제공 정보 및 공유 정책은 별도 검토한다.
-- Target Architecture, 물리 DB Schema, API, UI 및 문서 이동·Archive 이관은 이번 작업에서 확정하지 않는다.
+- 상세 User Flow와 Surface Definition 설계가 다음 작업이다. Target Architecture, 물리 Schema, API, UI, 인프라는 미확정이다.
+- 실제 DB 복원 및 이관 전후 행·참조·원문·URL 비교는 실행 Gate로 유지한다. GCP API/DB는 2026-11-29 사용자 보고 기준 종료됐으며 정적 호스팅만 유지된다.
+- 외부 URL 독립 Entity 필요성, 담당자 삭제/소속 변경 시 과거 협업 보존, 정산 배분 표현, Operations 비용 수집 및 통화 합산은 Dev에서 검증한다.
+- Cloudinary 계정 Folder Mode, 관리 범위, 외부·Markdown 참조, 삭제 경쟁 및 실패, 비공개 Asset 접근, 외부 장애 보장 및 GA4 본인 방문 제외 실효성은 Dev에서 검증한다.
+- Profile 영어 콘텐츠와 Company 공유 정책은 별도 검토한다.
+- 이전 발행 이력의 증거가 부족한 기존 비공개 콘텐츠와 기존 공개 주소의 구체 매핑은 이관 단계에서 검증한다.

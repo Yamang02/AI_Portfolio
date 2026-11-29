@@ -4,7 +4,7 @@
 
 ## 제품 경계
 
-Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다. 현재 독립 랜딩과 코드 기반 콘텐츠 관리를 유지한다. Portfolio Admin 및 Backend의 관리 대상이 아니다. Portfolio는 개인 이력, 역량, 작업물, 지식과 생각을 축적하고 공개하는 제품이다. Resume, Projects, Writing을 주요 콘텐츠 경험으로 제공한다. Admin은 Portfolio의 콘텐츠와 개인 활동 운영 정보를 관리한다. Company는 교육 사업 및 강의자료를 제공하는 별도 제품이다. Portfolio는 실제 교육 수행 이력과 당시 활용한 자료의 참조를 소유한다. Company는 정비된 공식 교육자산과 교육 서비스를 소유한다. Company와의 자료 연계 방식 및 공유 범위는 미정이며 선제 구현하지 않는다.
+Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다. 현재 독립 랜딩과 코드 기반 콘텐츠 관리를 유지한다. Portfolio Admin 및 Backend의 관리 대상이 아니다. Portfolio는 개인 이력, 역량, 작업물, 지식과 생각을 축적하고 공개하는 제품이다. Resume, Projects, Teaching, Writing을 주요 콘텐츠 경험으로 제공한다. Admin은 Portfolio의 콘텐츠와 개인 활동 운영 정보를 관리한다. Company는 교육 사업 및 강의자료를 제공하는 별도 제품이다. Portfolio는 실제 교육 수행 이력과 당시 활용한 자료의 참조를 소유한다. Company는 정비된 공식 교육자산, 교육 프로그램, 표준 커리큘럼, 교육 서비스 견적 및 문의를 소유한다. Portfolio는 개인의 교육 철학, 실제 수행 이력, 실적 및 사례를 제공한다. Company와의 자료 연계 방식 및 공유 범위는 미정이며 선제 구현하지 않는다.
 
 ## Canonical vocabulary
 
@@ -28,7 +28,6 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 | Skill | 역량 | 개인이 보유한 역량. |
 | Technology | 기술·도구 | 활용하는 기술 및 도구. |
 | Tag | 태그 | 콘텐츠의 주제 및 특성. |
-| Audience | 교육 대상 | 교육 대상 분류. |
 | Asset | 콘텐츠 자산 | 재사용 가능한 콘텐츠 자산. 파일과 콘텐츠의 참조는 독립적이다. |
 
 ### 하위 개념 및 공통 용어
@@ -39,7 +38,6 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 |---|---|---|
 | Contact Person | 담당자 | Organization에 종속되는 담당자 정보 |
 | Primary Contact | 주 담당자 | 기관 관계에서 첫 번째로 연결한 Contact Person |
-| Contact Information | 연락처 정보 | 담당자와 관련된 연락 수단 |
 | Payment Receipt | 수령 내역 | Settlement에 포함되는 개별 금전 수령 사실; 증빙 문서를 뜻하지 않음 |
 | Metadata | 정형 정보 | Project의 식별·요약·이력·역량·결과물 접근에 사용하는 정보 |
 | Overview | 대표 소개 | Project가 소유하는 자유 Markdown 본문 |
@@ -76,16 +74,19 @@ Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 �
 
 - Work Experience: 기관, 경력명/직위, 직무, 고용 형태, 의미 있는 기간, 주요 업무와 성과. 관련 Project, Teaching, Activity, Skill, Technology를 연결할 수 있다. 동일 기관의 경력은 Resume에서 묶어 표현할 수 있다. 별도 직무 변경 모델은 없다.
 - Education: Academic(정규 학력), Course(비학위 공식 교육과정: 부트캠프, 직업훈련, 온라인 교육 등). 공식 교육과정 수강과 공식 역량 인증 취득은 각각 Education과 Certification으로 기록할 수 있다. 단순 독학 및 튜토리얼 실습은 Education에 포함하지 않는다. 교육 제공 활동은 Teaching에 기록한다. 교육기관, 과정명, 학습 기간, 학습 내용 및 결과. 학위·전공·학점 등은 유형별 특화 정보다. 관련 Project, Skill, Technology, 증빙 Asset을 고려한다.
-- Teaching: Course, Lecture, Workshop, Mentoring, Tutoring을 초기 유형으로 사용한다. 활동명, 설명, 복수 역할, Audience, 관련 기관, Skill, Technology, Tag, Asset, Project, Writing을 활용한다. 교육과정 및 강의자료 운영은 Company의 책임이다.
+- Teaching: Course, Lecture, Workshop, Mentoring, Tutoring을 초기 유형으로 사용한다. 활동명, 설명, 복수 역할, 관련 기관, Skill, Technology, Tag, Asset, Project, Writing을 활용한다. 교육과정 및 강의자료 운영은 Company의 책임이다.
 - Activity: Judging, Consulting, Speaking, Organizing, Community, Volunteering, Other는 초기 유형 예시다. 활동명, 설명, 복수 역할, 수행 시점, 관련 기관·역량·기술·콘텐츠를 표현한다.
 - Event: 행사명, 관련 기관 및 필요에 따른 시점/기간. 복수 Teaching/Activity와 연결 가능하며 연결은 선택이다. Event 간 연관 관계를 지원한다. 별도 Event Series는 없다.
 - Certification: 명칭, 발급기관, 취득일, 선택적 만료일, 인증 식별번호, 검증 링크, 관련 Skill/Technology와 증빙 Asset을 고려한다. 식별번호와 증빙의 공개 여부는 독립적이다. Award는 현재 제외한다.
 - Project: Metadata, Overview 및 Related Content를 구분한다. Metadata는 아래의 11개 항목으로 한정한다. Overview는 README에 해당하는 자유 Markdown 본문이다. Related Content는 관련 Writing, Project 및 Asset 등 독립 콘텐츠의 참조다. 전체 성과와 개인 기여는 서술에서 구분한다. 별도 Category/Type, Tag, 팀 규모, 등록 출처, 성과 지표, 전체 성과, Screenshot 목록, Technical Card를 정형 정보로 관리하지 않는다. 관계 설명은 선택이며 강제 관계 유형·계층·별도 버전 관리는 없다.
 - Writing: Article은 지식 전달과 기술 설명, Dev Log는 개발 및 문제 해결 기록, Essay는 생각과 견해, Note는 짧은 생각·관찰이다. 유형은 작성 목적과 탐색 의미를 구분한다. 공통 Markdown 작성 및 정보 구조를 사용하며 유형별 필드를 강제하지 않는다. Project와 다른 Writing을 복수 참조할 수 있다.
 - Series: 하나의 Writing이 여러 Series에 포함될 수 있다. 각 Series의 순서는 독립적이며 글 유형을 혼용할 수 있다. 계층형 Series는 없다.
-- Organization: 한 활동에 복수 기관을 연결할 수 있다. 주최·주관·의뢰·협력·소속·발급 등 역할은 기관 자체가 아니라 관계의 의미다. 조직 연결을 강제하지 않는다. Organization은 선택적인 복수 Contact Person(담당자) 정보(마스킹된 이름, 선택적 직책·연락처·메모)를 소유한다. 담당자는 독립 도메인이 아니다. Teaching, Activity, Event의 기관 관계에서 해당 기관 담당자를 복수 선택하고 연결 순서의 첫 담당자를 Primary Contact(주 담당자)로 해석한다. 동일 이름의 담당자는 구분 가능해야 한다. 전체 소속·직책 변경 이력은 관리하지 않는다. 기관 없는 개인 협업은 비공개 업무 메모로 기록할 수 있다.
+- Organization: 한 활동에 복수 기관을 연결할 수 있다. 주최·주관·의뢰·협력·소속·발급 등 역할은 기관 자체가 아니라 관계의 의미다. 조직 연결을 강제하지 않는다. Organization은 선택적인 복수 Contact Person(담당자) 정보(마스킹된 이름, 선택적 직책·메모)를 소유한다. 담당자는 독립 도메인이 아니다. Teaching, Activity, Event의 기관 관계에서 해당 기관 담당자를 복수 선택하고 연결 순서의 첫 담당자를 Primary Contact(주 담당자)로 해석한다. 동일 이름의 담당자는 구분 가능해야 한다. 전체 소속·직책 변경 이력은 관리하지 않는다. 기관 없는 개인 협업은 비공개 업무 메모로 기록할 수 있다.
 - Session: 실제 수행일을 기록하고 시작·종료 시각, 실제 수행 시간, 주제, 수행 내용·결과·회고, 관련 Writing/Project/Asset/외부 자료 및 비공개 메모를 선택적으로 기록한다. 실제 수행 시간은 직접 입력하거나 시각에서 산출하며 휴게시간 등을 반영해 수정할 수 있다. 비정기 활동의 공백은 종료를 의미하지 않는다.
-- Settlement: 정산 주체, 예정 금액, 실제 수령 내역(Payment Receipt; 금액·수령일), 특이사항을 관리한다. Teaching/Activity와 다대다 관계이며 개별·일괄·합산·분할 지급을 지원한다. 활동별 금액 배분은 선택이며 예정 금액과 실제 수령액의 배분은 각각 구분한다. 배분 합계는 해당 기준 금액을 초과할 수 없다. 미배분 금액은 별도로 표현한다.
+- Settlement: 정산 주체, 예상 금액, 선택적 예상 수령일, 실제 수령 내역(Payment Receipt; 금액·수령일), 특이사항을 관리한다. Teaching/Activity와 다대다 관계이며 개별·일괄·합산·분할 지급을 지원한다. 활동별 금액 배분은 선택이며 예정 금액과 실제 수령액의 배분은 각각 구분한다. 배분 합계는 해당 기준 금액을 초과할 수 없다. 미배분 금액은 별도로 표현한다. 정산 상태, 세금 및 공제는 관리하지 않는다.
+
+- Operations: Portfolio 자체 운영 비용을 서비스, 비용 귀속 월, 실제 비용, 결제 통화, 정기 구독/사용량 기반 구분 및 선택적 메모로 기록한다. 인프라 리소스 상태는 관리하지 않는다.
+- Resume: 공통 인적 정보(이름, 사진, 본인 연락처, 주요 링크)를 Admin에서 관리한다. 공개 Resume와 각 Resume Preset은 전문 분야·직함, Summary, 항목별 표시 설정과 섹션 구성을 독립적으로 소유한다. Fixed Region은 기본 인적 정보 및 Summary, Configurable Region은 원본 이력을 참조하는 섹션으로 구성한다. 동일 도메인의 복수 섹션을 허용하며 사용자 정의 도메인은 도입하지 않는다. Profile 정적 콘텐츠와 별개다.
 
 ### Project Metadata
 
@@ -115,7 +116,7 @@ Publication, Featured, Sort Order는 Metadata와 구분되는 발행·노출 구
 
 ## 분류 및 공통 의미
 
-Skill, Technology, Tag, Audience, Teaching Type, Activity Type은 관리형 분류다. Writing Type과 Education Type은 고정 유형이다. Project의 별도 Category/Type 및 Tag는 현재 도입하지 않는다. Project 탐색에는 Skill, Technology 및 관련 Writing을 활용한다. Writing의 유형과 Tag는 글의 성격, 주제, 기획·디자인·개발 등 관점을 표현한다. 숙련도·점수는 관리하지 않는다. Skill과 Technology는 Resume에 선택적으로 노출한다. Topic은 별도 제품 동작이 확인되기 전 Tag로 표현한다.
+Skill, Technology, Tag, Teaching Type, Activity Type은 관리형 분류다. Writing Type과 Education Type은 고정 유형이다. Project의 별도 Category/Type 및 Tag는 현재 도입하지 않는다. Project 탐색에는 Skill, Technology 및 관련 Writing을 활용한다. Writing의 유형과 Tag는 글의 성격, 주제, 기획·디자인·개발 등 관점을 표현한다. 숙련도·점수는 관리하지 않는다. Skill과 Technology는 Resume에 선택적으로 노출한다. Topic은 별도 제품 동작이 확인되기 전 Tag로 표현한다.
 
 각 도메인의 정보 및 필수성은 독립적으로 결정한다. Resume에 함께 포함된다는 이유로 공통 Entity나 Aggregate를 만들지 않는다. 공통 데이터 형식만으로 의미를 통합하지 않는다. 실제 동작 차이가 없는 관계 유형을 추가하지 않는다.
 
@@ -227,9 +228,9 @@ flowchart LR
 | Event | 행사명 | 기간, 기관, 활동 참조 |
 | Certification | 명칭 | 발급기관, 취득·만료일, 인증번호, 검증 링크, 증빙 |
 | Organization | 기관명 | 소개, 담당자 |
-| 담당자 | 마스킹된 이름 | 직책, 연락처, 메모 |
+| 담당자 | 마스킹된 이름 | 직책, 메모 |
 | Session | 귀속 활동, 실제 수행일 | 시각, 실제 시간, 공개용 내용, 비공개 메모 |
-| Settlement | 대상 활동 및 예정 금액 또는 실제 수령 내역 | 정산 주체, 배분, 메모 |
+| Settlement | 대상 활동 및 예정 금액 또는 실제 수령 내역 | 정산 주체, 예상 수령일, 배분, 메모 |
 | 관리형 분류 | 명칭 | 설명 등 필요한 정보 |
 | Asset 참조 | 식별 가능한 외부 자산 | 용도별 설명 및 순서 |
 
