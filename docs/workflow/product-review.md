@@ -164,3 +164,45 @@ Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-co
 Event, Certification, Organization, Contact Person, Classification, Home/Featured, Personal Information, Operations Cost, Account의 기본 구조는 기존 정책으로 작성하고 정합성 검토에서 필요한 미결 사항만 확인한다. 설계 확정 이후 사용자 승인으로 Private Admin Repository를 생성하고 전체 물리 Schema 정본을 이관한다. 공개 가능한 설계 결정은 현재 브랜치에 지속 반영한다.
 
 S01~S04 핵심 구조 합의 완료. 다음 단계는 나머지 Domain 기본 모델의 일괄 설계 및 전체 Schema 정합성 검토다. Table/Column 최소화, 실제 FK 및 관계 중복 방지, 공개 접근 경계, 기존 데이터/URL 이관, PostgreSQL/Drizzle 제약 구현 가능성을 확인한다. Private Admin Repository 생성 및 실제 DB 변경은 별도 승인 이후 진행한다.
+
+
+### 전체 Schema 검토 — 2026-11-29
+
+S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정리한다. 기존 Product/Dev 합의를 유지하며 새 항목은 검토안이다. Admin 전용 전체 Column 정의, 상세 ERD, 권한 SQL 및 운영 데이터는 이 공개 저장소에 게시하지 않는다.
+
+| 영역 | Table 후보 | 수 |
+|---|---|---:|
+| 콘텐츠/경력 | project, project_link, writing, series, series_writing, work_experience, education, teaching, activity, event, certification | 11 |
+| 수행·기관·행사 관계 | performed_session, organization, contact_person, organization_relation, organization_relation_contact, event_activity, event_relation, work_experience_activity | 8 |
+| 정산 | Settlement 합의의 본체·수령·대상·수령 배분 | 4 |
+| 자산/콘텐츠 참조 | asset, asset_reference, related_content | 3 |
+| 분류 | skill, technology, tag, teaching_type, activity_type 및 skill/technology/tag 각각의 공통 소유자 관계 | 8 |
+| Home | home, home_featured | 2 |
+| Resume | personal_information, resume, resume_section, resume_section_item | 4 |
+| 운영/계정 | 비용 및 계정 각 1개 | 2 |
+| 합계 | 권한 분리 및 이관 보조 구조 검토 전 후보 | 42 |
+
+관계 Table은 독립 Domain이 아니다. 범용 Content/Classification Entity, 독립 Performance/Publication, 통계 저장, DB AuthSession은 추가하지 않는다. Event와 Certification은 독립 본체, Organization은 기관명/소개 및 관계별 역할, Contact Person은 기관 종속으로 구성한다. 비용 및 계정은 각각 단일 본체를 기본으로 한다. Home 소개 및 Featured는 Resume 및 개별 콘텐츠와 독립적이다. 외부 URL 목록은 독립 참조 생명주기가 없는 경우 부모 값으로 저장하는 후보로 둔다.
+
+#### 관계 및 경량화 검증
+
+- Event-Teaching/Activity는 선택적 M:N XOR 연결, Event-Event는 비계층 연관 관계(무방향 정규화 후보), Work Experience-Teaching/Activity는 별도 연결. Education/Work Experience의 Project 참조는 공통 Related Content의 허용 소유자에 포함하는 후보. 기존 명시적 Project/Writing 방향 유지.
+- Skill/Technology/Tag는 독립 Lookup 및 각 분류별 공통 관계 후보. 하나의 소유자 FK만 유효하고 허용 Domain만 포함한다. Teaching/Activity Type은 본체 FK. 분류별 관계 통합은 미승인 후보로 전체 Table 수 산정에만 반영한다.
+- Organization 관계는 Teaching/Activity/Event 공통 관계 및 순서 있는 담당자 연결 후보. 역할은 자유 목록, 담당자 순서 첫 항목이 Primary Contact. 담당자 소속 정합성, 병합 시 역할 합집합 및 순서 충돌, 삭제 시 과거 협업 보존은 검증 및 제품 결정 필요.
+- Featured는 Project/Teaching/Writing의 혼합 참조, Home 단일 구성 후보. 원본 비공개 전환에서 선택 유지, 공개 조회 제외.
+- Nullable XOR 관계의 일반 UNIQUE는 NULL 중복을 차단하지 못한다. PostgreSQL 15+ UNIQUE NULLS NOT DISTINCT 또는 소유자/대상별 Partial Unique Index 적용을 검토한다. PostgreSQL 버전 및 Drizzle 생성 DDL을 확인한다. XOR, 자기 참조 금지, 허용 조합은 CHECK로 검증한다.
+- 관계 Table의 독립 ID는 담당자 연결, 정산 배분, Resume 구성 등 관계 자체 참조에 필요한 경우 유지한다. 기존 project_link ID의 제거는 승인 전 변경하지 않는다.
+- 부분 날짜 정밀도와 기간 비교는 실제 가능한 날짜 범위 기준으로 검토한다. 종료 미정과 정보 부재 구별 유지. 기존 발행일 증거 부족은 임의 보완 금지.
+- 업무 메모, Session 외부 자료, Certification 식별번호/증빙의 독립 공개 여부 등 기존 Product 정보가 누락되지 않는지 확인한다.
+
+#### 구조적 충돌 및 결정 Gate
+
+1. Public Resume와 Preset 공통 Table은 Column 권한만으로 Preset 행의 비공개를 강제하지 못한다. 공통 구성 계약을 유지하고 물리적으로 Preset 구성 계층을 private에 분리하는 안(3개 Table 증가), 또는 기존 RLS/조회 경계 정책을 재검토하는 안을 사용자와 결정한다. JSONB에 항상 비공개 정보 혼합 금지.
+2. Session 실제 수행 시간은 항상 비공개이며 공개 활동 누적 시간은 Session 기반 산출 가능해야 한다. Public DB 역할에 원시 duration SELECT를 부여하지 않는다. 제한된 집계 함수 또는 공개용 파생값 저장 예외 중 선택 필요. 누락 시간은 완전 합계로 노출하지 않는다.
+3. Asset 외부 ID/전달 정보 및 비공개 자산 접근 차단은 Cloudinary Folder Mode/전달 설정과 함께 검증한다. 삭제 경쟁은 저장 참조와 편집 보호를 동일한 동시성 정책으로 검증하고 외부 호출 실패 시 복구를 보장한다. 실제 외부 삭제 전 안전한 상태 전이 필요.
+4. 정산 대상 최소 1개, 예상 금액 또는 실제 수령 필수, 수령/대상 동일 정산 소속, 배분 상한은 동시성 제어 포함 Transaction 검증. 통계 필터는 EXISTS 및 수령 원본 단위 집계로 중복 방지.
+5. 기존 공개 ID와 URL, Overview redirect, 원문 및 Asset 참조, Sequence 시작점, 날짜 시간대, 미확인 발행일은 복원 후 검증. 기존 데이터의 실제 값 확인 전 임의 매핑 금지. 복원 rehearsal 미완료.
+
+참고: PostgreSQL [Constraints](https://www.postgresql.org/docs/16/ddl-constraints.html), [Privileges](https://www.postgresql.org/docs/16/ddl-priv.html), [CREATE FUNCTION](https://www.postgresql.org/docs/16/sql-createfunction.html). 실제 PostgreSQL/Drizzle 버전으로 DDL 및 권한 검증을 수행하기 전 구현 가능성을 확정하지 않는다.
+
+현재 상태: 전체 구조 후보 및 검토 Gate 기록. 최종 물리 Schema 승인, Private Admin Repository 생성, 실행 DDL, 복원, Migration, 코드 및 배포는 미실행.
