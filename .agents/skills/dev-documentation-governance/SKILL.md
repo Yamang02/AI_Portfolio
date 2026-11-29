@@ -21,3 +21,7 @@ Check edited Markdown links, document router destinations, duplicated or conflic
 
 ## Done when
 The changed subject has one clear canonical owner, references resolve, claims are grounded in current code or approved decisions, and outdated duplicates are removed or explicitly marked transitional.
+
+## Repository split
+
+Full physical Schema/Migration/Role/GRANT/View and Admin internals belong to Portfolio_Admin. Public keeps independently readable read-only contracts. Do not link Private internal docs as required Public authority. Historical transfer receipts are evidence, not active policy.

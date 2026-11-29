@@ -1,5 +1,7 @@
 # Product Domain
 
+> PUBLIC / CONTRACT: 공개 의미·관계·표현에 필요한 원본 의미의 소비 투영. 원본 Mutation과 전체 Domain은 Admin 소유. [소유권](../contracts/ownership.md).
+
 > 상태: 합의사항 기반 검토 초안. Entity, Aggregate, DDL을 확정하지 않는다.
 
 ## 제품 경계
@@ -8,7 +10,7 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 
 ## Canonical vocabulary
 
-이 표는 Product의 표준 용어를 소유한다. 한국어 명칭은 의미를 설명하기 위한 기준이며 화면별 최종 문구는 Experience 설계에서 결정한다. 도메인 용어와 UI 축약 표현을 구분하며, 기술 식별자나 저장 구조를 확정하지 않는다.
+이 표는 Public에서 소비하는 표준 용어와 공개 의미를 소유한다. 원본 의미·무결성은 Admin producer 계약을 따른다. 한국어 명칭은 의미를 설명하기 위한 기준이며 화면별 최종 문구는 Experience 설계에서 결정한다. 도메인 용어와 UI 축약 표현을 구분하며, 기술 식별자나 저장 구조를 확정하지 않는다.
 
 | 표준 용어 | 한국어 의미 | 의미 및 소유 정보 |
 |---|---|---|
@@ -24,7 +26,6 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 | Certification | 자격·인증 | 자격증 및 공식 역량 인증. 만료일이 없는 인증도 존재한다. |
 | Organization | 기관 | 활동과 관계를 맺는 기관. 공개 가능 정보는 기관명과 선택적 소개에 한정한다. 로고·홈페이지는 관리하지 않는다. |
 | Session | 개별 수행 기록 | Teaching 또는 Activity의 선택적 상세 수행 기록. |
-| Settlement | 정산 | 개인 활동의 예정 수입 및 실제 수령 내역. 항상 비공개다. |
 | Skill | 역량 | 개인이 보유한 역량. |
 | Technology | 기술·도구 | 활용하는 기술 및 도구. |
 | Tag | 태그 | 콘텐츠의 주제 및 특성. |
@@ -36,15 +37,11 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 
 | 표준 용어 | 한국어 의미 | 구분 및 사용 기준 |
 |---|---|---|
-| Contact Person | 담당자 | Organization에 종속되는 담당자 정보 |
-| Primary Contact | 주 담당자 | 기관 관계에서 첫 번째로 연결한 Contact Person |
 | Performance | 수행 실적 | Teaching/Activity가 소유하는 전체 수행 횟수 및 누적 시간. 독립 도메인이 아니다. |
-| Payment Receipt | 수령 내역 | Settlement에 포함되는 개별 금전 수령 사실; 증빙 문서를 뜻하지 않음 |
 | Metadata | 정형 정보 | Project의 식별·요약·이력·역량·결과물 접근에 사용하는 정보 |
 | Overview | 대표 소개 | Project가 소유하는 자유 Markdown 본문 |
 | Related Content | 관련 콘텐츠 | Project와 연결된 독립 콘텐츠의 참조 |
 | Summary | 요약·소개 | 해당 콘텐츠 또는 Resume 구성의 요약 정보 |
-| Resume Preset | 이력서 구성 프리셋 | 출력용 Resume의 저장된 구성 |
 | Education Type | 학습 이력 유형 | Academic, Course 두 유형 |
 | Project Status | 프로젝트 진행 상태 | In Progress, Completed, On Hold; 선택 정보 |
 | Teaching Type | 교육 활동 유형 | Teaching의 관리형 유형 |
@@ -67,7 +64,7 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 | Composition Preset | Resume Preset |
 | Project Type / Project Category | 미채택 (별도 분류 없음) |
 
-Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 한정한다. Teaching과 상호 배타적이다. Settlement는 예정 수입과 실제 수령 내역을 함께 포괄한다. Technology는 Surface에서 필요에 따라 Tech로 축약할 수 있다. Work Experience는 Product Experience 문서의 Experience와 구분한다.
+Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 한정한다. Teaching과 상호 배타적이다. Technology는 Surface에서 필요에 따라 Tech로 축약할 수 있다. Work Experience는 Product Experience 문서의 Experience와 구분한다.
 
 ## 도메인별 정보와 관계
 
@@ -82,12 +79,7 @@ Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 �
 - Project: Metadata, Overview 및 Related Content를 구분한다. Metadata는 아래의 11개 항목으로 한정한다. Overview는 README에 해당하는 자유 Markdown 본문이다. Related Content는 관련 Writing, Project 및 Asset 등 독립 콘텐츠의 참조다. 전체 성과와 개인 기여는 서술에서 구분한다. 별도 Category/Type, Tag, 팀 규모, 등록 출처, 성과 지표, 전체 성과, Screenshot 목록, Technical Card를 정형 정보로 관리하지 않는다. 관계 설명은 선택이며 강제 관계 유형·계층·별도 버전 관리는 없다.
 - Writing: Article은 지식 전달과 기술 설명, Dev Log는 개발 및 문제 해결 기록, Essay는 생각과 견해, Note는 짧은 생각·관찰이다. 유형은 작성 목적과 탐색 의미를 구분한다. 공통 Markdown 작성 및 정보 구조를 사용하며 유형별 필드를 강제하지 않는다. Project와 다른 Writing을 복수 참조할 수 있다.
 - Series: 하나의 Writing이 여러 Series에 포함될 수 있다. 각 Series의 순서는 독립적이며 글 유형을 혼용할 수 있다. 계층형 Series는 없다.
-- Organization: 한 활동에 복수 기관을 연결할 수 있다. 주최·주관·의뢰·협력·소속·발급 등 역할은 기관 자체가 아니라 관계의 의미다. 조직 연결을 강제하지 않는다. Organization은 선택적인 복수 Contact Person(담당자) 정보(마스킹된 이름, 선택적 직책·메모)를 소유한다. 담당자는 독립 도메인이 아니다. Teaching, Activity, Event의 기관 관계에서 해당 기관 담당자를 복수 선택하고 연결 순서의 첫 담당자를 Primary Contact(주 담당자)로 해석한다. 동일 이름의 담당자는 구분 가능해야 한다. 전체 소속·직책 변경 이력은 관리하지 않는다. 기관 없는 개인 협업은 비공개 업무 메모로 기록할 수 있다.
-- Session: 실제 수행일을 기록하고 시작·종료 시각, 실제 수행 시간, 주제, 수행 내용·결과·회고, 관련 Writing/Project/Asset/외부 자료 및 비공개 메모를 선택적으로 기록한다. 실제 수행 시간은 직접 입력하거나 시각에서 산출하며 휴게시간 등을 반영해 수정할 수 있다. 비정기 활동의 공백은 종료를 의미하지 않는다. Session은 실제 수행 사실만 기록하며 변경 사유는 수행 내용 또는 회고로 기록할 수 있다. 예정 커리큘럼·회차 계획, 계획 대비 실제 비교 및 별도 Curriculum 도메인은 도입하지 않는다.
-- Settlement: 정산 주체, 예상 금액, 선택적 예상 수령일, 실제 수령 내역(Payment Receipt; 금액·수령일), 특이사항을 관리한다. Teaching/Activity와 다대다 관계이며 개별·일괄·합산·분할 지급을 지원한다. 활동별 금액 배분은 선택이며 예정 금액과 실제 수령액의 배분은 각각 구분한다. 배분 합계는 해당 기준 금액을 초과할 수 없다. 미배분 금액은 별도로 표현한다. 정산 상태, 세금 및 공제는 관리하지 않는다.
 
-- Operations: Portfolio 자체 운영 비용을 서비스, 비용 귀속 월, 실제 비용, 결제 통화, 정기 구독/사용량 기반 구분 및 선택적 메모로 기록한다. 인프라 리소스 상태는 관리하지 않는다.
-- Resume: 공통 인적 정보(이름, 캐릭터 이미지, 실제 프로필 사진, 본인 이메일·전화번호, 주요 링크)를 Admin에서 관리한다. 공개 Resume와 각 Resume Preset은 전문 분야·직함, Summary, 항목별 표시 설정과 섹션 구성을 독립적으로 소유한다. Fixed Region은 기본 인적 정보 및 Summary, Configurable Region은 원본 이력을 참조하는 섹션으로 구성한다. 동일 도메인의 복수 섹션을 허용하며 사용자 정의 도메인은 도입하지 않는다. Profile 정적 콘텐츠와 별개다.
 
 ### Project Metadata
 
@@ -117,7 +109,7 @@ Publication, Featured, Sort Order는 Metadata와 구분되는 발행·노출 구
 
 ## Asset 참조 의미
 
-Referenced / Unreferenced는 원본의 실제 참조 관계로부터 산출하는 정보이며 별도 생명주기 상태가 아니다. 미저장 편집 참조 및 진행 중 업로드는 삭제 보호 대상으로 고려한다. 미사용 후보는 외부 소비자의 참조 부재를 보장하지 않는다.
+Referenced / Unreferenced는 원본의 실제 참조 관계로부터 산출하는 정보이며 별도 생명주기 상태가 아니다. 미저장 편집 참조 및 진행 중 업로드의 삭제 보호는 Admin 책임이다. 미사용 후보는 외부 소비자의 참조 부재를 보장하지 않는다.
 
 ## 분류 및 공통 의미
 
@@ -142,10 +134,7 @@ Event는 선택적 행사 문맥이며 Teaching/Activity의 필수 상위 소유
 | Event — Teaching/Activity | 양쪽 0..N; 중복 연결 금지. 행사 문맥 참조 |
 | Event — Event | 0..N 연관; 자기 참조 금지. 강제 계층 없음 |
 | Teaching/Activity — Session | 활동당 0..N; Session은 정확히 하나의 Teaching 또는 Activity에 귀속 |
-| Teaching/Activity — Settlement | 다대다; 활동은 정산 없이 존재 가능. 정산은 하나 이상의 활동을 대상으로 함 |
 | Teaching/Activity/Event — Organization | 양쪽 0..N; 기관 역할은 관계 정보 |
-| Organization — 담당자 | 기관당 0..N; 담당자 정보는 기관에 귀속 |
-| 활동/Event의 기관 관계 — 담당자 | 0..N 순서 있는 선택; 해당 기관의 담당자만 연결 |
 | Project — Project / Writing — Writing | 0..N; 자기 참조 및 동일 관계 중복 금지 |
 | Writing — Project / Series — Writing | 양쪽 0..N; Series 내 동일 글 중복 금지, 순서는 Series별 독립 |
 | Resume 구성 — 원본 이력 | 0..N 참조; 원본 복제 없음 |
@@ -154,93 +143,14 @@ Event는 선택적 행사 문맥이며 Teaching/Activity의 필수 상위 소유
 관계의 양방향 조회는 별도 의미의 관계를 추가하지 않는다. 명시적 관련 Project/Writing 참조는 작성자가 선택한 방향을 보존한다.
 
 
-### 논리적 관계도
+## 공개 소비 범위
 
-아래 Mermaid 관계도는 기존 관계 정책을 시각화한다. 물리 테이블이나 기술적 Aggregate를 정의하지 않는다. 표와 본문의 불변식을 함께 읽는다.
+Organization은 공개 가능한 기관명과 선택적 소개만 소비한다. Session은 실제 수행 기록만 표현한다. 수행일·실제 수행 시간·공개용 주제/내용/결과/회고·허용 참조는 공개 조건에 따라 노출하고 시작·종료 시각과 업무 메모는 반환하지 않는다. 독립 Session 상세 페이지나 계획 관리는 제공하지 않는다.
 
-#### 활동 및 운영 기록
+Resume는 저장된 공개 구성을 조회한다. Fixed Region과 Configurable Region, Summary·섹션·선택/순서 설정은 공개 표현 계약이며 편집·Preset/PDF 관리와 전체 원본 정보는 Admin 소유다. 공개 Resume와 Home Summary는 독립이고 Profile 정적 콘텐츠와 자동 통합하지 않는다.
 
-```mermaid
-flowchart TD
-    E["Event"]
-    T["Teaching"]
-    A["Activity"]
-    S["Session"]
-    O["Organization"]
-    C["Contact Person"]
-    ST["Settlement"]
-    R["Payment Receipt"]
-    E ---|"0..N ↔ 0..N"| T
-    E ---|"0..N ↔ 0..N"| A
-    E ---|"0..N ↔ 0..N"| O
-    T ---|"0..N ↔ 0..N"| O
-    A ---|"0..N ↔ 0..N"| O
-    T -->|"0..N · XOR"| S
-    A -->|"0..N · XOR"| S
-    T ---|"다대다"| ST
-    A ---|"다대다"| ST
-    O -->|"0..N"| C
-    ST -->|"수령 내역"| R
-```
+## 수행 실적의 소비 기준
 
-Session은 정확히 하나의 Teaching 또는 Activity에 귀속한다(XOR). Settlement는 두 활동 유형을 통틀어 하나 이상의 활동을 대상으로 한다. Contact Person은 Organization에 종속되며, 활동 및 Event의 기관 관계에서 순서 있게 선택한다. 첫 번째 담당자가 Primary Contact다. Event 간 연관은 위 관계 표를 따른다.
-
-#### 콘텐츠 및 Resume
-
-```mermaid
-flowchart LR
-    P["Project"]
-    M["Metadata"]
-    V["Overview"]
-    W["Writing"]
-    SR["Series"]
-    RP["Related Project"]
-    WE["Work Experience"]
-    ED["Education"]
-    T["Teaching"]
-    A["Activity"]
-    C["Certification"]
-    R["Resume"]
-    PR["Resume Preset"]
-    P --> M
-    P --> V
-    P ---|"관련 콘텐츠"| W
-    P ---|"관련 콘텐츠"| RP
-    W ---|"0..N ↔ 0..N"| SR
-    P -.-> R
-    WE -.-> R
-    ED -.-> R
-    T -.-> R
-    A -.-> R
-    C -.-> R
-    R ---|"출력용 구성"| PR
-```
-
-점선은 Resume 구성에서 원본 정보를 선택·조합하는 관계를 표현한다. Resume Preset도 원본 정보를 참조하며 공개 Resume와 독립적인 구성이다. Related Project는 별도 도메인이 아닌 Project의 자기 참조를 나타낸다. Writing 간 참조 및 분류·Asset의 선택적 관계는 위 표를 따른다.
-
-## 최소 정보와 발행 기준
-
-다음 기준은 개인 운영 원칙에 따른 기본안이다. 명칭은 도메인 식별에 필요한 정보이며 나머지는 명시적 필수 조건이 없는 한 선택이다. 초안 작성은 최소 정보로 가능하고 공개 상태 전환은 아래 조건 및 Constraints를 따른다.
-
-| 도메인 | 의미 있는 기록의 최소 정보 | 선택 정보 및 특화 |
-|---|---|---|
-| Project | 명칭 | Metadata 및 Overview의 나머지 정보 |
-| Writing | 유형, 제목 또는 본문 | Summary, 분류, 참조; Note는 제목 없이 본문으로 식별 가능 |
-| Series | 명칭 | 소개, 대표 Asset, 글 목록 |
-| Work Experience | 경력명 또는 직위 | 기관, 고용 형태, 기간, 업무·성과, 관계 |
-| Education | 과정명, 유형 | 기관, 기간, 학습 내용 및 결과 |
-| Teaching/Activity | 활동명, 유형 | 역할, 기관, 기간, 실적, 콘텐츠 및 Session |
-| Event | 행사명 | 기간, 기관, 활동 참조 |
-| Certification | 명칭 | 발급기관, 취득·만료일, 인증번호, 검증 링크, 증빙 |
-| Organization | 기관명 | 소개, 담당자 |
-| 담당자 | 마스킹된 이름 | 직책, 메모 |
-| Session | 귀속 활동, 실제 수행일 | 시각, 실제 시간, 공개용 내용, 비공개 메모 |
-| Settlement | 대상 활동 및 예정 금액 또는 실제 수령 내역 | 정산 주체, 예상 수령일, 배분, 메모 |
-| 관리형 분류 | 명칭 | 설명 등 필요한 정보 |
-| Asset 참조 | 식별 가능한 외부 자산 | 용도별 설명 및 순서 |
+Teaching/Activity는 전체 수행 횟수 및 누적 시간을 직접 기록하거나 Session에서 산출할 수 있다. 이 기준과 계산은 Admin producer의 정본이고 Public은 제공된 기준과 값의 공개 표현을 소유한다. 횟수와 시간 각각의 기준은 직접 기록 또는 Session 집계 중 하나로 명확히 구분한다. 부분 Session 기록은 직접 기록한 전체 실적을 대체하지 않는다. 미기록 시간은 0으로 간주하지 않는다. Session 집계에서 시간이 누락되면 전체 시간으로 단정하지 않는다. Event 및 Resume의 그룹 표현은 동일 활동을 중복 집계하지 않는다.
 
 공개 Project/Work Experience/Education/Teaching/Activity/Event/Certification/Series는 식별 가능한 명칭과 해당 유형이 필요한 경우 유형을 갖는다. 공개 Writing은 유형과 본문을 갖추며 Note 외에는 제목을 요구한다. 공개 Session은 공개 가능한 귀속 활동과 공개용 내용을 갖는다. 공개용 요약과 관계는 선택이며 비공개 정보의 입력은 발행 전제 조건이 아니다.
-
-## 수행 실적의 정본
-
-Teaching/Activity는 전체 수행 횟수 및 누적 시간을 직접 기록하거나 Session에서 산출할 수 있다. 횟수와 시간 각각의 기준은 직접 기록 또는 Session 집계 중 하나로 명확히 구분한다. 부분 Session 기록은 직접 기록한 전체 실적을 대체하지 않는다. 미기록 시간은 0으로 간주하지 않는다. Session 집계에서 시간이 누락되면 전체 시간으로 단정하지 않는다. Event 및 Resume의 그룹 표현은 동일 활동을 중복 집계하지 않는다.

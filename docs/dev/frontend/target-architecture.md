@@ -4,7 +4,7 @@
 
 ## 1. 구조화 원칙
 
-Public Web과 Admin Web은 Feature-first를 기반으로 FSD(Feature-Sliced Design)의 계층 및 단방향 의존성 규칙을 차용한다. 엄격한 FSD 전체 구조를 강제하지 않는다. 필요한 계층만 구성하며 별도의 실행 Framework를 도입하지 않는다.
+Public Web은 Feature-first를 기반으로 FSD(Feature-Sliced Design)의 계층 및 단방향 의존성 규칙을 차용한다. 엄격한 FSD 전체 구조를 강제하지 않는다. 필요한 계층만 구성하며 별도의 실행 Framework를 도입하지 않는다.
 
 | 계층 | 책임 |
 |---|---|
@@ -29,20 +29,20 @@ flowchart TD
 
 ## 2. Routing / Rendering
 
-| 영역 | Public Web | Admin Web | Profile |
-|---|---|---|---|
-| Routing | Next.js App Router | React Router | React Router (필요한 경로) |
-| Rendering | SSR 중심 / Server Component 기본 | CSR | 기존 정적/사전 렌더링 유지 |
-| 초기 조회 | Server Fetch / Public API | TanStack Query / Admin API | 기존 정적 데이터 |
-| 상호작용 | 필요한 Client Component | React Component | React Component |
-| Metadata | 서버 생성 | 정적 설정 | 정적/사전 렌더링 |
-| Loading / Error | Route 및 Component Boundary | Route 및 Component Boundary | 필요에 따라 |
+| 영역 | Public Web | Profile |
+|---|---|---|
+| Routing | Next.js App Router | React Router (필요한 경로) |
+| Rendering | SSR 중심 / Server Component 기본 | 기존 정적/사전 렌더링 유지 |
+| 초기 조회 | Server Fetch / Public API | 기존 정적 데이터 |
+| 상호작용 | 필요한 Client Component | React Component |
+| Metadata | 서버 생성 | 정적/사전 렌더링 |
+| Loading / Error | Route 및 Component Boundary | 필요에 따라 |
 
 Next.js app/은 Routing과 Rendering 진입점이다. Feature-first 내부 페이지 모듈은 Next.js의 Pages Router로 취급되지 않도록 별도 위치를 사용한다. 실제 디렉터리 명칭은 구현 단계에서 정한다. 공개 데이터는 Public API를 통해 조회하며 Next.js에 Domain/DB 접근을 중복 구현하지 않는다. 반응형 Layout만을 이유로 Client Component로 전환하지 않는다. 콘텐츠 변경에 재빌드가 필요하지 않아야 한다. API 및 Next.js Cache의 정합성은 상위 Target Architecture와 Redis 후속 설계에 따른다.
 
 ## 3. Responsive Architecture
 
-Profile 및 Public Web은 Mobile First, Admin Web은 Desktop First를 기본으로 한다. Public은 모든 지원 화면에서 동일한 콘텐츠에 접근 가능해야 한다. Admin의 모바일 지원 범위는 후속 확인한다.
+Profile 및 Public Web은 Mobile First를 기본으로 한다. Public은 모든 지원 화면에서 동일한 콘텐츠에 접근 가능해야 한다. Admin의 Desktop First 및 모바일 지원은 Admin 소유다.
 
 | 책임 계층 | 책임 |
 |---|---|
@@ -75,14 +75,14 @@ YamangDesign은 범용 Design System의 SSOT 및 배포 자산 공급자다. 아
 | 상태 | 관리 방식 |
 |---|---|
 | Server State (Public 초기 조회) | Next.js Server Fetch |
-| Server State (Admin 및 필요한 Public Client 조회) | TanStack Query |
+| Server State (필요한 Public Client 조회) | TanStack Query |
 | Navigation / 목록 검색·필터·정렬 | URL / Search Params |
-| Form State | React Hook Form |
+| Form State | React Hook Form (해당 Form이 있는 경우) |
 | Local UI State | React State |
 | 여러 Feature에 걸친 Client State | Zustand (필요한 경우) |
 | Theme State | YamangDesign Provider |
 
-서버 데이터, Form State 또는 URL State를 전역 Store에 중복 보관하지 않는다. 공개 목록 복귀 시 URL 조건 및 스크롤/로드 범위 복원 요구는 Product Experience를 따른다. Admin의 미저장 편집, Preview, 발행 흐름은 Form/Feature 책임으로 유지한다. TanStack Query 및 Next.js의 표준 기능을 우선 사용하고 별도의 범용 상태 실행 체계를 구축하지 않는다.
+서버 데이터, Form State 또는 URL State를 전역 Store에 중복 보관하지 않는다. 공개 목록 복귀 시 URL 조건 및 스크롤/로드 범위 복원 요구는 Product Experience를 따른다. Admin 미저장 편집/Preview/발행 내부 구현은 Admin 소유이며 Public Renderer 계약만 제공한다. TanStack Query 및 Next.js의 표준 기능을 우선 사용하고 별도의 범용 상태 실행 체계를 구축하지 않는다.
 
 ## 6. API / 구현 원칙
 

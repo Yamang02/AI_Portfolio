@@ -16,7 +16,7 @@ Own the selection and execution of checks. `evidence-before-completion` alone au
 
 ## Existing commands
 - Main website/admin: `npm run build:frontend`, `npm run test:frontend`.
-- Profile: `npm run build:profile` (no test script currently declared).
+- Profile: `npm run build:profile`; root has no profile test script. `profile/package.json` declares typecheck/test; see docs/dev/development.md for Node/runtime requirements.
 - Backend: `npm run test:backend`, `npm run build:backend`; inspect Maven/Docker execution requirements first.
 - Root: `npm run test`, `npm run build`.
 - Do not assume a root `verify` script or tooling absent from tracked manifests.
@@ -32,3 +32,7 @@ Test writing is permitted during implementation when behavior or risk warrants i
 
 ## Claims
 Distinguish `passed`, `failed`, `not run`, and `not available`. Do not claim that a check proves more than its assertions cover. See `docs/dev/development.md`.
+
+## Repository split
+
+Public Target work is read-only Query/Renderer/compatibility; existing integrated Admin/Java paths describe current code only. Full Schema/Migration/GRANT/View implementation belongs to Admin. Documentation-only changes select source preservation, links/anchors, diff, ownership and public-scope checks; builds alone do not prove these.

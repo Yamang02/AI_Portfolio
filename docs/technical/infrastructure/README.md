@@ -4,8 +4,8 @@ AI Portfolio 프로젝트의 인프라 구성 및 관리 문서입니다.
 
 ## 📁 문서 구조
 
-- **[2026-11-27 인프라 감사](./audits/2026-11-27/README.md)** - 실제 GCP/AWS/Railway 상태·비용·워크로드를 대조한 최신 읽기 전용 참고 문서
-- **[inventory.md](./inventory.md)** - 기존 인프라 인벤토리 (2026-04-03 기준; 최신 실측은 위 감사 문서 참조)
+- **[2026-11-27 인프라 감사](../repository-split/README.md)** - 실제 GCP/AWS/Railway 상태·비용·워크로드를 대조한 Admin Historical로 이관한 읽기 전용 조사 기록
+- **[inventory.md](./inventory.md)** - 기존 인프라 인벤토리 (2026-04-03 기준; 2026-11-27 운영 감사의 소유권은 이관 기록 참조)
 - **inventory.private.md** - 실제 리소스 ID/ARN 포함 (`.gitignore` 처리)
 - **[terraform-migration-plan.md](./terraform-migration-plan.md)** - IaC 마이그레이션 계획
 - **[aws-manual-operations-admin-and-cache.md](./aws-manual-operations-admin-and-cache.md)** - Admin 전용 호스트·ACM·CloudFront 수동 작업 및 HTML 엣지 캐시 정책 메모
@@ -74,7 +74,7 @@ AI Portfolio 프로젝트의 인프라 구성 및 관리 문서입니다.
 ### 현재 상태 (2026-04)
 - **Terraform**: `infrastructure/terraform/` 에 모듈·환경 정의 (일부 리소스는 CLI로 선적용 후 state 드리프트 가능 — [aws-manual-operations-admin-and-cache.md](./aws-manual-operations-admin-and-cache.md) 참고)
 - **수동/CLI 이력**: Admin 호스트·ACM·CloudFront Function·HTML용 CachingDisabled 등은 위 메모에 정리
-- **2026-11-27 실측**: 실제 production 데이터베이스는 서울 리전 Cloud SQL로 확인됨. Terraform state 누락/드리프트와 Railway 서비스 연결 여부는 [읽기 전용 감사 보고서](./audits/2026-11-27/README.md)를 참조
+- **2026-11-27 실측**: 실제 production 데이터베이스는 서울 리전 Cloud SQL로 확인됨. Terraform state 누락/드리프트와 Railway 서비스 연결 여부는 [읽기 전용 감사 보고서](../repository-split/README.md)를 참조
 
 ### 계획 (IaC 도입)
 - **도구**: Terraform

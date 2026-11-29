@@ -1,10 +1,12 @@
 # AI Portfolio
 
-Google Gemini API를 활용한 개발자 포트폴리오 AI 챗봇
+Profile과 공개 포트폴리오 경험·조회 API를 소유하는 Public Repository.
 
 - **프로필 랜딩**: https://www.yamang02.com
 - **포트폴리오(SPA)**: https://portfolio.yamang02.com
-- **어드민**: https://admin.yamang02.com
+- **Admin 원본 관리/전체 Schema**: 독립 Portfolio_Admin Repository 소유. 현재 통합 Admin 구현은 이 저장소에 남아 있다.
+
+[Product/Dev 문서](./docs/README.md), [Repository 계약](./docs/contracts/README.md), [문서 분리 결과](./docs/workflow/repository-split/verification.md)를 확인한다. Target는 Public Next.js SSR/NestJS API이며 아래 실행 명령은 현재 React/Vite/Spring Boot 구현을 설명한다. AI Chatbot은 Target Product에서 제외했다.
 
 ## 클라우드 아키텍처
 

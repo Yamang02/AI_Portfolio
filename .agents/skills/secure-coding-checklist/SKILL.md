@@ -18,7 +18,7 @@ Apply only to the changed threat boundaries. Ground controls in current source a
 ## Persistence, cache, integrations
 
 - Use parameterized queries and domain validation; retain transactional and relational invariants.
-- Plan Flyway changes for existing data, compatibility, and rollback/recovery. Avoid accidental destructive updates.
+- For existing Java code, plan Flyway changes for existing data, compatibility, and rollback/recovery. Target Public cannot own DDL/Migration; verify producer compatibility and its read-only allowlist. Avoid accidental destructive updates.
 - Preserve explicit Port/Adapter boundaries for Redis and external integrations as established in the repository. Do not reintroduce framework cache annotations based on old examples.
 - Use timeouts, response validation and bounded retries for outbound requests; review SSRF and webhook authenticity where applicable.
 

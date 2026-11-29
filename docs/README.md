@@ -22,3 +22,7 @@
 - Read relevant authority and code, not every document in advance.
 - Move documents only after auditing inbound links and ensuring their meaning survives.
 - Keep migration notes and one-time inspections out of active Product/Dev SSOT.
+
+## Repository scope
+
+[계약과 Producer/Consumer](./contracts/README.md), [이관 소유권/출처](./workflow/repository-split/plan.md), [검증 결과](./workflow/repository-split/verification.md)를 확인한다. Product/Dev는 각 Repository의 정본이며 이관 증거는 현행 정책이 아니다.

@@ -33,3 +33,7 @@ Brief와 Epic은 선후 단계가 아니라 서로 다른 규모의 작업 단�
 - [Brief 템플릿](../templates/brief.md)
 - [Epic 템플릿](../templates/epic-readme.md)
 - [Phase 템플릿](../templates/epic-phase.md)
+
+## Repository 분리 기록
+
+문서 이관 출처/범위는 [분리 계획](./repository-split/plan.md), 검증 근거는 [검증 기록](./repository-split/verification.md)에서 확인한다. 이 기록은 Epic/Brief의 수동 상태 목록을 대신 생성하지 않는다. 현재 Repository 소유의 작업만 활성 문서로 둔다.

@@ -8,10 +8,10 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 |---|---|
 | Target Architecture (redesign; approved decisions) | [target-architecture.md](./target-architecture.md) |
 | Cross-stack coding rules | [conventions.md](./conventions.md) |
-| Target database schema conventions | [database-schema-conventions.md](./database-schema-conventions.md) |
-| Target database schema contract (review) | [database-schema-contract.md](./database-schema-contract.md) |
-| Target database migration mapping (review) | [database-migration-mapping.md](./database-migration-mapping.md) |
-| Frontend / Main / Admin / Profile | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
+| Public read model conventions | [database-schema-conventions.md](./database-schema-conventions.md) |
+| Public query/access contract (review) | [database-schema-contract.md](./database-schema-contract.md) |
+| Public identity/migration compatibility | [database-migration-mapping.md](./database-migration-mapping.md) |
+| Frontend / Public / Profile (기존 통합 Admin은 As-Is) | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
 | Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
 | Commands, verification, runtime setup | [development.md](./development.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
@@ -19,7 +19,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 
 ## Reading and authority
 
-For redesign work, Target Architecture owns approved future-state decisions. Existing stack-specific conventions and development commands describe the current implementation until migration; do not treat them as target NestJS/Next.js conventions. Resolve conflicts by distinguishing current and target state.
+For redesign work, Target Architecture owns approved future-state Public decisions. Full physical Schema/Migration and Admin internals belong to Portfolio_Admin; local [contracts](../contracts/README.md) preserve independent consumer requirements. Existing stack-specific conventions and development commands describe the current implementation until migration; do not treat them as target NestJS/Next.js conventions. Resolve conflicts by distinguishing current and target state.
 
 1. Relevant [Product](../product/README.md) meaning or approved workflow design.
 2. This router → relevant Frontend/Backend subject authority.

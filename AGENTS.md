@@ -34,3 +34,9 @@
 - Profile: `npm run build:profile`.
 - Backend: the tracked Maven/Docker policy in the existing repo applies; see backend configuration before executing. Do not assume pnpm/Cargo commands.
 - A passing build alone does not establish UI behavior or test coverage.
+
+## Repository split ownership
+- Public owns Profile, Public Web/API, public meaning/IA/Flow/Surface/URL/SEO/Renderer and read-only query/Drizzle contracts.
+- Portfolio_Admin owns source Domain/mutations, private operations, full physical Schema/Migration and Role/GRANT/View creation. Public uses local docs/contracts without requiring Private internal access.
+- Existing integrated Admin/Java code remains As-Is until a separately authorized implementation; do not infer that code extraction or stack migration is complete.
+- docs/workflow/repository-split contains transfer evidence. Historical records never override current Product/Dev scope.
