@@ -148,4 +148,17 @@ Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별�
 
 ## 2026-11-29 Physical Schema 설계 체크포인트
 
-Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-conventions.md)에 확정했다. Phase 2의 Project, Writing, Series, Work Experience, Education, Teaching, Activity 기본 모델을 사용자와 논의했다. 전체 물리 정의는 Private Admin Repository에 이관할 설계 기록이며 Public Repository에 게시하지 않는다. Education의 학위·전공·학점 독립 정형 정보는 제거하고 필요한 원문을 서술 정보로 보존한다. Event부터 다음 논의를 진행한다. 관계의 최종 물리 구조, Featured, Asset, 권한 및 이관 검증은 후속 Phase로 유지한다. 실제 DB 복원·Migration·구현은 실행하지 않았다.
+Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-conventions.md)에 확정했다. Phase 2의 Project, Writing, Series, Work Experience, Education, Teaching, Activity 기본 모델을 사용자와 논의했다. 전체 물리 정의는 Private Admin Repository에 이관할 설계 기록이며 Public Repository에 게시하지 않는다. Education의 학위·전공·학점 독립 정형 정보는 제거하고 필요한 원문을 서술 정보로 보존한다. 후속 논의는 아래 경량화 검토 순서를 따른다. 관계의 최종 물리 구조, Featured, Asset, 권한 및 이관 검증은 후속 Phase로 유지한다. 실제 DB 복원·Migration·구현은 실행하지 않았다.
+
+### 경량화 검토 및 남은 설계 논의
+
+기존 합의된 Product 동작 및 FK 기반 참조 무결성을 유지하며 최소 물리 구조를 우선한다. 독립적인 구조 결정이 필요하지 않은 Domain은 공통 정책과 Product SSOT에 따라 일괄 설계한다. 기존 Column 제거 및 상세 관계 구조는 아직 확정하지 않는다.
+
+| ID | 논의 대상 | 결정할 사항 |
+|---|---|---|
+| S01 | PerformedSession | 공통 Table의 XOR FK, 수행 시간 및 공개/비공개 경계 |
+| S02 | Settlement / Payment Receipt | 예정 및 실제 수령액 배분, 최소 관계와 동시성 정합성 |
+| S03 | Asset / Related Content | 정형·Markdown 참조, 방향 및 삭제 보호 |
+| S04 | Resume / Resume Preset | 원본 FK 및 표시 설정 JSONB의 경계 |
+
+Event, Certification, Organization, Contact Person, Classification, Home/Featured, Personal Information, Operations Cost, Account의 기본 구조는 기존 정책으로 작성하고 정합성 검토에서 필요한 미결 사항만 확인한다. 설계 확정 이후 사용자 승인으로 Private Admin Repository를 생성하고 전체 물리 Schema 정본을 이관한다. 공개 가능한 설계 결정은 현재 브랜치에 지속 반영한다.
