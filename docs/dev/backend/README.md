@@ -2,6 +2,8 @@
 
 Backend technical authority for `backend/` (Java 17, Spring Boot, Maven).
 
+Redesign의 목표 정책은 [Target Backend Architecture](./target-architecture.md)가 소유한다. 아래 기존 규칙은 As-Is 구현에 적용한다.
+
 ## Reading route
 1. [Common conventions](../conventions.md)
 2. [Backend conventions](./conventions.md)

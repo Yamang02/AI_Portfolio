@@ -37,6 +37,25 @@
 - 입력, 정규화, 계산 결과처럼 서로 다른 의미의 상태는 구분한다.
 - 특정 축약어·이름을 절대 금지하기보다 주변 문맥과 코드베이스의 표기 관례를 따른다.
 
+### Redesign 명명 규칙
+
+[Product Domain](../product/domain.md)의 공식 용어를 Ubiquitous Language의 정본으로 사용한다. 코드, API, DB, UI, 문서에서 같은 의미에 임의의 동의어를 추가하지 않는다. 표현상의 축약은 Product에서 허용한 범위에 한정한다. 검색 가능성(Discoverability)과 Context 식별 가능성을 사람이 읽기 쉬운 이름과 함께 고려한다.
+
+| 대상 | 규칙 | 예시 |
+|---|---|---|
+| Module | 도메인 명사, Framework 관례 | project.module.ts |
+| Component | 대상 + UI 책임 | ProjectCard, TeachingSessionEditor |
+| Function | 동사 + 대상 | publishProject, findPublishedWritings |
+| Use Case | 의도 + 역할 | PublishProjectUseCase |
+| Port | 요구 역할 | ProjectRepository |
+| Adapter | 기술 + 역할 | DrizzleProjectRepository |
+| Hook | use + 대상/행동 | useProjectFilters |
+| Boolean | 상태/조건 | isPublished, canDelete |
+
+Framework의 표준 명명 관례를 존중한다. Manager, Helper, Handler, Data, Info, Common 등의 이름은 실제 역할을 나타낼 때만 사용한다. Service, Repository, Controller, Provider 등의 접미사는 아키텍처 책임에 맞춰 사용한다. 불필요한 자체 약어는 지양한다.
+
+동일 용어가 다른 Context에 존재하면 코드 검색에서 구분할 수 있도록 Context를 명시한다. Product의 Session은 유지하되 교육·활동 공통 모델은 PerformedSession, 구체 참조는 TeachingSession/ActivitySession, 인증은 AuthSession으로 구분한다. 예: teaching-session.ts, auth-session.ts, createTeachingSession, createAuthSession, AuthSessionStore. HTTP Framework 자체 세션을 지칭하는 HttpSession은 해당 기술 문맥에서 사용한다. 파일·타입·함수·Component 이름에서 모호한 단독 session 명칭을 지양한다. 물리 Table/Column 및 JSON 필드 표기법은 각 계약에서 확정한다.
+
 ## 오류·보안·데이터
 
 - 오류는 발생한 계층의 책임에 맞춰 처리하고, 외부로 노출할 메시지와 내부 진단 정보를 구분한다.

@@ -85,6 +85,8 @@ Public은 Query 중심의 경량 계층을 사용한다. 불필요한 Aggregate/
 
 현재 AI Chatbot은 Product 범위에서 제외한다. 향후 독립 Module로 확장할 수 있으나 선제 구현하지 않는다. Public의 원본 콘텐츠 접근은 Read Only이며 향후 별도 쓰기 영역이 필요해지면 권한과 소유권을 별도로 설계한다.
 
+Backend 상세 정책은 [Target Backend Architecture](./backend/target-architecture.md), 공통 명명 규칙은 [Development Conventions](./conventions.md)를 따른다.
+
 ## 5. Database 및 Schema
 
 단일 PostgreSQL을 Public/Admin이 공유하며 데이터 복제·동기화 구조를 선제 도입하지 않는다.
@@ -136,7 +138,7 @@ Session/Cache 키 격리, TTL, Invalidation, 연결·메모리·eviction 한도,
 | 영역 | 후속 설계 |
 |---|---|
 | Frontend | 기본 구조·상태·Routing 정책 확정; 실제 Slice, Breakpoint 수치 및 Admin 모바일 범위, Package/SSR 호환성 검증 |
-| Backend | Domain Module 경계, Use Case 및 트랜잭션 |
+| Backend | Module 경계·소유권·Transaction·외부 연동 원칙 확정; 실제 Use Case 및 Port 계약, 물리 Schema와 실패 복구 세부 설계 |
 | Redis | Session/Cache 분리, 키/TTL/Invalidation, 실패 및 보안 |
 | Security | Cookie/CORS/CSRF, 인증 상세, DB 접근 권한 |
 | Asset | 다중 유형 업로드/전달, 참조 추적, 삭제 보호 및 경쟁 조건 |
