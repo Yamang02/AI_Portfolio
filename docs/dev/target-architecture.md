@@ -101,6 +101,8 @@ Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Respons
 
 전체 Schema SSOT 및 Drizzle Kit Migration은 Private Repository가 소유한다. Public은 필요한 조회용 Table/Column 모델만 독립적으로 정의한다. Public이 전체 Admin Schema Package를 소비하지 않는다. 애플리케이션 시작 시 자동 Schema 변경은 금지하고 Migration은 명시적인 배포 단계로 실행한다. 독립 Schema 정합성은 CI DB Contract Test로 검증한다. 테스트 실행 위치, 안전한 공개 계약 제공 방식 및 배포 순서는 후속 설계한다. 복잡 조회·집계에서 명시적 SQL 사용을 허용한다.
 
+물리 Schema 공통 규칙은 [Database Schema Conventions](./database-schema-conventions.md)를 따른다. 전체 물리 Table/Column 정의와 Admin 전용 관계·권한 구현은 Private Repository 소유다.
+
 ## 6. API Contract
 
 - REST, OpenAPI, /api/v1.
