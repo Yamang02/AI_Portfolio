@@ -188,7 +188,7 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 
 - Event-Teaching/Activity는 선택적 M:N XOR 연결, Event-Event는 비계층 연관 관계(무방향 정규화 후보), Work Experience-Teaching/Activity는 별도 연결. Education/Work Experience의 Project 참조는 공통 Related Content의 허용 소유자에 포함하는 후보. 기존 명시적 Project/Writing 방향 유지.
 - Skill/Technology/Tag는 독립 Lookup 및 각 분류별 공통 관계 후보. 하나의 소유자 FK만 유효하고 허용 Domain만 포함한다. Teaching/Activity Type은 본체 FK. 분류별 관계 통합은 미승인 후보로 전체 Table 수 산정에만 반영한다.
-- Organization 관계는 Teaching/Activity/Event 공통 관계 및 순서 있는 담당자 연결 후보. 역할은 자유 목록, 담당자 순서 첫 항목이 Primary Contact. 담당자 소속 정합성, 병합 시 역할 합집합 및 순서 충돌, 삭제 시 과거 협업 보존은 검증 및 제품 결정 필요.
+- Organization 관계는 Teaching/Activity/Event 공통 관계 및 순서 있는 담당자 연결 후보. 역할은 자유 목록, 담당자 순서 첫 항목이 Primary Contact. 담당자 소속 정합성과 삭제 시 과거 협업 보존은 검증 및 제품 결정 필요. 기관 병합은 후속 사용자 합의로 초기 범위에서 제외한다.
 - Featured는 Project/Teaching/Writing의 혼합 참조, Home 단일 구성 후보. 원본 비공개 전환에서 선택 유지, 공개 조회 제외.
 - Nullable XOR 관계의 일반 UNIQUE는 NULL 중복을 차단하지 못한다. PostgreSQL 15+ UNIQUE NULLS NOT DISTINCT 또는 소유자/대상별 Partial Unique Index 적용을 검토한다. PostgreSQL 버전 및 Drizzle 생성 DDL을 확인한다. XOR, 자기 참조 금지, 허용 조합은 CHECK로 검증한다.
 - 관계 Table의 독립 ID는 담당자 연결, 정산 배분, Resume 구성 등 관계 자체 참조에 필요한 경우 유지한다. 기존 project_link ID의 제거는 승인 전 변경하지 않는다.
@@ -210,3 +210,12 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 상세 Schema 검토 계약은 [Target Database Schema Contract](../dev/database-schema-contract.md)에 기록했다. 공개 가능한 Column 후보, Enum, 관계 및 Index, Resume View, Migration 검증 기준을 포함한다. 전체 Private 물리 모델 및 실행 검증은 미완료다.
 
 사용자 합의: 현재 기능 및 참조 무결성에 필요한 구조는 유지한다. Table/Column 수 자체를 줄이기 위한 추가 경량화는 중단한다. Performance 및 Publication은 별도 Table 없이 기존 구조 유지. 42개 Table 후보 기준을 유지하며, 일반 View는 Table 수에 포함하지 않는다. 신규 관계 후보의 상세 FK/Column, Index, 삭제/병합 및 이관 검증은 여전히 미완료다.
+
+### Mutation 및 Cache 정책 합의
+
+- M01: Organization 병합은 초기 범위에서 제외. 기존 검색·등록·수정·사용처 조회·미사용 삭제 및 수동 참조 변경을 제공한다. Classification 병합은 유지한다. 이전 기관 병합 합의는 이 결정으로 대체한다.
+- M02: Asset 내부 기술 상태 active/deleting 추가. 삭제 시작과 신규 참조·편집 보호의 직렬화, 외부 호출의 Transaction 외 실행, 결과 확인 및 불확실 상태 복구 원칙을 Backend Target Architecture와 Schema Contract에 기록했다. Redis TTL 편집 보호의 구체 방식은 검증 전 확정하지 않는다.
+- M03: 초기 동적 공개 콘텐츠의 요청 간 영속 Cache 보류. Redis 인증 Session, 정적 자원 및 공개 가능 미디어 CDN, 요청 내 메모이제이션은 유지한다. 성능 측정 이후 Cache 도입 검토.
+- 기본 READ COMMITTED와 상위 행 잠금, 일관된 잠금 순서, 표준 Drizzle Transaction을 사용한다. 별도 Transaction Framework/Queue/Worker는 추가하지 않는다.
+
+다음 단계: 기존 데이터 Migration Mapping 검토. 실제 DB 복원·DDL 및 동시성/권한 테스트, Asset 외부 연동 복구, 담당자 과거 협업 보존 정책은 아직 검증하지 않았다. 42개 Table 후보 유지, Private Admin Repository 생성 전.
