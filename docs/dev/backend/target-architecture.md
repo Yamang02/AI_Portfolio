@@ -55,7 +55,7 @@ Domain은 NestJS/Drizzle/HTTP 구현에 의존하지 않는다. Application은 �
 | Activities | Teaching | 교육 활동, Session, Performance |
 | Activities | Activity | 비교육 활동, Session, Performance |
 | Activities | Event | 행사 및 관계 |
-| Business | Organization | 기관, Contact Person, 병합 |
+| Business | Organization | 기관, Contact Person, 사용처 및 미사용 삭제 |
 | Business | Settlement | 예상 금액, Payment Receipt, 배분 |
 | Resources | Asset | 등록, 외부 자산 연동, 전역 사용처, 삭제 보호 |
 | Resources | Classification | Skill, Technology, Tag, Teaching Type, Activity Type |
@@ -178,13 +178,13 @@ flowchart TD
     RB --> DB
 ```
 
-분류·기관 병합, 콘텐츠 삭제, 관계 변경, 저장과 발행의 원자적 처리에 적용한다. 표준 DB 제약과 Transaction을 우선 사용한다. 범용 Saga, Message Broker, Event Bus, 자체 Unit of Work Framework는 선제 도입하지 않는다. 실제 Transaction Context 전달 계약과 경쟁 조건 방지는 후속 상세 설계한다.
+분류 병합, 콘텐츠 삭제, 관계 변경, 저장과 발행의 원자적 처리에 적용한다. 표준 DB 제약과 Transaction을 우선 사용한다. 범용 Saga, Message Broker, Event Bus, 자체 Unit of Work Framework는 선제 도입하지 않는다. 실제 Transaction Context 전달 계약은 후속 상세 설계한다. 기본 READ COMMITTED에서 교차 행 불변식은 상위 행 SELECT FOR UPDATE를 우선 사용한다. Settlement, Teaching/Activity, Series, Resume 등 해당 Mutation의 상위 행을 먼저 잠그고 모든 쓰기 경로에서 동일 규칙과 일관된 잠금 순서를 적용한다. 분류 병합은 원본/대상 행 잠금 후 참조 이전·중복 제거·원본 삭제를 한 Transaction으로 처리한다. 기관 병합은 초기 범위에서 제외한다.
 
 ## 7. 외부 서비스 및 실패 정합성
 
 | 서비스 | 처리 정책 |
 |---|---|
-| Redis Cache | DB Commit 성공 이후 Invalidation; 공개 상태 및 삭제의 정합성 보장 |
+| Redis Cache | 초기 동적 공개 콘텐츠 영속 캐싱 보류; 추후 성능 측정 후 도입 |
 | Redis AuthSession | 인증 생명주기에 따라 독립 처리 |
 | Cloudinary Upload | 업로드 성공 후 Asset 등록 |
 | Cloudinary Delete | 참조·소유권 검증 및 삭제 보호 후 실행 |
@@ -192,7 +192,9 @@ flowchart TD
 
 외부 네트워크 호출은 DB Transaction 내부에서 실행하지 않는다. 외부 호출 실패의 영향을 해당 기능으로 제한하고 재시도 가능한 작업은 Idempotency를 보장한다. 부분 실패 시의 복구 정책을 명시한다. 범용 Queue/Worker는 선제 도입하지 않는다.
 
-DB Commit 이후 Cache Invalidation만 수행하면 실패·동시 조회에서 오래된 공개 응답이 남을 수 있다. 비공개 전환/삭제 이후 노출을 막는 구체적 검증 및 실패 정책은 Redis/Next.js Cache 상세 설계의 필수 조건이다. Cloudinary 업로드 후 등록 실패, 삭제 보호와 외부 삭제 사이의 경쟁, 외부 삭제 후 상태 변경 실패 역시 상세 설계에서 해결한다. 이 문서는 실패 복구 메커니즘의 구현 또는 해결 완료를 주장하지 않는다.
+초기 동적 공개 콘텐츠 API 응답 및 Next.js 렌더링/데이터의 요청 간 영속 캐싱은 적용하지 않는다. Redis 인증 Session, 정적 JS/CSS 및 공개 가능한 Cloudinary 미디어의 CDN 캐싱은 유지하고 동일 요청 내 메모이제이션은 허용한다. 브라우저/공유 캐시에서도 동적 공개 콘텐츠의 오래된 응답 재사용을 방지한다. 성능 측정 후 캐싱 도입 시 비공개 전환·삭제 및 Invalidation 실패/경쟁 검증을 요구한다. 이미 전달된 복사본의 회수는 보장하지 않는다.
+
+Asset은 내부 기술 상태 active/deleting을 유지한다. 삭제 시작은 Asset 행 잠금 아래 저장 참조 및 편집 보호·관리 권한 검증 후 deleting으로 전환하고 Commit한다. 신규 참조 및 편집 보호 획득 경로는 동일한 직렬화 규칙에서 active 여부를 검증한다. Cloudinary 삭제는 Transaction 밖에서 수행한다. 외부 삭제 확인 후 DB 행을 제거하고, 실패/불확실 시 deleting을 유지하며 재확인 후 완료 또는 외부 자산이 정상이고 삭제가 더 이상 진행되지 않음을 확인한 경우에만 active로 복구한다. Redis TTL 편집 보호는 후보이며 장애 시 삭제 차단 및 잠금 연동을 검증한다. 업로드 후 등록 실패 복구, 구체적인 재시도/동시 요청 처리 및 외부 결과 판별은 상세 설계·구현 검증 대상이다. 별도 Queue/Worker/삭제 이력 Table은 도입하지 않는다.
 
 ## 8. 다음 단계
 
