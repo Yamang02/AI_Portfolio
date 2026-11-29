@@ -118,9 +118,18 @@ Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별�
 - Settlement 상태 제거, 예상/실수령 분리. Operations 비용 기록 및 GA4 Analytics 관리.
 - Cloudinary 폴더 외부 관리, 분류·기관 병합, Admin IA 및 기본 편집 흐름 합의.
 
+## 공개 Experience 상세 설계
+
+- 공통 Navigation, URL 기반 목록 탐색 조건, 복귀 시 목록 상태 및 스크롤 복원을 합의했다.
+- 공개 Shell, Home, Resume, Project List/Detail, Teaching List/Detail, Activity/Event Detail, Writing List/Detail의 주요 Surface를 합의했다.
+- 공개 Resume는 캐릭터만 사용하고 실제 사진·본인 연락처는 Admin Preset 전용으로 제한한다.
+- Session은 실제 수행 기록이며 Teaching Detail에서는 커리큘럼형 Timeline으로 표현한다. 계획 관리 및 비교는 제외한다.
+- Series List/Detail은 마지막 제안안을 문서에 별도 표시했다. 세부 정책의 명시적 승인 여부는 후속 확인 대상이다.
+- [IA](../product/experience/ia.md)의 공개/Admin 구조도, [Flow](../product/experience/flow.md), [공개 Surface](../product/experience/public-surfaces.md)를 갱신했다.
+
 ## 잔여 검토 및 후속 단계
 
-- 상세 User Flow와 Surface Definition 설계가 다음 작업이다. Target Architecture, 물리 Schema, API, UI, 인프라는 미확정이다.
+- Admin 상세 User Flow와 Surface Definition 설계가 다음 작업이다. 공개 Surface의 잔여 분기 및 Series 제안 확인도 필요하다. Target Architecture, 물리 Schema, API, UI, 인프라는 미확정이다.
 - 실제 DB 복원 및 이관 전후 행·참조·원문·URL 비교는 실행 Gate로 유지한다. GCP API/DB는 2026-11-29 사용자 보고 기준 종료됐으며 정적 호스팅만 유지된다.
 - 외부 URL 독립 Entity 필요성, 담당자 삭제/소속 변경 시 과거 협업 보존, 정산 배분 표현, Operations 비용 수집 및 통화 합산은 Dev에서 검증한다.
 - Cloudinary 계정 Folder Mode, 관리 범위, 외부·Markdown 참조, 삭제 경쟁 및 실패, 비공개 Asset 접근, 외부 장애 보장 및 GA4 본인 방문 제외 실효성은 Dev에서 검증한다.

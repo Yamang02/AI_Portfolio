@@ -4,6 +4,37 @@
 
 ## 공개 Portfolio
 
+실선은 탐색 위계, 점선은 보조 진입을 나타낸다. 노드는 논리 Surface이며 URL 구조를 확정하지 않는다.
+
+```mermaid
+flowchart TD
+    Profile["Profile · Personal Hub"] --> Portfolio["Portfolio"]
+    Portfolio --> Home["Home"]
+    Portfolio --> Resume["Resume"]
+    Portfolio --> Projects["Projects · List"]
+    Portfolio --> Teaching["Teaching · List"]
+    Portfolio --> Writing["Writing"]
+    Projects --> PD["Project Detail"]
+    Teaching --> TD["Teaching Detail"]
+    TD --> Sessions["Sessions · Inline Timeline"]
+    Writing --> All["All Writings"]
+    Writing --> SL["Series List"]
+    All --> WD["Writing Detail"]
+    SL --> SD["Series Detail"]
+    SD --> WD
+    Profile -. 목적별 직접 진입 .-> Resume
+    Profile -.-> Projects
+    Profile -.-> Teaching
+    Profile -.-> Writing
+    Resume -.-> AD["Activity Detail"]
+    Resume -.-> ED["Event Detail"]
+    TD -.-> ED
+    AD -.-> ED
+    ED -.-> TD
+    ED -.-> AD
+```
+
+
 Profile은 목적별 콘텐츠에 직접 연결하며 Portfolio Home을 강제 경유하지 않는다.
 
 | L1 | 하위 탐색 및 역할 |
@@ -37,6 +68,44 @@ Activity Detail 및 Event Detail은 Resume와 관련 콘텐츠에서 접근하�
 분류 독립 페이지는 제공하지 않는다. 상세의 분류를 선택하면 해당 조건이 적용된 목록으로 이동한다. Featured는 Home 전용이며 목록 상단 고정에 사용하지 않는다.
 
 ## Admin
+
+```mermaid
+flowchart LR
+    A["Admin"] --> D["Dashboard"]
+    A --> C["Content"]
+    C --> P["Project"]
+    C --> W["Writing"]
+    C --> S["Series"]
+    A --> K["Career"]
+    K --> WE["Work Experience"]
+    K --> E["Education"]
+    K --> CE["Certification"]
+    A --> AC["Activities"]
+    AC --> T["Teaching"]
+    AC --> AT["Activity"]
+    AC --> EV["Event"]
+    T --> TS["Sessions"]
+    AT --> AS["Sessions"]
+    A --> B["Business"]
+    B --> O["Organization"]
+    O --> CP["Contact Persons"]
+    B --> ST["Settlement"]
+    T -.-> ST
+    AT -.-> ST
+    A --> R["Resume"]
+    R --> PR["Public Resume"]
+    R --> RP["Resume Presets"]
+    A --> RE["Resources"]
+    RE --> AL["Asset Library"]
+    RE --> CL["Skill / Technology / Tag / Teaching Type / Activity Type"]
+    A --> AN["Analytics"]
+    A --> OP["Operations"]
+    A --> SE["Settings"]
+    SE --> H["Home"]
+    SE --> PI["Personal Information"]
+    SE --> ACC["Account"]
+```
+
 
 | L1 | 관리 대상 |
 |---|---|

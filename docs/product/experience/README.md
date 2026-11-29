@@ -1,6 +1,6 @@
 # Product Experience
 
-> 상태: 합의사항 기반 검토 초안. [IA](./ia.md) 및 [Flow](./flow.md)의 기본 정책은 합의됐다. 상세 Flow와 Surface Definition은 후속 단계다.
+> 상태: 합의사항 기반 검토 초안. [IA](./ia.md) 및 [Flow](./flow.md)의 기본 정책은 합의됐다. [공개 Surface](./public-surfaces.md)의 주요 구성과 Navigation 정책을 정리했다. Admin 상세 Flow 및 Surface Definition은 후속 단계다.
 
 | 사용자 | 주요 목적 |
 |---|---|
@@ -19,7 +19,7 @@
 
 Home은 전문성 Summary, Featured Projects, Featured Teaching, Featured Writing, Recent 및 Resume 진입점을 제공한다. 콘텐츠 구성은 Admin에서 관리하고 레이아웃은 코드에서 관리한다. 페이지 빌더는 제공하지 않는다.
 
-Resume는 Profile의 브랜딩 소개를 반복하지 않고 전문성·경력·역량을 중심으로 소개한다. Project, Teaching 및 Writing의 상세 탐색과 관련 콘텐츠 연결을 제공한다. Project 목록과 Resume는 필요한 Metadata를 선택하여 표현하고 Project 상세는 Metadata, Overview 및 공개 가능한 Related Content를 제공한다. Teaching/Event 상세에서 공개 가능한 활동 및 Session의 수행 사례를 탐색할 수 있다. Resume는 개별 Session을 노출하지 않는다. Series에서는 현재 글의 Series 문맥에 따라 이전·다음 글을 탐색한다.
+Resume는 Profile의 브랜딩 소개를 반복하지 않고 전문성·경력·역량을 중심으로 소개한다. Project, Teaching 및 Writing의 상세 탐색과 관련 콘텐츠 연결을 제공한다. Project 목록과 Resume는 필요한 Metadata를 선택하여 표현하고 Project 상세는 Metadata, Overview 및 공개 가능한 Related Content를 제공한다. Teaching/Activity 상세에서 공개 Session을 탐색하고 Event 상세에서 관련 활동을 탐색할 수 있다. Resume는 개별 Session을 노출하지 않는다. Series에서는 현재 글의 Series 문맥에 따라 이전·다음 글을 탐색한다.
 
 ## Admin
 

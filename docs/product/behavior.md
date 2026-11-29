@@ -34,6 +34,8 @@ Unpublished에서 Draft로 돌아가지 않는다. 최초 발행일은 재발행
 
 ## Resume
 
+공개 Resume는 캐릭터 이미지(Character)를 표시하며 실제 프로필 사진과 본인 연락처는 노출하지 않는다. 출력용 Resume Preset은 하나의 이미지 영역에 Character, Portrait, None 중 하나를 선택하며 기본값은 Portrait다. 두 이미지의 동시 노출은 지원하지 않는다. 이메일 및 전화번호 표시 여부는 이미지 유형과 독립적으로 선택한다. 인적 정보 원본은 Settings의 Personal Information에서 관리한다. 실제 사진 및 연락처의 공개 제한은 [Constraints](./constraints.md)를 따른다.
+
 공개 Resume는 하나의 저장된 구성을 제공한다. Admin에서 Summary, 섹션 추가·제거, 순서 및 항목 선택·정렬을 관리한다. 동일 기관의 경력 또는 동일 행사의 활동을 묶거나 개별적으로 표현할 수 있다. 활동 수준의 수행 기간, 횟수, 누적 시간을 선택적으로 표시할 수 있다.
 
 공개 Resume는 방문자 열람 전용이며 PDF 다운로드를 제공하지 않는다. Admin에서는 저장된 공개 구성을 복제하여 Preset을 생성하고 Preset 복제·이름 변경·삭제를 지원한다. 출력용 Resume는 Admin에서 구성하고 미리보기 및 PDF 출력을 지원한다. Resume Preset은 Summary 및 선택·구성 설정을 저장하며 원본 이력 데이터를 복제하지 않는다. 원본 수정은 다음 출력에 반영된다. 표준 Layout Template 하나를 제공하며 출력 이력은 관리하지 않는다. 공개 구성과 복수 Resume Preset은 독립적으로 Summary, 섹션 및 선택·정렬을 저장한다. PDF는 웹 비공개 이력도 선택할 수 있으며 원본의 공개 상태를 변경하지 않는다. 개별 Session은 Resume에 포함하지 않고 활동 요약 실적만 선택적으로 포함한다. 비공개 운영 정보는 모든 Resume에서 제외한다.
