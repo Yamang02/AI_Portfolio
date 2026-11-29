@@ -27,6 +27,15 @@
 - PK/UNIQUE 자동 Index 재사용, FK는 기존 선두 Column 커버 범위 확인 후 필요한 Index 추가. B-tree 기본, 실제 Query 및 정렬·Join에 따라 Index 추가. 중복 Index 금지. Partial/Expression/GIN/GiST/BRIN은 실제 필요 시 검토한다.
 - Trigger 및 별도 version 컬럼 일괄 도입 없음. EXPLAIN/EXPLAIN ANALYZE 및 pg_stat_user_indexes 등 표준 검증 기능 사용.
 
+## Lean Physical Modeling
+
+- 개인 운영 규모와 실제 Product 동작을 기준으로 최소 물리 구조를 선택한다. 독립 생명주기, 참조 무결성, 조회 및 관리 요구가 없는 Entity/Table/Column은 추가하지 않는다.
+- 동일 생명주기의 단일 하위 정보는 부모 행에 포함한다. 자유 입력 목록은 Native Array, 원본 Entity 참조가 아닌 표시·구성 설정은 JSONB를 활용할 수 있다. 참조 무결성이 필요한 관계는 실제 FK로 유지한다.
+- 공통 Base Schema를 강제하지 않는다. 공개 ID, 생성·수정 시점, 발행 상태, 최초 발행일, 정렬 순서는 실제 요구가 있는 모델에만 적용한다. 기존 공개 식별자 보존 및 발행 정책을 훼손하지 않는다.
+- 동일 관계의 역방향 조회를 위해 중복 관계를 저장하지 않는다. 의미가 같은 관계에서 복수의 구체 FK와 CHECK를 사용하는 방식은 상세 설계에서 검토한다. 범용 entity_type/entity_id 참조를 선제 도입하지 않는다.
+- 별도 Metadata, Overview, Performance, Publication, 통계 집계, 변경 이력 Table은 명시적 요구 없이는 도입하지 않는다.
+- 기존 합의된 필드의 제거는 제품 요구와 이관 보존 조건을 검토한 뒤 확정한다.
+
 ## Access Boundary
 
 - 단일 DB에서 공개 조회 대상 포함 Namespace와 Admin 전용 Namespace를 분리한다. Public/Admin/Migration 역할은 분리한다. API 역할은 소유권·Superuser 권한 없이 필요한 접근만 갖는다.
@@ -36,4 +45,4 @@
 
 ## Ownership / Next
 
-전체 물리 Schema와 ER Diagram은 Private Admin Repository에 보존한다. Public Repository에는 공통 정책 및 공개 조회 계약만 둔다. 실제 DB 변경·복원·Migration·배포는 별도 승인 대상이다.
+설계 논의 및 공개 가능한 결정은 기존 redesign 브랜치의 Dev/Workflow 문서에 기록한다. 설계 확정 후 별도 승인으로 Private Admin Repository를 생성하고 전체 물리 Schema 및 ER Diagram의 정본을 이관한다. Public Repository에는 공통 정책, 공개 가능한 설계 기록 및 공개 조회 계약만 둔다. 비공개 전체 Schema, 권한 구현 및 민감한 정보는 공개하지 않는다. 실제 DB 변경·복원·Migration·배포는 별도 승인 대상이다.
