@@ -65,7 +65,7 @@ Redis의 논리적 Cache/Session 영역과 권한 구체화는 후속 설계 대
 | Persistence | PostgreSQL + Drizzle ORM, node-postgres, Drizzle Kit |
 | Design System | YamangDesign 배포 Package 소비 |
 
-Public Web의 콘텐츠 변경은 재빌드 또는 재배포를 요구하지 않는다. SSR 및 클라이언트 상호작용을 활용하고 정적 콘텐츠 재생성에 의존하지 않는다. 저장·발행 이후 다음 공개 조회에 반영되어야 하며 Redis Cache와 Next.js 자체 Cache가 이 정책을 위반하지 않도록 상세 설계한다. Next.js는 웹 렌더링 책임에 한정하며 도메인 로직과 DB 접근은 NestJS API에 둔다. Next.js 실행 환경은 아직 미확정이다.
+Public Web의 콘텐츠 변경은 재빌드 또는 재배포를 요구하지 않는다. SSR 및 클라이언트 상호작용을 활용하고 정적 콘텐츠 재생성에 의존하지 않는다. 저장·발행 이후 다음 공개 조회에 반영되어야 하며 초기 동적 공개 콘텐츠의 Redis 및 Next.js 영속 캐싱을 적용하지 않으며 브라우저/공유 캐시도 오래된 동적 응답을 재사용하지 않도록 검증한다. Next.js는 웹 렌더링 책임에 한정하며 도메인 로직과 DB 접근은 NestJS API에 둔다. Next.js 실행 환경은 아직 미확정이다.
 
 YamangDesign에 SSR/Hydration, Server/Client Component 경계, 복수 Theme Scope 및 Preview 일치성을 요구한다. 기존 Workbench의 패키지화 및 토큰/테마 내부 설계는 별도 검토 대상이다. 범용 Markdown 및 Content Renderer는 YamangDesign 공급 목표에 포함한다. 제품별 콘텐츠 조합과 공개 Renderer는 Portfolio가 소유한다. 실제 Package 경계 및 제공 가능성은 별도 검증한다.
 
@@ -114,7 +114,7 @@ Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Respons
 
 ## 7. Authentication / Redis / Security
 
-Admin 전용 Cookie 기반 서버 Session 및 Redis Cloud Session Store를 사용한다. 단일 관리자이며 공개 서비스의 회원 인증 및 JWT Access/Refresh Token은 도입하지 않는다. Public API에는 관리자 인증·Mutation을 포함하지 않는다. Redis Cloud 무료 티어를 Session과 Cache에 유지한다. 공개 콘텐츠 Cache 및 Rate Limiting 정책을 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
+Admin 전용 Cookie 기반 서버 Session 및 Redis Cloud Session Store를 사용한다. 단일 관리자이며 공개 서비스의 회원 인증 및 JWT Access/Refresh Token은 도입하지 않는다. Public API에는 관리자 인증·Mutation을 포함하지 않는다. Redis Cloud 무료 티어를 인증 Session에 유지한다. 동적 공개 콘텐츠의 Redis 및 Next.js 요청 간 영속 캐싱은 초기 범위에서 보류하고 성능 측정 후 검토한다. 정적 자원/CDN 및 요청 내 메모이제이션은 허용한다. Rate Limiting 정책은 별도 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
 
 Session/Cache 키 격리, TTL, Invalidation, 연결·메모리·eviction 한도, Redis 장애 시 동작, Rate Limiting 대상 및 구체 보안 설정은 후속 검증·설계한다. 특히 공개/비공개 전환과 삭제의 Cache 일관성을 보장해야 한다. Cookie 속성, CORS, CSRF, 비밀번호 해싱 및 인증 엔드포인트 계약은 구체적으로 확정되지 않았다.
 
