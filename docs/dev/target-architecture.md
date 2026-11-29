@@ -97,7 +97,7 @@ Backend 상세 정책은 [Target Backend Architecture](./backend/target-architec
 | Admin API | 필요한 SELECT/INSERT/UPDATE/DELETE |
 | Migration | 명시적인 Schema 변경 DDL |
 
-Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Response DTO로 반환한다. Read Only만으로 공개 범위가 보장되지는 않으므로 DB 권한 및 공개 노출 방지 테스트를 요구한다. 별도의 View/Materialized View/Read Replica는 도입하지 않는다.
+Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Response DTO로 반환한다. Read Only만으로 공개 범위가 보장되지는 않으므로 DB 권한 및 공개 노출 방지 테스트를 요구한다. 일반 Table 직접 조회를 기본으로 유지한다. 공개 Resume 구성의 행 단위 격리를 위해 일반 View를 예외적으로 허용하고 원본 구성 Table의 Public 접근을 금지한다. RLS, Materialized View, Read Replica는 도입하지 않는다. 상세 권한은 Database Schema Conventions를 따른다.
 
 전체 Schema SSOT 및 Drizzle Kit Migration은 Private Repository가 소유한다. Public은 필요한 조회용 Table/Column 모델만 독립적으로 정의한다. Public이 전체 Admin Schema Package를 소비하지 않는다. 애플리케이션 시작 시 자동 Schema 변경은 금지하고 Migration은 명시적인 배포 단계로 실행한다. 독립 Schema 정합성은 CI DB Contract Test로 검증한다. 테스트 실행 위치, 안전한 공개 계약 제공 방식 및 배포 순서는 후속 설계한다. 복잡 조회·집계에서 명시적 SQL 사용을 허용한다.
 
