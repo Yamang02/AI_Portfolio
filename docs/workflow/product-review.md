@@ -156,7 +156,7 @@ Phase 1 공통 규칙은 [Database Schema Conventions](../dev/database-schema-co
 
 | ID | 논의 대상 | 결정할 사항 |
 |---|---|---|
-| S01 | PerformedSession | 공통 Table의 XOR FK, 수행 시간 및 공개/비공개 경계 |
+| S01 | PerformedSession | 합의: 단일 수행 기록 Table, Teaching/Activity XOR FK, 실제 수행 시간 분 단위 정본, 회차 파생, 독립 공개 ID 및 발행 상태 없음; 공개/비공개 Column 접근은 최종 권한 검증 |
 | S02 | Settlement / Payment Receipt | 예정 및 실제 수령액 배분, 최소 관계와 동시성 정합성 |
 | S03 | Asset / Related Content | 정형·Markdown 참조, 방향 및 삭제 보호 |
 | S04 | Resume / Resume Preset | 원본 FK 및 표시 설정 JSONB의 경계 |
