@@ -207,4 +207,6 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 
 현재 상태: 전체 구조 후보 및 검토 Gate 기록. 최종 물리 Schema 승인, Private Admin Repository 생성, 실행 DDL, 복원, Migration, 코드 및 배포는 미실행.
 
+상세 Schema 검토 계약은 [Target Database Schema Contract](../dev/database-schema-contract.md)에 기록했다. 공개 가능한 Column 후보, Enum, 관계 및 Index, Resume View, Migration 검증 기준을 포함한다. 전체 Private 물리 모델 및 실행 검증은 미완료다.
+
 사용자 합의: 현재 기능 및 참조 무결성에 필요한 구조는 유지한다. Table/Column 수 자체를 줄이기 위한 추가 경량화는 중단한다. Performance 및 Publication은 별도 Table 없이 기존 구조 유지. 42개 Table 후보 기준을 유지하며, 일반 View는 Table 수에 포함하지 않는다. 신규 관계 후보의 상세 FK/Column, Index, 삭제/병합 및 이관 검증은 여전히 미완료다.
