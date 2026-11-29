@@ -60,7 +60,7 @@ Teaching/Activity 편집에서 기본 정보, 기관·담당자, 관련 콘텐�
 
 ## Asset 및 분류
 
-Resources의 Asset Library에서 탐색·검색·업로드·삭제·사용처 조회를 지원한다. 콘텐츠 편집과 Markdown Editor에서 기존 자산 선택 또는 신규 업로드를 지원한다. 콘텐츠에서 제거는 참조 해제이며 파일 삭제는 Library에서만 수행한다. 분류 및 기관은 기존 항목 검색·선택을 우선하며 필요 시 생성·병합한다. 삭제·공개 경계는 [Behavior](../behavior.md) 및 [Constraints](../constraints.md)를 따른다.
+Resources의 Asset Library에서 탐색·검색·업로드·삭제·사용처 조회를 지원한다. 콘텐츠 편집과 Markdown Editor에서 기존 자산 선택 또는 신규 업로드를 지원한다. 콘텐츠에서 제거는 참조 해제이며 파일 삭제는 Library에서만 수행한다. 분류 및 기관은 기존 항목 검색·선택을 우선하며 필요 시 생성한다. 명시 병합은 분류에 한해 제공한다. 삭제·공개 경계는 [Behavior](../behavior.md) 및 [Constraints](../constraints.md)를 따른다.
 
 ## Asset 업로드 및 삭제 흐름
 
