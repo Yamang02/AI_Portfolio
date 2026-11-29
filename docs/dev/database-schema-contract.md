@@ -71,7 +71,7 @@ Nullable XOR 관계의 중복 방지는 PostgreSQL 15+ UNIQUE NULLS NOT DISTINCT
 | 통계 | 예상/실제 수령 날짜 및 연결 FK; EXISTS 필터 및 원본 수령 단위 집계 |
 | Asset 사용처 | Asset FK, 소유자별 조회; 직접 대표 FK 포함 전역 삭제 검증 |
 
-CHECK는 같은 행의 불변식만 담당한다. 교차 행 합계/최소 대상 수, 구성 유형 일치, 기관 소속, 순서 갱신은 가능한 FK/UNIQUE 및 Application Transaction에서 검증한다. 정산 배분/기관·분류 병합 등 경쟁하는 Mutation은 공통 상위 행 잠금 및 일관된 잠금 순서를 사용한다. Asset 외부 삭제와 DB Transaction은 원자적이지 않으므로 신규 참조/편집 보호와 삭제 시작을 직렬화하고 외부 결과 불확실 시 재검증하는 상세 정책이 필요하다. 상태 저장 방식은 아직 결정하지 않는다.
+CHECK는 같은 행의 불변식만 담당한다. 교차 행 합계/최소 대상 수, 구성 유형 일치, 기관 소속, 순서 갱신은 가능한 FK/UNIQUE 및 Application Transaction에서 검증한다. 정산 배분/분류 병합 등 경쟁하는 Mutation은 공통 상위 행 잠금 및 일관된 잠금 순서를 사용한다. Asset 외부 삭제와 DB Transaction은 원자적이지 않으므로 신규 참조/편집 보호와 삭제 시작을 직렬화하고 외부 결과 불확실 시 재검증하는 상세 정책이 필요하다. Asset의 내부 기술 상태 active/deleting을 추가한다. 삭제 시작과 신규 참조/편집 보호는 동일 Asset 잠금 규칙으로 직렬화한다. 외부 삭제는 DB Transaction 밖에서 실행하고 결과 확인 후 행을 제거하거나 안전한 복구를 수행한다. 기술 상태는 제품의 사용 여부/발행 상태와 별개다. 세부 복구 및 편집 보호는 구현 검증 대상이다.
 
 ## 6. Migration 및 검증 Gate
 
