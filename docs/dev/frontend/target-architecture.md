@@ -1,0 +1,91 @@
+# Target Frontend Architecture
+
+상태: 2026-11-29 사용자 합의 기반의 목표 정책. 구현 또는 라이브러리 호환성 검증 완료를 의미하지 않는다. 상위 [Target Architecture](../target-architecture.md)의 Repository/Runtime 경계를 따른다.
+
+## 1. 구조화 원칙
+
+Public Web과 Admin Web은 Feature-first를 기반으로 FSD(Feature-Sliced Design)의 계층 및 단방향 의존성 규칙을 차용한다. 엄격한 FSD 전체 구조를 강제하지 않는다. 필요한 계층만 구성하며 별도의 실행 Framework를 도입하지 않는다.
+
+| 계층 | 책임 |
+|---|---|
+| App | 초기화, Routing, Provider, 전역 Shell 조립 |
+| Pages | 페이지 구성 및 데이터/기능 연결 |
+| Widgets | 독립적인 복합 UI 영역 |
+| Features | 검색, 편집, 발행 등 사용자 행동 |
+| Entities | 도메인별 표현과 데이터 모델 |
+| Shared | 범용 기술 자산, API Client, Layout, 공통 UI |
+
+```mermaid
+flowchart TD
+    A[App] --> P[Pages]
+    P --> W[Widgets]
+    W --> F[Features]
+    F --> E[Entities]
+    E --> S[Shared]
+    S --> Y[YamangDesign]
+```
+
+화살표는 허용되는 의존 방향을 나타낸다. 상위에서 하위로 직접 참조할 수 있으며 모든 중간 계층을 통과할 필요는 없다. 역방향 의존을 금지한다. 독립 Slice 간 결합을 최소화하고 상위 Composition에서 조합한다. Shared는 제품 도메인 정책을 소유하지 않는다. Profile은 기존 독립 정적 사이트의 복잡도에 맞춰 구성한다.
+
+## 2. Routing / Rendering
+
+| 영역 | Public Web | Admin Web | Profile |
+|---|---|---|---|
+| Routing | Next.js App Router | React Router | React Router (필요한 경로) |
+| Rendering | SSR 중심 / Server Component 기본 | CSR | 기존 정적/사전 렌더링 유지 |
+| 초기 조회 | Server Fetch / Public API | TanStack Query / Admin API | 기존 정적 데이터 |
+| 상호작용 | 필요한 Client Component | React Component | React Component |
+| Metadata | 서버 생성 | 정적 설정 | 정적/사전 렌더링 |
+| Loading / Error | Route 및 Component Boundary | Route 및 Component Boundary | 필요에 따라 |
+
+Next.js app/은 Routing과 Rendering 진입점이다. Feature-first 내부 페이지 모듈은 Next.js의 Pages Router로 취급되지 않도록 별도 위치를 사용한다. 실제 디렉터리 명칭은 구현 단계에서 정한다. 공개 데이터는 Public API를 통해 조회하며 Next.js에 Domain/DB 접근을 중복 구현하지 않는다. 반응형 Layout만을 이유로 Client Component로 전환하지 않는다. 콘텐츠 변경에 재빌드가 필요하지 않아야 한다. API 및 Next.js Cache의 정합성은 상위 Target Architecture와 Redis 후속 설계에 따른다.
+
+## 3. Responsive Architecture
+
+Profile 및 Public Web은 Mobile First, Admin Web은 Desktop First를 기본으로 한다. Public은 모든 지원 화면에서 동일한 콘텐츠에 접근 가능해야 한다. Admin의 모바일 지원 범위는 후속 확인한다.
+
+| 책임 계층 | 책임 |
+|---|---|
+| YamangDesign | Breakpoint Token, Layout Primitive, 기본 반응형 규칙 |
+| App Shell | Navigation, Header, Footer, 화면 구조 |
+| Page Layout | 콘텐츠 너비, Grid, Sidebar |
+| Domain Component | Card, Metadata, Timeline 등의 배치 |
+| Content Renderer | Markdown, Table, Code, 이미지, Mermaid의 화면 대응 |
+
+CSS Media Query는 화면 수준 전환, Container Query는 Component 컨테이너 수준 전환에 우선 활용한다. Fluid Layout으로 여백·너비·Typography를 조정한다. Desktop/Mobile 전용 Component Tree 중복을 지양하고 CSS 기반 전환을 우선한다. Touch/Mouse/Keyboard 접근성을 지원한다. Breakpoint 수치와 지원 범위는 제품 및 YamangDesign의 실제 계약을 확인한 후 정한다.
+
+## 4. YamangDesign 공급 경계
+
+YamangDesign은 범용 Design System의 SSOT 및 배포 자산 공급자다. 아래는 목표 공급 계약이며 실제 패키지 구현 또는 특정 Headless UI 라이브러리 번들 제공을 확정하지 않는다. 외부 인터랙션 라이브러리의 통합 및 행동 구현은 소비 제품의 책임이며 YamangDesign은 재사용 가능한 스타일과 규칙을 제공한다.
+
+| YamangDesign 공급 목표 | Portfolio 소유 |
+|---|---|
+| Color/Typography/Spacing/Radius/Shadow/Z-index Token | 제품 Theme 선택 및 적용 |
+| Palette/Style/Theme 적용 규칙 및 Provider | 제품별 Shell/Navigation |
+| Breakpoint/Container/Grid/Layout Primitive | 페이지별 구성 및 배치 |
+| Button/Input 등 Primitive, Modal/Dropdown/Table 등 범용 UI 자산 | Domain Component 및 Feature |
+| Admin Shell/Filter/Pagination/Form 등 범용 Pattern | 제품별 Pattern 조합 |
+| Markdown/Code/Callout/Mermaid 범용 표현 자산 | 제품별 공개 Renderer 및 콘텐츠 조합 |
+| Focus/Hover/Transition/접근성 규칙 | 제품별 행동·상태·데이터 |
+
+공개/Admin Theme 및 Preview 내부 별도 Theme Scope를 지원해야 한다. SSR/Hydration 호환성, React Server/Client 경계, 범용 Renderer 제공 및 패키지 API는 YamangDesign 별도 설계/검증 대상이다. 공개 경험과 Admin Preview에서 동일 제품별 Renderer를 재사용하는 정책은 유지한다.
+
+## 5. State Ownership
+
+| 상태 | 관리 방식 |
+|---|---|
+| Server State (Public 초기 조회) | Next.js Server Fetch |
+| Server State (Admin 및 필요한 Public Client 조회) | TanStack Query |
+| Navigation / 목록 검색·필터·정렬 | URL / Search Params |
+| Form State | React Hook Form |
+| Local UI State | React State |
+| 여러 Feature에 걸친 Client State | Zustand (필요한 경우) |
+| Theme State | YamangDesign Provider |
+
+서버 데이터, Form State 또는 URL State를 전역 Store에 중복 보관하지 않는다. 공개 목록 복귀 시 URL 조건 및 스크롤/로드 범위 복원 요구는 Product Experience를 따른다. Admin의 미저장 편집, Preview, 발행 흐름은 Form/Feature 책임으로 유지한다. TanStack Query 및 Next.js의 표준 기능을 우선 사용하고 별도의 범용 상태 실행 체계를 구축하지 않는다.
+
+## 6. API / 구현 원칙
+
+각 Web은 대응 API의 OpenAPI 기반 TypeScript Client를 사용한다. 생성 Client를 수정하거나 모든 호출을 일률적인 자체 Wrapper로 감싸지 않는다. 필요한 도메인 변환, 오류 처리, 인증 및 실행 경계만 명시적으로 구성한다. 서버 전용 설정은 Client 번들에 노출하지 않는다.
+
+검증된 Framework/Library와 CSS 표준을 우선한다. 실제 요구에 필요한 추상화만 도입한다. 세부 라우트·Slice 목록, 패키지 버전, Breakpoint, 생성 Client 도구, Preview 패키지 및 테스트 구성은 후속 설계와 호환성 검증에서 결정한다.

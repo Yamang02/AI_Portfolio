@@ -11,6 +11,10 @@
 
 제품 의미 및 공개 정책은 [Product](../product/README.md), IA/Flow 및 Surface는 [Experience](../product/experience/README.md)가 소유한다.
 
+## 공통 Engineering Principle
+
+검증된 Framework, Library 및 플랫폼 표준 기능을 우선 사용한다. 자체 구현은 제품 고유의 비즈니스 로직과 경험에 집중한다. 기존 라이브러리의 기능을 중복하는 Wrapper, 자체 Framework, 범용 Utility 및 추상화 계층을 선제 도입하지 않는다. 추상화는 실제 반복, 교체 경계, 정책 또는 검증 필요성이 있을 때 적용한다.
+
 ## 2. Repository 및 Application Boundary
 
 | Repository | 공개 범위 | 책임 |
@@ -63,7 +67,9 @@ Redis의 논리적 Cache/Session 영역과 권한 구체화는 후속 설계 대
 
 Public Web의 콘텐츠 변경은 재빌드 또는 재배포를 요구하지 않는다. SSR 및 클라이언트 상호작용을 활용하고 정적 콘텐츠 재생성에 의존하지 않는다. 저장·발행 이후 다음 공개 조회에 반영되어야 하며 Redis Cache와 Next.js 자체 Cache가 이 정책을 위반하지 않도록 상세 설계한다. Next.js는 웹 렌더링 책임에 한정하며 도메인 로직과 DB 접근은 NestJS API에 둔다. Next.js 실행 환경은 아직 미확정이다.
 
-YamangDesign에 SSR/Hydration, Server/Client Component 경계, 복수 Theme Scope 및 Preview 일치성을 요구한다. 기존 Workbench의 패키지화 및 토큰/테마 내부 설계는 별도 검토 대상이다. Markdown의 정확한 모듈 소유권은 미확정이며 Product의 표현·보안 요구를 유지한다.
+YamangDesign에 SSR/Hydration, Server/Client Component 경계, 복수 Theme Scope 및 Preview 일치성을 요구한다. 기존 Workbench의 패키지화 및 토큰/테마 내부 설계는 별도 검토 대상이다. 범용 Markdown 및 Content Renderer는 YamangDesign 공급 목표에 포함한다. 제품별 콘텐츠 조합과 공개 Renderer는 Portfolio가 소유한다. 실제 Package 경계 및 제공 가능성은 별도 검증한다.
+
+Frontend의 상세 기술 정책은 [Target Frontend Architecture](./frontend/target-architecture.md)를 따른다.
 
 ## 4. Backend Architecture
 
@@ -129,7 +135,7 @@ Session/Cache 키 격리, TTL, Invalidation, 연결·메모리·eviction 한도,
 
 | 영역 | 후속 설계 |
 |---|---|
-| Frontend | 모듈 경계, 상태 소유권, Routing 및 SSR/CSR 세부 정책 |
+| Frontend | 기본 구조·상태·Routing 정책 확정; 실제 Slice, Breakpoint 수치 및 Admin 모바일 범위, Package/SSR 호환성 검증 |
 | Backend | Domain Module 경계, Use Case 및 트랜잭션 |
 | Redis | Session/Cache 분리, 키/TTL/Invalidation, 실패 및 보안 |
 | Security | Cookie/CORS/CSRF, 인증 상세, DB 접근 권한 |
