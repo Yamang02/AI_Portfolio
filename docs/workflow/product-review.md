@@ -197,8 +197,8 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 
 #### 구조적 충돌 및 결정 Gate
 
-1. Public Resume와 Preset 공통 Table은 Column 권한만으로 Preset 행의 비공개를 강제하지 못한다. 공통 구성 계약을 유지하고 물리적으로 Preset 구성 계층을 private에 분리하는 안(3개 Table 증가), 또는 기존 RLS/조회 경계 정책을 재검토하는 안을 사용자와 결정한다. JSONB에 항상 비공개 정보 혼합 금지.
-2. Session 실제 수행 시간은 항상 비공개이며 공개 활동 누적 시간은 Session 기반 산출 가능해야 한다. Public DB 역할에 원시 duration SELECT를 부여하지 않는다. 제한된 집계 함수 또는 공개용 파생값 저장 예외 중 선택 필요. 누락 시간은 완전 합계로 노출하지 않는다.
+1. [해결 방향 합의] 공개 Resume에 한해 일반 View를 허용한다. 공통 구성 Table 유지, 공개 Resume와 하위 Section/Item만 View로 제공, Public Role의 구성 원본 Table SELECT 금지, Preset 전용 Settings와 개인정보 제외. RLS 미도입 유지. View 소유자·권한 및 실제 노출 차단 검증은 구현 Gate.
+2. [해결 방향 합의] Session 실제 수행 시간은 공개 가능 정보로 재분류한다. 시작·종료 시각과 업무 메모는 비공개 유지. Public Query에서 공개 활동의 허용된 누적 시간을 산출하며 비공개 Session의 개별 기록은 반환하지 않는다. 누락 시간은 완전 합계로 노출하지 않는다. 별도 집계 함수나 집계 저장 Table은 도입하지 않는다.
 3. Asset 외부 ID/전달 정보 및 비공개 자산 접근 차단은 Cloudinary Folder Mode/전달 설정과 함께 검증한다. 삭제 경쟁은 저장 참조와 편집 보호를 동일한 동시성 정책으로 검증하고 외부 호출 실패 시 복구를 보장한다. 실제 외부 삭제 전 안전한 상태 전이 필요.
 4. 정산 대상 최소 1개, 예상 금액 또는 실제 수령 필수, 수령/대상 동일 정산 소속, 배분 상한은 동시성 제어 포함 Transaction 검증. 통계 필터는 EXISTS 및 수령 원본 단위 집계로 중복 방지.
 5. 기존 공개 ID와 URL, Overview redirect, 원문 및 Asset 참조, Sequence 시작점, 날짜 시간대, 미확인 발행일은 복원 후 검증. 기존 데이터의 실제 값 확인 전 임의 매핑 금지. 복원 rehearsal 미완료.
@@ -206,3 +206,5 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 참고: PostgreSQL [Constraints](https://www.postgresql.org/docs/16/ddl-constraints.html), [Privileges](https://www.postgresql.org/docs/16/ddl-priv.html), [CREATE FUNCTION](https://www.postgresql.org/docs/16/sql-createfunction.html). 실제 PostgreSQL/Drizzle 버전으로 DDL 및 권한 검증을 수행하기 전 구현 가능성을 확정하지 않는다.
 
 현재 상태: 전체 구조 후보 및 검토 Gate 기록. 최종 물리 Schema 승인, Private Admin Repository 생성, 실행 DDL, 복원, Migration, 코드 및 배포는 미실행.
+
+사용자 합의: 현재 기능 및 참조 무결성에 필요한 구조는 유지한다. Table/Column 수 자체를 줄이기 위한 추가 경량화는 중단한다. Performance 및 Publication은 별도 Table 없이 기존 구조 유지. 42개 Table 후보 기준을 유지하며, 일반 View는 Table 수에 포함하지 않는다. 신규 관계 후보의 상세 FK/Column, Index, 삭제/병합 및 이관 검증은 여전히 미완료다.
