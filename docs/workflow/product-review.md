@@ -139,7 +139,7 @@ Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별�
 
 ## 잔여 검토 및 후속 단계
 
-- 주요 Product/Experience 설계를 마무리하고 Target Architecture 설계로 진행한다. 공개 Surface의 잔여 분기 및 Series 제안 확인은 유지한다. 물리 Schema, API, UI, 인프라는 미확정이다. Markdown 확장 문법, 미디어 형식·용량, Preview/PDF 일치성, 미저장 Asset 보호 및 병합 충돌은 Dev에서 검증한다.
+- 주요 Product/Experience 설계를 마무리하고 Target Architecture 설계로 진행한다. 공개 Surface의 잔여 분기 및 Series 제안 확인은 유지한다. Target Architecture의 확정된 기본 결정은 [Dev Target Architecture](../dev/target-architecture.md)에 기록했다. 물리 Schema, API 상세 계약, UI, 배포 세부 사항은 미확정이다. Markdown 확장 문법, 미디어 형식·용량, Preview/PDF 일치성, 미저장 Asset 보호 및 병합 충돌은 Dev에서 검증한다.
 - 실제 DB 복원 및 이관 전후 행·참조·원문·URL 비교는 실행 Gate로 유지한다. GCP API/DB는 2026-11-29 사용자 보고 기준 종료됐으며 정적 호스팅만 유지된다.
 - 외부 URL 독립 Entity 필요성, 담당자 삭제/소속 변경 시 과거 협업 보존, 정산 배분 표현, Operations 비용 수집 및 통화 합산은 Dev에서 검증한다.
 - Cloudinary 계정 Folder Mode, 관리 범위, 외부·Markdown 참조, 삭제 경쟁 및 실패, 비공개 Asset 접근, 외부 장애 보장 및 GA4 본인 방문 제외 실효성은 Dev에서 검증한다.

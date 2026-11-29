@@ -6,6 +6,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 
 | Subject | Canonical route |
 |---|---|
+| Target Architecture (redesign; approved decisions) | [target-architecture.md](./target-architecture.md) |
 | Cross-stack coding rules | [conventions.md](./conventions.md) |
 | Frontend / Main / Admin / Profile | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
 | Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
@@ -14,6 +15,8 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Local SonarQube policy | [quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) |
 
 ## Reading and authority
+
+For redesign work, Target Architecture owns approved future-state decisions. Existing stack-specific conventions and development commands describe the current implementation until migration; do not treat them as target NestJS/Next.js conventions. Resolve conflicts by distinguishing current and target state.
 
 1. Relevant [Product](../product/README.md) meaning or approved workflow design.
 2. This router → relevant Frontend/Backend subject authority.
