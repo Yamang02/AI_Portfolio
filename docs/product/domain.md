@@ -28,7 +28,7 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 | Skill | 역량 | 개인이 보유한 역량. |
 | Technology | 기술·도구 | 활용하는 기술 및 도구. |
 | Tag | 태그 | 콘텐츠의 주제 및 특성. |
-| Asset | 콘텐츠 자산 | 재사용 가능한 콘텐츠 자산. 파일과 콘텐츠의 참조는 독립적이다. |
+| Asset | 콘텐츠 자산 | 재사용 가능한 Image, Video, Audio, Document, File. 파일과 콘텐츠의 참조는 독립적이다. |
 
 ### 하위 개념 및 공통 용어
 
@@ -38,6 +38,7 @@ Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다
 |---|---|---|
 | Contact Person | 담당자 | Organization에 종속되는 담당자 정보 |
 | Primary Contact | 주 담당자 | 기관 관계에서 첫 번째로 연결한 Contact Person |
+| Performance | 수행 실적 | Teaching/Activity가 소유하는 전체 수행 횟수 및 누적 시간. 독립 도메인이 아니다. |
 | Payment Receipt | 수령 내역 | Settlement에 포함되는 개별 금전 수령 사실; 증빙 문서를 뜻하지 않음 |
 | Metadata | 정형 정보 | Project의 식별·요약·이력·역량·결과물 접근에 사용하는 정보 |
 | Overview | 대표 소개 | Project가 소유하는 자유 Markdown 본문 |
@@ -113,6 +114,10 @@ Activity는 일반적인 활동 전체가 아닌 비교육 활동 도메인에 �
 Completed는 영구 종료를 뜻하지 않는다. 개발을 재개하면 In Progress로 변경할 수 있다. 유지보수 및 서비스 운영 상태는 별도 관리하지 않는다.
 
 Publication, Featured, Sort Order는 Metadata와 구분되는 발행·노출 구성 정보다. 별도 도메인을 도입하지 않는다.
+
+## Asset 참조 의미
+
+Referenced / Unreferenced는 원본의 실제 참조 관계로부터 산출하는 정보이며 별도 생명주기 상태가 아니다. 미저장 편집 참조 및 진행 중 업로드는 삭제 보호 대상으로 고려한다. 미사용 후보는 외부 소비자의 참조 부재를 보장하지 않는다.
 
 ## 분류 및 공통 의미
 

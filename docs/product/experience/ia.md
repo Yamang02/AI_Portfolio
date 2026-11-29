@@ -109,7 +109,7 @@ flowchart LR
 
 | L1 | 관리 대상 |
 |---|---|
-| Dashboard | 최근 콘텐츠·Draft, 최근 활동·월별 수행 횟수/시간, 당월 수령액, 방문자·주요 콘텐츠 조회수, 당월 운영비·전월 대비 |
+| Dashboard | 최근 콘텐츠·Draft, 최근 활동·월별 수행 횟수/시간, 당월 수령액, 방문자·주요 콘텐츠 조회수, 당월 운영비·전월 대비, 미사용 Asset 개수 및 Library 진입 |
 | Content | Project, Writing, Series |
 | Career | Work Experience, Education, Certification |
 | Activities | Teaching, Activity, Event |

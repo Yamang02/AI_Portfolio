@@ -127,9 +127,19 @@ Project Category/Type 및 Project Tag는 신규 모델에서 제외한다. 별�
 - Series List/Detail은 마지막 제안안을 문서에 별도 표시했다. 세부 정책의 명시적 승인 여부는 후속 확인 대상이다.
 - [IA](../product/experience/ia.md)의 공개/Admin 구조도, [Flow](../product/experience/flow.md), [공개 Surface](../product/experience/public-surfaces.md)를 갱신했다.
 
+## Admin Experience 설계
+
+- 단일 관리자용 범용 Shell/CRUD, 공통 Feedback 및 확인 패턴.
+- 공통 Markdown Editor/Renderer: CommonMark/GFM, Mermaid, Callout, Collapsible, Design System, 안전한 렌더링.
+- Resume Composer Split View, Web/PDF Preview 및 viewport/zoom 조정.
+- Session/Performance 분리 및 독립 집계 기준. Settlement Table/Calendar와 월별 수입 조회.
+- 즉시 다중 유형 Asset 업로드, Library 독립 등록, 사용처·미사용 정리 및 Picker 책임 분리.
+- Organization/분류 명시 병합과 참조 보호. 일반 Content Preview Overlay.
+- [Admin Surface](../product/experience/admin-surfaces.md), [Flow](../product/experience/flow.md) 및 관련 Product 정책을 갱신했다.
+
 ## 잔여 검토 및 후속 단계
 
-- Admin 상세 User Flow와 Surface Definition 설계가 다음 작업이다. 공개 Surface의 잔여 분기 및 Series 제안 확인도 필요하다. Target Architecture, 물리 Schema, API, UI, 인프라는 미확정이다.
+- 주요 Product/Experience 설계를 마무리하고 Target Architecture 설계로 진행한다. 공개 Surface의 잔여 분기 및 Series 제안 확인은 유지한다. 물리 Schema, API, UI, 인프라는 미확정이다. Markdown 확장 문법, 미디어 형식·용량, Preview/PDF 일치성, 미저장 Asset 보호 및 병합 충돌은 Dev에서 검증한다.
 - 실제 DB 복원 및 이관 전후 행·참조·원문·URL 비교는 실행 Gate로 유지한다. GCP API/DB는 2026-11-29 사용자 보고 기준 종료됐으며 정적 호스팅만 유지된다.
 - 외부 URL 독립 Entity 필요성, 담당자 삭제/소속 변경 시 과거 협업 보존, 정산 배분 표현, Operations 비용 수집 및 통화 합산은 Dev에서 검증한다.
 - Cloudinary 계정 Folder Mode, 관리 범위, 외부·Markdown 참조, 삭제 경쟁 및 실패, 비공개 Asset 접근, 외부 장애 보장 및 GA4 본인 방문 제외 실효성은 Dev에서 검증한다.

@@ -27,3 +27,7 @@ Analytics는 GA4 집계 데이터에 의존한다. 방문자 수는 추정 지�
 Cloudinary는 Dynamic Folder Mode 사용을 목표로 하며 기존 계정의 모드와 이관 시 Public ID/URL 보존 가능성은 Dev에서 검증한다. 외부 서비스 인증 정보와 배포 설정은 Admin에서 관리하지 않는다.
 
 Asset 삭제는 Portfolio가 삭제 권한을 갖고 참조 부재를 검증할 수 있는 관리 범위에 한정한다. 외부 소비자의 참조 여부를 보장할 수 없는 자산은 삭제 대상으로 확정하지 않는다. 참조 검증 실패나 외부 삭제 실패를 성공으로 처리하지 않는다.
+
+## Markdown 및 Preview 안전 경계
+
+임의 HTML/CSS 및 안전하지 않은 콘텐츠 실행을 허용하지 않는다. Markdown 확장과 미디어 Renderer는 공개 접근 권한 및 실행 안전성을 유지한다. Content Preview는 Admin 인증 아래 미저장 내용을 렌더링하며 공개 Surface에서 허용되지 않는 필드와 참조를 제외한다. PDF Preset Preview에만 허용되는 인적 정보 및 비공개 이력은 공개 Preview와 분리한다. Preview는 발행 상태 및 저장 데이터를 변경하지 않는다. 미저장 Asset 보호 및 업로드·삭제 경쟁, 외부 서비스 실패 처리의 구체 방식은 Dev에서 검증한다.

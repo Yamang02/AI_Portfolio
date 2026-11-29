@@ -1,6 +1,6 @@
 # Product Experience
 
-> 상태: 합의사항 기반 검토 초안. [IA](./ia.md) 및 [Flow](./flow.md)의 기본 정책은 합의됐다. [공개 Surface](./public-surfaces.md)의 주요 구성과 Navigation 정책을 정리했다. Admin 상세 Flow 및 Surface Definition은 후속 단계다.
+> 상태: 합의사항 기반 검토 초안. [IA](./ia.md) 및 [Flow](./flow.md)의 기본 정책은 합의됐다. [공개 Surface](./public-surfaces.md)의 주요 구성과 Navigation 정책을 정리했다. [Admin Surface](./admin-surfaces.md)의 공통 UX 및 주요 특화 동작을 합의했다.
 
 | 사용자 | 주요 목적 |
 |---|---|
@@ -23,6 +23,6 @@ Resume는 Profile의 브랜딩 소개를 반복하지 않고 전문성·경력·
 
 ## Admin
 
-관리 효율성과 일관성을 우선한다. 콘텐츠 작성, 발행, 분류, 자산 선택, 업무 기록, 정산, Resume 미리보기와 출력, Analytics 및 Operations을 지원한다. 라이브러리 선정과 화면별 설계는 미정이다.
+관리 효율성과 일관성을 우선한다. 콘텐츠 작성, 발행, 분류, 자산 선택, 업무 기록, 정산, Resume 미리보기와 출력, Analytics 및 Operations을 지원한다. 단일 관리자 전제의 범용 CRUD UX를 적용하며 특화 기능만 별도 설계한다. 라이브러리 및 구체 시각적 표현은 후속 단계다.
 
 Admin은 기본 기록부터 상세 기록까지 점진적으로 보완할 수 있도록 한다. Session, 담당자, 정산의 입력을 활동 등록의 전제 조건으로 만들지 않는다. 공개 Resume와 목적별 Resume Preset의 편집·미리보기를 구분한다.
