@@ -218,4 +218,4 @@ S01~S04를 포함한 전체 논리적 Table 인벤토리 후보를 아래에 정
 - M03: 초기 동적 공개 콘텐츠의 요청 간 영속 Cache 보류. Redis 인증 Session, 정적 자원 및 공개 가능 미디어 CDN, 요청 내 메모이제이션은 유지한다. 성능 측정 이후 Cache 도입 검토.
 - 기본 READ COMMITTED와 상위 행 잠금, 일관된 잠금 순서, 표준 Drizzle Transaction을 사용한다. 별도 Transaction Framework/Queue/Worker는 추가하지 않는다.
 
-다음 단계: 기존 데이터 Migration Mapping 검토. 실제 DB 복원·DDL 및 동시성/권한 테스트, Asset 외부 연동 복구, 담당자 과거 협업 보존 정책은 아직 검증하지 않았다. 42개 Table 후보 유지, Private Admin Repository 생성 전.
+기존 데이터 Migration Mapping 검토안은 [Target Database Migration Mapping](../dev/database-migration-mapping.md)에 기록했다. 17개 업무 Table/298행 전체 처리 방향 및 ID/URL/Asset/Publication 검증 기준을 포함한다. 원문 기반 수동 결정, 복원 rehearsal 및 실제 실행은 미완료다. 다음 단계는 설계 계약의 최종 승인 및 Private Admin Repository 생성 여부 결정이다. 실제 DB 복원·DDL 및 동시성/권한 테스트, Asset 외부 연동 복구, 담당자 과거 협업 보존 정책은 아직 검증하지 않았다. 42개 Table 후보 유지, Private Admin Repository 생성 전.
