@@ -94,6 +94,9 @@ profile/public/*
 !profile/public/*.woff2
 !profile/public/*.otf
 !profile/public/sitemap.xml
+!profile/public/renewal.html
+!profile/public/renewal/
+!profile/public/renewal/**
 !profile/public/robots.txt
 !frontend/public/sitemap.xml
 !frontend/public/robots.txt
