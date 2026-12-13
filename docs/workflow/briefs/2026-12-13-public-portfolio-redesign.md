@@ -18,7 +18,7 @@
 - 미해결 결정:
   - 11-29 합의 IA·Surface를 이번 리디자인에서 고정으로 둘지 재검토할지. 아래 승인 사항은 고정을 전제로 한다.
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
-  - 역할별 Resume를 공개 Resume 여러 개로 둘지, 출력용 Resume Preset으로만 둘지. 공개로 두면 Product Domain의 "공개 Resume는 하나의 저장된 구성" 정의와 Admin의 Resume 구성 계약을 바꿔야 한다.
+  - 관점별 공개 Resume의 URL 형식과 기본 관점(Resume 직접 진입 시 어느 관점을 보여줄지).
   - 역할 양식의 핵심 수치를 무엇으로 산출할지(경력 연수 계산 기준 등). 산출 기준은 Admin producer 소관이다.
 
 ## 설계
@@ -48,6 +48,19 @@
 | Software Engineer | 개발 경력, 프로젝트(기술 표시), 학습 | 교직 경력, 교육 활동 |
 | Educator | 교육 활동(실적), 교직 경력, 가르치는 내용의 배경 | 프로젝트, 기술 스택 |
 | Founder | 회사 정보, 제공 서비스, 주요 수행, 대표 이력, 야망솔루션 문의 연결 | 학습, 기술 스택, 개별 경력 상세 |
+
+7. **역할별 Resume는 공개 사이트에 둔다** (2026-12-13 승인). 출력용 Resume Preset과 별개로, 방문자가 관점을 바꿔 볼 수 있는 공개 Resume를 관점마다 하나씩 둔다.
+
+### 역할별 공개 Resume의 영향 (후속 변경 필요)
+기존 구조와의 대응: 공통 정보는 Admin의 공통 인적 정보, 역할 양식의 직함·Summary는 Resume별 독립 정보, 특화 영역은 Configurable Region에 그대로 대응한다. 새로 생기는 것은 관점 단위의 공개 Resume 복수화와 역할 양식의 핵심 수치·키워드다.
+
+| 대상 | 현재 | 바꿀 내용 | 소유 |
+|---|---|---|---|
+| [계약](../../contracts/README.md) Resume 행 | 공개 Resume 최대 하나 | 관점별 공개 Resume (고정 관점 3개) | Admin producer + Public consumer 합의 |
+| [Behavior](../../product/behavior.md#resume) | 하나의 저장된 구성 | 관점별 저장된 구성, 관점 전환 | Public |
+| [공개 Surface](../../product/experience/public-surfaces.md) §3 | Fixed / Configurable / Anchor | 공통 정보 / 역할 양식 / 특화 영역, 관점 전환 | Public |
+| [IA](../../product/experience/ia.md), [Flow](../../product/experience/flow.md) | Resume 단일 | 관점을 URL에 반영, 관점 간 이동 | Public |
+| Admin Resume 구성·Schema | 공개 구성 하나 | 관점별 공개 구성, 핵심 수치·키워드 | Portfolio_Admin |
 
 ### 기록 보관소 시각 원칙 (제안, 미승인)
 - 타이포그래피: 제목은 세리프, 본문·메타데이터는 산세리프. 날짜와 수치는 고정폭 숫자(tabular figures)로 정렬한다.
@@ -81,4 +94,4 @@
 - 실행한 명령/결과: 없음 (설계 단계)
 - 확인하지 못한 사항: 위 미해결 결정
 - 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact). Home, 통합 Resume, Teaching 상세, Writing 상세, 역할별 Resume 3종, 공통 상단 컴포넌트.
-- 후속 작업: 역할별 Resume 공개 범위 결정 → 시각 원칙 승인 → Tasks 작성
+- 후속 작업: Public Product 문서·계약 갱신 → Admin 쪽 Resume 구성 변경 요청 → 시각 원칙 승인 → Tasks 작성
