@@ -18,7 +18,7 @@
 - 미해결 결정:
   - 11-29 합의 IA·Surface를 이번 리디자인에서 고정으로 둘지 재검토할지. 아래 승인 사항은 고정을 전제로 한다.
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
-  - Teaching 한 건에 기관이 여럿일 때 표의 기관 열에 무엇을 보일지. `organization_relation`에는 정렬 순서가 없다.
+  - Teaching 한 건에 기관이 여럿일 때 표의 기관 열에 무엇을 보일지. `organization_relation`에는 정렬 순서가 없다. Admin Brief T04(활동별 기관 연결 순서)로 요청했다.
   - 공통 정보의 링크 목록과 출처(Admin 관련 링크에서 가져올지 등).
   - 관점별 공개 Resume의 URL 형식과 기본 관점(Resume 직접 진입 시 어느 관점을 보여줄지; 활동 연표가 유력).
   - 역할 양식의 핵심 수치를 무엇으로 산출할지(경력 연수 계산 기준 등). Public 재조합에서 산출하더라도 실적 기준은 Admin producer 정의를 따른다.
@@ -112,7 +112,7 @@
 ## 증거 및 잔여 작업
 - 실행한 명령/결과: 없음 (설계 단계)
 - 확인하지 못한 사항: 위 미해결 결정
-- Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙).
+- Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙, 활동별 기관 연결 순서).
 - 와이어프레임: Portfolio v2 와이어프레임 캔버스(비공개 Artifact). 구조(IA)는 여기서 확정하고, 시각 디자인은 별도 단계로 다룬다.
 - 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact, 시각 참고용). Home, Teaching 상세, Writing 상세, Resume 4관점(활동 연표·Engineer·Educator·Founder), 공통 상단 컴포넌트. 초기 통합 Resume 시안은 활동 연표로 대체됐다.
 - 후속 작업: 관점별 고정 성격 확정 → Public Product 문서(Behavior·공개 Surface §3·IA·Flow) 갱신 → 시각 원칙 승인 → Tasks 작성
