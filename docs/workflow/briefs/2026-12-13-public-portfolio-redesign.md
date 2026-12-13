@@ -89,7 +89,7 @@
      - 머리: 참여 형태 아이콘 배지, 프로젝트 이름(h1), 메타 행(기간 · 상태 · 역할). 링크(`project_link`)는 따로 섹션을 두지 않고 메타 행 오른쪽 끝에 고스트 아이콘 버튼으로 둔다.
      - 개요는 무엇을 만들었는지, 기여는 본인이 무엇을 했는지를 담는다.
      - 연결된 내용이 없는 섹션(관련 콘텐츠 등)은 숨기고 목차에서도 뺀다.
-   - Teaching 상세(2026-12-13 승인): 머리 → 수행 실적 → 개요 → 수행 기록 → 관련 자료 → 역량·기술 → 관련 콘텐츠, 오른쪽에 목차 패널.
+   - Teaching 상세(2026-12-13 승인): 머리 → 수행 실적 → 개요(`description`) → 수행 기록 → 관련 자료 → 역량·기술 → 관련 콘텐츠, 오른쪽에 목차 패널.
      - 머리: Teaching Type, 과정명(h1), 메타 행(첫 연결 기관 외 N곳 · 역할 · 기간 · 행사명). 행사명은 늘 보이고 누르면 Event 모달이 열린다.
      - 수행 실적: 회차·시간만 둔다(인원 없음). 목록 요약과 같은 공개·출처 규칙을 따르고 미기록은 숨긴다.
      - 수행 기록: 공개 Session을 아코디언으로 둔다. 수행일 오름차순, 회차 번호 자동 부여. 접힌 행은 회차 · 수행일 · 주제 · 간략한 수행 내용 · 시간(미기록이면 비움), 펼치면 상세 내용 · 결과 · 회고 · 공개 관련 자료. 여러 행을 함께 펼칠 수 있고 헤더 행 오른쪽에 "모두 펼치기"를 둔다. 10회 뒤 "더 보기".
@@ -118,7 +118,7 @@
 | Teaching 상세 관련 콘텐츠 | Project, Writing, Event | Project, Writing (Event는 머리로) |
 | 같은 분류 안 복수 필터 | OR ([Flow](../../product/experience/flow.md)) | 유형은 OR 유지, 연재는 하나만 선택 |
 | Writing 탐색 | All Writings / Series 탭, Series Detail | 탭 없음, 연재 선택 목록 URL이 Series 상세 |
-| Teaching 상세 Header | 활동명, Teaching Type, Summary | Summary 위치는 디자인 단계에서 확인 |
+| Teaching 상세 Header·Overview | Header에 Summary, Overview는 교육 내용·수행 방식·주요 성과 | Summary 없음(Admin Teaching에 필드가 없다). Overview = Admin `teaching.description` 한 필드 |
 | Projects 목록 필터·정렬 | Skill·Technology 필터 ([IA](../../product/experience/ia.md)) | 참여 형태·상태·기술 필터 (결정 10) |
 
 ### 기록 보관소 시각 원칙 (제안, 미승인)
