@@ -74,7 +74,7 @@
      - 기관: 공개 Resume의 Organization 섹션(예: "출강 기관")에서 Admin이 고르고 정렬한 기관 이름을 보여주고, 나머지는 `+N`으로 표시한다. N은 공개된 Teaching에 연결된(`organization_relation`) 서로 다른 기관 수에서 표시한 기관 수를 뺀 값이다. 역할(주관·협력 등)은 구분하지 않는다. Admin Product 문서상 기관 역할은 자유 입력이고 자동 분류를 두지 않는다. 기관 선택 기능은 Admin에 이미 있지만 공개 View `resume_public_section_item`이 `organization_id`를 내보내지 않아 View 보완이 필요하다(Admin 소유).
      - 누적 회차: 누적 시간과 같은 규칙(`count_source`, `is_count_public`)으로 더한다.
      - 교육생 수는 두지 않는다(Admin에 필드가 없다).
-   - Writing 목록: 리스트형. 날짜·유형·연재, 제목, 요약.
+   - Writing 목록: 리스트형. 아이템은 왼쪽에 제목 → 요약 1~2줄 → 메타(날짜 · 유형 · 연재명 NN), 오른쪽에 썸네일. 대표 이미지가 없으면 Public 기본 썸네일을 보인다. Note는 제목이 없을 수 있어 제목 자리에 본문 앞부분을 보인다. 썸네일 공개는 Admin Brief T05.
    - 목록 페이지 상단에는 컨트롤 상자를 둔다. 검색창과 정렬·필터 아이콘 버튼을 한 행에 두고, 정렬은 아이콘 아래 팝오버로 고르고, 필터는 상자 아래에 아코디언으로 펼친다(기본 접힘, 한 번에 하나만 열림). 결과 건수는 컨트롤 상자가 아니라 목록 섹션 헤더의 제목 옆에 둔다. 필터: Projects 상태·기술, Teaching 연도·기관·역할, Writing 연도.
    - 사이드 패널은 여닫을 수 있다. 상세 페이지는 내용 탐색용 목차(TOC)를 둔다. Teaching 목록은 유형, Writing 목록은 연재·유형을 미리 펼친 분류 패널로 둔다(패널에 있는 분류는 컨트롤 상자에서 뺀다). Projects 목록은 카드 그리드 폭을 위해 패널을 두지 않는다.
 
@@ -111,7 +111,7 @@
 ## 증거 및 잔여 작업
 - 실행한 명령/결과: 없음 (설계 단계)
 - 확인하지 못한 사항: 위 미해결 결정
-- Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙, 활동별 기관 연결 순서).
+- Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙, 활동별 기관 연결 순서, Writing 대표 이미지 공개).
 - 와이어프레임: Portfolio v2 와이어프레임 캔버스(비공개 Artifact). 구조(IA)는 여기서 확정하고, 시각 디자인은 별도 단계로 다룬다.
 - 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact, 시각 참고용). Home, Teaching 상세, Writing 상세, Resume 4관점(활동 연표·Engineer·Educator·Founder), 공통 상단 컴포넌트. 초기 통합 Resume 시안은 활동 연표로 대체됐다.
 - 후속 작업: 관점별 고정 성격 확정 → Public Product 문서(Behavior·공개 Surface §3·IA·Flow) 갱신 → 시각 원칙 승인 → Tasks 작성
