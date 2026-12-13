@@ -18,11 +18,12 @@
 - 11-29 합의 IA·Surface는 이번 리디자인에서 재검토해 개정한다(2026-12-13 결정). 아래 승인 사항 중 Product 문서와 다른 것은 "Product 문서 개정 대상"에 모으고, 설계 승인 뒤 [IA](../../product/experience/ia.md)·[Flow](../../product/experience/flow.md)·[공개 Surface](../../product/experience/public-surfaces.md)를 한 번에 고친다.
 - 미해결 결정:
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
-  - 공통 정보의 링크 목록과 출처(Admin 관련 링크에서 가져올지 등).
-  - 역할별 Resume 페이지의 URL 형식.
-  - 역할 양식의 핵심 수치를 무엇으로 산출할지(경력 연수 계산 기준 등). Public 재조합에서 산출하더라도 실적 기준은 Admin producer 정의를 따른다.
-  - Educator의 주요 교육 활동은 Admin Resume의 Teaching 섹션(수동 선정)에서, 최근 기록은 Public이 공개 Teaching을 최근 수행순으로 조회해 채우는 것으로 가정한다. 확정 필요.
-  - Writing은 Resume 섹션에 넣을 수 없으므로, 역할 페이지에 글을 붙일 경우 Public이 별도로 조회한다.
+- Resume 관련 결정(2026-12-13, Admin Product 문서 기준):
+  - 주요 링크 출처: Admin Personal Information의 주요 링크(`personal_information.links`). 공개 View가 아직 링크를 내보내지 않아 Admin Brief T06이 필요하다. 아이콘은 Public이 URL 도메인으로 고르고 모르는 도메인은 기본 아이콘을 쓴다. 라벨은 접근성 이름으로 쓴다. 이메일·전화번호는 Admin 제약상 공개하지 않는다.
+  - URL: `/resume`이 활동 이력(기본), 역할별 페이지는 `/resume/engineer`·`/resume/educator`·`/resume/founder` 경로로 둔다.
+  - 역할 양식에 핵심 수치·키워드를 두지 않는다. 직함과 고정 소개 문구만 둔다. Admin 규칙("교육 프로그램 건수나 미기록 실적을 임의 집계하지 않는다")과 부딪히는 산출 기준을 새로 만들지 않기 위해서다.
+  - Educator 교육 활동은 Admin Resume의 Teaching 섹션 하나로 채운다. Public이 최근 기록을 자동 조회해 붙이지 않는다(Admin 규칙: 원본은 수동 선택, 자동 포함 없음). 구분이 필요하면 Admin 섹션의 사용자 정의 Group과 Event 묶음을 그대로 보인다(Admin Brief T07).
+  - 역할 페이지에 Writing을 붙이지 않는다.
 
 ## 설계
 
@@ -46,14 +47,14 @@
    - 기본 페이지: Resume에 처음 들어오면 활동 이력을 보인다(2026-12-13 결정).
    - 역할별 페이지(Software Engineer, Educator, Founder)는 아래 세 층으로 구성한다.
    - 공통 정보: 캐릭터 이미지, 이름, 주요 링크, 페이지 전환. 네 페이지 모두 같다. 링크는 이름 아래에 고스트 아이콘 버튼으로 둔다. 전환은 "활동 이력" 링크와 역할 버튼(Software Engineer·Educator·Founder)을 구분선으로 나눠, 형식(연표)과 역할이 같은 층위로 보이지 않게 한다.
-   - 역할 양식: 직함, 고정 소개 문구(한두 문장), 선택적인 핵심 수치와 키워드. 역할에 필요 없으면 수치와 키워드는 생략한다. 양식은 같고 데이터만 역할별로 다르다.
+   - 역할 양식: 직함, 고정 소개 문구(한두 문장). 핵심 수치·키워드는 두지 않는다. 양식은 같고 데이터만 역할별로 다르다. 활동 이력은 Admin 공개 Resume의 `headline`·`summary`를 쓴다.
    - 특화 영역: 역할마다 필요한 섹션만 남기고 나머지는 과감하게 뺀다. 뺀 내용은 다른 역할 페이지로 가는 링크로 안내한다.
    - 역량·기술 목록은 어느 Resume 페이지에도 따로 두지 않는다(2026-12-13 승인). Admin Resume의 Skill·Technology 섹션은 Public 연결 표에 넣지 않고, 기술은 Engineer 페이지의 프로젝트 기록에 붙은 사용 기술로만 보인다. Resume 밖의 상세 페이지(예: Teaching 상세의 역량·기술)처럼 한 기록에 연결된 태그는 유지한다.
 
 | 페이지 | 특화 영역 | 뺀 것 |
 |---|---|---|
 | Software Engineer | 개발 경력, 주요 프로젝트(3건, 기술 표시, 전체 보기는 Projects로 연결), 학습, 자격·인증 | 교직 경력, 교육 활동, 요약 수치, 기술 필터 키워드 |
-| Educator | 교육 활동(주요 3건 위, 최근 기록 3건 아래로 쌓고, 전체 보기는 Teaching으로 연결), 교직 경력, 자격·인증(교원자격) | 프로젝트, 기술 스택, 실적 통계 |
+| Educator | 교육 활동(Admin Teaching 섹션의 Group·Event 묶음 그대로, 전체 보기는 Teaching으로 연결), 교직 경력, 자격·인증(교원자격) | 프로젝트, 기술 스택, 실적 통계 |
 | Founder | 프로젝트 목록(왼쪽 썸네일, 이름, Summary), 회사 한 줄과 야망솔루션 연결 | 요약 수치, 제공 서비스, 교육 실적, 개발·교직 이력, 학습, 기술 스택 |
 
 7. **역할별 Resume는 공개 사이트에 두되, Admin 데이터는 하나로 고정하고 Public이 재조합한다** (2026-12-13 승인).
@@ -61,7 +62,7 @@
    - Public은 섹션 ID를 역할 페이지에 연결하는 고정 표를 코드에 두고, 역할별 페이지로 재조합한다. 제목이 아닌 ID로 연결한다.
    - 역할별 고정 소개 문구는 Admin에서 관리한다(역할마다 하나, Admin Brief T01). Founder의 소개 문구가 철학을 담는다. 직함과 페이지 구성은 Public 코드에 둔다.
    - 자격·인증도 역할별로 나눈다. Admin Resume에 Certification 섹션을 역할별로 두고(엔지니어 자격, 교원자격) Public이 섹션 ID로 연결한다.
-   - 공개 Resume는 계약대로 하나를 유지한다. Admin에 필요한 변경은 역할별 고정 소개 문구 관리뿐이며, 그 밖에는 Admin의 Resume 구성 규칙과 Public의 연결 표를 함께 관리한다.
+   - 공개 Resume는 계약대로 하나를 유지한다. Admin에 필요한 변경은 [Admin Brief](https://github.com/Yamang02/Portfolio_Admin/blob/main/docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md)의 T01~T07이며, 그 밖에는 Admin의 Resume 구성 규칙과 Public의 연결 표를 함께 관리한다.
 8. **Founder 페이지는 프로젝트와 철학을 보여준다** (2026-12-13 방향 합의, 세부 미확정). 역할 양식의 고정 소개 문구에 철학을 담고, 특화 영역은 프로젝트 목록(이름과 프로젝트 원본의 Summary만, 문제·결정·결과 서술은 두지 않음)과 회사 한 줄로 한다. 제공 서비스 목록은 Company 사이트로 보내고, 교육 실적과 개발 이력은 각각 Educator·Engineer 페이지에 맡긴다.
 9. **전체 컨셉은 Simple이다** (2026-12-13 승인). 화면에는 설명하는 문구를 두지 않고, 구조와 배치만으로 의미를 전달한다.
    - 집계 기준, 미기록 안내, 정렬 방식, 다른 역할 페이지로 보내는 안내 문장처럼 화면을 설명하는 캡션과 주석은 화면에 노출하지 않는다.
