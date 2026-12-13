@@ -1,0 +1,59 @@
+# Brief — Public Portfolio 리디자인 컨셉
+
+> Status: draft (설계 일부 승인, Tasks 미작성)
+> Owner: Public Web
+> Date: 2026-12-13
+
+## 문제와 목표
+- 현재 문제: 현재 Public 사이트(자기소개 `/profile` · Projects · Articles · Chat)는 새 공개 구조(Home · Resume · Projects · Teaching · Writing, Activity/Event 상세, Series)와 메뉴·콘텐츠 단위가 다르다. AI Chatbot은 폐기됐고([Behavior](../../product/behavior.md)) 자기소개 페이지는 Profile(E22 "명함")과 역할이 겹친다.
+- 기대 결과: 방문자 유형을 특정하지 않아도, 어느 진입점으로 들어오든 같은 사람의 사이트로 인식되고 찾으러 온 콘텐츠에 맞는 경험을 얻는 하나의 Portfolio 사이트.
+- 범위: 공개 Portfolio의 컨셉, 시각 언어 원칙, 페이지 모드, Home의 역할.
+- 제외 범위: Profile(E22), Admin Web, 원본 Schema/Mutation(Portfolio_Admin 소유), 물리 URL·컴포넌트·토큰 값 확정.
+
+## 근거 및 경계
+- 관련 Product/Dev authority: [IA](../../product/experience/ia.md), [Flow](../../product/experience/flow.md), [공개 Surface](../../product/experience/public-surfaces.md), [Experience](../../product/experience/README.md), [Domain](../../product/domain.md)
+- 참조: Portfolio_Admin `design/admin-web-ui`의 Product Domain 및 `apps/admin-api/src/database/schema/`(공개 Resume View 포함). Public은 계약만 소비한다.
+- 현재 구현 근거: `frontend/src/main/app/MainAppRoutes.tsx`, `frontend/src/design-system/`(세이지 그린 `--color-primary`)
+- 사이트 역할 분담: Profile은 첫인상·연결(강한 연출), Portfolio는 상세 기록·근거([E22](../../epic/E22.2026-11-01_profile-redesign/Readme.md)).
+- 미해결 결정:
+  - 11-29 합의 IA·Surface를 이번 리디자인에서 고정으로 둘지 재검토할지. 아래 승인 사항은 고정을 전제로 한다.
+  - 전체 톤: "기록 보관소"(사실·시간·수치 중심, 절제된 모션) 방향을 추천했으나 명시 승인 전.
+  - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
+
+## 설계
+
+### 승인된 결정 (2026-12-13)
+1. **사이트는 하나로 둔다.** 방문자를 특정하지 않고 "찾으러 온 것"을 기준으로 설계한다. 진입점(Resume, Projects, Teaching, Writing)이 방문 목적을 대신 드러내며, Profile의 목적별 직접 진입을 유지한다.
+2. **고정 요소**: 색상 토큰, 서체 조합, Header·Footer·Navigation, 날짜·실적 표기 방식, 링크·분류 칩·관련 콘텐츠 블록. 페이지별로 색·분위기를 바꾸지 않는다.
+3. **모드 단위 변화**: 콘텐츠 성격에 따라 2~3개 모드만 두고 레이아웃 밀도, 읽기 폭, 이미지 비중, 페이지 고유 장치를 바꾼다. 상세는 소속 목록의 모드를 따른다.
+
+| 모드 | 적용 | 성격 | 고유 장치 (초안) |
+|---|---|---|---|
+| Record (문서) | Resume, Activity·Event 상세 | 사실, 정밀한 날짜 | 섹션 앵커, 정렬된 연표 |
+| Ledger (기록) | Teaching 목록·상세 | 수치와 수행 사실 | 실적 수치, 회차가 붙은 Session 타임라인 |
+| Work / Read | Projects, Writing | 결과물은 시각적으로, 글은 읽기 좋게 | Project 커버 그리드, Writing 본문 타이포그래피 |
+
+4. **Home은 안내 데스크형**이다. 목적이 정해지지 않은 방문자를 네 영역으로 빠르게 보내며, Featured는 각 영역의 맛보기 역할을 한다. 합의된 구성(Summary → Featured Projects/Teaching/Writing → Recent)을 유지한다.
+
+### 기각한 대안
+- 방문자 유형별로 사이트 분리: 관리 부담이 크고 Profile·Portfolio 역할 분담과 겹친다.
+- 페이지마다 색·분위기까지 다른 디자인: 여러 사이트를 이어 붙인 인상을 줘 신뢰와 일관성을 해친다.
+- 대표작 진열형 Home: 방문 목적을 특정할 수 없다는 전제와 맞지 않는다.
+
+### 위험
+- 모드가 늘어나면 1인 관리와 컴포넌트 공유가 무너진다. 3개를 상한으로 둔다.
+- 모드 장치가 강할수록 빈 콘텐츠(대표 이미지 없는 Project, Session 없는 Teaching)가 어색해진다.
+
+## Tasks
+설계 승인 완료 후 `implementation-plan-authoring`으로 작성한다.
+
+## Acceptance
+- [ ] 어느 진입점으로 들어와도 고정 요소가 동일하게 보인다.
+- [ ] 각 공개 Surface가 위 표의 모드 중 정확히 하나에 속하고, 상세는 목록의 모드를 따른다.
+- [ ] Home에서 네 영역으로 한 번에 이동할 수 있다.
+- [ ] 선택 정보가 없는 콘텐츠도 각 모드에서 어색한 빈 칸 없이 표시된다.
+
+## 증거 및 잔여 작업
+- 실행한 명령/결과: 없음 (설계 단계)
+- 확인하지 못한 사항: 위 미해결 결정
+- 후속 작업: 톤 확정 → 모드별 시각 시안 → Tasks 작성
