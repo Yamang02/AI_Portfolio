@@ -18,7 +18,6 @@
 - 미해결 결정:
   - 11-29 합의 IA·Surface를 이번 리디자인에서 고정으로 둘지 재검토할지. 아래 승인 사항은 고정을 전제로 한다.
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
-  - Teaching 한 건에 기관이 여럿일 때 표의 기관 열에 무엇을 보일지. `organization_relation`에는 정렬 순서가 없다. Admin Brief T04(활동별 기관 연결 순서)로 요청했다.
   - 공통 정보의 링크 목록과 출처(Admin 관련 링크에서 가져올지 등).
   - 관점별 공개 Resume의 URL 형식과 기본 관점(Resume 직접 진입 시 어느 관점을 보여줄지; 활동 연표가 유력).
   - 역할 양식의 핵심 수치를 무엇으로 산출할지(경력 연수 계산 기준 등). Public 재조합에서 산출하더라도 실적 기준은 Admin producer 정의를 따른다.
@@ -70,7 +69,7 @@
 
 10. **Projects·Teaching·Writing은 각각 목록과 상세로 구성하고, 목록 형태는 내용에 맞춰 다르게 둔다** (2026-12-13 승인).
    - Projects 목록: 카드 갤러리. 카드는 썸네일(왼쪽 위에 참여 형태 아이콘 배지: 개인·팀, Admin `project.participation`), 기간, 이름, Summary. 같은 아이콘 배지를 필터의 참여 형태 드롭다운 옵션과 Project 상세 머리에도 쓴다. 별도 Project 타입은 두지 않는다.
-   - Teaching 목록: 표형(장부형). 열은 기간, 기관, 과정명(옆에 Teaching Type 표시, 상세로 연결), 역할, 회차, 시간. 기관을 과정명 앞에 둔다. 교육 대상 열은 두지 않는다. 연도별로 묶어 최신순. 미기록 수치는 비워 둔다. 컨트롤 상자 위에 한 줄 요약 문장을 둔다(카드 형식 아님). 형식: "기관 A, 기관 B, 기관 C 외 N곳에서 강의 · 워크숍 · 멘토링으로 누적 N회 · N시간 YYYY.MM.DD 기준". 기준일은 Public이 집계를 실제로 계산한 시각이다(요청 시점의 서버 시각이 아님). 기준일과 문장 강조의 시각 처리는 디자인 단계에서 정한다. 문장 틀은 Public 코드에 두고, 활동 형태는 공개 Teaching의 Teaching Type(Course·Lecture·Workshop·Mentoring·Tutoring 등 관리 분류) 중 사용된 것을 나열한다. 자유 입력인 `roles`는 쓰지 않는다. 목적은 "N개 기관에서 N개 프로그램을 N시간 진행했다"는 경험의 폭과 양을 처음 들어온 사람에게 보여주는 것이다. 필터와 무관하게 전체 기간 누적으로 고정한다.
+   - Teaching 목록: 표형(장부형). 열은 기간, 기관, 과정명(옆에 Teaching Type 표시, 상세로 연결), 역할, 회차, 시간. 기관을 과정명 앞에 둔다. 교육 대상 열은 두지 않는다. 기관이 여럿이면 먼저 연결한 기관(대표)과 "외 N곳"을 보인다(순서 저장은 Admin Brief T04). 연도별로 묶어 최신순. 미기록 수치는 비워 둔다. 컨트롤 상자 위에 한 줄 요약 문장을 둔다(카드 형식 아님). 형식: "기관 A, 기관 B, 기관 C 외 N곳에서 강의 · 워크숍 · 멘토링으로 누적 N회 · N시간 YYYY.MM.DD 기준". 기준일은 Public이 집계를 실제로 계산한 시각이다(요청 시점의 서버 시각이 아님). 기준일과 문장 강조의 시각 처리는 디자인 단계에서 정한다. 문장 틀은 Public 코드에 두고, 활동 형태는 공개 Teaching의 Teaching Type(Course·Lecture·Workshop·Mentoring·Tutoring 등 관리 분류) 중 사용된 것을 나열한다. 자유 입력인 `roles`는 쓰지 않는다. 목적은 "N개 기관에서 N개 프로그램을 N시간 진행했다"는 경험의 폭과 양을 처음 들어온 사람에게 보여주는 것이다. 필터와 무관하게 전체 기간 누적으로 고정한다.
      - 누적 시간: Teaching마다 지정된 출처(`duration_source`: manual이면 직접 입력값, from_sessions면 세션 시간 합)의 값만 쓰고, `is_duration_public`인 값만 더한다. 비공개·미기록 값은 0으로 치지 않고 제외한다. Activity는 제외한다.
      - 기관: 공개 Resume의 Organization 섹션(예: "출강 기관")에서 Admin이 고르고 정렬한 기관 이름을 보여주고, 나머지는 `+N`으로 표시한다. N은 공개된 Teaching에 연결된(`organization_relation`) 서로 다른 기관 수에서 표시한 기관 수를 뺀 값이다. 역할(주관·협력 등)은 구분하지 않는다. Admin Product 문서상 기관 역할은 자유 입력이고 자동 분류를 두지 않는다. 기관 선택 기능은 Admin에 이미 있지만 공개 View `resume_public_section_item`이 `organization_id`를 내보내지 않아 View 보완이 필요하다(Admin 소유).
      - 누적 회차: 누적 시간과 같은 규칙(`count_source`, `is_count_public`)으로 더한다.
