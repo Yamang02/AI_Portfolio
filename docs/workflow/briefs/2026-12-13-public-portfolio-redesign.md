@@ -7,7 +7,7 @@
 ## 문제와 목표
 - 현재 문제: 현재 Public 사이트(자기소개 `/profile` · Projects · Articles · Chat)는 새 공개 구조(Home · Resume · Projects · Teaching · Writing, Activity/Event 상세, Series)와 메뉴·콘텐츠 단위가 다르다. AI Chatbot은 폐기됐고([Behavior](../../product/behavior.md)) 자기소개 페이지는 Profile(E22 "명함")과 역할이 겹친다.
 - 기대 결과: 방문자 유형을 특정하지 않아도, 어느 진입점으로 들어오든 같은 사람의 사이트로 인식되고 찾으러 온 콘텐츠에 맞는 경험을 얻는 하나의 Portfolio 사이트.
-- 범위: 공개 Portfolio의 컨셉, 시각 언어 원칙, 페이지 모드, Home의 역할.
+- 범위: 공개 Portfolio의 컨셉, 시각 언어 원칙, 페이지 모드, 진입 구조(Home 없음). Profile 사이트의 진입 개선은 [Profile 진입 개선 Brief](./2026-12-14-profile-entry-improvement.md)가 맡는다.
 - 제외 범위: Profile(E22), Admin Web, 원본 Schema/Mutation(Portfolio_Admin 소유), 물리 URL·컴포넌트·토큰 값 확정.
 
 ## 근거 및 경계
@@ -20,7 +20,7 @@
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
 - Resume 관련 결정(2026-12-13, Admin Product 문서 기준):
   - 주요 링크 출처: Admin Personal Information의 주요 링크(`personal_information.links`). 공개 View가 아직 링크를 내보내지 않아 Admin Brief T06이 필요하다. 아이콘은 Public이 URL 도메인으로 고르고 모르는 도메인은 기본 아이콘을 쓴다. 라벨은 접근성 이름으로 쓴다. 이메일·전화번호는 Admin 제약상 공개하지 않는다.
-  - URL: `/resume`이 활동 이력(기본), 역할별 페이지는 `/resume/engineer`·`/resume/educator`·`/resume/founder` 경로로 둔다.
+  - URL: `/resume`이 활동 이력(기본), 역할별 페이지는 `/resume/developer`·`/resume/educator`·`/resume/entrepreneur` 경로로 둔다. 역할 이름은 Profile 사이트의 역할 이름(Developer·Educator·Entrepreneur)에 맞춘다(2026-12-14 결정). 페이지 안 직함 줄은 더 구체적인 표현(예: Software Engineer)을 Public 코드에서 따로 정할 수 있다. Profile의 Artist는 Portfolio에 페이지가 없다.
   - 역할 양식에 핵심 수치·키워드를 두지 않는다. 직함과 고정 소개 문구만 둔다. Admin 규칙("교육 프로그램 건수나 미기록 실적을 임의 집계하지 않는다")과 부딪히는 산출 기준을 새로 만들지 않기 위해서다.
   - Educator 교육 활동은 Admin Resume의 Teaching 섹션 하나로 채운다. Public이 최근 기록을 자동 조회해 붙이지 않는다(Admin 규칙: 원본은 수동 선택, 자동 포함 없음). 구분이 필요하면 Admin 섹션의 사용자 정의 Group과 Event 묶음을 그대로 보인다(Admin Brief T07).
   - 역할 페이지에 Writing을 붙이지 않는다.
@@ -38,32 +38,37 @@
 | Ledger (기록) | Teaching 목록·상세 | 수치와 수행 사실 | 실적 수치, 회차가 붙은 Session 타임라인 |
 | Work / Read | Projects, Writing | 결과물은 시각적으로, 글은 읽기 좋게 | Project 커버 그리드, Writing 본문 타이포그래피 |
 
-4. **Home은 안내 데스크형**이다. 목적이 정해지지 않은 방문자를 네 영역으로 빠르게 보내며, Featured는 각 영역의 맛보기 역할을 한다. 합의된 구성(Summary → Featured Projects/Teaching/Writing → Recent)을 유지한다.
+4. **Home을 두지 않는다** (2026-12-14 결정, 이전 결정 "안내 데스크형 Home"을 대체).
+   - 첫인상·소개는 Profile 사이트가, 목적별 안내는 Profile의 역할·History 직접 연결이, 영역 이동은 상단 내비게이션이, 대표 작업 진열은 각 목록의 기본 정렬(Projects는 관리자 지정)이 맡는다. 이름·링크·소개는 Resume 공통 정보와 활동 이력의 `headline`·`summary`가 맡는다.
+   - 사이트 첫 주소 `/`는 `/resume`(활동 이력)으로 영구 리다이렉트한다. 정본 주소는 하나로 둔다.
+   - 상단 내비게이션은 Resume · Projects · Teaching · Writing 네 개다. 로고는 `/resume`으로 간다.
+   - 포기하는 것: 여러 유형을 섞은 대표 작업 진열. Profile History가 시간순으로 그 역할을 한다.
+   - Admin의 Home 관리(소개, `home_featured`)는 Public이 소비하지 않는다(Admin Brief에 기록).
 
 5. **전체 톤은 "기록 보관소"다** (2026-12-13 승인). 사실·시간·수치가 주인공인 조용하고 정확한 문서형 사이트로, 인상을 주는 강한 연출은 Profile에 맡기고 Portfolio는 근거를 맡는다. 세이지 그린과 세리프 톤은 Profile과 같은 가족으로 공유하되 모션은 절제한다.
 
-6. **Resume는 활동 이력과 역할별 페이지로 나눈다** (2026-12-13 승인). Resume 페이지는 활동 이력, Software Engineer, Educator, Founder 네 가지다.
+6. **Resume는 활동 이력과 역할별 페이지로 나눈다** (2026-12-13 승인). Resume 페이지는 활동 이력, Developer, Educator, Entrepreneur 네 가지다.
    - 활동 이력: 역할로 나누기 어려운 기록을 모으는 자리이자, 영역과 관계없이 활동 중심으로 쌓는 연표형 이력이다. Public이 공개된 원본 전체에서 자동으로 쌓고, Admin에서 따로 고르지 않는다. 경력·교육·활동·프로젝트·과정·자격·학력을 시작 시점 기준 최신순으로 연도별로 보여준다. 기록마다 어느 역할 페이지에 실렸는지는 표시하지 않는다. 정규 학력과 비교육 활동(Activity)처럼 특정 역할에 속하지 않는 기록은 활동 이력에만 나온다.
    - 기본 페이지: Resume에 처음 들어오면 활동 이력을 보인다(2026-12-13 결정).
-   - 역할별 페이지(Software Engineer, Educator, Founder)는 아래 세 층으로 구성한다.
-   - 공통 정보: 캐릭터 이미지, 이름, 주요 링크, 페이지 전환. 네 페이지 모두 같다. 링크는 이름 아래에 고스트 아이콘 버튼으로 둔다. 전환은 "활동 이력" 링크와 역할 버튼(Software Engineer·Educator·Founder)을 구분선으로 나눠, 형식(연표)과 역할이 같은 층위로 보이지 않게 한다.
+   - 역할별 페이지(Developer, Educator, Entrepreneur)는 아래 세 층으로 구성한다.
+   - 공통 정보: 캐릭터 이미지, 이름, 주요 링크, 페이지 전환. 네 페이지 모두 같다. 링크는 이름 아래에 고스트 아이콘 버튼으로 둔다. 전환은 "활동 이력" 링크와 역할 버튼(Developer·Educator·Entrepreneur)을 구분선으로 나눠, 형식(연표)과 역할이 같은 층위로 보이지 않게 한다.
    - 역할 양식: 직함, 고정 소개 문구(한두 문장). 핵심 수치·키워드는 두지 않는다. 양식은 같고 데이터만 역할별로 다르다. 활동 이력은 Admin 공개 Resume의 `headline`·`summary`를 쓴다.
    - 특화 영역: 역할마다 필요한 섹션만 남기고 나머지는 과감하게 뺀다. 뺀 내용은 다른 역할 페이지로 가는 링크로 안내한다.
-   - 역량·기술 목록은 어느 Resume 페이지에도 따로 두지 않는다(2026-12-13 승인). Admin Resume의 Skill·Technology 섹션은 Public 연결 표에 넣지 않고, 기술은 Engineer 페이지의 프로젝트 기록에 붙은 사용 기술로만 보인다. Resume 밖의 상세 페이지(예: Teaching 상세의 역량·기술)처럼 한 기록에 연결된 태그는 유지한다.
+   - 역량·기술 목록은 어느 Resume 페이지에도 따로 두지 않는다(2026-12-13 승인). Admin Resume의 Skill·Technology 섹션은 Public 연결 표에 넣지 않고, 기술은 Developer 페이지의 프로젝트 기록에 붙은 사용 기술로만 보인다. Resume 밖의 상세 페이지(예: Teaching 상세의 역량·기술)처럼 한 기록에 연결된 태그는 유지한다.
 
 | 페이지 | 특화 영역 | 뺀 것 |
 |---|---|---|
-| Software Engineer | 개발 경력, 주요 프로젝트(3건, 기술 표시, 전체 보기는 Projects로 연결), 학습, 자격·인증 | 교직 경력, 교육 활동, 요약 수치, 기술 필터 키워드 |
+| Developer | 개발 경력, 주요 프로젝트(3건, 기술 표시, 전체 보기는 Projects로 연결), 학습, 자격·인증 | 교직 경력, 교육 활동, 요약 수치, 기술 필터 키워드 |
 | Educator | 교육 활동(Admin Teaching 섹션의 Group·Event 묶음 그대로, 전체 보기는 Teaching으로 연결), 교직 경력, 자격·인증(교원자격) | 프로젝트, 기술 스택, 실적 통계 |
-| Founder | 프로젝트 목록(왼쪽 썸네일, 이름, Summary), 회사 한 줄과 야망솔루션 연결 | 요약 수치, 제공 서비스, 교육 실적, 개발·교직 이력, 학습, 기술 스택 |
+| Entrepreneur | 프로젝트 목록(왼쪽 썸네일, 이름, Summary), 회사 한 줄과 야망솔루션 연결 | 요약 수치, 제공 서비스, 교육 실적, 개발·교직 이력, 학습, 기술 스택 |
 
 7. **역할별 Resume는 공개 사이트에 두되, Admin 데이터는 하나로 고정하고 Public이 재조합한다** (2026-12-13 승인).
    - Admin은 지금처럼 공개 Resume 하나를 보낸다. 그 안에서 같은 유형의 섹션을 역할별로 나눠 구성한다(예: Work Experience를 "개발 경력"·"교직 경력" 두 섹션으로).
    - Public은 섹션 ID를 역할 페이지에 연결하는 고정 표를 코드에 두고, 역할별 페이지로 재조합한다. 제목이 아닌 ID로 연결한다.
-   - 역할별 고정 소개 문구는 Admin에서 관리한다(역할마다 하나, Admin Brief T01). Founder의 소개 문구가 철학을 담는다. 직함과 페이지 구성은 Public 코드에 둔다.
+   - 역할별 고정 소개 문구는 Admin에서 관리한다(역할마다 하나, Admin Brief T01). Entrepreneur의 소개 문구가 철학을 담는다. 직함과 페이지 구성은 Public 코드에 둔다.
    - 자격·인증도 역할별로 나눈다. Admin Resume에 Certification 섹션을 역할별로 두고(엔지니어 자격, 교원자격) Public이 섹션 ID로 연결한다.
    - 공개 Resume는 계약대로 하나를 유지한다. Admin에 필요한 변경은 [Admin Brief](https://github.com/Yamang02/Portfolio_Admin/blob/main/docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md)의 T01~T07이며, 그 밖에는 Admin의 Resume 구성 규칙과 Public의 연결 표를 함께 관리한다.
-8. **Founder 페이지는 프로젝트와 철학을 보여준다** (2026-12-13 방향 합의, 세부 미확정). 역할 양식의 고정 소개 문구에 철학을 담고, 특화 영역은 프로젝트 목록(이름과 프로젝트 원본의 Summary만, 문제·결정·결과 서술은 두지 않음)과 회사 한 줄로 한다. 제공 서비스 목록은 Company 사이트로 보내고, 교육 실적과 개발 이력은 각각 Educator·Engineer 페이지에 맡긴다.
+8. **Entrepreneur 페이지는 프로젝트와 철학을 보여준다** (2026-12-13 방향 합의, 세부 미확정). 역할 양식의 고정 소개 문구에 철학을 담고, 특화 영역은 프로젝트 목록(이름과 프로젝트 원본의 Summary만, 문제·결정·결과 서술은 두지 않음)과 회사 한 줄로 한다. 제공 서비스 목록은 Company 사이트로 보내고, 교육 실적과 개발 이력은 각각 Educator·Developer 페이지에 맡긴다.
 9. **전체 컨셉은 Simple이다** (2026-12-13 승인). 화면에는 설명하는 문구를 두지 않고, 구조와 배치만으로 의미를 전달한다.
    - 집계 기준, 미기록 안내, 정렬 방식, 다른 역할 페이지로 보내는 안내 문장처럼 화면을 설명하는 캡션과 주석은 화면에 노출하지 않는다.
    - 화면에는 "활동 이력"과 역할 이름만 쓴다.
@@ -75,7 +80,7 @@
      - 기관: 공개 Resume의 Organization 섹션(예: "출강 기관")에서 Admin이 고르고 정렬한 기관 이름을 보여주고, 나머지는 `+N`으로 표시한다. N은 공개된 Teaching에 연결된(`organization_relation`) 서로 다른 기관 수에서 표시한 기관 수를 뺀 값이다. 역할(주관·협력 등)은 구분하지 않는다. Admin Product 문서상 기관 역할은 자유 입력이고 자동 분류를 두지 않는다. 기관 선택 기능은 Admin에 이미 있지만 공개 View `resume_public_section_item`이 `organization_id`를 내보내지 않아 View 보완이 필요하다(Admin 소유).
      - 누적 회차: 누적 시간과 같은 규칙(`count_source`, `is_count_public`)으로 더한다.
      - 교육생 수는 두지 않는다(Admin에 필드가 없다).
-   - Writing 목록: 리스트형. 아이템은 왼쪽에 썸네일, 오른쪽에 제목 → 요약 1~2줄 → 메타(날짜 · 유형 · 연재명 NN). Founder 프로젝트 목록과 같은 형태다. 대표 이미지가 없으면 Public 기본 썸네일을 보인다. Note는 제목이 없을 수 있어 제목 자리에 본문 앞부분을 보인다. 썸네일 공개는 Admin Brief T05.
+   - Writing 목록: 리스트형. 아이템은 왼쪽에 썸네일, 오른쪽에 제목 → 요약 1~2줄 → 메타(날짜 · 유형 · 연재명 NN). Entrepreneur 프로젝트 목록과 같은 형태다. 대표 이미지가 없으면 Public 기본 썸네일을 보인다. Note는 제목이 없을 수 있어 제목 자리에 본문 앞부분을 보인다. 썸네일 공개는 Admin Brief T05.
    - 목록 페이지 상단에는 컨트롤 상자를 둔다. 검색창과 정렬·필터 아이콘 버튼을 한 행에 두고, 정렬은 아이콘 아래 팝오버로 고르고, 필터는 상자 아래에 아코디언으로 펼친다(기본 접힘, 한 번에 하나만 열림). 결과 건수는 컨트롤 상자가 아니라 목록 헤더 행의 맨 앞에 둔다(헤더 행에는 제목을 따로 두지 않는다. 결정 12). 지금 적용된 검색어·필터·분류는 건수 바로 옆에 해제 가능한 칩으로 보이고, 하나라도 있으면 헤더 행 오른쪽에 되돌리기(↺) 아이콘 버튼(접근성 이름·툴팁 "조건 모두 해제")을 둔다. 휴지통은 데이터 삭제로 읽히고, X는 칩의 해제(×)와 겹쳐 쓰지 않는다. 필터: Projects 상태·기술, Teaching 연도·기관·역할, Writing 연도·기술·태그.
    - 사이드 패널은 여닫을 수 있다. 상세 페이지는 내용 탐색용 목차(TOC)를 둔다. Teaching 목록은 유형, Writing 목록은 연재·유형을 미리 펼친 분류 패널로 둔다(패널에 있는 분류는 컨트롤 상자에서 뺀다). Projects 목록은 카드 그리드 폭을 위해 패널을 두지 않는다.
    - 사이드 패널 동작(2026-12-13 승인)
@@ -96,7 +101,7 @@
      - 수행 기록: 공개 Session을 아코디언으로 둔다. 수행일 오름차순, 회차 번호 자동 부여. 접힌 행은 회차 · 수행일 · 주제 · 간략한 수행 내용 · 시간(미기록이면 비움), 펼치면 상세 내용 · 결과 · 회고 · 공개 관련 자료. 여러 행을 함께 펼칠 수 있고 헤더 행 오른쪽에 "모두 펼치기"를 둔다. 10회 뒤 "더 보기".
      - Event는 관련 콘텐츠에 넣지 않는다(머리에만 둔다).
    - Event(2026-12-13 승인): 별도 페이지 대신 모달(대화상자)로 연다.
-     - 진입점: Teaching·Activity 상세 머리의 행사명, Resume(활동 이력·Educator 교육 활동)의 행사 묶음 제목. Project·Writing·Home·Teaching 목록에는 두지 않는다.
+     - 진입점: Teaching·Activity 상세 머리의 행사명, Resume(활동 이력·Educator 교육 활동)의 행사 묶음 제목. Project·Writing·Teaching 목록에는 두지 않는다.
      - 내용: 행사명, 관련 기관, 개최 기간, 행사 소개(있을 때만), 이 행사의 활동(Teaching·Activity, 유형별), 관련 행사. 실적은 집계하지 않는다.
      - 모달도 URL(예: `?event=ID`, 형식은 Public이 정함)을 갖는다. 브라우저 뒤로 가기·Esc·바깥·×로 닫고 진입 문맥으로 돌아간다. 링크로 직접 들어오면 같은 내용을 단독 페이지로 보인다.
      - 활동 링크는 모달을 닫고 해당 상세로 이동한다. 관련 행사는 모달 안 내용만 바꾼다(모달을 겹치지 않음).
@@ -129,6 +134,9 @@
 | 같은 분류 안 복수 필터 | OR ([Flow](../../product/experience/flow.md)) | 유형은 OR 유지, 연재는 하나만 선택 |
 | Writing 탐색 | All Writings / Series 탭, Series Detail | 탭 없음, 연재 선택 목록 URL이 Series 상세 |
 | Teaching 상세 Header·Overview | Header에 Summary, Overview는 교육 내용·수행 방식·주요 성과 | Summary 없음(Admin Teaching에 필드가 없다). Overview = Admin `teaching.description` 한 필드 |
+| Home | Summary → Featured → Recent ([IA](../../product/experience/ia.md), [공개 Surface](../../product/experience/public-surfaces.md) §2) | Home 없음, `/` → `/resume` (결정 4) |
+| Resume 역할 | (관점 미정의) | 활동 이력(기본) + Developer·Educator·Entrepreneur, 경로 URL |
+| Profile → Portfolio 연결 | 목적별 직접 진입(IA) | 역할 벤토 → 역할별 Resume, History 카드 → 상세 ([Profile Brief](./2026-12-14-profile-entry-improvement.md)) |
 | Writing 목록 대표 이미지 | 목록에서 제외 ([공개 Surface](../../product/experience/public-surfaces.md) §9) | 썸네일 표시, 없으면 기본 썸네일 (결정 10, Admin Brief T05) |
 | Projects 목록 필터·정렬 | Skill·Technology 필터 ([IA](../../product/experience/ia.md)) | 참여 형태·상태·기술 필터 (결정 10) |
 
@@ -142,7 +150,8 @@
 ### 기각한 대안
 - 방문자 유형별로 사이트 분리: 관리 부담이 크고 Profile·Portfolio 역할 분담과 겹친다.
 - 페이지마다 색·분위기까지 다른 디자인: 여러 사이트를 이어 붙인 인상을 줘 신뢰와 일관성을 해친다.
-- 대표작 진열형 Home: 방문 목적을 특정할 수 없다는 전제와 맞지 않는다.
+- 대표작 진열형 Home: 방문 목적을 특정할 수 없다는 전제와 맞지 않는다. 이후 Home 자체를 두지 않기로 했다(결정 4).
+- 안내 데스크형 Home(이전 결정 4): Profile 직접 연결·상단 내비게이션·Resume와 역할이 겹치고, Profile에서 들어오면 단계가 깊어진다.
 - 작업 노트(Writing 중심) 톤: 꾸준한 글 발행이 전제이고 채용·교육 의뢰 목적의 탐색이 느려진다.
 - 쇼케이스(이미지 중심) 톤: 대표 이미지가 선택이라 빈 칸이 많고 Profile의 연출 역할과 겹친다.
 - 기록 보관소 톤의 위험: 밋밋해 보일 수 있다. Ledger 모드의 실적·Session 타임라인을 표현이 살아 있는 지점으로 둔다.
@@ -157,7 +166,7 @@
 ## Acceptance
 - [ ] 어느 진입점으로 들어와도 고정 요소가 동일하게 보인다.
 - [ ] 각 공개 Surface가 위 표의 모드 중 정확히 하나에 속하고, 상세는 목록의 모드를 따른다.
-- [ ] Home에서 네 영역으로 한 번에 이동할 수 있다.
+- [ ] 어느 페이지에서든 상단 내비게이션으로 네 영역(Resume·Projects·Teaching·Writing)에 한 번에 이동할 수 있고, `/`는 활동 이력으로 간다.
 - [ ] 선택 정보가 없는 콘텐츠도 각 모드에서 어색한 빈 칸 없이 표시된다.
 
 ## 증거 및 잔여 작업
@@ -165,5 +174,5 @@
 - 확인하지 못한 사항: 위 미해결 결정
 - Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙, 활동별 기관 연결 순서, Writing 대표 이미지 공개).
 - 와이어프레임: Portfolio v2 와이어프레임 캔버스(비공개 Artifact). 구조(IA)는 여기서 확정하고, 시각 디자인은 별도 단계로 다룬다.
-- 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact, 시각 참고용). Home, Teaching 상세, Writing 상세, Resume 4페이지(활동 이력·Engineer·Educator·Founder), 공통 상단 컴포넌트. 초기 통합 Resume 시안은 활동 이력로 대체됐다.
+- 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact, 시각 참고용). Home, Teaching 상세, Writing 상세, Resume 4페이지(활동 이력·Developer·Educator·Entrepreneur), 공통 상단 컴포넌트. 초기 통합 Resume 시안은 활동 이력로 대체됐다.
 - 후속 작업: Public Product 문서(Behavior·공개 Surface §3·IA·Flow) 갱신 → 시각 원칙 승인 → Tasks 작성
