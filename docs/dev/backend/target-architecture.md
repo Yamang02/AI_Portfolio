@@ -44,7 +44,7 @@ Domain은 NestJS/Drizzle/HTTP 구현에 의존하지 않는다. Application은 �
 
 ## 2. Public Module 경계
 
-Public Module은 Home, Resume, Project, Teaching, Activity, Event, Writing, Series, Classification의 공개 조회 책임을 중심으로 구성한다. Admin의 전체 도메인 및 Persistence 구조를 복제하지 않는다. Career/Organization 등 공개 조회에 필요한 원본 정보는 허용된 Table/Column 및 조회 계약 내에서 조합한다. Public에 관리자 인증, 비공개 운영 정책, 콘텐츠 Mutation을 포함하지 않는다.
+Public Module은 Resume, Project, Teaching, Activity, Event, Writing, Series, Classification의 공개 조회 책임을 중심으로 구성한다. Admin의 전체 도메인 및 Persistence 구조를 복제하지 않는다. Career/Organization 등 공개 조회에 필요한 원본 정보는 허용된 Table/Column 및 조회 계약 내에서 조합한다. Public에 관리자 인증, 비공개 운영 정책, 콘텐츠 Mutation을 포함하지 않는다.
 
 순환 Module 의존 및 다른 Module Repository 직접 호출을 금지한다. 공개 Application Interface로 협력하고 공통 모델을 무분별하게 Shared로 이동하지 않는다. 실제 Query/Port 구성은 복잡도에 맞춰 단순화한다.
 

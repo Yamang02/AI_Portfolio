@@ -15,7 +15,7 @@
 - 참조: Portfolio_Admin `design/admin-web-ui`의 Product Domain 및 `apps/admin-api/src/database/schema/`(공개 Resume View 포함). Public은 계약만 소비한다.
 - 현재 구현 근거: `frontend/src/main/app/MainAppRoutes.tsx`, `frontend/src/design-system/`(세이지 그린 `--color-primary`)
 - 사이트 역할 분담: Profile은 첫인상·연결(강한 연출), Portfolio는 상세 기록·근거([E22](../../epic/E22.2026-11-01_profile-redesign/Readme.md)).
-- 11-29 합의 IA·Surface는 이번 리디자인에서 재검토해 개정한다(2026-12-13 결정). 아래 승인 사항 중 Product 문서와 다른 것은 "Product 문서 개정 대상"에 모으고, 설계 승인 뒤 [IA](../../product/experience/ia.md)·[Flow](../../product/experience/flow.md)·[공개 Surface](../../product/experience/public-surfaces.md)를 한 번에 고친다.
+- 11-29 합의 IA·Surface는 이번 리디자인에서 재검토해 개정한다(2026-12-13 결정). 아래 승인 사항 중 Product 문서와 다른 것은 "Product 문서 개정 대상"에 모으고, [IA](../../product/experience/ia.md)·[Flow](../../product/experience/flow.md)·[공개 Surface](../../product/experience/public-surfaces.md)를 고친다(2026-12-15 반영).
 - 미해결 결정:
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
 - Resume 관련 결정(2026-12-13, Admin Product 문서 기준):
@@ -125,7 +125,7 @@
    - Project·Teaching·Writing 상세는 h1 위에 작은 고스트 링크 "← 목록 이름"(Back to List)을 둔다. 목록을 거쳐 왔으면 그때의 목록 상태로, 직접 들어왔으면 소속 목록의 기본 상태로 간다([Flow](../../product/experience/flow.md)). 브라우저 뒤로 가기와 별개다. Activity 상세의 Back은 진입 문맥으로 돌아간다(직접 진입 시 fallback은 후속 설계).
    - 브라우저 뒤로 가기나 Back to List로 목록에 돌아오면 검색어·정렬·필터·분류(URL 쿼리)와 스크롤 위치가 복원되어야 한다. 패널 접힘 상태는 결정 10의 규칙(같은 탭 안에서 기억)을 따른다.
 
-### Product 문서 개정 대상 (설계 승인 뒤 반영)
+### Product 문서 개정 대상 (2026-12-15 IA·Flow·공개 Surface·Experience README에 반영)
 | 항목 | 현재 Product 문서 | 개정 방향 |
 |---|---|---|
 | Teaching 목록 | 이미지 없는 세로형 Card List ([공개 Surface](../../product/experience/public-surfaces.md) §6) | 표형, 한 줄 요약, 분류 패널 (결정 10) |
@@ -175,4 +175,4 @@
 - Admin 요구사항: Portfolio_Admin `main`의 `docs/workflow/briefs/2026-12-13-public-redesign-admin-support.md` (역할별 소개 문구, Organization 섹션 항목 공개 투영, Teaching 누적 실적 공개 산출 규칙, 활동별 기관 연결 순서, Writing 대표 이미지 공개).
 - 와이어프레임: Portfolio v2 와이어프레임 캔버스(비공개 Artifact). 구조(IA)는 여기서 확정하고, 시각 디자인은 별도 단계로 다룬다.
 - 시안: Portfolio 기록 보관소 시안 캔버스(비공개 Artifact, 시각 참고용). Home, Teaching 상세, Writing 상세, Resume 4페이지(활동 이력·Developer·Educator·Entrepreneur), 공통 상단 컴포넌트. 초기 통합 Resume 시안은 활동 이력로 대체됐다.
-- 후속 작업: Public Product 문서(Behavior·공개 Surface §3·IA·Flow) 갱신 → 시각 원칙 승인 → Tasks 작성
+- 후속 작업: 시각 원칙 승인(디자인 단계) → Tasks 작성. Product 문서(IA·Flow·공개 Surface·Experience README)는 2026-12-15에 개정했다.
