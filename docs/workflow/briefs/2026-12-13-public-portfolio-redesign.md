@@ -20,7 +20,7 @@
   - 모드별 구체 레이아웃·시각 장치, 빈 콘텐츠 상태 표현.
 - Resume 관련 결정(2026-12-13, Admin Product 문서 기준):
   - 주요 링크 출처: Admin Personal Information의 주요 링크(`personal_information.links`). 공개 View가 아직 링크를 내보내지 않아 Admin Brief T06이 필요하다. 아이콘은 Public이 URL 도메인으로 고르고 모르는 도메인은 기본 아이콘을 쓴다. 라벨은 접근성 이름으로 쓴다. 이메일·전화번호는 Admin 제약상 공개하지 않는다.
-  - URL: `/resume`이 활동 이력(기본), 역할별 페이지는 `/resume/developer`·`/resume/educator`·`/resume/entrepreneur` 경로로 둔다. 역할 이름은 Profile 사이트와 같게 둔다(2026-12-14 결정). 화면 표시는 한글 개발·교육·창업이고 Profile도 같은 이름으로 바꾼다(2026-12-15 결정 13). 경로는 영어 그대로다. 페이지 안 직함 줄은 더 구체적인 표현(예: Software Engineer)을 Public 코드에서 따로 정할 수 있다. Profile의 Artist는 Portfolio에 페이지가 없다.
+  - URL: `/resume`이 활동 이력(기본), 역할별 페이지는 `/resume/developer`·`/resume/educator`·`/resume/entrepreneur` 경로로 둔다. 역할은 Profile 사이트의 역할(Developer·Educator·Entrepreneur)에 대응한다(2026-12-14 결정). 화면 표시는 한글 개발·교육·창업이고 경로는 영어 그대로다(2026-12-15 결정 13). Profile은 이 리디자인 범위 밖이라 이름을 바꾸지 않는다. 페이지 안 직함 줄은 더 구체적인 표현(예: Software Engineer)을 Public 코드에서 따로 정할 수 있다. Profile의 Artist는 Portfolio에 페이지가 없다.
   - 역할 양식에 핵심 수치·키워드를 두지 않는다. 직함과 고정 소개 문구만 둔다. Admin 규칙("교육 프로그램 건수나 미기록 실적을 임의 집계하지 않는다")과 부딪히는 산출 기준을 새로 만들지 않기 위해서다.
   - Educator 교육 활동은 Admin Resume의 Teaching 섹션 하나로 채운다. Public이 최근 기록을 자동 조회해 붙이지 않는다(Admin 규칙: 원본은 수동 선택, 자동 포함 없음). 구분이 필요하면 Admin 섹션의 사용자 정의 Group과 Event 묶음을 그대로 보인다(Admin Brief T07).
   - 역할 페이지에 Writing을 붙이지 않는다.
@@ -130,7 +130,7 @@
    - Project·Teaching·Writing 상세는 h1 위에 작은 고스트 링크 "← 목록 이름"(Back to List)을 둔다. 목록을 거쳐 왔으면 그때의 목록 상태로, 직접 들어왔으면 소속 목록의 기본 상태로 간다([Flow](../../product/experience/flow.md)). 브라우저 뒤로 가기와 별개다. Activity 상세의 Back은 진입 문맥으로 돌아간다(직접 진입 시 fallback은 후속 설계).
    - 브라우저 뒤로 가기나 Back to List로 목록에 돌아오면 검색어·정렬·필터·분류(URL 쿼리)와 스크롤 위치가 복원되어야 한다. 패널 접힘 상태는 결정 10의 규칙(같은 탭 안에서 기억)을 따른다.
 
-13. **화면 표시 이름은 한글을 먼저 쓴다** (2026-12-15 승인). 내비, 역할, 유형, 제목에 보이는 이름은 한글로 두고, URL 경로·데이터 키·문서 속 개념 이름(Resume·Teaching 등)은 영어 그대로다. Profile 사이트의 한국어 역할 이름도 같이 바꾼다([Profile 진입 개선 Brief](./2026-12-14-profile-entry-improvement.md) T05).
+13. **화면 표시 이름은 한글을 먼저 쓴다** (2026-12-15 승인). 내비, 역할, 유형, 제목에 보이는 이름은 한글로 두고, URL 경로·데이터 키·문서 속 개념 이름(Resume·Teaching 등)은 영어 그대로다. Profile 사이트는 범위 밖이라 바꾸지 않는다.
 
    | 개념 | 화면 이름 |
    |---|---|
@@ -143,7 +143,6 @@
    | Summary | 요약 |
 
    - "교육"은 Teaching 영역과 Educator 역할에 함께 쓴다. 내비(영역)와 Resume 페이지 전환(역할)은 자리가 달라 구분된다.
-   - Profile의 Artist 한국어 이름은 미정이다(Profile Brief T05).
 
 ### Product 문서 개정 대상 (2026-12-15 IA·Flow·공개 Surface·Experience README에 반영)
 | 항목 | 현재 Product 문서 | 개정 방향 |

@@ -31,7 +31,6 @@
   - Hero 바로가기 줄을 처음부터 보일지, 오프닝 후에 나타나게 할지. 추천은 처음부터 보이기다. 늦게 나타나게 하면 나타나기 전까지 초점을 받지 않게 막아야 한다.
   - History 카드 중 Portfolio 상세로 연결할 목록(예: GBSA AI 교육, SeSAC 강동 → Teaching 상세). Portfolio 공개 콘텐츠가 정해진 뒤 확정한다.
   - "개인 포트폴리오 사이트 (AI 챗봇)" 카드의 새 제목과 연결 대상(챗봇은 폐기됨).
-  - Artist의 한국어 역할 이름(T05).
 
 ## 설계
 ### 1. Nav 표시 규칙
@@ -60,7 +59,7 @@
 | Entrepreneur | `/resume/entrepreneur` |
 | Artist | 연결 없음(Portfolio에 페이지 없음) |
 
-- 역할 이름은 Profile과 Portfolio가 같다. 한국어 화면 이름은 개발·교육·창업으로 바꾼다(Portfolio Brief 결정 13, 2026-12-15). 영어 로케일은 Developer·Educator·Entrepreneur 그대로다. Artist 한국어 이름은 미정이다.
+- 역할 이름은 Profile 이름이 기준이다. Portfolio가 이 이름에 맞춘다(Portfolio Brief, 2026-12-14 결정).
 - 영어 로케일도 같은 경로로 간다(Portfolio는 단일 언어).
 
 ### 4. History 카드 → Portfolio 상세
@@ -93,11 +92,6 @@
   - 범위: `content.*.json`, 링크 검사 스크립트 또는 테스트.
   - 선행 조건: Portfolio 상세 배포, 미해결 결정 2·3.
   - 검증: 링크 검사 통과, T01과 같은 명령.
-- [ ] **T05** — 한국어 역할 이름 변경
-  - 결과: `content.ko.json`의 `intro.roles` 이름이 개발·교육·창업(Artist는 결정한 이름)으로 보인다. 영어 로케일은 그대로다.
-  - 범위: `profile/src/content/content.ko.json`, 역할 이름을 쓰는 다른 한국어 문구.
-  - 선행 조건: 미해결 결정 4(Artist 이름).
-  - 검증: T01과 같은 명령, ko 프리렌더 출력 확인.
 
 ## Acceptance
 - [ ] 첫 화면에서 Nav 없이 섹션 이동, 외부 링크, 연락, 언어 전환을 키보드만으로 쓸 수 있다.
