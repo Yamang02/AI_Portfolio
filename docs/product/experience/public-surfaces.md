@@ -124,7 +124,7 @@ Sessions는 수행일 오름차순으로 표시하고 회차 번호를 자동 �
 | Sessions | 공개 Session 아코디언 | 없음 |
 | Related Content | Project, Writing | 이 행사의 활동(Teaching·Activity, 유형별), 관련 Event |
 
-Activity는 Teaching Detail과 같은 구조를 사용하고 기존 진입 문맥으로 복귀하는 Back을 제공한다. Event는 페이지가 아닌 모달이며 자체 실적은 집계하지 않는다. 열기·닫기·직접 진입·내부 이동은 [Flow](./flow.md)를 따른다. 좁은 화면에서도 같은 모달을 쓴다. 정보가 없는 영역은 숨긴다.
+Activity는 Teaching Detail과 같은 구조를 사용하고 기존 진입 문맥으로 복귀하는 Back을 제공한다. Event는 페이지가 아닌 모달이며 자체 실적은 집계하지 않는다. 열기·닫기·직접 진입·내부 이동은 [Flow](./flow.md)를 따른다. 좁은 화면에서는 같은 모달을 화면 전체로 연다. 위쪽에 고정된 줄에 "행사" 표시와 닫기(×)를 두고, 내용은 그 아래에서 스크롤된다. 활동·관련 행사 행은 유형 표시와 날짜 한 줄, 이름 한 줄로 쌓는다. 정보가 없는 영역은 숨긴다.
 
 ## 9. Writing List
 
