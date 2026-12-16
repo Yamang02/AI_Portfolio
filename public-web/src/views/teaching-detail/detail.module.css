@@ -25,7 +25,8 @@
 .performance {
   display: flex;
   gap: var(--ds-spacing-8);
-  background: var(--ds-color-bg-subtle);
-  padding: var(--ds-spacing-6);
-  font-size: var(--ds-text-heading-1-size);
+  border-block: var(--ds-border-width-thin) solid var(--ds-color-border-default);
+  padding: var(--ds-spacing-3) 0;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-display-md-size);
 }

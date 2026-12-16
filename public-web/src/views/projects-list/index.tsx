@@ -25,11 +25,11 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
           <ListDetailLink href={`/projects/${encodeURIComponent(item.publicId)}`} className={styles.link}>
             {item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
               <DefaultThumbnail icon={<FolderKanban />} />}
-            <div className={styles.meta}>{formatPeriod(item.period)}
+            <div className={styles.text}><div className={styles.meta}>{formatPeriod(item.period)}
               {item.participation && <> · {item.participation === 'team' ? <Users size={16} /> : <User size={16} />}
                 {item.participation === 'team' ? '팀' : '개인'}</>}</div>
             <h2>{item.title}</h2>
-            {item.summary && <p>{item.summary}</p>}
+            {item.summary && <p>{item.summary}</p>}</div>
           </ListDetailLink>
         </article>)}
       </div>

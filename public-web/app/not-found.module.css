@@ -1,5 +1,7 @@
 .page {
-  padding: var(--ds-spacing-16) var(--ds-spacing-6);
+  max-width: 1280px;
+  margin: auto;
+  padding: var(--ds-spacing-10) var(--ds-spacing-6) 0;
 }
 
 .page h1 {

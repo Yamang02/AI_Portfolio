@@ -3,6 +3,8 @@
 .band strong { font-family: var(--ds-font-mono); font-size: var(--ds-text-display-md-size); }
 .band small { margin-left: auto; color: var(--ds-color-text-secondary); }
 .year h2 { font-family: var(--ds-font-mono); color: var(--ds-color-action-primary-default); }
+.year + .year { margin-top: var(--ds-spacing-8); }
+.year h2 { margin-bottom: var(--ds-spacing-3); }
 .row { display: grid; grid-template-columns: 1.4fr 1fr 2fr 0.8fr 0.5fr 0.5fr; gap: var(--ds-spacing-2);
   border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); padding: var(--ds-spacing-3) 0; }
 .row a { color: inherit; }

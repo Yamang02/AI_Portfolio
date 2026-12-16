@@ -18,7 +18,10 @@ body {
   line-height: var(--ds-text-body-md-leading);
 }
 h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
-button, input, textarea, select { font: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: transparent; cursor: pointer; }
+a { color: inherit; text-decoration-color: var(--ds-color-border-default); text-underline-offset: 2px; }
+a:hover { color: var(--ds-color-action-primary-default); text-decoration-color: currentColor; }
 code, pre, kbd, samp { font-family: var(--ds-font-mono); }
 :focus-visible { outline: var(--ds-border-width-medium) solid var(--ds-color-border-focus); outline-offset: 2px; }
 h1 {
@@ -28,7 +31,7 @@ h1 {
 }
 @media (max-width: 639px) { h1 { font-size: var(--ds-text-display-md-size); } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *:not([id^='dmermaid-'] *), *:not([id^='dmermaid-'] *)::before, *:not([id^='dmermaid-'] *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

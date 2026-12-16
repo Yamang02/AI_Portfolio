@@ -21,8 +21,8 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
   return (
     <div className={styles.controls}>
       <label className={styles.search}>
-        검색
-        <input value={query} onChange={(event) => onQueryChange(event.target.value)} />
+        <span className={styles.visuallyHidden}>검색</span>
+        <input placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)} />
       </label>
       <button type="button" popoverTarget={id} className={styles.controlButton}>정렬: {sortLabel}</button>
       <div id={id} popover="auto" className={styles.popover}>

@@ -13,7 +13,25 @@ export function CodeBlock({ code, language }: Readonly<{ code: string; language?
     const render = async () => {
       try {
         const { default: mermaid } = await import('mermaid');
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: media.matches ? 'dark' : 'default' });
+        const tokens = getComputedStyle(document.documentElement);
+        const color = (name: string) => tokens.getPropertyValue(`--ds-color-${name}`).trim();
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          themeCSS: '.node rect, .node polygon, .node circle { filter: none !important; }',
+          themeVariables: {
+            darkMode: media.matches,
+            background: color('bg-base'),
+            primaryColor: color('bg-surface-brand'),
+            primaryTextColor: color('text-primary'),
+            primaryBorderColor: color('action-primary-default'),
+            lineColor: color('text-secondary'),
+            secondaryColor: color('bg-subtle'),
+            tertiaryColor: color('bg-base'),
+            textColor: color('text-primary'),
+          },
+        });
         const result = await mermaid.render(`mermaid-${id}`, code);
         if (active) setSvg(result.svg);
       } catch {
@@ -24,9 +42,10 @@ export function CodeBlock({ code, language }: Readonly<{ code: string; language?
     media.addEventListener('change', render);
     return () => { active = false; media.removeEventListener('change', render); };
   }, [code, id, language]);
-  if (language === 'mermaid' && svg) return <div className={styles.code}>
+  if (language === 'mermaid') return <div className={styles.code}>
     <div><span>mermaid</span><button type="button" onClick={() => void navigator.clipboard.writeText(code)}>복사</button></div>
-    <div className={styles.diagram} dangerouslySetInnerHTML={{ __html: svg }} />
+    {svg ? <div className={styles.diagram} dangerouslySetInnerHTML={{ __html: svg }} /> :
+      <pre className={styles.diagramFallback}><code>{code}</code></pre>}
   </div>;
   return <div className={styles.code}>
     <div><span>{language || 'text'}</span>

@@ -17,6 +17,7 @@
 | [P06](./P06.resume-pages.md) Resume 4페이지 | P05 | sequential | `public-web/src/views/resume/**`, `app/resume/**` | — |
 | [P07](./P07.motion-404-metadata.md) 모션·404·메타데이터 | P04, P05, P06 | sequential | `public-web/src/features/jamo-motion/**`, `app/not-found.*`, 각 라우트의 메타데이터, `/` 리다이렉트 | — |
 | [P08](./P08.public-api-integration.md) API 연결 | P07, Public API Epic, Admin Gate | conditional(보류) | `public-web/src/shared/api/**`(생성 OpenAPI Client·범용 통신), `public-web/src/entities/*/api/**`의 API 어댑터 | — |
+| [P09](./P09.visual-polish.md) 시각 정비 | P07 | sequential | `public-web/src/shared/styles/**`, `src/shared/ui/**`, `src/widgets/shell/**`, `src/features/{list-query,markdown,event}/**`·`src/views/**`의 CSS·마크업, `app/not-found.*`, `e2e/visual-layout.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -69,6 +70,7 @@
 - 2026-12-16 (PM, P05 BLOCKED 응답): `/resume`은 P06 소유이므로 Resume → Activity 복귀와 Resume의 Event 모달 검증은 P06으로 옮긴다. Event intercepting 슬롯은 공통 루트 레이아웃이 아니라 Event를 여는 각 라우트(P05: Teaching·Activity 상세, P06: `app/resume/**`)에 설치한다.
 - 2026-12-16 (사용자 결정): "활동" 유형 아이콘은 Lucide `calendar-check`(PM 추천). Footer에는 이메일을 공개하지 않고 Profile Footer와 같은 사업자 표기 문구(`profile/src/content/content.ko.json`의 `footer.text`)만 쓴다. P03 Shell 보정으로 처리한다.
 - 2026-12-16 (사용자 결정): 실제 데이터 연결(P08)은 E23에서 하지 않고 새 Public API Epic(NestJS + Drizzle 읽기 모델, OpenAPI, 로컬 DB 검증, public-web 어댑터 교체)으로 옮긴다. 이 Epic은 원격 세션에서 기획한다. P08 문서는 재작성 조건 기록으로 남기고 E23 종료 대상에서 뺀다. PM 권고(미결정): 기존 Java 코드 정리는 새 Public API가 운영에서 대체한 뒤 별도 Epic으로 하고, 새 Epic에는 대체하는 Java 공개 엔드포인트 목록만 둔다.
+- 2026-12-16 (사용자 결정): Closeout 전에 디자인을 정비한다. PM이 1440·375px 전 화면 촬영으로 찾은 결함(브라우저 기본 링크·버튼 모양, 목록 컨트롤·간격, 상세 섹션 문법, Mermaid 테마, Resume 탭, 404·Footer 기준선)을 P04 REVISE가 아니라 P09 한 Phase로 묶는다. 원인이 P01·P03 전역 규칙에 걸쳐 있기 때문이다. 위치 검사 e2e를 더해 재발을 막는다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로

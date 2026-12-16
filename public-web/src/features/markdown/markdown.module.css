@@ -2,6 +2,13 @@
   line-height: var(--ds-text-body-md-leading);
   overflow-wrap: anywhere;
 }
+.markdown > * + * { margin-top: var(--ds-spacing-6); }
+.markdown > h2 {
+  border-top: var(--ds-border-width-medium) solid var(--ds-color-border-strong);
+  font-family: var(--ds-font-point);
+  font-size: var(--ds-text-heading-2-size);
+}
+.markdown > h2 + * { margin-top: var(--ds-spacing-3); }
 .markdown h1, .markdown h2, .markdown h3, .markdown h4 {
   scroll-margin-top: calc(var(--ds-spacing-16) * 2 + var(--ds-spacing-8));
 }
@@ -20,5 +27,6 @@
 .code > div { display: flex; justify-content: space-between; color: var(--ds-color-text-secondary); }
 .code pre { overflow-x: auto; font-family: var(--ds-font-mono); }
 .diagram { overflow-x: auto; }
+.diagramFallback { max-height: var(--ds-spacing-16); overflow: auto; }
 .imageButton { background: white; border: 0; padding: 0; cursor: zoom-in; max-width: 100%; }
 .imageButton img, .expanded { max-width: 100%; height: auto; }
