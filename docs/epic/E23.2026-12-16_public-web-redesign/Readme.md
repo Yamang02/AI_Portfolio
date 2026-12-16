@@ -61,6 +61,7 @@
 
 ## Decisions
 - 2026-12-16 (PM, P01 BLOCKED 응답): 개발 전용 견본 라우트는 `page.dev.tsx`로 만들고, `next.config.ts`가 `NODE_ENV !== 'production'` 또는 `PUBLIC_WEB_DEV_ROUTES=1`일 때만 `pageExtensions`에 `dev.tsx`를 더한다. `build:public-web`(플래그 없음)은 견본을 빼고, Playwright `webServer`는 `PUBLIC_WEB_DEV_ROUTES=1`로 빌드해 견본 흐름을 검사한다. P01이 장치를 만들고 P03이 같은 장치를 쓴다.
+- 2026-12-16 (사용자 결정): `public-web/`의 패키지 관리자를 npm에서 pnpm으로 바꾼다(`frontend/`와 같음). `package-lock.json`을 `pnpm-lock.yaml`로 바꾸고, 루트 `package.json`(npm 유지)의 Public Web 스크립트는 `pnpm --dir public-web <script>`로 부른다. 저장소 전체 전환은 범위 밖이다. P00 결정 기록 보정으로 처리한다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
