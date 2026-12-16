@@ -20,6 +20,7 @@
 | [P09](./P09.visual-polish.md) 시각 정비 | P07 | sequential | `public-web/src/shared/styles/**`, `src/shared/ui/**`, `src/widgets/shell/**`, `src/features/{list-query,markdown,event}/**`·`src/views/**`의 CSS·마크업, `app/not-found.*`, `e2e/visual-layout.spec.ts` | — |
 | [P10](./P10.filter-and-panel-header.md) 필터·패널 머리 줄 | P09 | sequential | `public-web/src/shared/ui/**`, `src/features/list-query/**`, 목록·상세 views의 패널 연결과 CSS, fixture 선택지 정렬, `e2e/filter-panel.spec.ts` | — |
 | [P11](./P11.popover-and-list-states.md) 팝오버 위치·고르는 목록 상태 | P10 | sequential | `public-web/src/shared/ui/**`, `src/features/list-query/**`, `e2e/list-states.spec.ts` | — |
+| [P12](./P12.option-group-alignment.md) 선택지 묶음 정렬·건수 | P11 | sequential | `src/features/list-query/**`, `src/shared/ui/**`, `e2e/option-groups.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -78,6 +79,7 @@
 - 2026-12-17 (사용자 결정): 필터는 오른쪽 사이드바로 만들지 않는다. 양쪽 패널이면 본문이 약 750px로 줄고, 오른쪽 패널은 상세의 목차와 뜻이 겹치기 때문이다. 대신 컨트롤 행 아래 본문 전체 폭 아코디언으로 펼치고, 묶음을 가로 칸으로 나란히 둔다. 좁은 화면은 바텀시트로 연다. 사이드 패널 접기 버튼은 패널 머리 줄(패널 이름 + 본문 쪽 끝 버튼)에 둔다. 공개 Surface와 디자인 시스템 §6·§9를 고쳤고, 구현은 P10이 맡는다.
 - 2026-12-17 (사용자 결정): 고르는 목록(분류의 하나 고르는 묶음, 목차, 정렬 메뉴)의 현재 항목은 왼쪽 회색 1px 레일 위 녹색 2px 구간과 녹색 굵은 글자로 보인다. 켜진 항목에만 테두리를 붙여 글자를 밀던 방식을 버린다. 고르는 목록에 올림(녹색 글자)을 더하고, 팝오버는 여는 버튼 아래 8에 오른쪽 끝을 맞춰 연다. 디자인 시스템 §7을 고쳤고, 구현은 P11이 맡는다.
 - 2026-12-17 (사용자 결정): 마우스 환경의 선택지 행은 32, 터치 환경은 44로 둔다. 옆 패널·시트 머리 줄 이름은 리틱체, 그 아래 묶음 이름은 label 보조색으로 낮춘다. 아이콘 버튼은 아이콘 18에 평소 연한 색, 올림 먹색, 누름 녹색으로 아이콘 색만 바꾸고 바탕은 바꾸지 않는다. 디자인 시스템 §4·§5·§7을 고쳤고, P11 T06–T08이 구현했다.
+- 2026-12-17 (사용자 결정): 여러 개 고르는 묶음에는 "전체" 항목을 두지 않고, 체크가 있을 때만 묶음 이름 줄 오른쪽에 "지우기"를 보인다. 하나만 고르는 묶음은 레일의 "전체"를 유지한다. 건수는 연한 Mono로 낮추고 분류 패널은 오른쪽 끝, 필터는 이름 뒤에 둔다. PM 측정으로 찾은 시작선 여섯 개와 묶음 소속 간격도 함께 고친다. 공개 Surface §12와 디자인 시스템 §6을 고쳤고, 구현은 P12가 맡는다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
