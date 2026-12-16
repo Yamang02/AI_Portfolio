@@ -18,6 +18,7 @@
 | [P07](./P07.motion-404-metadata.md) 모션·404·메타데이터 | P04, P05, P06 | sequential | `public-web/src/features/jamo-motion/**`, `app/not-found.*`, 각 라우트의 메타데이터, `/` 리다이렉트 | — |
 | [P08](./P08.public-api-integration.md) API 연결 | P07, Public API Epic, Admin Gate | conditional(보류) | `public-web/src/shared/api/**`(생성 OpenAPI Client·범용 통신), `public-web/src/entities/*/api/**`의 API 어댑터 | — |
 | [P09](./P09.visual-polish.md) 시각 정비 | P07 | sequential | `public-web/src/shared/styles/**`, `src/shared/ui/**`, `src/widgets/shell/**`, `src/features/{list-query,markdown,event}/**`·`src/views/**`의 CSS·마크업, `app/not-found.*`, `e2e/visual-layout.spec.ts` | — |
+| [P10](./P10.filter-and-panel-header.md) 필터·패널 머리 줄 | P09 | sequential | `public-web/src/shared/ui/**`, `src/features/list-query/**`, 목록·상세 views의 패널 연결과 CSS, fixture 선택지 정렬, `e2e/filter-panel.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -73,6 +74,7 @@
 - 2026-12-16 (사용자 결정): Closeout 전에 디자인을 정비한다. PM이 1440·375px 전 화면 촬영으로 찾은 결함(브라우저 기본 링크·버튼 모양, 목록 컨트롤·간격, 상세 섹션 문법, Mermaid 테마, Resume 탭, 404·Footer 기준선)을 P04 REVISE가 아니라 P09 한 Phase로 묶는다. 원인이 P01·P03 전역 규칙에 걸쳐 있기 때문이다. 위치 검사 e2e를 더해 재발을 막는다.
 - 2026-12-17 (사용자 결정): 리틱체는 git에 넣지 않고 결과물에서만 쓴다. 로컬은 git 제외 `public-web/public/fonts/reatic/`(원본 OTF Regular·Bold), 운영(Railway)은 AWS S3(CloudFront)에 두고 Next rewrite로 같은 경로를 넘긴다. 운영 rewrite·업로드는 배포 설정 작업으로 넘긴다. PM 보정: 목록 h1·404 한 줄(`MotionTitle`)에 `--ds-font-point`가 빠져 있어 함께 고쳤다.
 - 2026-12-17 (사용자 결정): 리틱체 자리의 숫자는 Pretendard로 보인다. 고정폭 리틱체에서 "1"이 넓은 칸을 차지해 이력 연도가 "202 1"처럼 벌어졌기 때문이다. `@font-face` `unicode-range`에서 0–9를 빼서 처리하고 글꼴 파일은 바꾸지 않는다.
+- 2026-12-17 (사용자 결정): 필터는 오른쪽 사이드바로 만들지 않는다. 양쪽 패널이면 본문이 약 750px로 줄고, 오른쪽 패널은 상세의 목차와 뜻이 겹치기 때문이다. 대신 컨트롤 행 아래 본문 전체 폭 아코디언으로 펼치고, 묶음을 가로 칸으로 나란히 둔다. 좁은 화면은 바텀시트로 연다. 사이드 패널 접기 버튼은 패널 머리 줄(패널 이름 + 본문 쪽 끝 버튼)에 둔다. 공개 Surface와 디자인 시스템 §6·§9를 고쳤고, 구현은 P10이 맡는다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
