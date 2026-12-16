@@ -68,6 +68,7 @@
 - 2026-12-16 (PM, P05 BLOCKED 응답): P03 이후 Phase는 순차 실행이므로, 의존성이 필요한 Phase는 `pnpm --dir public-web add`로 `public-web/package.json`과 `public-web/pnpm-lock.yaml`을 함께 갱신할 수 있다. 추가한 패키지와 이유는 Handoff record에 적는다. 루트 `package.json`·잠금 파일은 여전히 P00 소유다.
 - 2026-12-16 (PM, P05 BLOCKED 응답): `/resume`은 P06 소유이므로 Resume → Activity 복귀와 Resume의 Event 모달 검증은 P06으로 옮긴다. Event intercepting 슬롯은 공통 루트 레이아웃이 아니라 Event를 여는 각 라우트(P05: Teaching·Activity 상세, P06: `app/resume/**`)에 설치한다.
 - 2026-12-16 (사용자 결정): "활동" 유형 아이콘은 Lucide `calendar-check`(PM 추천). Footer에는 이메일을 공개하지 않고 Profile Footer와 같은 사업자 표기 문구(`profile/src/content/content.ko.json`의 `footer.text`)만 쓴다. P03 Shell 보정으로 처리한다.
+- 2026-12-16 (사용자 결정): 실제 데이터 연결(P08)은 E23에서 하지 않고 새 Public API Epic(NestJS + Drizzle 읽기 모델, OpenAPI, 로컬 DB 검증, public-web 어댑터 교체)으로 옮긴다. 이 Epic은 원격 세션에서 기획한다. P08 문서는 재작성 조건 기록으로 남기고 E23 종료 대상에서 뺀다. PM 권고(미결정): 기존 Java 코드 정리는 새 Public API가 운영에서 대체한 뒤 별도 Epic으로 하고, 새 Epic에는 대체하는 Java 공개 엔드포인트 목록만 둔다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
