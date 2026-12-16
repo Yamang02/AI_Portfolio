@@ -1,0 +1,113 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-spacing-11);
+  height: var(--ds-spacing-11);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-secondary);
+  cursor: pointer;
+}
+.iconButton:hover {
+  background: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-primary);
+}
+.iconButton:active {
+  background: var(--ds-color-bg-muted);
+}
+.iconButton[data-active='true'] {
+  color: var(--ds-color-action-primary-default);
+}
+.iconButton:disabled {
+  color: var(--ds-color-text-muted);
+  cursor: default;
+  background: transparent;
+}
+.titleLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-spacing-11);
+  color: var(--ds-color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--ds-color-border-default);
+  text-underline-offset: var(--ds-spacing-2);
+}
+.titleLink:hover {
+  color: var(--ds-color-action-primary-default);
+  text-decoration-color: currentColor;
+}
+.chip, .selectedChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--ds-spacing-2);
+  font-size: var(--ds-text-body-sm-size);
+}
+.chip {
+  border: var(--ds-border-width-thin) solid var(--ds-color-border-default);
+}
+.selectedChip {
+  min-height: var(--ds-spacing-11);
+  border: 0;
+  background: var(--ds-color-bg-surface-brand);
+  color: var(--ds-color-text-primary);
+  cursor: pointer;
+}
+.checkbox {
+  min-height: var(--ds-spacing-11);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+}
+.checkbox input {
+  accent-color: var(--ds-color-action-primary-default);
+  width: 20px;
+  height: 20px;
+}
+.checkbox:has(input:disabled) {
+  color: var(--ds-color-text-muted);
+}
+.badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: var(--ds-spacing-6);
+  color: var(--ds-color-text-secondary);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-caption-size);
+}
+.badge[data-active='true'] {
+  background: var(--ds-color-action-primary-default);
+  color: var(--ds-color-text-on-action-primary);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+  padding: var(--ds-spacing-16) 0;
+}
+.empty > button, .empty > a {
+  min-height: var(--ds-spacing-11);
+  display: inline-flex;
+  align-items: center;
+}
+.skeletons {
+  display: grid;
+  gap: var(--ds-spacing-3);
+}
+.skeletons div {
+  height: var(--ds-spacing-11);
+  background: var(--ds-color-bg-muted);
+}
+.loading {
+  opacity: .5;
+}
+.thumbnail {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  background: var(--ds-color-bg-surface-brand);
+  color: var(--ds-color-action-primary-default);
+}

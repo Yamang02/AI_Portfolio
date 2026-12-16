@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-mono/600.css';
 import '@/shared/styles/global.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Header, Footer } from '@/widgets/shell';
 
 export const metadata: Metadata = {
   title: 'Portfolio',
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

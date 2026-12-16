@@ -63,6 +63,7 @@
 - 2026-12-16 (PM, P01 BLOCKED 응답): 개발 전용 견본 라우트는 `page.dev.tsx`로 만들고, `next.config.ts`가 `NODE_ENV !== 'production'` 또는 `PUBLIC_WEB_DEV_ROUTES=1`일 때만 `pageExtensions`에 `dev.tsx`를 더한다. `build:public-web`(플래그 없음)은 견본을 빼고, Playwright `webServer`는 `PUBLIC_WEB_DEV_ROUTES=1`로 빌드해 견본 흐름을 검사한다. P01이 장치를 만들고 P03이 같은 장치를 쓴다.
 - 2026-12-16 (PM, P02 BLOCKED 응답): 예시 데이터는 캔버스 시안을 옮기지 않고 Brief·공개 Surface 설명을 따른 가상 데이터로 만든다. 디자인 시스템이 "시안 속 내용은 예시"라고 정하고, 예시 데이터의 목적은 구조·조건·빈 값 사례 검증이기 때문이다. 캔버스 예시가 필요하면 사용자가 내용을 주고 예시 데이터만 바꾼다.
 - 2026-12-16 (사용자 결정): `public-web/`의 패키지 관리자를 npm에서 pnpm으로 바꾼다(`frontend/`와 같음). `package-lock.json`을 `pnpm-lock.yaml`로 바꾸고, 루트 `package.json`(npm 유지)의 Public Web 스크립트는 `pnpm --dir public-web <script>`로 부른다. 저장소 전체 전환은 범위 밖이다. P00 결정 기록 보정으로 처리한다.
+- 2026-12-16 (PM, P03 BLOCKED 응답): 브라우저 흐름 테스트가 완료 조건인 P03–P07은 각자 `public-web/e2e/` 아래 자기 흐름 테스트 파일을 소유한다. 다른 Phase의 테스트는 결함일 때만 고치고 Handoff record에 적는다. 각 Phase의 소유 파일 목록에 반영했다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
