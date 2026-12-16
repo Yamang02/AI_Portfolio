@@ -39,8 +39,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      © Portfolio <a href="https://github.com/Yamang02">GitHub ↗</a>{' '}
-      <a href="mailto:ljj0210@gmail.com">이메일</a>
+      © 2026 야망솔루션 · 대표 이정준 · 사업자등록번호 882-30-01752 · 정보통신업 · 컴퓨터 프로그래밍 서비스업
     </footer>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarCheck, FileText, Flag, Handshake, Search } from 'lucide-react';
+import { CalendarCheck, FileText, Search } from 'lucide-react';
 import {
   Badge, CategoryPanel, Checkbox, Chip, ControlBox, DefaultThumbnail, DetailLayout, EmptyState,
   IconButton, ListHeader, ListLayout, LoadingContent, Modal, ModalRows, ModalSection, ResumeLayout,
@@ -69,12 +69,7 @@ export default function ComponentsPage() {
               action={<button type="button" onClick={() => setQuery('')}>검색 초기화</button>}
             />
             <DefaultThumbnail icon={<FileText />} />
-            <p>활동 아이콘 후보</p>
-            <div className={styles.row}>
-              <CalendarCheck aria-label="달력 체크" />
-              <Flag aria-label="깃발" />
-              <Handshake aria-label="악수" />
-            </div>
+            <DefaultThumbnail icon={<CalendarCheck />} />
           </div>
         </div>
       </ListLayout>

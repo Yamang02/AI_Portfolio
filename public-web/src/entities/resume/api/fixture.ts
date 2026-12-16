@@ -143,7 +143,12 @@ export const resumePages: readonly ResumePage[] = [
         id: "timeline-2023",
         title: "2023",
         groups: [
-          { rows: [row] }
+          { rows: [row, {
+            // Public certification without a detail page exercises plain-text Resume titles.
+            title: "가상 자격 인증",
+            kind: "certification",
+            period: { start: { value: "2023-01", precision: "month" } }
+          }] }
         ]
       },
       {
