@@ -52,7 +52,7 @@ YamangDesign 변경과 패키지화는 그 저장소의 별도 작업이다.
 |---|---|
 | `--ds-font-sans` | Pretendard. 제목, 본문, 이름 |
 | `--ds-font-mono` | IBM Plex Mono. 날짜, 기간, 수치, 건수, 코드 |
-| `--ds-font-point` | 리틱체 고정폭(REATICFixed), 대체 글꼴 Pretendard. 목록 h1, 내비 항목, 섹션 제목, 404 한 줄 |
+| `--ds-font-point` | 리틱체 고정폭(REATICFixed), 대체 글꼴 Pretendard. 목록 h1, 내비 항목, 섹션 제목, 404 한 줄. 숫자(0–9)는 `@font-face`의 `unicode-range`로 빼서 Pretendard로 보인다(고정폭 숫자의 빈칸 방지, 2026-12-17 사용자 결정) |
 
 세리프는 쓰지 않는다. 글꼴 사이 크기 차이는 단계를 늘리지 않고 `@font-face`의 `size-adjust`로 맞춘다. 2026-12-16 측정에서 리틱체는 같은 px의 Pretendard보다 글자 높이가 1.12배여서 89%로 둔다. IBM Plex Mono는 숫자 높이가 같아 보정하지 않는다.
 
