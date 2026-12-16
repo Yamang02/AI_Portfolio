@@ -10,6 +10,7 @@ import { ArrowUpRight,
   School } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
+import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, ResumeLayout, Section } from '@/shared/ui';
@@ -33,11 +34,21 @@ const kinds = {
   work: { label: '경력', Icon: BriefcaseBusiness },
   teaching: { label: '교육', Icon: GraduationCap },
   activity: { label: '활동', Icon: CalendarCheck },
+  event: { label: '행사', Icon: CalendarCheck },
   project: { label: '프로젝트', Icon: FolderKanban },
   course: { label: '과정', Icon: BookOpen },
   certification: { label: '자격', Icon: Award },
   education: { label: '학력', Icon: School },
 } as const;
+
+function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
+  const { label, Icon } = kinds[kind];
+  return <span className={styles.kind} title={label}><Icon aria-hidden="true" /><span className={styles.srOnly}>{label}</span></span>;
+}
+
+function ColumnHeader() {
+  return <div className={styles.columnHeader} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
+}
 
 function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
   if (!row.href) return <span>{row.title}</span>;
@@ -49,15 +60,14 @@ function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
 }
 
 function Row({ row }: Readonly<{ row: ResumeRow }>) {
-  const { label, Icon } = kinds[row.kind];
   return (
     <div className={styles.row}>
-      <span className={styles.period}>{formatPeriod(row.period)}</span>
+      <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</span>
       <div className={styles.rowTitle}>
-        <span className={styles.kind}><Icon aria-hidden="true" />{label}</span>
+        <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
         <RowTitle row={row} />
       </div>
-      {(row.organization || row.role) && <span className={styles.meta}>{[row.organization,
+      {(row.organization || row.role) && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{[row.organization,
         row.role].filter(Boolean).join(' · ')}</span>}
     </div>
   );
@@ -71,9 +81,9 @@ function Group({ group }: Readonly<{ group: ResumeGroup }>) {
       {group.event ? (
         <div className={styles.event}>
           <div className={styles.row}>
-            <span className={styles.period}>{formatPeriod(group.event.period)}</span>
+            <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{formatPeriod(group.event.period)}</span>
             <div className={styles.rowTitle}>
-              <span className={styles.kind}><CalendarCheck aria-hidden="true" />행사</span>
+              <span className={styles.mobileLabel}>기록: </span><Kind kind="event" />
               <EventLink publicId={group.event.publicId}>{group.event.title}</EventLink>
             </div>
           </div>
@@ -110,13 +120,17 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
   const sections = data.page === 'timeline'
     ? data.sections
     : sectionIds[data.page].flatMap((id) => data.sections.filter((section) => section.id === id));
+  const visibleSections = sections.filter((section) => section.groups.some((group) => group.rows.length > 0));
+  const presentKinds = new Set(visibleSections.flatMap((section) => section.groups.flatMap((group) => [
+    ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.map((row) => row.kind),
+  ])));
   return (
     <ResumeLayout
       header={
-        <div className={styles.header}>
+        <><MotionTitle title="이력" /><div className={styles.header}>
           {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
           <div className={styles.identity}>
-            <h1>{data.name}</h1><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+            <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
           </div>
           <p className={styles.summary}>{data.summary}</p>
           {data.links.length > 0 && <div className={styles.links}>{data.links.map((link) => (
@@ -129,20 +143,26 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
               <ExternalLink aria-hidden="true" />
             </a>
           ))}</div>}
-        </div>
+        </div></>
       }
       navigation={
-        <nav aria-label="이력 페이지" className={styles.navigation}>
+        <div className={styles.navigationLine}><nav aria-label="이력 페이지" className={styles.navigation}>
           <Link href={pages[0].href} aria-current={data.page === 'timeline' ? 'page' : undefined}>활동 이력</Link>
           <div className={styles.roles}>{pages.slice(1).map((page) => (
             <Link key={page.page} href={page.href} aria-current={data.page === page.page ? 'page' : undefined}>
               {page.label}
             </Link>
           ))}</div>
-        </nav>
+        </nav><ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
+          .filter((kind) => presentKinds.has(kind)).map((kind) => {
+            const { label, Icon } = kinds[kind];
+            return <li key={kind}><Icon aria-hidden="true" />{label}</li>;
+          })}</ul></div>
       }
     >
-      {sections.filter((section) => section.groups.some((group) => group.rows.length > 0)).map((section) => {
+      <div className={styles.resumeSections}>
+      {data.page === 'timeline' && visibleSections.length > 0 && <ColumnHeader />}
+      {visibleSections.map((section) => {
         const isProjects = data.page === 'developer' && section.id === 'projects';
         const isVentures = data.page === 'entrepreneur' && section.id === 'ventures';
         const actionHref = isProjects ? '/projects' : data.page === 'educator' && section.id === 'teaching' ? '/teaching' : null;
@@ -154,10 +174,11 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
           )}>
             {isProjects || isVentures ? (
               <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} />
-            ) : section.groups.map((group, i) => <Group key={i} group={group} />)}
+            ) : <>{data.page !== 'timeline' && <ColumnHeader />}{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
           </Section>
         );
       })}
+      </div>
       {data.page === 'entrepreneur' && data.company && (
         <p
           className={styles.company}><a

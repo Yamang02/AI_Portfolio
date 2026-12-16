@@ -1,5 +1,55 @@
 import { expect, test } from '@playwright/test';
 
+test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
+  const cases = [
+    { path: '/resume', kinds: ['교육', '활동', '행사', '프로젝트', '자격'], headers: 1 },
+    { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
+    { path: '/resume/educator', kinds: ['교육', '행사'], headers: 1 },
+    { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
+  ];
+  for (const item of cases) {
+    await page.goto(item.path);
+    await expect(page.getByRole('heading', { name: '이력', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '가상의 이름', level: 2 })).toBeVisible();
+    const legend = page.getByRole('list', { name: '유형 범례' });
+    await expect(legend.locator('li')).toHaveText(item.kinds);
+    const rows = page.locator('main [class*="rowTitle"]');
+    for (const kind of await rows.locator('[title]').all()) {
+      const label = await kind.getAttribute('title');
+      await expect(kind.locator('span')).toHaveText(label!);
+      await expect(kind.locator('span')).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
+    }
+    const section = page.locator('main section').first();
+    await expect(section.locator(':scope > div').first()).toHaveCSS('border-top-width', '0px');
+    const headers = page.locator('main [class*="columnHeader"]');
+    await expect(headers).toHaveCount(item.headers);
+    if (testInfo.project.name === 'wide') {
+      const nav = await page.getByRole('navigation', { name: '이력 페이지' }).boundingBox();
+      const box = await legend.boundingBox();
+      const content = await section.boundingBox();
+      expect(Math.abs(box!.x + box!.width - (content!.x + content!.width))).toBeLessThanOrEqual(1);
+      expect(box!.y).toBeLessThan(nav!.y + nav!.height);
+      expect(box!.y + box!.height).toBeGreaterThan(nav!.y);
+      for (const header of await headers.all()) {
+        await expect(header).toBeVisible();
+        const cells = header.locator('span');
+        const firstRow = item.path === '/resume'
+          ? page.locator('main [class*="_row"]').first()
+          : section.locator('[class*="_row"]').first();
+        const rowCells = firstRow.locator(':scope > *');
+        for (let i = 0; i < Math.min(await rowCells.count(), 3); i++) {
+          const headBox = await cells.nth(i).boundingBox();
+          const cellBox = await rowCells.nth(i).boundingBox();
+          expect(Math.abs(headBox!.x - cellBox!.x)).toBeLessThanOrEqual(1);
+        }
+      }
+    } else {
+      for (const header of await headers.all()) await expect(header).toBeHidden();
+      if (await rows.count()) await expect(rows.first().getByText('기록:')).toHaveCount(1);
+    }
+  }
+});
+
 test('resume pages navigate at both viewport sizes and hide empty sections', async ({ page }) => {
   await page.goto('/resume');
   await expect(page.locator('footer')).toHaveText(

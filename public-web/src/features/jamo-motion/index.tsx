@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { makeFrames } from './model';
 import styles from './motion.module.css';
 
-const titles: Record<string, string> = { '/projects': '프로젝트', '/teaching': '교육', '/writing': '글' };
+const titles: Record<string, string> = { '/resume': '이력', '/projects': '프로젝트', '/teaching': '교육', '/writing': '글' };
 const seenKey = 'jamo-list-seen';
 const pendingKey = 'jamo-navigation';
 
@@ -49,7 +49,7 @@ export function MotionTitle({ title, notFound = false }: Readonly<{ title: strin
       const link = (event.target as Element).closest('nav[aria-label="주 메뉴"] a');
       if (!(link instanceof HTMLAnchorElement) || link.target || link.origin !== location.origin) return;
       const target = link.pathname;
-      if (titles[target] && target !== location.pathname) {
+      if (titles[target] && target !== location.pathname && !(target === '/resume' && location.pathname.startsWith('/resume/'))) {
         sessionStorage.setItem(pendingKey, `${target}|${title}`);
       }
     };
