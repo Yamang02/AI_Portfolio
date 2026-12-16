@@ -22,7 +22,8 @@
 | [P11](./P11.popover-and-list-states.md) 팝오버 위치·고르는 목록 상태 | P10 | sequential | `public-web/src/shared/ui/**`, `src/features/list-query/**`, `e2e/list-states.spec.ts` | — |
 | [P12](./P12.option-group-alignment.md) 선택지 묶음 정렬·건수 | P11 | sequential | `src/features/list-query/**`, `src/shared/ui/**`, `e2e/option-groups.spec.ts` | — |
 | [P13](./P13.resume-title-and-legend.md) 이력 제목·유형 범례 | P12 | sequential | `src/views/resume/**`, `src/features/jamo-motion/**`(경로 표), `e2e/resume-pages.spec.ts` | — |
-| [P14](./P14.list-header-legend-and-controls.md) 목록 헤더 범례·정렬 버튼·교육 표 머리 | P13 | sequential | `src/shared/ui/**`, `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `e2e/list-header.spec.ts` | — |
+| [P14](./P14.list-header-legend-and-controls.md) 목록 헤더 범례·정렬 버튼·교육 표 머리·목록 상태 정비 | P13 | sequential | `src/shared/ui/**`, `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `global.css`(링크 올림), `e2e/list-header.spec.ts` | — |
+| [P15](./P15.design-system-conformance.md) 디자인 시스템 정합: 글자 단계·상세·모달·이력·모션 | P14 | sequential | `src/shared/{styles,ui}/**`, `src/features/{markdown,event,jamo-motion}/**`, `src/views/**`, `e2e/conformance.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -84,6 +85,7 @@
 - 2026-12-17 (사용자 결정): 여러 개 고르는 묶음에는 "전체" 항목을 두지 않고, 체크가 있을 때만 묶음 이름 줄 오른쪽에 "지우기"를 보인다. 하나만 고르는 묶음은 레일의 "전체"를 유지한다. 건수는 연한 Mono로 낮추고 분류 패널은 오른쪽 끝, 필터는 이름 뒤에 둔다. PM 측정으로 찾은 시작선 여섯 개와 묶음 소속 간격도 함께 고친다. 공개 Surface §12와 디자인 시스템 §6을 고쳤고, 구현은 P12가 맡는다.
 - 2026-12-17 (사용자 결정): 이력 네 페이지에도 h1 "이력"을 두고 이름은 h2로 내린다. 연표 행의 유형은 아이콘만 보이고, 페이지 전환 줄 오른쪽 끝에 그 페이지의 유형 범례를 한 번 둔다(범례 위치는 PM 판단: 역할 페이지 섹션 헤더 오른쪽은 "전체 보기" 자리라 피했다). 이력 첫 섹션 위 2px 선은 없앤다. 공개 Surface §3과 디자인 시스템 §4·§6을 고쳤고, 구현은 P13이 맡는다.
 - 2026-12-17 (사용자 결정): 프로젝트 카드의 참여 형태는 아이콘만 두고 건수 줄 오른쪽 끝에 범례를 둔다. 이 때문에 목록 헤더의 조건 칩·초기화는 건수 바로 뒤로 옮긴다(PM 판단). 정렬·필터 버튼은 둘 다 아이콘 + 글자, 640 미만은 아이콘만. 교육 표와 이력 연표에 열 머리 줄을 둔다(교육 표 머리는 디자인 시스템에 있었으나 구현 누락). 공개 Surface §3·§4·§6·§12와 디자인 시스템 §6을 고쳤고, 구현은 P13 T07과 P14가 맡는다.
+- 2026-12-17 (사용자 요청·결정): 사용자 리뷰 전에 디자인 시스템·공개 Surface 대비 감사를 PM이 돌려 누락을 먼저 고친다. 확인된 어긋남은 목록 범위를 P14 T07–T09, 나머지(글자 단계 상속, 상세 간격·목차, Event, 이력, dev 모션)를 P15로 묶었다. 사용자 결정: 행사 아이콘 `ticket`, 유형 아이콘 보조색(디자인 시스템 §3의 "유형 표시 녹색" 삭제), 연재 선택 시 정렬 버튼은 "연재 순서" 비활성, 상세 목차에 섹션 제목 포함. PM 판단: 0건 선택지는 §7 비활성 열대로 누를 수 없게, 상세 메타 아이콘 `building-2`·`id-card`·`calendar-range`. 문서 정리: Footer 사업자 문구, 좁은 화면 컨트롤 두 줄, Flow의 "전체" 문구, §11 상태 단계.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
