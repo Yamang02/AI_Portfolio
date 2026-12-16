@@ -2,6 +2,7 @@
 
 | # | 설명 | 발견 맥락 | 상태 | 비고 |
 |---|------|-----------|------|------|
+| 12 | **YamangDesign에 Portfolio 차이를 반영하고 토큰 패키지로 교체**. Public Portfolio는 YamangDesign 이름 규칙을 따른 로컬 토큰으로 먼저 구현한다. 이후 YamangDesign에 [차이 목록](./dev/frontend/design-system.md#11-yamangdesign-차이-목록)을 반영하고, 토큰 전용 패키지를 만든 뒤 로컬 토큰을 패키지로 바꾼다. 현재 YamangDesign은 라이브러리 빌드·export가 없는 앱이다. | 2026-12-16 리디자인 디자인 시스템 확정 시 스탠드얼론 우선 합의 | 수집됨 | YamangDesign 저장소 작업, Profile 적용 여부 포함 |
 | 11 | **도메인·CloudFront 상태를 확인하고 오래된 DNS를 정리**. staging.admin.yamang02.com, admin.yamang02.com, portfolio.yamang02.com, staging portfolio의 응답과 alias를 확인하고, Cloudflare의 yamangsolution.com CloudFront 레코드를 정리한 뒤 YamangSolution 목적지 연결을 검증한다. | 2026-11-02 인프라 closeout에서 공개 URL 검사와 Cloudflare 확인 미완료 발견 | 수집됨 | AWS/GCP/Cloudflare 계정 접근 필요 |
 | 10 | **Terraform state를 실제 profile 배포와 정렬**. production/staging의 수동 생성 profile CloudFront 및 S3 리소스를 해당 workspace state에 import하고 두 환경의 terraform plan이 no-change인지 확인한다. | 2026-11-02 인프라 closeout에서 import/plan 체크 미완료 확인 | 수집됨 | 적용 전에 plan 검토 |
 | 9 | **프로젝트/아티클 기술카드와 개요 데이터의 운영 동작 검증**. 연결 카드가 아티클 상세에 표시되고 카드가 없는 경우 숨겨지는지, 압축 기록이 있는 프로젝트 개요가 실제 DB와 브라우저에서 1~2문단인지 확인한다. | 2026-11-02 콘텐츠 closeout에서 현재 DB와 브라우저 증거 미확인 | 수집됨 | backend API와 public UI 검증 포함 |
