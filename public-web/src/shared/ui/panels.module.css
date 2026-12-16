@@ -38,26 +38,48 @@
   gap: var(--ds-spacing-2);
 }
 .popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: auto;
   border: var(--ds-border-width-thin) solid var(--ds-color-border-default);
   background: var(--ds-color-bg-base);
   color: var(--ds-color-text-primary);
   padding: var(--ds-spacing-2);
 }
 .popover button {
+  position: relative;
   display: block;
   width: 100%;
+  padding: 0 0 0 var(--ds-spacing-3);
+  background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
   text-align: left;
 }
+.popover button:hover, .tocLinks a:hover { color: var(--ds-color-action-primary-default); }
 .popover button[aria-current] {
   color: var(--ds-color-action-primary-default);
-  border-left: var(--ds-border-width-medium) solid currentColor;
   font-weight: 700;
+}
+.popover button[aria-current]::before, .tocLinks a[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ds-border-width-medium);
+  background: var(--ds-color-action-primary-default);
 }
 .listHeader, .panelBar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--ds-spacing-2);
+}
+.panelBar > strong {
+  font-family: var(--ds-font-point);
+  font-size: var(--ds-text-body-md-size);
+  line-height: var(--ds-text-body-md-leading);
+  font-weight: 700;
 }
 .listHeader strong {
   font-family: var(--ds-font-mono);
@@ -96,17 +118,21 @@
   flex-direction: column;
 }
 .tocLinks a {
+  position: relative;
   display: flex;
   min-height: var(--ds-spacing-11);
   align-items: center;
   color: var(--ds-color-text-primary);
   text-decoration: none;
   padding-left: var(--ds-spacing-3);
+  background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
 }
 .tocLinks a[aria-current] {
   color: var(--ds-color-action-primary-default);
-  border-left: var(--ds-border-width-medium) solid currentColor;
   font-weight: 700;
+}
+@media (pointer: fine) {
+  .popover button, .tocLinks a { min-height: var(--ds-spacing-8); }
 }
 @media (max-width: 1023px) {
   .category, .toc {

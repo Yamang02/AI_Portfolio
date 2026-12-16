@@ -19,8 +19,34 @@ type ControlBoxProps = Readonly<{
 export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSort, filters }: ControlBoxProps) {
   const id = useId();
   const filterId = useId();
+  const sortButtonRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const [filterOpen, setFilterOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  useEffect(() => {
+    const popover = popoverRef.current;
+    const button = sortButtonRef.current;
+    if (!popover || !button) return;
+    const position = () => {
+      if (!popover.matches(':popover-open')) return;
+      const anchor = button.getBoundingClientRect();
+      const menu = popover.getBoundingClientRect();
+      const gap = 8;
+      const left = Math.max(0, Math.min(anchor.right - menu.width, window.innerWidth - menu.width));
+      const below = anchor.bottom + gap;
+      const top = below + menu.height <= window.innerHeight ? below : Math.max(0, anchor.top - gap - menu.height);
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    };
+    popover.addEventListener('toggle', position);
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    return () => {
+      popover.removeEventListener('toggle', position);
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+    };
+  }, []);
   return (
     <div>
     <div className={styles.controls}>
@@ -28,8 +54,8 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
         <span className={styles.visuallyHidden}>검색</span>
         <input placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)} />
       </label>
-      <button type="button" popoverTarget={id} className={styles.controlButton}>정렬: {sortLabel}</button>
-      <div id={id} popover="auto" className={styles.popover}>
+      <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}>정렬: {sortLabel}</button>
+      <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
         {sortOptions.map((option) => (
           <button
             type="button"

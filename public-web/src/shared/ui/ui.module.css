@@ -7,16 +7,16 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ds-color-text-secondary);
+  color: var(--ds-color-text-muted);
   cursor: pointer;
 }
 .iconButton:hover {
-  background: var(--ds-color-bg-subtle);
   color: var(--ds-color-text-primary);
 }
 .iconButton:active {
-  background: var(--ds-color-bg-muted);
+  color: var(--ds-color-action-primary-default);
 }
+.iconButton > svg { width: 18px; height: 18px; }
 .iconButton[data-active='true'] {
   color: var(--ds-color-action-primary-default);
 }

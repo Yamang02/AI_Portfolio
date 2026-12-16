@@ -59,12 +59,12 @@ export function ListControls({ query: serverQuery,
     return (
       <fieldset key={group.key} className={styles.group}>
         <legend>{group.label}</legend>
-        <div className={`${styles.options} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
+        <div className={`${styles.options} ${group.single ? styles.singleOptions : ''} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
         <button type="button" onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
         } })}>전체</button>
         {options.map((option) => group.single ? (
-          <button type="button" key={option.id} className={styles.singleOption}
+          <button type="button" key={option.id} className={`${styles.singleOption} ${option.count === 0 ? styles.zero : ''}`}
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
             <span className={option.count === 0 ? styles.zero : undefined}>{option.name} {option.count}</span>

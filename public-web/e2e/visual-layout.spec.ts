@@ -57,6 +57,19 @@ test('상세의 Markdown 및 공통 섹션 제목은 같은 선을 가진다', a
   expect(widths.every((width) => width === 2)).toBeTruthy();
 });
 
+test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', async ({ page }, testInfo) => {
+  await page.goto('/dev/components');
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '목차 열기' }).click();
+  const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
+  const positions = await nav.locator('a').evaluateAll((elements) => elements.map((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getBoundingClientRect().left;
+  }));
+  expect(positions.length).toBeGreaterThan(1);
+  expect(Math.max(...positions) - Math.min(...positions)).toBeLessThanOrEqual(1);
+});
+
 test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) => {
   await page.goto('/writing');
   if (testInfo.project.name === 'narrow') {
