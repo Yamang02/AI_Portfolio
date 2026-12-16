@@ -65,6 +65,9 @@
 - 2026-12-16 (사용자 결정): `public-web/`의 패키지 관리자를 npm에서 pnpm으로 바꾼다(`frontend/`와 같음). `package-lock.json`을 `pnpm-lock.yaml`로 바꾸고, 루트 `package.json`(npm 유지)의 Public Web 스크립트는 `pnpm --dir public-web <script>`로 부른다. 저장소 전체 전환은 범위 밖이다. P00 결정 기록 보정으로 처리한다.
 - 2026-12-16 (PM, P03 BLOCKED 응답): 브라우저 흐름 테스트가 완료 조건인 P03–P07은 각자 `public-web/e2e/` 아래 자기 흐름 테스트 파일을 소유한다. 다른 Phase의 테스트는 결함일 때만 고치고 Handoff record에 적는다. 각 Phase의 소유 파일 목록에 반영했다.
 - 2026-12-16 (PM, P04 BLOCKED 응답): 상세 라우트는 P05 소유이므로, P04는 복원 계약(`features/list-query`)을 구현하고 다른 목록으로 갔다가 Back하는 흐름으로 복원을 검증한다. 상세를 거친 복귀("← 목록"·Back)와 상세 직접 진입 검증은 P05 브라우저 흐름 테스트로 옮겼다. 테스트 전용 상세 대역은 만들지 않는다.
+- 2026-12-16 (PM, P05 BLOCKED 응답): P03 이후 Phase는 순차 실행이므로, 의존성이 필요한 Phase는 `pnpm --dir public-web add`로 `public-web/package.json`과 `public-web/pnpm-lock.yaml`을 함께 갱신할 수 있다. 추가한 패키지와 이유는 Handoff record에 적는다. 루트 `package.json`·잠금 파일은 여전히 P00 소유다.
+- 2026-12-16 (PM, P05 BLOCKED 응답): `/resume`은 P06 소유이므로 Resume → Activity 복귀와 Resume의 Event 모달 검증은 P06으로 옮긴다. Event intercepting 슬롯은 공통 루트 레이아웃이 아니라 Event를 여는 각 라우트(P05: Teaching·Activity 상세, P06: `app/resume/**`)에 설치한다.
+- 2026-12-16 (사용자 결정): "활동" 유형 아이콘은 Lucide `calendar-check`(PM 추천). Footer에는 이메일을 공개하지 않고 Profile Footer와 같은 사업자 표기 문구(`profile/src/content/content.ko.json`의 `footer.text`)만 쓴다. P03 Shell 보정으로 처리한다.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로

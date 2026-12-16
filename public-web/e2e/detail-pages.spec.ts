@@ -1,0 +1,177 @@
+import { expect, test } from '@playwright/test';
+
+test('event opens over teaching, changes content, closes, and supports direct entry', async ({ page }) => {
+  await page.goto('/teaching/workshop');
+  const opener = page.getByRole('link', { name: '봄 행사' });
+  await opener.click();
+  await expect(page).toHaveURL(/\/events\/spring$/);
+  const dialog = page.getByRole('dialog', { name: '봄 행사' });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole('heading', { name: '기록 워크숍', level: 1 })).toBeVisible();
+  await expect(dialog.locator(':focus')).toHaveCount(1);
+  await dialog.getByRole('link', { name: '가을 행사' }).click();
+  await expect(page.getByRole('dialog', { name: '가을 행사' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/teaching\/workshop$/);
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(page).toHaveURL(/\/events\/spring$/);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '봄 행사', level: 1 })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('detail navigation, empty contents, series and relations', async ({ page }) => {
+  await page.goto('/writing/note');
+  await expect(page.getByRole('button', { name: /목차/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '만드는 과정' })).toBeVisible();
+  await page.goto('/writing/archive-story?series=building');
+  await expect(page.getByRole('link', { name: /다음/ })).toBeVisible();
+  await page.getByRole('link', { name: '기록 아카이브' }).click();
+  await expect(page).toHaveURL(/\/projects\/archive$/);
+  await page.getByRole('link', { name: '아카이브 만들기' }).click();
+  await expect(page).toHaveURL(/\/writing\/archive-story$/);
+  await page.goto('/teaching/mentoring');
+  await expect(page.getByRole('heading', { name: '회차' })).toHaveCount(0);
+  await page.goto('/activities/community');
+  await expect(page.getByRole('link', { name: '← 목록' })).toHaveAttribute('href', '/resume');
+  await page.getByRole('link', { name: '← 목록' }).click();
+  await expect(page).toHaveURL(/\/resume$/);
+  expect((await page.goto('/projects/missing'))?.status()).toBe(404);
+});
+
+test('Activity returns to the detail or event background that opened it', async ({ page }) => {
+  await page.goto('/projects/archive');
+  await page.getByRole('link', { name: '기록 모임' }).click();
+  await expect(page).toHaveURL(/\/activities\/community$/);
+  await page.getByRole('link', { name: '← 목록' }).click();
+  await expect(page).toHaveURL(/\/projects\/archive$/);
+  await page.goto('/teaching/workshop');
+  await page.getByRole('link', { name: '봄 행사' }).click();
+  await page.getByRole('dialog', { name: '봄 행사' }).getByRole('link', { name: '기록 모임' }).click();
+  await expect(page).toHaveURL(/\/activities\/community$/);
+  await page.getByRole('link', { name: '← 목록' }).click();
+  await expect(page).toHaveURL(/\/teaching\/workshop$/);
+});
+
+test('writing uses the selected series and its boundary neighbors', async ({ page }) => {
+  await page.goto('/writing?series=notes');
+  await page.getByRole('link', { name: /아카이브 만들기/ }).click();
+  await expect(page).toHaveURL(/series=notes/);
+  await expect(page.getByRole('link', { name: /이전/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /다음/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '기록 노트' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '만드는 과정' })).toHaveCount(0);
+  await page.goto('/writing/archive-story');
+  await expect(page.getByRole('link', { name: '기록 노트' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '만드는 과정' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /이전|다음/ })).toHaveCount(0);
+});
+
+test('detail chips open the corresponding filtered lists', async ({ page }) => {
+  await page.goto('/projects/archive');
+  await page.getByRole('link', { name: 'TypeScript' }).click();
+  await expect(page).toHaveURL(/technology=TypeScript/);
+  await page.goto('/writing/archive-story');
+  await page.getByRole('link', { name: '기록', exact: true }).click();
+  await expect(page).toHaveURL(/tag=/);
+});
+
+test('missing activity and event return HTTP 404', async ({ page }) => {
+  expect((await page.goto('/activities/missing'))?.status()).toBe(404);
+  expect((await page.goto('/events/missing'))?.status()).toBe(404);
+});
+
+test('table of contents navigates to existing sections', async ({ page }, testInfo) => {
+  await page.goto('/teaching/workshop');
+  if (testInfo.project.name === 'narrow') {
+    await page.getByRole('button', { name: '목차 열기' }).click();
+    await page.getByRole('dialog', { name: '목차' }).getByRole('link', { name: '회차' }).click();
+    await expect(page.getByRole('dialog', { name: '목차' })).not.toBeVisible();
+  } else {
+    await page.getByRole('navigation', { name: '목차 항목' }).getByRole('link', { name: '회차' }).click();
+  }
+  await expect(page).toHaveURL(/#sessions$/);
+  await expect(page.locator('#sessions')).toBeVisible();
+});
+
+for (const [section, id] of [
+  ['projects', 'archive'], ['teaching', 'workshop'], ['writing', 'archive-story'],
+] as const) {
+  test(`${section}: direct detail returns to the default list`, async ({ page }) => {
+    await page.goto(`/${section}/${id}`);
+    await page.getByRole('link', { name: '← 목록' }).click();
+    await expect(page).toHaveURL(new RegExp(`/${section}$`));
+    expect((await page.goto(`/${section}/missing`))?.status()).toBe(404);
+  });
+}
+
+test('event close controls, Back, backdrop, focus and activity navigation', async ({ page }, testInfo) => {
+  await page.goto('/teaching/workshop');
+  await page.evaluate(() => window.scrollTo(0, 200));
+  const opener = page.getByRole('link', { name: '봄 행사' });
+  await opener.scrollIntoViewIfNeeded();
+  for (const action of ['close', 'back', ...(testInfo.project.name === 'wide' ? ['outside'] : [])]) {
+    await opener.click();
+    const originalScroll = await page.evaluate(() => window.scrollY);
+    const dialog = page.getByRole('dialog', { name: '봄 행사' });
+    await expect(dialog).toBeVisible();
+    if (action === 'close') await dialog.getByRole('button', { name: '닫기' }).click();
+    else if (action === 'back') await page.goBack();
+    else await page.mouse.click(5, 5);
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(originalScroll);
+  }
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: '봄 행사' });
+  if (testInfo.project.name === 'narrow') {
+    const box = await dialog.boundingBox();
+    expect(box?.width).toBe(375);
+    expect(box?.height).toBeGreaterThanOrEqual(812);
+  }
+  await dialog.getByRole('link', { name: '기록 모임' }).click();
+  await expect(page).toHaveURL(/\/activities\/community$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('Markdown supports Mermaid, theme change, keyboard disclosure and copying', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/projects/archive');
+  const diagram = page.locator('main svg[id^="mermaid-"]');
+  await expect(diagram).toBeVisible();
+  const before = await diagram.innerHTML();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(() => diagram.innerHTML()).not.toBe(before);
+  await page.getByRole('button', { name: '복사' }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('graph LR');
+  const summary = page.locator('main summary').filter({ hasText: '자세히' });
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(summary.locator('..')).toHaveAttribute('open', '');
+  await page.keyboard.press('Enter');
+  await expect(summary.locator('..')).not.toHaveAttribute('open', '');
+});
+
+for (const section of ['projects', 'teaching', 'writing']) {
+  test(`${section}: detail returns to conditions, loaded range and scroll`, async ({ page }) => {
+    await page.goto(`/${section}?sort=recent`);
+    await page.getByRole('button', { name: '더 보기' }).click();
+    await expect(page).toHaveURL(/page=2/);
+    const links = page.locator(`main a[href^="/${section}/"]`);
+    await expect(links).toHaveCount(15);
+    await links.last().scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    await links.last().click();
+    await page.getByRole('link', { name: '← 목록' }).click();
+    await expect(page).toHaveURL(/page=2/);
+    await expect(links).toHaveCount(15);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
+    await links.last().click();
+    await expect(page).toHaveURL(new RegExp(`/${section}/[^?]+`));
+    await page.goBack();
+    await expect(page).toHaveURL(/page=2/);
+    await expect(links).toHaveCount(15);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
+  });
+}

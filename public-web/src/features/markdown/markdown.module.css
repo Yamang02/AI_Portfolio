@@ -1,0 +1,24 @@
+.markdown {
+  line-height: var(--ds-text-body-md-leading);
+  overflow-wrap: anywhere;
+}
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
+  scroll-margin-top: calc(var(--ds-spacing-16) * 2 + var(--ds-spacing-8));
+}
+.markdown table { display: block; overflow-x: auto; border-collapse: collapse; }
+.markdown th, .markdown td {
+  border: var(--ds-border-width-thin) solid var(--ds-color-border-default);
+  padding: var(--ds-spacing-2);
+}
+.markdown a { color: var(--ds-color-action-primary-default); }
+.callout {
+  background: var(--ds-color-bg-surface-brand);
+  padding: var(--ds-spacing-3);
+  border-left: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
+}
+.code { background: var(--ds-color-bg-subtle); padding: var(--ds-spacing-3); }
+.code > div { display: flex; justify-content: space-between; color: var(--ds-color-text-secondary); }
+.code pre { overflow-x: auto; font-family: var(--ds-font-mono); }
+.diagram { overflow-x: auto; }
+.imageButton { background: white; border: 0; padding: 0; cursor: zoom-in; max-width: 100%; }
+.imageButton img, .expanded { max-width: 100%; height: auto; }
