@@ -5,6 +5,7 @@
 ## Repository areas
 - `frontend/`: main website and admin, React/TypeScript/Vite.
 - `profile/`: separate profile site, React/TypeScript/Vite.
+- `public-web/`: target Public Web (E23), Next.js App Router/TypeScript strict/CSS Modules. Independent npm package with its own `package-lock.json`; Node 22.12 or later.
 - `backend/`: Java 17, Spring Boot, Maven; PostgreSQL/Flyway among persistence dependencies.
 - `infrastructure/`: deployment/infrastructure configuration.
 
@@ -33,6 +34,16 @@ pnpm run dev
 - `npm run test:frontend`
 - `npm run test:backend`
 - `npm run build:backend`
+
+Public Web (`public-web/`, npm):
+- `npm run dev:public-web` — dev server on port 3100 (`frontend/` uses 3000/3001).
+- `npm run check:public-web` — `next typegen`, `tsc --noEmit`, `eslint . --max-warnings 0`.
+- `npm run build:public-web` — `next build`.
+- `npm run test:public-web` — Vitest unit tests (`src/**/*.test.ts(x)`).
+- `npm run test:e2e:public-web` — Playwright flow tests (`public-web/e2e/`). Builds and starts the production server on port 3110, then runs Chromium at 1280px (`wide`) and 375px (`narrow`). One-time setup: `cd public-web && npx playwright install chromium`.
+- Install: `cd public-web && npm install` (also part of `install:all`).
+
+Playwright flow tests cover behavior (URL state, Back/Esc, focus, restoration, layout switching, reduced motion). Visual match with the design canvas remains user verification.
 
 These are declared scripts, not evidence that they passed. Root backend scripts invoke `mvnd`; the existing `AGENTS.md` previously mandated Maven within Docker. Confirm runtime availability and Docker compose behavior before execution. Do not silently drop that restriction based solely on npm scripts.
 

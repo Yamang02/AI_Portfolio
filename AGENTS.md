@@ -32,6 +32,7 @@
 ## Verified repository commands
 - Frontend: `npm run build:frontend`, `npm run test:frontend`.
 - Profile: `npm run build:profile`.
+- Public Web: `npm run check:public-web`, `npm run build:public-web`, `npm run test:public-web`, `npm run test:e2e:public-web` (Playwright; run `cd public-web && npx playwright install chromium` once).
 - Backend: the tracked Maven/Docker policy in the existing repo applies; see backend configuration before executing. Do not assume pnpm/Cargo commands.
 - A passing build alone does not establish UI behavior or test coverage.
 

@@ -1,6 +1,6 @@
 # Information Architecture
 
-상태: 2026-11-29 합의를 [Portfolio 리디자인 Brief](../../workflow/briefs/2026-12-13-public-portfolio-redesign.md)(2026-12-13~14 결정)로 개정했다. 컴포넌트와 화면 배치는 미확정이다. Resume 경로와 `/` 리다이렉트 외의 물리 URL은 미확정이다.
+상태: 2026-11-29 합의를 [Portfolio 리디자인 Brief](../../workflow/briefs/2026-12-13-public-portfolio-redesign.md)(2026-12-13~14 결정)로 개정했다. 컴포넌트와 화면 배치는 미확정이다. 물리 URL은 2026-12-16 확정했다(아래 "물리 URL"). 기존 공개 URL 보존과 리다이렉트는 [Product Review](../../workflow/product-review.md) 공개 후속 Gate다.
 
 ## 공개 Portfolio
 
@@ -44,6 +44,19 @@ Portfolio에는 Home을 두지 않는다. 첫 주소 `/`는 `/resume`(활동 이
 
 역할 이름은 Profile 사이트의 역할 이름을 따른다. Profile의 Artist에 해당하는 Portfolio 페이지는 없다.
 
+### 물리 URL
+
+2026-12-16 확정. `publicId`는 [조회 계약](../../dev/database-schema-contract.md)의 text `public_id`다.
+
+| Surface | URL |
+|---|---|
+| Resume | `/resume`, `/resume/developer`, `/resume/educator`, `/resume/entrepreneur` |
+| Projects | `/projects`, `/projects/[publicId]` |
+| Teaching | `/teaching`, `/teaching/[publicId]` |
+| Activity | `/activities/[publicId]`(목록 없음) |
+| Writing | `/writing`, `/writing/[publicId]`. Series Detail은 `/writing?series=<publicId>` |
+| Event | `/events/[publicId]`. 앱 안에서 열면 현재 페이지 위 모달, 직접 진입은 단독 페이지 |
+
 Activity Detail은 Resume와 관련 콘텐츠에서 접근하며 독립 목록/L1은 없다. Event는 페이지가 아니라 URL을 가진 모달로 연다. 진입점은 Teaching·Activity 상세 머리의 행사명과 Resume의 행사 묶음 제목이다. 링크로 직접 들어오면 같은 내용을 단독 페이지로 보인다. 명시적으로 연결된 공개 콘텐츠는 양방향 탐색을 지원하며 관계가 없으면 관련 영역을 생략한다. 상세 직접 진입을 지원한다.
 
 | 출발 | 관련 탐색 |
@@ -62,5 +75,7 @@ Activity Detail은 Resume와 관련 콘텐츠에서 접근하며 독립 목록/L
 | Teaching | Teaching Type(여러 개 선택) | 수행 연도, Organization, 역할 | 최근 수행 | 오래된 수행 |
 | Writing | Series(하나 선택), Writing Type(여러 개 선택) | 발행 연도, Technology, Tag | 최근 발행. Series를 고르면 Series 내 지정 순서 | 오래된 발행 |
 | Resume | — | — | 관리자 구성 | 없음 |
+
+세 목록은 "더 보기"로 12건씩 이어 붙인다. 번호 페이지는 두지 않는다(2026-12-16 확정, 동작은 [Flow](./flow.md)).
 
 분류 독립 페이지는 제공하지 않는다. 상세의 분류를 선택하면 해당 조건이 적용된 목록으로 이동한다. Public은 Featured를 쓰지 않는다. Projects의 대표 작업은 관리자 지정 기본 정렬로 드러난다.
