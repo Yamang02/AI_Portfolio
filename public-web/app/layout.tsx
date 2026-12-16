@@ -1,3 +1,7 @@
+import '@fontsource-variable/pretendard/dynamic-subset.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@/shared/styles/global.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

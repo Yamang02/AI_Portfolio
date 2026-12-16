@@ -59,6 +59,9 @@
   - 시각 일치(캔버스 대조, 테마 색, 모션의 느낌)는 각 Phase의 `## 사용자 검증`에 두고 완료 조건으로 삼지 않는다. 완료 보고는 브라우저 흐름 테스트와 사용자 검증을 구분해 적는다.
   - 2026-12-16 사용자 결정: 외부 리뷰 반영으로 Playwright 흐름 테스트를 완료 조건에 추가.
 
+## Decisions
+- 2026-12-16 (PM, P01 BLOCKED 응답): 개발 전용 견본 라우트는 `page.dev.tsx`로 만들고, `next.config.ts`가 `NODE_ENV !== 'production'` 또는 `PUBLIC_WEB_DEV_ROUTES=1`일 때만 `pageExtensions`에 `dev.tsx`를 더한다. `build:public-web`(플래그 없음)은 견본을 빼고, Playwright `webServer`는 `PUBLIC_WEB_DEV_ROUTES=1`로 빌드해 견본 흐름을 검사한다. P01이 장치를 만들고 P03이 같은 장치를 쓴다.
+
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
 - 상세·역할·모달의 좁은 화면과 다크 시안은 그리지 않았다. 구현은 디자인 시스템 규칙으로 하고, 결과는 사용자 검증에서 본다.

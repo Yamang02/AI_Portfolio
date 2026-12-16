@@ -6,6 +6,10 @@ const appRoot = fileURLToPath(new URL('.', import.meta.url));
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  pageExtensions: [
+    ...(process.env.NODE_ENV !== 'production' || process.env.PUBLIC_WEB_DEV_ROUTES === '1' ? ['dev.tsx'] : []),
+    'tsx', 'ts', 'jsx', 'js',
+  ],
   outputFileTracingRoot: appRoot,
   turbopack: {
     root: appRoot,

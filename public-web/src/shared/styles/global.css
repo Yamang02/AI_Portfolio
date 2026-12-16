@@ -1,0 +1,20 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: REATICFixed;
+  src: local('REATICFixed');
+  size-adjust: 89%;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--ds-color-bg-base); color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); }
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
+button, input, textarea, select { font: inherit; }
+:focus-visible { outline: var(--ds-border-width-medium) solid var(--ds-color-border-focus); outline-offset: 2px; }
+h1 { font-size: var(--ds-text-display-lg-size); line-height: var(--ds-text-display-lg-leading); font-weight: var(--ds-text-display-lg-weight); }
+@media (max-width: 639px) { h1 { font-size: var(--ds-text-display-md-size); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
