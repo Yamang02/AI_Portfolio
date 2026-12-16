@@ -68,7 +68,7 @@ YamangDesign은 범용 Design System의 SSOT 및 배포 자산 공급자다. 아
 | Markdown/Code/Callout/Mermaid 범용 표현 자산 | 제품별 공개 Renderer 및 콘텐츠 조합 |
 | Focus/Hover/Transition/접근성 규칙 | 제품별 행동·상태·데이터 |
 
-공개/Admin Theme 및 Preview 내부 별도 Theme Scope를 지원해야 한다. SSR/Hydration 호환성, React Server/Client 경계, 범용 Renderer 제공 및 패키지 API는 YamangDesign 별도 설계/검증 대상이다. 공개 경험과 Admin Preview에서 동일 제품별 Renderer를 재사용하는 정책은 유지한다.
+패키지가 준비되기 전에는 Portfolio가 YamangDesign 이름 규칙을 따른 로컬 토큰을 먼저 쓰고 나중에 패키지로 교체한다(2026-12-16 합의, [디자인 시스템 §1](./design-system.md#1-공급-경로)). 공개/Admin Theme 및 Preview 내부 별도 Theme Scope를 지원해야 한다. SSR/Hydration 호환성, React Server/Client 경계, 범용 Renderer 제공 및 패키지 API는 YamangDesign 별도 설계/검증 대상이다. 공개 경험과 Admin Preview에서 동일 제품별 Renderer를 재사용하는 정책은 유지한다.
 
 ## 5. State Ownership
 

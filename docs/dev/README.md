@@ -12,6 +12,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Public query/access contract (review) | [database-schema-contract.md](./database-schema-contract.md) |
 | Public identity/migration compatibility | [database-migration-mapping.md](./database-migration-mapping.md) |
 | Frontend / Public / Profile (기존 통합 Admin은 As-Is) | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
+| Public Portfolio 시각 체계 (토큰, 글자 단계, 레이아웃 문법) | [frontend/design-system.md](./frontend/design-system.md) |
 | Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
 | Commands, verification, runtime setup | [development.md](./development.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |

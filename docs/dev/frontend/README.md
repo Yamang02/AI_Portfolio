@@ -2,7 +2,7 @@
 
 Frontend technical authority for `frontend/` (main and admin) and `profile/` (separate React site).
 
-Redesign의 목표 정책은 [Target Frontend Architecture](./target-architecture.md)가 소유한다. 아래 기존 규칙은 As-Is 구현에 적용한다.
+Redesign의 목표 정책은 [Target Frontend Architecture](./target-architecture.md)가, Public Portfolio의 시각 체계(토큰·글자 단계·레이아웃 문법·상태)는 [디자인 시스템](./design-system.md)이 소유한다. 아래 기존 규칙은 As-Is 구현에 적용한다.
 
 ## Reading route
 1. [Common conventions](../conventions.md)
