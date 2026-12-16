@@ -1,0 +1,52 @@
+import { FileText } from 'lucide-react';
+import { listWriting } from '@/entities/writing/api';
+import type { WritingType } from '@/entities/writing';
+import { getSeries } from '@/entities/series/api';
+import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
+import { DefaultThumbnail, ListLayout } from '@/shared/ui';
+import styles from './writing.module.css';
+
+const labels: Record<WritingType, string> = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
+function isWritingType(value: string): value is WritingType { return Object.hasOwn(labels, value); }
+
+export async function WritingList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
+  const all = await listWriting();
+  const config = { groups: all.categoryCounts, sorts: { recent: '최근 발행', oldest: '오래된 발행' } };
+  const query = parseListQuery(searchParams, config);
+  const result = await listWriting({ ...query.selections, type: query.selections.type?.filter(isWritingType),
+    series: query.series, search: query.search, page: query.page, sort: query.sort === 'oldest' ? 'oldest' : 'recent' });
+  const series = query.series ? await getSeries(query.series) : null;
+  const categories = [
+    { key: 'series', label: '연재', options: (result.categoryCounts.series ?? []).filter((item) =>
+      (all.categoryCounts.series ?? []).some((original) => original.id === item.id && original.count > 0)), single: true },
+    { key: 'type', label: '글 유형', options: result.categoryCounts.type ?? [] },
+  ];
+  const filters = [
+    { key: 'year', label: '발행 연도', options: result.categoryCounts.year ?? [] },
+    { key: 'technology', label: 'Technology', options: result.categoryCounts.technology ?? [] },
+    { key: 'tag', label: '태그', options: result.categoryCounts.tag ?? [] },
+  ];
+  return <ListLayout title={<h1>글</h1>} band={series && <div className={styles.band}>
+    {series.coverUrl ? <div className={styles.seriesImage} style={{ backgroundImage: `url(${series.coverUrl})` }} /> :
+      <DefaultThumbnail icon={<FileText />} />}
+    <div><h2>{series.title}</h2>{series.summary && <p>{series.summary}</p>}<span>{series.writingIds.length}편</span></div>
+  </div>}>
+    <ListControls query={query} config={config} categories={categories} filters={filters}
+      total={result.total} overall={all.total} area="글이">
+      <div>{result.items.map((item) => <article key={item.publicId} className={styles.row}>
+        <ListDetailLink href={`/writing/${encodeURIComponent(item.publicId)}${query.series ?
+          `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>
+          <div className={styles.thumbnail}>{item.coverUrl ?
+            <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
+            <DefaultThumbnail icon={<FileText />} />}</div>
+          <div><h2>{item.title || item.body.slice(0, 100)}</h2>
+            {item.title && <p>{item.summary || item.body.slice(0, 150)}</p>}
+            <div className={styles.meta}>{item.publishedAt.replaceAll('-', '.')} · {labels[item.type]}
+              {item.series.map((membership) => ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}
+            </div>
+          </div>
+        </ListDetailLink>
+      </article>)}</div>
+    </ListControls>
+  </ListLayout>;
+}

@@ -1,0 +1,15 @@
+.band { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--ds-spacing-6);
+  border-block: var(--ds-border-width-thin) solid var(--ds-color-border-default); padding: var(--ds-spacing-3) 0; }
+.band strong { font-family: var(--ds-font-mono); font-size: var(--ds-text-display-md-size); }
+.band small { margin-left: auto; color: var(--ds-color-text-secondary); }
+.year h2 { font-family: var(--ds-font-mono); color: var(--ds-color-action-primary-default); }
+.row { display: grid; grid-template-columns: 1.4fr 1fr 2fr 0.8fr 0.5fr 0.5fr; gap: var(--ds-spacing-2);
+  border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); padding: var(--ds-spacing-3) 0; }
+.row a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 639px) {
+  .row { grid-template-columns: 1fr auto auto; }
+  .period { grid-column: 1; } .count { grid-column: 2; } .hours { grid-column: 3; }
+  .title { grid-row: 2; grid-column: 1 / -1; }
+  .organization { grid-row: 3; grid-column: 1; } .role { grid-row: 3; grid-column: 2 / -1; }
+}

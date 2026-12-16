@@ -62,7 +62,7 @@ export function ListHeader({ count, loading, conditions, onRemove, onReset }: Li
       <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
       <div>
         {conditions.map((value) => <RemovableChip key={value} label={value} onRemove={() => onRemove(value)} />)}
-        {conditions.length > 0 && <button type="button" onClick={onReset}>초기화 ↺</button>}
+        {conditions.length > 0 && <button type="button" aria-label="조건 모두 해제" onClick={onReset}>초기화 ↺</button>}
       </div>
     </div>
   );
