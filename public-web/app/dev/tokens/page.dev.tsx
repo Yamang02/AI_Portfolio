@@ -1,12 +1,68 @@
-const colors = ['bg-base', 'bg-subtle', 'bg-muted', 'bg-surface-brand', 'bg-overlay', 'text-primary', 'text-secondary', 'text-muted', 'text-on-action-primary', 'action-primary-default', 'border-strong', 'border-default', 'border-focus'];
-const textStyles = ['display-lg', 'display-md', 'heading-1', 'heading-2', 'heading-3', 'body-md', 'body-sm', 'caption'];
-const spaces = [2, 3, 6, 8, 10, 16, 11];
+import { colors, spaces, typography } from '@/shared/styles/token-table';
+import styles from './page.module.css';
 
 export default function TokenSample() {
-  return <main style={{ padding: 'var(--ds-spacing-8)' }}>
-    <h1>토큰 견본</h1>
-    <section><h2>색상</h2>{colors.map((color) => <div key={color} style={{ display: 'flex', alignItems: 'center', gap: 'var(--ds-spacing-2)' }}><span aria-hidden="true" style={{ display: 'inline-block', width: 'var(--ds-spacing-11)', height: 'var(--ds-spacing-11)', background: `var(--ds-color-${color})`, border: '1px solid var(--ds-color-border-default)' }} /><code>--ds-color-{color}</code></div>)}</section>
-    <section><h2>글자</h2>{textStyles.map((style) => <p key={style} style={{ fontSize: `var(--ds-text-${style}-size)`, lineHeight: `var(--ds-text-${style}-leading)`, fontWeight: `var(--ds-text-${style}-weight)` }}>{style} — 한글과 Portfolio 2026</p>)}<p style={{ fontFamily: 'var(--ds-font-point)' }}>포인트 글꼴 Pretendard 대체</p><p style={{ fontFamily: 'var(--ds-font-mono)' }}>IBM Plex Mono 0123456789</p></section>
-    <section><h2>간격과 선</h2>{spaces.map((space) => <div key={space}><code>--ds-spacing-{space}</code><div style={{ width: `var(--ds-spacing-${space})`, height: 'var(--ds-spacing-2)', background: 'var(--ds-color-action-primary-default)' }} /></div>)}<p style={{ borderTop: 'var(--ds-border-width-thin) solid var(--ds-color-border-strong)' }}>thin</p><p style={{ borderTop: 'var(--ds-border-width-medium) solid var(--ds-color-border-strong)' }}>medium</p><button type="button">포커스 견본</button></section>
-  </main>;
+  return (
+    <main className={styles.board}>
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>DESIGN SYSTEM / SPECIMEN</p>
+        <h1>토큰 견본</h1>
+        <p>색상, 글자, 간격과 선의 기준을 살펴봅니다.</p>
+      </header>
+      <section className={styles.section} aria-labelledby="colors">
+        <h2 id="colors">색상 <span>Colors</span></h2>
+        <p>밝은 테마와 어두운 테마의 값을 함께 비교합니다.</p>
+        <div className={styles.colorGrid}>
+          {Object.entries(colors).map(([name, [light, dark]]) => (
+            <article className={styles.card} key={name}>
+              <code>--ds-color-{name}</code>
+              <div className={styles.swatchGrid}>
+                {[['Light', light], ['Dark', dark]].map(([label, value]) => (
+                  <div key={label} className={styles.swatchItem}>
+                    <div className={styles.swatch} style={{ backgroundColor: value }} aria-hidden="true" />
+                    <span>{label}</span><code>{value}</code>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="type">
+        <h2 id="type">글자 <span>Typography</span></h2>
+        <div className={styles.typeList}>
+          {Object.entries(typography).map(([name, [size, leading, weight]]) => (
+            <div className={styles.typeRow} key={name}>
+              <div><code>{name}</code><p>{size} / {leading} / {weight}</p></div>
+              <p style={{ fontSize: `var(--ds-text-${name}-size)`, lineHeight: `var(--ds-text-${name}-leading)`,
+                fontWeight: `var(--ds-text-${name}-weight)` }}>한글과 Portfolio 2026</p>
+            </div>
+          ))}
+        </div>
+        <div className={styles.fonts}>
+          <div><code>--ds-font-sans</code><p className={styles.sans}>프리텐다드 Portfolio 0123456789</p></div>
+          <div><code>--ds-font-mono</code><p className={styles.mono}>IBM Plex Mono 0123456789</p></div>
+          <div><code>--ds-font-point</code><p className={styles.point}>리틱체 Portfolio 0123456789</p>
+            <p>REATICFixed가 없으면 Pretendard로 대체됩니다.</p></div>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="spacing">
+        <h2 id="spacing">간격과 선 <span>Spacing &amp; borders</span></h2>
+        <div className={styles.spacingList}>
+          {Object.entries(spaces).map(([name, value]) => (
+            <div className={styles.spacingRow} key={name}>
+              <code>--ds-spacing-{name}</code><span>{value}</span>
+              <div className={styles.bar} style={{ width: `var(--ds-spacing-${name})` }} />
+            </div>
+          ))}
+        </div>
+        <div className={styles.lines}>
+          <p className={styles.thin}><code>--ds-border-width-thin</code> · 1px</p>
+          <p className={styles.medium}><code>--ds-border-width-medium</code> · 2px</p>
+          <button type="button" className={styles.focusButton}>키보드 포커스 견본</button>
+          <p>모서리 반경 0 / 그림자 없음</p>
+        </div>
+      </section>
+    </main>
+  );
 }
