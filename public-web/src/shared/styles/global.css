@@ -2,7 +2,15 @@
 
 @font-face {
   font-family: REATICFixed;
-  src: local('REATICFixed');
+  src: local('REATICFixed'), url('/fonts/reatic/REATICFixed-Regular.otf') format('opentype');
+  font-weight: 400;
+  size-adjust: 89%;
+  font-display: swap;
+}
+@font-face {
+  font-family: REATICFixed;
+  src: local('REATICFixed Bold'), url('/fonts/reatic/REATICFixed-Bold.otf') format('opentype');
+  font-weight: 700;
   size-adjust: 89%;
   font-display: swap;
 }

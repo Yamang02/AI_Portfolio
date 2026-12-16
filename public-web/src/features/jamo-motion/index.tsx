@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { makeFrames } from './model';
+import styles from './motion.module.css';
 
 const titles: Record<string, string> = { '/projects': '프로젝트', '/teaching': '교육', '/writing': '글' };
 const seenKey = 'jamo-list-seen';
@@ -56,7 +57,7 @@ export function MotionTitle({ title, notFound = false }: Readonly<{ title: strin
     return () => document.removeEventListener('click', onClick);
   }, [title, notFound]);
 
-  return <h1 aria-label={title} data-jamo-motion={moving ? 'playing' : undefined}>
+  return <h1 className={styles.title} aria-label={title} data-jamo-motion={moving ? 'playing' : undefined}>
     <span aria-hidden="true">{display}</span>
   </h1>;
 }

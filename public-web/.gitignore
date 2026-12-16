@@ -8,3 +8,6 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 .env*.local
+
+# REATIC font files: license forbids redistribution; production serves them via rewrite
+/public/fonts/reatic/
