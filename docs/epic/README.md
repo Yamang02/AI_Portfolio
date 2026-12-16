@@ -37,12 +37,12 @@ docs/epic/archive/
 ### 새 에픽 (CREATE_EPIC)
 
 1. 다음 `E##` 계산 (위 번호 규칙).
-2. `docs/epic/E##.YYYY-MM-DD_{epic-name}/` 생성, `Readme.md`에 목표·배경·특이점·Phase 목록·상태 체크리스트.
+2. `docs/epic/E##.YYYY-MM-DD_{epic-name}/` 생성, `Readme.md`에 실행 표·목표·Authority·비목표·Epic 전체 결정. Phase는 에이전트 하나가 한 번에 끝내는 인계 단위다([ep 스킬](../../.agents/skills/ep/SKILL.md)).
 3. 브랜치/Worktree는 사용자 명시 승인 때만 생성한다. 문서 작성은 현재 브랜치에서 수행한다.
 
 ### 새 Phase (CREATE_PHASE)
 
-1. 동일 에픽 폴더에서 `P##.{phase-name}.md` 추가 (목표·구현 상세·체크리스트).
+1. 동일 에픽 폴더에서 `P##.{phase-name}.md` 추가 (상태와 인계, 먼저 읽을 것, 입력 계약, 목표와 소유 경계, Tasks, 출력 계약, Handoff record, 사용자 검증).
 2. 에픽 `Readme.md`에 링크·체크박스 갱신.
 
 ### 아카이브 (ARCHIVE_EPIC)
