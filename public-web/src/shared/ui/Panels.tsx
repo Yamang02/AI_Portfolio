@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { ListFilter, PanelLeft, X } from 'lucide-react';
 import { Badge } from './Primitives';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
@@ -18,7 +18,11 @@ type ControlBoxProps = Readonly<{
 
 export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSort, filters }: ControlBoxProps) {
   const id = useId();
+  const filterId = useId();
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   return (
+    <div>
     <div className={styles.controls}>
       <label className={styles.search}>
         <span className={styles.visuallyHidden}>검색</span>
@@ -40,10 +44,26 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
           </button>
         ))}
       </div>
-      <details>
-        <summary className={styles.controlButton}><ListFilter size={18} /> 필터</summary>
-        <div>{filters}</div>
-      </details>
+      <button type="button" className={styles.controlButton}
+        aria-expanded={filterOpen || sheetOpen} aria-controls={sheetOpen ? `${filterId}-sheet` : filterId}
+        onClick={() => {
+          if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
+          else setFilterOpen(!filterOpen);
+        }}>
+        <ListFilter size={18} /> 필터
+      </button>
+    </div>
+    {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
+    <Dialog open={sheetOpen} onClose={() => setSheetOpen(false)} label="필터" kind="sheet">
+      {sheetOpen &&
+      <div id={`${filterId}-sheet`} className={styles.filterSheet}>
+        <div className={styles.panelBar}><strong>필터</strong>
+          <IconButton label="필터 닫기" onClick={() => setSheetOpen(false)}><X /></IconButton>
+        </div>
+        <div className={styles.sheetFilters}>{filters}</div>
+      </div>
+      }
+    </Dialog>
     </div>
   );
 }
@@ -95,8 +115,9 @@ export function CategoryPanel({ children, count = 0, storageKey = 'category-pane
     <>
       <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
         <div className={styles.panelBar}>
+          {!collapsed && <strong>분류</strong>}
           <IconButton label={collapsed ? '분류 펼치기' : '분류 접기'} onClick={toggle}><PanelLeft /></IconButton>
-          {count > 0 && <Badge active>{count}</Badge>}
+          {collapsed && count > 0 && <Badge active>{count}</Badge>}
         </div>
         {!collapsed && children}
       </aside>
@@ -120,7 +141,23 @@ type TocItem = Readonly<{ id: string; label: string }>;
 export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
   const [open, setOpen] = useState(false);
   const [collapsed, toggle] = useSessionCollapsed('toc-panel');
+  const tocRef = useRef<HTMLElement>(null);
+  const [offset, setOffset] = useState(0);
   const [current, setCurrent] = useState(items[0]?.id ?? '');
+  useEffect(() => {
+    const toc = tocRef.current;
+    const container = toc?.parentElement?.parentElement;
+    const body = container?.firstElementChild;
+    if (!toc || !container || !body) return;
+    const update = () => {
+      const heading = body.querySelector('h2');
+      if (heading) setOffset(Math.max(0, heading.getBoundingClientRect().top - container.getBoundingClientRect().top));
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(body);
+    update();
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const update = () => {
       const visible = items.filter(({ id }) =>
@@ -149,8 +186,11 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
   );
   return (
     <>
-      <aside className={`${styles.toc} ${collapsed ? styles.tocCollapsed : ''}`}>
+      <aside ref={tocRef} style={{ marginTop: offset }} className={`${styles.toc} ${collapsed ? styles.tocCollapsed : ''}`}>
+        <div className={styles.panelBar}>
         <IconButton label={collapsed ? '목차 펼치기' : '목차 접기'} onClick={toggle}><PanelLeft /></IconButton>
+        {!collapsed && <strong>목차</strong>}
+        </div>
         {!collapsed && links}
       </aside>
       <div className={styles.tocBar}>

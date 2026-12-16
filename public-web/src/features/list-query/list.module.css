@@ -2,6 +2,8 @@
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
 .main > :nth-child(3) { margin-top: calc(-1 * var(--ds-spacing-3)); }
 .group { border: 0; margin: 0; padding: var(--ds-spacing-3); display: flex; flex-direction: column; }
+.options { display: flex; flex-direction: column; }
+.longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); column-gap: var(--ds-spacing-6); }
 .group legend { font-weight: 700; }
 .group label { min-height: var(--ds-spacing-11); display: flex; align-items: center; gap: var(--ds-spacing-2); }
 .group input { accent-color: var(--ds-color-action-primary-default); }
@@ -15,4 +17,10 @@
   .layout { position: relative; display: block; }
   .layout > div:nth-child(2) { position: absolute; top: 0; left: 0; z-index: 1; }
   .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: var(--ds-spacing-11); }
+}
+@media (max-width: 639px) {
+  .longOptions { display: flex; }
+  .layout > div:nth-child(2) { top: calc(var(--ds-spacing-11) + var(--ds-spacing-3)); }
+  .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: 0; }
+  .layout:has(> div:nth-child(2) button) .main > :first-child > div:first-child > button:first-of-type { margin-left: var(--ds-spacing-11); }
 }

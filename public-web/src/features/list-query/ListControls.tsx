@@ -59,6 +59,7 @@ export function ListControls({ query: serverQuery,
     return (
       <fieldset key={group.key} className={styles.group}>
         <legend>{group.label}</legend>
+        <div className={`${styles.options} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
         <button type="button" onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
         } })}>전체</button>
@@ -79,6 +80,7 @@ export function ListControls({ query: serverQuery,
         ))}
         {group.key === 'series' && group.options.length > 5 && !visibleSeries &&
           <button type="button" onClick={() => setVisibleSeries(true)}>더 보기</button>}
+        </div>
       </fieldset>
     );
   }

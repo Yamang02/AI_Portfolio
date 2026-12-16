@@ -138,8 +138,8 @@ const options = {
       name: "2022"
     },
     ...Array.from({ length: 12 }, (_, index) => ({
-      id: String(2010 + index),
-      name: String(2010 + index)
+      id: String(2021 - index),
+      name: String(2021 - index)
     }))
   ],
   technology: [
