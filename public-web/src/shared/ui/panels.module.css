@@ -4,7 +4,8 @@
   gap: var(--ds-spacing-3);
   align-items: center;
 }
-.filterArea:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-3); margin-top: var(--ds-spacing-3); border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.filterArea:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: var(--ds-spacing-8); row-gap: var(--ds-spacing-6); margin-top: var(--ds-spacing-3); border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.filterArea.filterArea > fieldset + fieldset { margin-top: 0; }
 .filterSheet { display: flex; flex-direction: column; max-height: calc(100dvh - var(--ds-spacing-16) - 2 * var(--ds-spacing-6)); }
 .filterSheet > .panelBar { flex: none; border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .sheetFilters { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -19,6 +20,7 @@
 }
 .search input {
   width: 100%;
+  padding: 0;
   min-height: var(--ds-spacing-11);
   border: 0;
   border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default);
@@ -56,6 +58,8 @@
   padding: 0 0 0 var(--ds-spacing-3);
   background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
   text-align: left;
+  font-size: var(--ds-text-body-sm-size);
+  line-height: var(--ds-text-body-sm-leading);
 }
 .popover button:hover, .tocLinks a:hover { color: var(--ds-color-action-primary-default); }
 .popover button[aria-current] {
@@ -94,7 +98,9 @@
   width: 240px;
   flex: none;
   border-right: var(--ds-border-width-thin) solid var(--ds-color-border-default);
+  padding-right: var(--ds-spacing-3);
 }
+.category > .panelBar + fieldset, :global(dialog[aria-label='분류']) > .panelBar + fieldset, .sheetFilters > fieldset:first-child { margin-top: 7px; }
 .category.collapsed {
   width: var(--ds-spacing-11);
 }

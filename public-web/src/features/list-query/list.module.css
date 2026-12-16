@@ -1,15 +1,22 @@
 .layout { display: flex; gap: var(--ds-spacing-6); }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
 .main > :nth-child(3) { margin-top: calc(-1 * var(--ds-spacing-3)); }
-.group { border: 0; margin: 0; padding: var(--ds-spacing-3); display: flex; flex-direction: column; }
-.options { display: flex; flex-direction: column; }
-.longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); column-gap: var(--ds-spacing-6); }
-.group legend { font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
+.group { min-width: 0; border: 0; margin: 0; padding: 0; }
+.group + .group { margin-top: 31px; }
+.options { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: var(--ds-spacing-6); }
+.group legend { width: 100%; padding: 0; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
   font-weight: 600; color: var(--ds-color-text-secondary); }
+.group legend button { float: right; min-height: 0; padding: 0; font-size: var(--ds-text-caption-size); line-height: inherit; color: var(--ds-color-text-secondary); }
+.options { margin-top: 2px; }
 .group label { min-height: var(--ds-spacing-11); display: flex; align-items: center; gap: var(--ds-spacing-2); }
-.group input { accent-color: var(--ds-color-action-primary-default); }
+.group input { margin: 0; accent-color: var(--ds-color-action-primary-default); }
 .group button, .more { min-height: var(--ds-spacing-11); border: 0; background: transparent;
-  color: var(--ds-color-text-primary); cursor: pointer; text-align: left; }
+  padding: 0; color: var(--ds-color-text-primary); cursor: pointer; text-align: left; }
+.group legend button { min-height: 0; }
+.count { font-family: var(--ds-font-mono); font-size: var(--ds-text-body-sm-size); font-weight: 400; color: var(--ds-color-text-muted); }
+.singleOption { display: flex; align-items: center; gap: var(--ds-spacing-2); }
+:global(aside[aria-label='분류 패널']) .count, :global(dialog[aria-label='분류']) .count { margin-left: auto; }
 .group .zero { color: var(--ds-color-text-muted); }
 .group label:not(.zero):hover, .group button:not(.zero):hover { color: var(--ds-color-action-primary-default); }
 .singleOptions button { position: relative; padding-left: var(--ds-spacing-3);
@@ -20,7 +27,11 @@
   width: var(--ds-border-width-medium); background: var(--ds-color-action-primary-default); }
 .more { text-align: center; border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 @media (pointer: fine) {
-  .group label, .group button { min-height: var(--ds-spacing-8); }
+  .group label, .group .options button { min-height: var(--ds-spacing-8); }
+}
+@media (pointer: coarse) {
+  .options { margin-top: -4px; }
+  .group + .group { margin-top: 24px; }
 }
 @media (max-width: 1023px) {
   .layout { position: relative; display: block; }

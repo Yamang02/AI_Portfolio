@@ -94,3 +94,14 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
   expect(tocLabel!.x - (toc!.x + toc!.width)).toBeGreaterThanOrEqual(0);
   expect(tocLabel!.x - (toc!.x + toc!.width)).toBeLessThanOrEqual(8);
 });
+
+test('분류 머리와 첫 묶음의 보이는 간격', async ({ page }, testInfo) => {
+  await page.goto('/writing');
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
+  const gap = await panel.evaluate((node) => {
+    const rect = (element: Element) => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect(); };
+    return rect(node.querySelector('legend > span')!).top - rect(node.querySelector('strong')!).bottom;
+  });
+  expect(Math.abs(gap - 24)).toBeLessThanOrEqual(2);
+});

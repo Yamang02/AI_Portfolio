@@ -58,16 +58,19 @@ export function ListControls({ query: serverQuery,
     const options = group.key === 'series' && !visibleSeries ? group.options.slice(0, 5) : group.options;
     return (
       <fieldset key={group.key} className={styles.group}>
-        <legend>{group.label}</legend>
+        <legend><span>{group.label}</span>{!group.single && (query.selections[group.key]?.length ?? 0) > 0 &&
+          <button type="button" aria-label={`${group.label} 선택 지우기`} onClick={() => navigate({ ...query, selections: {
+            ...query.selections, [group.key]: [],
+          } })}>지우기</button>}</legend>
         <div className={`${styles.options} ${group.single ? styles.singleOptions : ''} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
-        <button type="button" onClick={() => navigate({ ...query, selections: {
+        {group.single && <button type="button" onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
-        } })}>전체</button>
+        } })}>전체</button>}
         {options.map((option) => group.single ? (
           <button type="button" key={option.id} className={`${styles.singleOption} ${option.count === 0 ? styles.zero : ''}`}
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
-            <span className={option.count === 0 ? styles.zero : undefined}>{option.name} {option.count}</span>
+            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </button>
         ) : (
           <label key={option.id} className={option.count === 0 ? styles.zero : undefined}>
@@ -75,7 +78,7 @@ export function ListControls({ query: serverQuery,
               checked={(query.selections[group.key] ?? []).includes(option.id)}
               onChange={() => select(group, option.id)} />
             {group.key === 'participation' && (option.id === 'team' ? <Users size={16} /> : <User size={16} />)}
-            {option.name} <span>{option.count}</span>
+            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </label>
         ))}
         {group.key === 'series' && group.options.length > 5 && !visibleSeries &&
