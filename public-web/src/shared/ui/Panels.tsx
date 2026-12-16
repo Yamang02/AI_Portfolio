@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ListFilter, PanelLeft, X } from 'lucide-react';
+import { ArrowUpDown, ListFilter, PanelLeft, X } from 'lucide-react';
 import { Badge } from './Primitives';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
 import { Dialog } from './Overlays';
@@ -14,9 +14,11 @@ type ControlBoxProps = Readonly<{
   sortOptions: readonly string[];
   onSort: (value: string) => void;
   filters: ReactNode;
+  filterCount?: number;
+  sortDisabled?: boolean;
 }>;
 
-export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSort, filters }: ControlBoxProps) {
+export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false }: ControlBoxProps) {
   const id = useId();
   const filterId = useId();
   const sortButtonRef = useRef<HTMLButtonElement>(null);
@@ -54,7 +56,9 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
         <span className={styles.visuallyHidden}>검색</span>
         <input placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)} />
       </label>
-      <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}>정렬: {sortLabel}</button>
+      <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
+        disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
+        <ArrowUpDown size={18} /><span>{sortLabel}</span></button>
       <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
         {sortOptions.map((option) => (
           <button
@@ -71,12 +75,13 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
         ))}
       </div>
       <button type="button" className={styles.controlButton}
+        aria-label="필터" title="필터" data-active={filterCount > 0 || filterOpen || sheetOpen}
         aria-expanded={filterOpen || sheetOpen} aria-controls={sheetOpen ? `${filterId}-sheet` : filterId}
         onClick={() => {
           if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
           else setFilterOpen(!filterOpen);
         }}>
-        <ListFilter size={18} /> 필터
+        <ListFilter size={18} /><span>필터</span>{filterCount > 0 && <Badge active>{filterCount}</Badge>}
       </button>
     </div>
     {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
@@ -100,16 +105,18 @@ type ListHeaderProps = Readonly<{
   conditions: readonly string[];
   onRemove: (value: string) => void;
   onReset: () => void;
+  legend?: ReactNode;
 }>;
 
-export function ListHeader({ count, loading, conditions, onRemove, onReset }: ListHeaderProps) {
+export function ListHeader({ count, loading, conditions, onRemove, onReset, legend }: ListHeaderProps) {
   return (
     <div className={styles.listHeader}>
       <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
-      <div>
+      {conditions.length > 0 && <div>
         {conditions.map((value) => <RemovableChip key={value} label={value} onRemove={() => onRemove(value)} />)}
         {conditions.length > 0 && <button type="button" aria-label="조건 모두 해제" onClick={onReset}>초기화 ↺</button>}
-      </div>
+      </div>}
+      {legend}
     </div>
   );
 }
@@ -148,8 +155,8 @@ export function CategoryPanel({ children, count = 0, storageKey = 'category-pane
         {!collapsed && children}
       </aside>
       <div className={styles.mobilePanelButton}>
-        <IconButton label="분류 열기" onClick={() => setOpen(true)}><PanelLeft /></IconButton>
-        {count > 0 && <Badge active>{count}</Badge>}
+        <IconButton label="분류 열기" onClick={() => setOpen(true)}><PanelLeft />
+          {count > 0 && <Badge active>{count}</Badge>}</IconButton>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)} label="분류" kind="panel">
         <div className={styles.panelBar}>

@@ -3,13 +3,18 @@
 .band strong { font-family: var(--ds-font-mono); font-size: var(--ds-text-display-md-size); }
 .band small { margin-left: auto; color: var(--ds-color-text-secondary); }
 .year h2 { font-family: var(--ds-font-mono); color: var(--ds-color-action-primary-default); }
-.year + .year { margin-top: var(--ds-spacing-8); }
-.year h2 { margin-bottom: var(--ds-spacing-3); }
-.row { display: grid; grid-template-columns: 1.4fr 1fr 2fr 0.8fr 0.5fr 0.5fr; gap: var(--ds-spacing-2);
-  border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); padding: var(--ds-spacing-3) 0; }
+.year + .year { margin-top: 18px; }
+.year h2 { margin-bottom: -6px; }
+.row, .tableHeader { display: grid; grid-template-columns: 1.4fr 1fr 2fr 0.8fr 0.5fr 0.5fr; gap: var(--ds-spacing-2); }
+.tableHeader { height: var(--ds-spacing-8); align-items: center; color: var(--ds-color-text-secondary); font-size: var(--ds-text-caption-size); border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-strong); margin-bottom: 19px; }
+.tableHeader > :nth-last-child(-n+2), .count, .hours { text-align: right; }
+.row { padding: var(--ds-spacing-3) 0; }
+.row + .row { border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .row a { color: inherit; }
+.row a:hover { color: var(--ds-color-action-primary-default); text-decoration-color: currentColor; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 639px) {
+  .tableHeader { display: none; }
   .row { grid-template-columns: 1fr auto auto; }
   .period { grid-column: 1; } .count { grid-column: 2; } .hours { grid-column: 3; }
   .title { grid-row: 2; grid-column: 1 / -1; }

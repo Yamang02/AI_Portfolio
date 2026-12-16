@@ -51,7 +51,7 @@ test('list navigation animates once with an accessible name, but Back and filter
   await expect(page.getByRole('heading', { level: 1, name: '교육' })).toBeVisible();
   await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
   await page.goBack();
-  await page.getByText('필터', { exact: true }).click();
+  await page.getByRole('button', { name: '필터', exact: true }).click();
   await page.getByLabel('팀', { exact: false }).check();
   await expect(page).toHaveURL(/participation=team/);
   await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);

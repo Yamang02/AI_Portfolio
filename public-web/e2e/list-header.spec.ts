@@ -1,0 +1,146 @@
+import { expect, test } from '@playwright/test';
+
+test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
+  await page.goto('/projects');
+  const legend = page.getByRole('list', { name: '참여 형태 범례' });
+  const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
+  const card = page.locator('main article').first();
+  await expect(legend.locator('li')).toHaveText(['팀', '개인']);
+  await expect(card.locator('[title="팀"]')).toHaveCount(1);
+  await expect(card.getByRole('link')).toHaveAccessibleName(/팀/);
+  const hidden = card.locator('[title="팀"] span');
+  expect(await hidden.evaluate((e) => getComputedStyle(e).clipPath)).not.toBe('none');
+  const sort = page.getByRole('button', { name: /^정렬:/ });
+  const filter = page.getByRole('button', { name: '필터', exact: true });
+  const visibleGap = await page.evaluate(() => {
+    const input = document.querySelector<HTMLInputElement>('main input[placeholder]')!;
+    const heading = document.querySelector('main h1')!;
+    const inputRect = input.getBoundingClientRect();
+    const mirror = document.createElement('span');
+    mirror.textContent = input.placeholder;
+    Object.assign(mirror.style, { position: 'fixed', left: `${inputRect.left}px`, top: `${inputRect.top}px`,
+      height: `${inputRect.height}px`, font: getComputedStyle(input).font, display: 'flex', alignItems: 'center' });
+    document.body.append(mirror);
+    const range = document.createRange();
+    range.selectNodeContents(mirror);
+    const placeholderTop = range.getBoundingClientRect().top;
+    mirror.remove();
+    range.selectNodeContents(heading);
+    const headingBottom = range.getBoundingClientRect().bottom;
+    const icons = [...document.querySelectorAll('main button[title^="정렬:"] svg, main button[title="필터"] svg')];
+    return Math.min(placeholderTop, ...icons.map((icon) => icon.getBoundingClientRect().top)) - headingBottom;
+  });
+  expect(Math.abs(visibleGap - 24)).toBeLessThanOrEqual(2);
+  for (const button of [sort, filter]) {
+    await expect(button.locator('svg')).toBeVisible();
+    await expect(button).toHaveAttribute('title', /.+/);
+    if (testInfo.project.name === 'wide') await expect(button.locator(':scope > span').first()).toBeVisible();
+    else await expect(button.locator(':scope > span').first()).toBeHidden();
+  }
+  if (testInfo.project.name === 'wide') {
+    const [l, c, grid] = await Promise.all([legend.boundingBox(), count.boundingBox(), card.locator('..').boundingBox()]);
+    expect(Math.abs(l!.x + l!.width - (grid!.x + grid!.width))).toBeLessThanOrEqual(1);
+    expect(Math.abs(l!.y + l!.height / 2 - (c!.y + c!.height / 2))).toBeLessThanOrEqual(1);
+    const icon = sort.locator('svg');
+    const before = await icon.evaluate((e) => getComputedStyle(e).color);
+    await sort.hover();
+    expect(await icon.evaluate((e) => getComputedStyle(e).color)).not.toBe(before);
+    const filterIcon = filter.locator('svg');
+    const filterBefore = await filterIcon.evaluate((e) => getComputedStyle(e).color);
+    await filter.hover();
+    expect(await filterIcon.evaluate((e) => getComputedStyle(e).color)).not.toBe(filterBefore);
+    const summary = card.locator('p');
+    const color = await summary.evaluate((e) => getComputedStyle(e).color);
+    await card.hover();
+    expect(await summary.evaluate((e) => getComputedStyle(e).color)).toBe(color);
+  }
+  await filter.click();
+  const options = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '필터' }) : page.locator('main');
+  await options.getByLabel('팀', { exact: false }).check();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '필터 닫기' }).click();
+  await expect(filter.locator('[data-active="true"]')).toHaveText('1');
+  const chip = page.getByRole('button', { name: '참여 형태: 팀 조건 제거' });
+  await expect(chip).toBeVisible();
+  await expect(count).toHaveText(/건$/);
+  if (testInfo.project.name === 'wide') {
+    const [c, ch] = await Promise.all([count.boundingBox(), chip.boundingBox()]);
+    expect(Math.abs(ch!.x - (c!.x + c!.width) - 24)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
+  await page.goto('/teaching');
+  const table = page.getByRole('table', { name: '교육 목록' });
+  const header = table.locator('[role="row"]').first();
+  if (testInfo.project.name === 'narrow') await expect(header).toBeHidden();
+  else {
+    await expect(header.getByRole('columnheader')).toHaveText(['기간', '기관', '과정', '역할', '회차', '시간']);
+    const metrics = await table.evaluate((t) => {
+      const header = t.querySelector('[role="row"]')!;
+      const cells = t.querySelector('[role="rowgroup"] [role="row"]')!.children;
+      const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+      const heads = [...header.children];
+      const years = [...t.querySelectorAll('h2')];
+      const rows = [...t.querySelectorAll('[role="rowgroup"] [role="row"]')];
+      const hr = header.getBoundingClientRect();
+      return { height: hr.height, center: text(heads[0]!).top + text(heads[0]!).height / 2 - (hr.top + (hr.height - 1) / 2),
+        align: heads.map((h, i) => i < 4 ? h.getBoundingClientRect().left - cells[i]!.getBoundingClientRect().left : h.getBoundingClientRect().right - cells[i]!.getBoundingClientRect().right),
+        first: text(years[0]!).top - hr.bottom, row: text(cells[0]!).top - text(years[0]!).bottom,
+        between: text(years[1]!).top - text(rows[0]!.children[0]!).bottom,
+        borders: years.map((e) => getComputedStyle(e).borderTopWidth) };
+    });
+    expect(metrics.height).toBe(32);
+    expect(Math.abs(metrics.center)).toBeLessThanOrEqual(1);
+    expect(metrics.align.every((v) => Math.abs(v) <= 1)).toBeTruthy();
+    expect(Math.abs(metrics.first - 24)).toBeLessThanOrEqual(2);
+    expect(Math.abs(metrics.row - 12)).toBeLessThanOrEqual(2);
+    expect(Math.abs(metrics.between - 40)).toBeLessThanOrEqual(2);
+    expect(metrics.borders.every((v) => v === '0px')).toBeTruthy();
+    const link = table.getByRole('link').first();
+    const color = await link.evaluate((e) => getComputedStyle(e).color);
+    await link.hover();
+    expect(await link.evaluate((e) => getComputedStyle(e).color)).not.toBe(color);
+  }
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
+  await expect(panel.getByLabel(/개인 지도/)).toBeDisabled();
+});
+
+test('연재 선택과 검색 크기', async ({ page }, testInfo) => {
+  await page.goto('/writing');
+  const input = page.getByRole('textbox', { name: '검색' });
+  expect(await input.evaluate((e) => getComputedStyle(e).fontSize)).toBe('16px');
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
+  await expect(panel.getByRole('button', { name: '전체', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await panel.getByRole('button', { name: /만드는 과정/ }).click();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 닫기' }).click();
+  await expect(page.getByRole('button', { name: '정렬: 연재 순서' })).toBeDisabled();
+});
+
+test('좁은 화면의 선택된 분류 배지가 컨트롤을 침범하지 않는다', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'narrow');
+  for (const path of ['/teaching?type=course', '/writing?series=building']) {
+    await page.goto(path);
+    const panel = page.getByRole('button', { name: '분류 열기' });
+    const sort = page.getByRole('button', { name: /^정렬:/ });
+    const filter = page.getByRole('button', { name: '필터', exact: true });
+    await expect(panel.locator('[data-active="true"]')).toHaveText('1');
+    const [p, s, f, badge] = await Promise.all([
+      panel.boundingBox(), sort.boundingBox(), filter.boundingBox(), panel.locator('[data-active="true"]').boundingBox(),
+    ]);
+    expect(p!.width).toBeGreaterThanOrEqual(44);
+    expect(p!.height).toBeGreaterThanOrEqual(44);
+    expect(badge!.x).toBeGreaterThanOrEqual(p!.x);
+    expect(badge!.x + badge!.width).toBeLessThanOrEqual(p!.x + p!.width);
+    expect(s!.x - (p!.x + p!.width)).toBeGreaterThanOrEqual(8);
+    expect(f!.x - (s!.x + s!.width)).toBeGreaterThanOrEqual(8);
+  }
+  await page.goto('/projects?participation=team');
+  await expect(page.getByRole('button', { name: '분류 열기' })).toHaveCount(0);
+  const [sort, filter] = await Promise.all([
+    page.getByRole('button', { name: /^정렬:/ }).boundingBox(),
+    page.getByRole('button', { name: '필터', exact: true }).boundingBox(),
+  ]);
+  expect(filter!.x - (sort!.x + sort!.width)).toBeGreaterThanOrEqual(8);
+});

@@ -30,23 +30,27 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
   </div>}>
     <ListControls query={query} config={config} categories={categories} filters={filters}
       total={result.total} overall={all.total} area="교육이">
-      {years.map((year) => <section key={year} className={styles.year}>
+      <div role="table" aria-label="교육 목록">
+      <div role="row" className={styles.tableHeader}>{['기간', '기관', '과정', '역할', '회차', '시간'].map((label) =>
+        <span role="columnheader" key={label}>{label}</span>)}</div>
+      {years.map((year) => <section key={year} className={styles.year} role="rowgroup">
         <h2>{year}</h2>
         {result.items.filter((item) => item.period.start.value.startsWith(year)).map((item) => <div
-          key={item.publicId} className={styles.row}>
-          <span className={styles.period}><span className={styles.sr}>기간: </span>{formatPeriod(item.period)}</span>
-          <span className={styles.organization}><span className={styles.sr}>기관: </span>
+          key={item.publicId} className={styles.row} role="row">
+          <span role="cell" className={styles.period}><span className={styles.sr}>기간: </span>{formatPeriod(item.period)}</span>
+          <span role="cell" className={styles.organization}><span className={styles.sr}>기관: </span>
             {item.organizations[0]?.name}{item.organizations.length > 1 && ` 외 ${item.organizations.length - 1}곳`}</span>
-          <span className={styles.title}><span className={styles.sr}>과정명: </span>
+          <span role="cell" className={styles.title}><span className={styles.sr}>과정명: </span>
             <ListDetailLink href={`/teaching/${encodeURIComponent(item.publicId)}`}>{item.title}</ListDetailLink>
             {' · '}{item.type.name}</span>
-          <span className={styles.role}><span className={styles.sr}>역할: </span>{item.roles.join(' · ')}</span>
-          <span className={styles.count}><span className={styles.sr}>회차: </span>
+          <span role="cell" className={styles.role}><span className={styles.sr}>역할: </span>{item.roles.join(' · ')}</span>
+          <span role="cell" className={styles.count}><span className={styles.sr}>회차: </span>
             {item.performance.count !== undefined && `${item.performance.count}회`}</span>
-          <span className={styles.hours}><span className={styles.sr}>시간: </span>
+          <span role="cell" className={styles.hours}><span className={styles.sr}>시간: </span>
             {item.performance.hours !== undefined && `${item.performance.hours}시간`}</span>
         </div>)}
       </section>)}
+      </div>
     </ListControls>
   </ListLayout>;
 }

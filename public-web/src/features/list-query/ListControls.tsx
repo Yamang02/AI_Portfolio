@@ -63,12 +63,13 @@ export function ListControls({ query: serverQuery,
             ...query.selections, [group.key]: [],
           } })}>지우기</button>}</legend>
         <div className={`${styles.options} ${group.single ? styles.singleOptions : ''} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
-        {group.single && <button type="button" onClick={() => navigate({ ...query, selections: {
+        {group.single && <button type="button" className={styles.singleOption} aria-pressed={(query.selections[group.key]?.length ?? 0) === 0} onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
-        } })}>전체</button>}
+        } })}><span>전체</span></button>}
         {options.map((option) => group.single ? (
           <button type="button" key={option.id} className={`${styles.singleOption} ${option.count === 0 ? styles.zero : ''}`}
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
+            disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
             <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </button>
@@ -76,6 +77,7 @@ export function ListControls({ query: serverQuery,
           <label key={option.id} className={option.count === 0 ? styles.zero : undefined}>
             <input type="checkbox"
               checked={(query.selections[group.key] ?? []).includes(option.id)}
+              disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
               onChange={() => select(group, option.id)} />
             {group.key === 'participation' && (option.id === 'team' ? <Users size={16} /> : <User size={16} />)}
             <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
@@ -122,13 +124,15 @@ export function ListControls({ query: serverQuery,
         <ControlBox query={search} onQueryChange={(value) => {
           setSearch(value);
           navigate({ ...query, search: value.trim() || undefined });
-        }} sortLabel={query.series ? '연재 순서' : sortLabel}
-        sortOptions={query.series ? [] : Object.values(config.sorts)} onSort={(label) => {
+        }} sortLabel={query.selections.series?.length ? '연재 순서' : sortLabel}
+        sortOptions={query.selections.series?.length ? [] : Object.values(config.sorts)} onSort={(label) => {
           const key = Object.keys(config.sorts).find((item) => config.sorts[item] === label);
           navigate({ ...query, sort: key });
-        }} filters={filters.map(groupControls)} />
+        }} filters={filters.map(groupControls)} sortDisabled={Boolean(query.selections.series?.length)}
+        filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
         <ListHeader count={total} loading={pending} conditions={conditions.map((item) => item.label)}
-          onRemove={remove} onReset={reset} />
+          onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
+            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} />
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
             '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? () => {

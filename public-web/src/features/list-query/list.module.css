@@ -18,6 +18,7 @@
 .singleOption { display: flex; align-items: center; gap: var(--ds-spacing-2); }
 :global(aside[aria-label='분류 패널']) .count, :global(dialog[aria-label='분류']) .count { margin-left: auto; }
 .group .zero { color: var(--ds-color-text-muted); }
+.group button:disabled, .group label:has(input:disabled) { cursor: default; }
 .group label:not(.zero):hover, .group button:not(.zero):hover { color: var(--ds-color-action-primary-default); }
 .singleOptions button { position: relative; padding-left: var(--ds-spacing-3);
   background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px); }
@@ -42,5 +43,5 @@
   .longOptions { display: flex; }
   .layout > div:nth-child(2) { top: calc(var(--ds-spacing-11) + var(--ds-spacing-3)); }
   .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: 0; }
-  .layout:has(> div:nth-child(2) button) .main > :first-child > div:first-child > button:first-of-type { margin-left: var(--ds-spacing-11); }
+  .layout:has(> div:nth-child(2) button) .main > :first-child > div:first-child > button:first-of-type { margin-left: calc(var(--ds-spacing-11) + var(--ds-spacing-2)); }
 }

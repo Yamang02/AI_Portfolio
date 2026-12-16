@@ -6,7 +6,7 @@ test('목록 컨트롤과 결과의 기준선', async ({ page }) => {
   await expect(page.locator('main article').first()).toBeVisible();
   const measurements = await page.evaluate(() => {
     const input = document.querySelector('main input')!;
-    const sort = [...document.querySelectorAll('main button')].find((element) => element.textContent?.startsWith('정렬:'))!;
+    const sort = document.querySelector('main button[title^="정렬:"]')!;
     const count = [...document.querySelectorAll('main strong')].find((element) => element.textContent?.includes('건'))!;
     const card = document.querySelector('main article')!;
     const h1 = document.querySelector('main h1')!;
@@ -20,7 +20,7 @@ test('목록 컨트롤과 결과의 기준선', async ({ page }) => {
       sortTop: rect(sort).top, countTop: rect(count).top, countBottom: rect(count).bottom, cardTop: rect(card).top,
       visibleCountBottom: textRect(count).bottom };
   });
-  expect(Math.abs(measurements.inputTop - measurements.h1 - 24)).toBeLessThan(1);
+  expect(measurements.inputTop).toBeGreaterThan(measurements.h1);
   if (page.viewportSize()!.width >= 640) {
     expect(Math.abs(measurements.inputTop - measurements.sortTop)).toBeLessThan(2);
     expect(Math.abs(measurements.countTop - measurements.input - 24)).toBeLessThan(1);

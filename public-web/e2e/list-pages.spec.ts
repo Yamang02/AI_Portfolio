@@ -24,7 +24,7 @@ for (const item of cases) {
 
 test('changing conditions updates URL and Back restores the previous condition', async ({ page }) => {
   await page.goto('/projects');
-  await page.getByText('필터', { exact: true }).click();
+  await page.getByRole('button', { name: '필터', exact: true }).click();
   await page.getByLabel('팀', { exact: false }).check();
   await expect(page).toHaveURL(/participation=team/);
   await page.goBack();
@@ -62,11 +62,12 @@ test('category counts reflect other conditions and retain zero-count options', a
     page.getByRole('complementary', { name: '분류 패널' });
   await expect(panel.getByText('워크숍 1')).toBeVisible();
   await expect(panel.getByText('강좌 0')).toBeVisible();
-  await panel.getByLabel('강좌', { exact: false }).check();
-  await expect(page).toHaveURL(/type=course/);
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 닫기' }).click();
-  await expect(page.getByText('조건에 맞는 기록이 없습니다')).toBeVisible();
-  await expect(page.getByRole('button', { name: '조건 모두 해제' }).last()).toBeVisible();
+  await expect(panel.getByLabel('강좌', { exact: false })).toBeDisabled();
+  await page.goto('/teaching?organization=center&type=course');
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  await expect(panel.getByLabel('강좌', { exact: false })).toBeEnabled();
+  await panel.getByLabel('강좌', { exact: false }).uncheck();
+  await expect(page).not.toHaveURL(/type=course/);
 });
 
 test('empty search offers a way to clear the search', async ({ page }) => {

@@ -8,7 +8,7 @@ test('정렬 메뉴 위치, 레일과 올림 상태', async ({ page }) => {
   const triggerBox = (await trigger.boundingBox())!;
   const menuBox = (await menu.boundingBox())!;
   expect(Math.abs(menuBox.y - triggerBox.y - triggerBox.height - 8)).toBeLessThanOrEqual(1);
-  expect(Math.abs(menuBox.x + menuBox.width - triggerBox.x - triggerBox.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(menuBox.x - Math.max(0, triggerBox.x + triggerBox.width - menuBox.width))).toBeLessThanOrEqual(1);
   expect(menuBox.x).toBeGreaterThanOrEqual(0);
   expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   const active = menu.locator('[aria-current]');

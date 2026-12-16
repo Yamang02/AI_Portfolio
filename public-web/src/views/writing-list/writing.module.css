@@ -12,6 +12,7 @@
   text-decoration: none;
 }
 .link:hover h2 { color: var(--ds-color-action-primary-default); text-decoration-color: currentColor; }
+.link:hover { color: inherit; }
 .link h2 { text-decoration: underline; text-decoration-color: var(--ds-color-border-default); text-underline-offset: 2px; }
 .thumbnail { width: 160px; flex: none; aspect-ratio: 16 / 9; }
 .thumbnail > div { height: 100%; }
