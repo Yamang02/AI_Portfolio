@@ -1,0 +1,40 @@
+const INITIALS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+const FINALS = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+type Parts = [string, string, string];
+
+function split(char: string): Parts {
+  const n = char.charCodeAt(0) - 0xac00;
+  if (n < 0 || n >= 11172) return [char, '', ''];
+  return [INITIALS[Math.floor(n / 588)] ?? '', VOWELS[Math.floor(n % 588 / 28)] ?? '', FINALS[n % 28] ?? ''];
+}
+
+function join([initial, vowel, final]: Parts): string {
+  const i = INITIALS.indexOf(initial);
+  const v = VOWELS.indexOf(vowel);
+  const f = FINALS.indexOf(final);
+  if (i >= 0 && v >= 0 && f >= 0) return String.fromCharCode(0xac00 + (i * 21 + v) * 28 + f);
+  return initial + vowel + final;
+}
+
+export function makeFrames(from: string, to: string): string[] {
+  const source = [...from].map(split);
+  const target = [...to].map(split);
+  const size = Math.max(source.length, target.length);
+  const current: Parts[] = Array.from({ length: size }, (_, i) => source[i] ?? ['', '', '']);
+  const frames: string[] = [];
+  const save = () => frames.push(current.map(join).join(''));
+  for (let i = 0; i < size; i++) {
+    const next = target[i] ?? ['', '', ''];
+    const order: (0 | 1 | 2)[] = source[i] ? [2, 1, 0] : [0, 1, 2];
+    const parts = current[i];
+    if (!parts) continue;
+    for (const part of order) {
+      if (parts[part] !== next[part]) {
+        parts[part] = next[part];
+        save();
+      }
+    }
+  }
+  return frames;
+}

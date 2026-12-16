@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarCheck, ExternalLink, FolderKanban, GraduationCap, Award, School } from 'lucide-react';
+import { ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  CalendarCheck,
+  ExternalLink,
+  FolderKanban,
+  GraduationCap,
+  Award,
+  School } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { ActivityLink } from '@/views/activity-detail';
@@ -34,7 +42,8 @@ const kinds = {
 function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
   if (!row.href) return <span>{row.title}</span>;
   if (row.kind === 'activity' && row.href.startsWith('/activities/')) {
-    return <ActivityLink publicId={decodeURIComponent(row.href.slice('/activities/'.length))}>{row.title}</ActivityLink>;
+    return <ActivityLink
+      publicId={decodeURIComponent(row.href.slice('/activities/'.length))}>{row.title}</ActivityLink>;
   }
   return <Link href={row.href}>{row.title}</Link>;
 }
@@ -48,7 +57,8 @@ function Row({ row }: Readonly<{ row: ResumeRow }>) {
         <span className={styles.kind}><Icon aria-hidden="true" />{label}</span>
         <RowTitle row={row} />
       </div>
-      {(row.organization || row.role) && <span className={styles.meta}>{[row.organization, row.role].filter(Boolean).join(' · ')}</span>}
+      {(row.organization || row.role) && <span className={styles.meta}>{[row.organization,
+        row.role].filter(Boolean).join(' · ')}</span>}
     </div>
   );
 }
@@ -67,7 +77,8 @@ function Group({ group }: Readonly<{ group: ResumeGroup }>) {
               <EventLink publicId={group.event.publicId}>{group.event.title}</EventLink>
             </div>
           </div>
-          <div className={styles.eventRows}>{group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</div>
+          <div className={styles.eventRows}>{group.rows.map((row,
+            i) => <Row key={`${row.title}-${i}`} row={row} />)}</div>
         </div>
       ) : group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}
     </div>
@@ -85,7 +96,9 @@ function Projects({ rows, cards }: Readonly<{ rows: readonly ResumeRow[]; cards:
             <span className={styles.period}>{formatPeriod(row.period)}</span>
             <h3><RowTitle row={row} /></h3>
             {row.summary && <p>{row.summary}</p>}
-            {cards && row.technologies && <div className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech}>{tech}</Chip>)}</div>}
+            {cards && row.technologies
+              && <div
+              className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech}>{tech}</Chip>)}</div>}
           </div>
         </article>
       ))}
@@ -107,7 +120,12 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
           </div>
           <p className={styles.summary}>{data.summary}</p>
           {data.links.length > 0 && <div className={styles.links}>{data.links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" aria-label={link.label} title={link.label}>
+            <a key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={link.label}
+              title={link.label}>
               <ExternalLink aria-hidden="true" />
             </a>
           ))}</div>}
@@ -141,7 +159,11 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
         );
       })}
       {data.page === 'entrepreneur' && data.company && (
-        <p className={styles.company}><a href={data.company.url} target="_blank" rel="noreferrer">{data.company.name} ↗</a> · {data.company.description}</p>
+        <p
+          className={styles.company}><a
+          href={data.company.url}
+          target="_blank"
+          rel="noreferrer">{data.company.name} ↗</a> · {data.company.description}</p>
       )}
     </ResumeLayout>
   );

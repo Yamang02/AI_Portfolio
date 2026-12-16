@@ -22,4 +22,10 @@
 @media (max-width: 639px) {
   .back { top: calc(var(--ds-spacing-11) * 2); }
 }
-.performance { display: flex; gap: var(--ds-spacing-8); background: var(--ds-color-bg-subtle); padding: var(--ds-spacing-6); font-size: var(--ds-text-heading-1-size); }
+.performance {
+  display: flex;
+  gap: var(--ds-spacing-8);
+  background: var(--ds-color-bg-subtle);
+  padding: var(--ds-spacing-6);
+  font-size: var(--ds-text-heading-1-size);
+}

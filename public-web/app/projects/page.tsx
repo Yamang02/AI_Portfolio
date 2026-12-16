@@ -1,3 +1,5 @@
+export const metadata = { title: '프로젝트 | Portfolio', description: '프로젝트 기록을 살펴봅니다.' };
+
 import { ProjectsList } from '@/views/projects-list';
 import type { RawSearchParams } from '@/features/list-query/query';
 

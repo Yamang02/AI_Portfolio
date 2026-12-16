@@ -18,7 +18,9 @@ export function EventContent({ event, modal }: Readonly<{ event: Event; modal: b
       </p>)}
     </ModalSection>}
     {event.relatedEvents.length > 0 && <ModalSection title="관련 행사">
-      {event.relatedEvents.map((item) => <p key={item.id}><EventLink publicId={item.id} replace={modal}>{item.name}</EventLink></p>)}
+      {event.relatedEvents.map((item) => <p key={item.id}><EventLink
+        publicId={item.id}
+        replace={modal}>{item.name}</EventLink></p>)}
     </ModalSection>}
   </SmallLayout>;
   if (modal) return <EventModal title={event.title} meta={meta}>{content}</EventModal>;

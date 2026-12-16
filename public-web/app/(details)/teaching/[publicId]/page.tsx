@@ -3,6 +3,12 @@ import { getTeaching } from '@/entities/teaching/api';
 import { TeachingDetail } from '@/views/teaching-detail';
 import { visibleRelations } from '../../related';
 
+export async function generateMetadata({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
+  const teaching = await getTeaching((await params).publicId);
+  if (!teaching) return { title: '찾을 수 없음 | Portfolio', description: '찾는 기록이 없습니다.' };
+  return { title: `${teaching.title} | Portfolio`, description: teaching.description || '교육 기록입니다.' };
+}
+
 export default async function Page({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
   const teaching = await getTeaching((await params).publicId);
   if (!teaching) notFound();

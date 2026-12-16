@@ -25,14 +25,19 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
       {teaching.events.map((item) => <p key={item.id}><EventLink publicId={item.id}>{item.name}</EventLink></p>)}
     </header>}>
     <div className={styles.content}><div className={styles.body}>
-      {(teaching.performance.count != null || teaching.performance.hours != null) && <div className={styles.performance}>
+      {(teaching.performance.count != null || teaching.performance.hours != null)
+        && <div
+        className={styles.performance}>
         {teaching.performance.count != null && <span>{teaching.performance.count}회</span>}
         {teaching.performance.hours != null && <span>{teaching.performance.hours}시간</span>}
       </div>}
       {teaching.description && <Section id="overview" title="소개"><Markdown>{teaching.description}</Markdown></Section>}
       {teaching.sessions.length > 0 && <Sessions sessions={teaching.sessions} />}
       {teaching.resources.length > 0 && <Section id="resources" title="관련 자료">{teaching.resources.map((item) =>
-        <p key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a></p>)}</Section>}
+        <p key={item.url}><a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer">{item.label} ↗</a></p>)}</Section>}
       {(teaching.skills.length > 0 || teaching.technologies.length > 0) && <Section id="skills" title="역량과 기술">
         {[...teaching.skills, ...teaching.technologies].map((item) => <Chip key={item}>{item}</Chip>)}
       </Section>}

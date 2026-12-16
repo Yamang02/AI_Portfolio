@@ -29,7 +29,8 @@ export function CodeBlock({ code, language }: Readonly<{ code: string; language?
     <div className={styles.diagram} dangerouslySetInnerHTML={{ __html: svg }} />
   </div>;
   return <div className={styles.code}>
-    <div><span>{language || 'text'}</span><button type="button" onClick={() => void navigator.clipboard.writeText(code)}>복사</button></div>
+    <div><span>{language || 'text'}</span>
+      <button type="button" onClick={() => void navigator.clipboard.writeText(code)}>복사</button></div>
     <pre><code>{code}</code></pre>
   </div>;
 }

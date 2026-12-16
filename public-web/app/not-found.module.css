@@ -1,0 +1,14 @@
+.page {
+  padding: var(--ds-spacing-16) var(--ds-spacing-6);
+}
+
+.page h1 {
+  font-family: var(--ds-font-point);
+}
+
+.page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-6);
+  margin-top: var(--ds-spacing-8);
+}

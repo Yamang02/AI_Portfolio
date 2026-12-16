@@ -21,17 +21,27 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
       {project.participation && <p>{project.participation === 'team' ? <Users size={16} /> : <User size={16} />}
         {' '}{project.participation === 'team' ? '팀' : '개인'}</p>}
       <h1>{project.title}</h1>
-      <p>{[formatPeriod(project.period), project.status && ({ in_progress: '진행 중', completed: '완료', on_hold: '보류' })[project.status], ...project.roles].filter(Boolean).join(' · ')}</p>
-      {project.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗ </a>)}
+      <p>{[formatPeriod(project.period),
+        project.status && ({ in_progress: '진행 중',
+        completed: '완료',
+        on_hold: '보류' })[project.status],
+        ...project.roles].filter(Boolean).join(' · ')}</p>
+      {project.links.map((link) => <a key={link.url}
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer">{link.label} ↗ </a>)}
     </header>}>
     <div className={styles.content}>
       <div className={styles.body}>
         {project.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${project.coverUrl})` }} />}
         {project.summary && <p>{project.summary}</p>}
         {project.overview && <Markdown headingPrefix="overview-">{project.overview}</Markdown>}
-        {project.contributions && <Section title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
+        {project.contributions
+          && <Section
+          title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
         {project.technologies.length > 0 && <Section title="사용 기술">{project.technologies.map((item) =>
-          <Link key={item} href={`/projects?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}</Section>}
+          <Link key={item}
+            href={`/projects?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}</Section>}
         {project.related.length > 0 && <Section title="관련 콘텐츠">{project.related.map((item) =>
           <p key={`${item.kind}-${item.publicId}`}>{item.kind === 'activity' ?
             <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> :

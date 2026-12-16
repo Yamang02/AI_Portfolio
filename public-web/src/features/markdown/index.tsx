@@ -11,7 +11,10 @@ export { extractHeadings } from './model';
 
 export function Markdown({ children, headingPrefix = '' }: Readonly<{ children: string; headingPrefix?: string }>) {
   return <div className={styles.markdown}>
-    <ReactMarkdown skipHtml remarkPlugins={[remarkGfm, remarkDirective, [markdownPlugin, { prefix: headingPrefix }]]} components={{
+    <ReactMarkdown skipHtml remarkPlugins={[remarkGfm,
+      remarkDirective,
+      [markdownPlugin,
+      { prefix: headingPrefix }]]} components={{
       pre({ children: content }) {
         if (!isValidElement<{ className?: string; children?: ReactNode }>(content)) return <pre>{content}</pre>;
         const language = content.props.className?.replace(/^language-/, '');

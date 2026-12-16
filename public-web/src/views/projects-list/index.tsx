@@ -1,5 +1,6 @@
 import { FolderKanban, User, Users } from 'lucide-react';
 import { listProjects } from '@/entities/project/api';
+import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
 import { DefaultThumbnail, ListLayout } from '@/shared/ui';
@@ -16,7 +17,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
     { key: 'status', label: '진행 상태', options: result.categoryCounts.status ?? [] },
     { key: 'technology', label: 'Technology', options: result.categoryCounts.technology ?? [] },
   ];
-  return <ListLayout title={<h1>프로젝트</h1>}>
+  return <ListLayout title={<MotionTitle title="프로젝트" />}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
       overall={all.total} area="프로젝트가">
       <div className={styles.grid}>

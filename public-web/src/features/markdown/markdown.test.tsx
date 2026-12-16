@@ -18,7 +18,9 @@ describe('public Markdown', () => {
   });
 
   it('blocks raw HTML and unsafe links', () => {
-    const html = renderToStaticMarkup(<Markdown>{'<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[bad](javascript:alert(1))\n\n<div>hidden</div>'}</Markdown>);
+    const html = renderToStaticMarkup(<Markdown>{
+      '<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[bad](javascript:alert(1))\n\n<div>hidden</div>'
+    }</Markdown>);
     expect(html).not.toMatch(/<script|<img|onerror|javascript:|<div>hidden/i);
   });
 
@@ -32,7 +34,9 @@ describe('public Markdown', () => {
   });
 
   it('renders GFM, alerts, collapsible content and Mermaid fallback safely', () => {
-    const html = renderToStaticMarkup(<Markdown>{'| A | B |\n| - | - |\n| x | y |\n\n> [!NOTE]\n> Text\n\n:::details[More]\nHello\n:::\n\n```mermaid\ngraph LR\nA-->B\n```'}</Markdown>);
+    const html = renderToStaticMarkup(<Markdown>{
+      '| A | B |\n| - | - |\n| x | y |\n\n> [!NOTE]\n> Text\n\n:::details[More]\nHello\n:::\n\n```mermaid\ngraph LR\nA-->B\n```'
+    }</Markdown>);
     expect(html).toContain('<table>');
     expect(html).toContain('<aside');
     expect(html).toContain('<details>');

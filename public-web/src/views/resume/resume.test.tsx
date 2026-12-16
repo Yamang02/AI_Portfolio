@@ -10,7 +10,11 @@ describe('Resume rows', () => {
       sections: [
         { id: 'work', title: '경력', groups: [{ rows: [
           { title: '상세 없음', kind: 'work', period: { start: { value: '2024', precision: 'year' } } },
-          { title: '상세 있음', kind: 'work', period: { start: { value: '2023', precision: 'year' } }, href: '/projects/archive' },
+          { title: '상세 있음',
+            kind: 'work',
+            period: { start: { value: '2023',
+            precision: 'year' } },
+            href: '/projects/archive' },
         ] }] },
         { id: 'learning', title: '학습', groups: [] },
       ],

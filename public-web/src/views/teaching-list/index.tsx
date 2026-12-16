@@ -1,4 +1,5 @@
 import { listTeaching } from '@/entities/teaching/api';
+import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
 import { ListLayout } from '@/shared/ui';
@@ -19,7 +20,7 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
   const summary = result.summary;
   const otherOrganizations = Math.max(0, (summary.organizationCount ?? 0) - summary.organizations.length);
   const years = [...new Set(result.items.map((item) => item.period.start.value.slice(0, 4)))];
-  return <ListLayout title={<h1>교육</h1>} band={all.total > 0 && <div className={styles.band}>
+  return <ListLayout title={<MotionTitle title="교육" />} band={all.total > 0 && <div className={styles.band}>
     {summary.count !== undefined && <span><strong>{summary.count}</strong> 회차</span>}
     {summary.hours !== undefined && <span><strong>{summary.hours}</strong> 시간</span>}
     {summary.organizationCount !== undefined && <span><strong>{summary.organizationCount}</strong> 기관</span>}

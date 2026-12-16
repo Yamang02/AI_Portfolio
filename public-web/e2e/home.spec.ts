@@ -1,10 +1,73 @@
 import { expect, test } from '@playwright/test';
 
-// 예시 흐름 테스트. 실행 경로(빌드 → 서버 → 브라우저)가 동작함을 확인한다.
-test('빈 페이지가 열린다', async ({ page }) => {
-  const response = await page.goto('/');
+test('root redirects permanently to resume', async ({ request }) => {
+  const response = await request.get('/', { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe('/resume');
+});
 
-  expect(response?.status()).toBe(200);
-  await expect(page).toHaveTitle('Portfolio');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+test('public routes expose titles and descriptions', async ({ page }) => {
+  for (const [path, title] of [
+    ['/resume', '이력'], ['/resume/developer', '개발자 이력'], ['/projects', '프로젝트'],
+    ['/teaching', '교육'], ['/writing', '글'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(`${title} | Portfolio`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /[가-힣]/);
+  }
+  await page.goto('/projects');
+  await page.locator('main a[href^="/projects/"]').first().click();
+  await expect(page).toHaveTitle(/.+/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+});
+
+test('unknown paths and IDs show the 404 links', async ({ page }) => {
+  for (const path of ['/missing-page', '/projects/missing-id']) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: '찾는 기록이 없습니다' })).toBeVisible();
+    const nav = page.getByRole('navigation', { name: '다른 페이지' });
+    for (const label of ['이력', '프로젝트', '교육', '글']) {
+      await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible();
+    }
+  }
+});
+
+test('list navigation animates once with an accessible name, but Back and filters do not', async ({ page }) => {
+  await page.goto('/projects');
+  const nav = page.getByRole('navigation', { name: '주 메뉴' });
+  await expect(page.getByRole('heading', { level: 1, name: '프로젝트' }))
+    .toHaveAttribute('data-jamo-motion', 'playing');
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0, { timeout: 3000 });
+  await nav.getByRole('link', { name: '교육', exact: true }).click();
+  const heading = page.getByRole('heading', { level: 1, name: '교육' });
+  await expect(heading).toHaveAttribute('data-jamo-motion', 'playing');
+  await expect(heading).not.toHaveAttribute('data-jamo-motion', 'playing', { timeout: 3000 });
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: '프로젝트' })).toBeVisible();
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+  await page.goForward();
+  await expect(page.getByRole('heading', { level: 1, name: '교육' })).toBeVisible();
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+  await page.goBack();
+  await page.getByText('필터', { exact: true }).click();
+  await page.getByLabel('팀', { exact: false }).check();
+  await expect(page).toHaveURL(/participation=team/);
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+  const detail = page.locator('main a[href^="/projects/"]').first();
+  await detail.click();
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+});
+
+test('reduced motion displays the final title immediately', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/projects');
+  const heading = page.getByRole('heading', { level: 1, name: '프로젝트' });
+  await expect(heading).toHaveText('프로젝트');
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
+  await page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link', { name: '교육' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '교육' })).toHaveText('교육');
+  await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
 });

@@ -13,7 +13,12 @@ const sessions: readonly Session[] = Array.from({ length: 12 }, (_, index) => ({
   resources: [],
 }));
 
-describe.each([['teaching', TeachingSessions], ['activity', ActivitySessions]] as const)('%s sessions', (_, Component) => {
+describe.each([['teaching',
+  TeachingSessions],
+  ['activity',
+  ActivitySessions]] as const)('%s sessions',
+  (_,
+  Component) => {
   it('sorts sessions, reveals the remaining entries and expands or collapses all', async () => {
     const { container } = render(<Component sessions={sessions} />);
     expect(screen.getByText(/1회 · 2024.01.01 · 주제 1/)).toBeTruthy();

@@ -7,7 +7,9 @@ import styles from './markdown.module.css';
 export function MarkdownImage({ src, alt }: Readonly<{ src: string; alt: string }>) {
   const [open, setOpen] = useState(false);
   return <>
-    <button className={styles.imageButton} type="button" onClick={() => setOpen(true)} aria-label={`${alt || '이미지'} 확대`}>
+    <button
+      className={styles.imageButton} type="button" onClick={() => setOpen(true)}
+      aria-label={`${alt || '이미지'} 확대`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} />
     </button>

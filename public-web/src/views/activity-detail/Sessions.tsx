@@ -25,7 +25,10 @@ export function Sessions({ sessions }: Readonly<{ sessions: readonly Session[] }
       {session.content && <Markdown>{session.content}</Markdown>}
       {session.result && <Markdown>{session.result}</Markdown>}
       {session.reflection && <Markdown>{session.reflection}</Markdown>}
-      {session.resources.map((item) => <p key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a></p>)}
+      {session.resources.map((item) => <p key={item.url}><a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer">{item.label} ↗</a></p>)}
     </details>)}
     {!allVisible && sorted.length > 10 && <button type="button" onClick={() => setAllVisible(true)}>더 보기</button>}
   </Section>;

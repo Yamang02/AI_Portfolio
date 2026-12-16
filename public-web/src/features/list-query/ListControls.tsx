@@ -21,7 +21,14 @@ type Props = Readonly<{
   children: ReactNode;
 }>;
 
-export function ListControls({ query: serverQuery, config, categories, filters, total, overall, area, children }: Props) {
+export function ListControls({ query: serverQuery,
+  config,
+  categories,
+  filters,
+  total,
+  overall,
+  area,
+  children }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [query, setOptimisticQuery] = useOptimistic(serverQuery);
@@ -78,7 +85,8 @@ export function ListControls({ query: serverQuery, config, categories, filters, 
   const conditions = [
     ...(query.search ? [{ id: 'search', label: query.search }] : []),
     ...[...categories, ...filters].flatMap((group) => (query.selections[group.key] ?? []).map((id) => ({
-      id: `${group.key}:${id}`, label: `${group.label}: ${group.options.find((option) => option.id === id)?.name ?? id}`,
+      id: `${group.key}:${id}`,
+        label: `${group.label}: ${group.options.find((option) => option.id === id)?.name ?? id}`,
     }))),
   ];
   function remove(label: string) {

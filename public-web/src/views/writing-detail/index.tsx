@@ -26,15 +26,22 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
       {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} />}
       <Markdown>{writing.body}</Markdown>
       {(writing.tags.length > 0 || writing.technologies.length > 0) && <Section title="분류">
-        {writing.technologies.map((item) => <Link key={`technology-${item}`} href={`/writing?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
-        {writing.tags.map((item) => <Link key={`tag-${item}`} href={`/writing?tag=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
+        {writing.technologies.map((item) => <Link key={`technology-${item}`}
+          href={`/writing?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
+        {writing.tags.map((item) => <Link key={`tag-${item}`}
+          href={`/writing?tag=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
       </Section>}
       {series && index >= 0 ? <Section title="연재">
-        <Link href={`/writing?series=${encodeURIComponent(series.publicId)}`}>{series.title}</Link> {index + 1}/{series.writingIds.length}
-        {neighbors.map((item, i) => item && <p key={item.publicId}><Link href={`/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`}>
+        <Link
+          href={`/writing?series=${encodeURIComponent(series.publicId)}`}>{series.title}</Link> {index + 1}/{series.writingIds.length}
+        {neighbors.map((item,
+          i) => item
+            && <p key={item.publicId}><Link
+            href={`/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`}>
           {i === 0 ? '이전' : '다음'} · {item.title || '제목 없는 메모'}</Link></p>)}
       </Section> : writing.series.length > 0 && <Section title="연재">{writing.series.map((item) =>
-        <p key={item.publicId}><Link href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link></p>)}</Section>}
+        <p key={item.publicId}><Link
+          href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link></p>)}</Section>}
       {writing.related.length > 0 && <Section title="관련 콘텐츠">{writing.related.map((item) =>
         <p key={`${item.kind}-${item.publicId}`}>{item.kind === 'activity' ?
           <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> :
