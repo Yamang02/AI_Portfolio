@@ -259,7 +259,7 @@
 - 모드 장치가 강할수록 빈 콘텐츠(대표 이미지 없는 Project, Session 없는 Teaching)가 어색해진다.
 
 ## Tasks
-설계 승인 완료 후 `implementation-plan-authoring`으로 작성한다.
+구현은 [E23 Public Web 리디자인 구현](../../epic/E23.2026-12-16_public-web-redesign/Readme.md)이 소유한다. Public API는 별도 Epic이다.
 
 ## Acceptance
 - [ ] 어느 진입점으로 들어와도 고정 요소가 동일하게 보인다.
