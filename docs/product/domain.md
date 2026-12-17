@@ -6,7 +6,7 @@
 
 ## 제품 경계
 
-Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다. 현재 독립 랜딩과 코드 기반 콘텐츠 관리를 유지한다. Portfolio Admin 및 Backend의 관리 대상이 아니다. Portfolio는 개인 이력, 역량, 작업물, 지식과 생각을 축적하고 공개하는 제품이다. Resume, Projects, Teaching, Writing을 주요 콘텐츠 경험으로 제공한다. Admin은 Portfolio의 콘텐츠와 개인 활동 운영 정보를 관리한다. Company는 교육 사업 및 강의자료를 제공하는 별도 제품이다. Portfolio는 실제 교육 수행 이력과 당시 활용한 자료의 참조를 소유한다. Company는 정비된 공식 교육자산, 교육 프로그램, 표준 커리큘럼, 교육 서비스 견적 및 문의를 소유한다. Portfolio는 개인의 교육 철학, 실제 수행 이력, 실적 및 사례를 제공한다. Company와의 자료 연계 방식 및 공유 범위는 미정이며 선제 구현하지 않는다.
+Profile은 개인 브랜딩 및 여러 사이트로 연결하는 Personal Hub다. 현재 독립 랜딩과 코드 기반 콘텐츠 관리를 유지한다. Portfolio Admin 및 Backend의 관리 대상이 아니다. Portfolio는 개인 이력, 역량, 작업물, 지식과 생각을 축적하고 공개하는 제품이다. 공개 이름은 YamangLog(야망록)이다(2026-12-17 사용자 결정). 문서의 "Portfolio"는 이 제품을 가리키는 내부 이름으로 그대로 쓴다. Resume, Projects, Teaching, Writing을 주요 콘텐츠 경험으로 제공한다. Admin은 Portfolio의 콘텐츠와 개인 활동 운영 정보를 관리한다. Company는 교육 사업 및 강의자료를 제공하는 별도 제품이다. Portfolio는 실제 교육 수행 이력과 당시 활용한 자료의 참조를 소유한다. Company는 정비된 공식 교육자산, 교육 프로그램, 표준 커리큘럼, 교육 서비스 견적 및 문의를 소유한다. Portfolio는 개인의 교육 철학, 실제 수행 이력, 실적 및 사례를 제공한다. Company와의 자료 연계 방식 및 공유 범위는 미정이며 선제 구현하지 않는다.
 
 ## Canonical vocabulary
 
