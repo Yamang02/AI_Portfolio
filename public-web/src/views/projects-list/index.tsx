@@ -4,6 +4,7 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
 import { DefaultThumbnail, ListLayout } from '@/shared/ui';
+import { CardTitle } from './CardTitle';
 import styles from './projects.module.css';
 
 export async function ProjectsList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
@@ -23,13 +24,18 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
       <div className={styles.grid}>
         {result.items.map((item) => <article key={item.publicId} className={styles.card}>
           <ListDetailLink href={`/projects/${encodeURIComponent(item.publicId)}`} className={styles.link}>
-            {item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
-              <DefaultThumbnail icon={<FolderKanban />} />}
-            <div className={styles.text}><div className={styles.meta}>{formatPeriod(item.period)}
-              {item.participation && <> · <span title={item.participation === 'team' ? '팀' : '개인'}>
+            <div className={styles.thumbnail}>
+              {item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
+                <DefaultThumbnail icon={<FolderKanban />} />}
+              {item.participation && <span className={styles.participationBadge} role="img"
+                aria-label={item.participation === 'team' ? '팀' : '개인'}>
                 {item.participation === 'team' ? <Users size={16} aria-hidden="true" /> : <User size={16} aria-hidden="true" />}
-                <span className={styles.sr}>{item.participation === 'team' ? '팀' : '개인'}</span></span></>}</div>
-            <h2>{item.title}</h2>
+              </span>}
+            </div>
+            <div className={styles.text}><div className={styles.titleRow}>
+              <CardTitle title={item.title} />
+              <span className={styles.period}>{formatPeriod(item.period)}</span>
+            </div>
             {item.summary && <p>{item.summary}</p>}</div>
           </ListDetailLink>
         </article>)}

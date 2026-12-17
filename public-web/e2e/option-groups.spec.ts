@@ -56,7 +56,7 @@ test('분류와 필터의 선택지 정렬 및 묶음별 지우기', async ({ pa
     expect(item.titleSize).toBe(item.optionSize);
     if (testInfo.project.name === 'narrow' && index > 0) {
       const previous = await geometry(groups.nth(index - 1));
-      expect(Math.abs(item.titleTop - previous.last - 40)).toBeLessThanOrEqual(2);
+      expect(Math.abs(item.titleTop - previous.last - 48)).toBeLessThanOrEqual(2);
     }
   }
   if (testInfo.project.name === 'narrow') {
@@ -76,7 +76,7 @@ test('분류와 필터의 선택지 정렬 및 묶음별 지우기', async ({ pa
     expect(Math.abs(c.x - searchX)).toBeLessThanOrEqual(1);
     const first = await groups.nth(0).boundingBox();
     const second = await groups.nth(1).boundingBox();
-    expect(Math.abs(second!.x - first!.x - first!.width - 32)).toBeLessThanOrEqual(1);
+    expect(Math.abs(second!.x - first!.x - first!.width - 48)).toBeLessThanOrEqual(1);
   }
   if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '필터 닫기' }).click();
   await page.getByRole('button', { name: /^정렬:/ }).click();

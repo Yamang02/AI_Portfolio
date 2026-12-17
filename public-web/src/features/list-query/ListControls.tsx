@@ -54,10 +54,10 @@ export function ListControls({ query: serverQuery,
       current.includes(id) ? current.filter((value) => value !== id) : [...current, id];
     navigate({ ...query, selections: { ...query.selections, [group.key]: selected } });
   }
-  function groupControls(group: Group) {
+  function groupControls(group: Group, isFilter = false) {
     const options = group.key === 'series' && !visibleSeries ? group.options.slice(0, 5) : group.options;
     return (
-      <fieldset key={group.key} className={styles.group}>
+      <fieldset key={group.key} className={`${styles.group} ${isFilter ? styles.filterGroup : ''}`}>
         <legend><span>{group.label}</span>{!group.single && (query.selections[group.key]?.length ?? 0) > 0 &&
           <button type="button" aria-label={`${group.label} 선택 지우기`} onClick={() => navigate({ ...query, selections: {
             ...query.selections, [group.key]: [],
@@ -119,7 +119,7 @@ export function ListControls({ query: serverQuery,
       <ListRestoration />
       {categories.length > 0 && <CategoryPanel count={categories.reduce(
         (count, group) => count + (query.selections[group.key]?.length ?? 0), 0,
-      )}>{categories.map(groupControls)}</CategoryPanel>}
+      )}>{categories.map((group) => groupControls(group))}</CategoryPanel>}
       <div className={styles.main}>
         <ControlBox query={search} onQueryChange={(value) => {
           setSearch(value);
@@ -128,7 +128,7 @@ export function ListControls({ query: serverQuery,
         sortOptions={query.selections.series?.length ? [] : Object.values(config.sorts)} onSort={(label) => {
           const key = Object.keys(config.sorts).find((item) => config.sorts[item] === label);
           navigate({ ...query, sort: key });
-        }} filters={filters.map(groupControls)} sortDisabled={Boolean(query.selections.series?.length)}
+        }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
         <ListHeader count={total} loading={pending} conditions={conditions.map((item) => item.label)}
           onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">

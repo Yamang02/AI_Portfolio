@@ -6,10 +6,7 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
   const card = page.locator('main article').first();
   await expect(legend.locator('li')).toHaveText(['팀', '개인']);
-  await expect(card.locator('[title="팀"]')).toHaveCount(1);
-  await expect(card.getByRole('link')).toHaveAccessibleName(/팀/);
-  const hidden = card.locator('[title="팀"] span');
-  expect(await hidden.evaluate((e) => getComputedStyle(e).clipPath)).not.toBe('none');
+  await expect(card.getByRole('img', { name: '팀' })).toHaveCount(1);
   const sort = page.getByRole('button', { name: /^정렬:/ });
   const filter = page.getByRole('button', { name: '필터', exact: true });
   const visibleGap = await page.evaluate(() => {
@@ -56,7 +53,7 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   }
   await filter.click();
   const options = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '필터' }) : page.locator('main');
-  await options.getByLabel('팀', { exact: false }).check();
+  await options.getByRole('checkbox', { name: '팀' }).check();
   if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '필터 닫기' }).click();
   await expect(filter.locator('[data-active="true"]')).toHaveText('1');
   const chip = page.getByRole('button', { name: '참여 형태: 팀 조건 제거' });

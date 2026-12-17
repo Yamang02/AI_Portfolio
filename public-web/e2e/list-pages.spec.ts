@@ -25,7 +25,7 @@ for (const item of cases) {
 test('changing conditions updates URL and Back restores the previous condition', async ({ page }) => {
   await page.goto('/projects');
   await page.getByRole('button', { name: '필터', exact: true }).click();
-  await page.getByLabel('팀', { exact: false }).check();
+  await page.getByRole('checkbox', { name: '팀' }).check();
   await expect(page).toHaveURL(/participation=team/);
   await page.goBack();
   await expect(page).toHaveURL(/\/projects$/);

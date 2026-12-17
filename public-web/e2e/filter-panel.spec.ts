@@ -15,7 +15,7 @@ test('필터를 열고 조건을 변경한다', async ({ page }, testInfo) => {
     expect(box!.y).toBeGreaterThanOrEqual(before!.y + before!.height);
     expect(box!.width).toBeGreaterThan(before!.width);
   }
-  await page.getByLabel('팀', { exact: false }).check();
+  await page.getByRole('checkbox', { name: '팀' }).check();
   await expect(page).toHaveURL(/participation=team/);
   await expect(page.locator('main strong').filter({ hasText: /건$/ }).first()).not.toHaveText('15건');
   await expect(button).toHaveAttribute('aria-expanded', 'true');

@@ -14,6 +14,10 @@
   --ds-global-bg-overlay-light: rgba(30,36,39,.32);
   --ds-global-bg-overlay-dark: rgba(0,0,0,.56);
   --ds-color-bg-overlay: var(--ds-global-bg-overlay-light);
+  --ds-global-overlay-scrim: rgba(0,0,0,.64);
+  --ds-color-overlay-scrim: var(--ds-global-overlay-scrim);
+  --ds-global-overlay-on: #FFFFFF;
+  --ds-color-overlay-on: var(--ds-global-overlay-on);
   --ds-global-text-primary-light: #1E2427;
   --ds-global-text-primary-dark: #E6EAEC;
   --ds-color-text-primary: var(--ds-global-text-primary-light);

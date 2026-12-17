@@ -2,7 +2,21 @@
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
 .main > :nth-child(3) { margin-top: calc(-1 * var(--ds-spacing-3)); }
 .group { min-width: 0; border: 0; margin: 0; padding: 0; }
-.group + .group { margin-top: 31px; }
+.group:not(.filterGroup) + .group:not(.filterGroup) { margin-top: 31px; }
+.filterGroup { position: relative; align-self: stretch; font-size: var(--ds-text-body-sm-size); }
+@media (min-width: 640px) {
+  :global(div[class*='filterArea']) > .filterGroup + .filterGroup { margin-left: 16px; }
+  .filterGroup + .filterGroup::before {
+    content: '';
+    position: absolute;
+    top: calc(8px - 1.5em);
+    left: -24px;
+    width: var(--ds-border-width-thin);
+    height: calc(100% + .357em);
+    background: var(--ds-color-border-default);
+    pointer-events: none;
+  }
+}
 .options { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: var(--ds-spacing-6); }
 .group legend { width: 100%; padding: 0; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
@@ -32,7 +46,7 @@
 }
 @media (pointer: coarse) {
   .options { margin-top: -4px; }
-  .group + .group { margin-top: 24px; }
+  .group:not(.filterGroup) + .group:not(.filterGroup) { margin-top: 24px; }
 }
 @media (max-width: 1023px) {
   .layout { position: relative; display: block; }
@@ -40,6 +54,17 @@
   .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: var(--ds-spacing-11); }
 }
 @media (max-width: 639px) {
+  :global(dialog[aria-label='필터']) .filterGroup + .filterGroup { margin-top: 32px; }
+  :global(dialog[aria-label='필터']) .filterGroup + .filterGroup::before {
+    content: '';
+    position: absolute;
+    top: calc(-24px - 1.5em);
+    left: 0;
+    right: 0;
+    height: var(--ds-border-width-thin);
+    background: var(--ds-color-border-default);
+    pointer-events: none;
+  }
   .longOptions { display: flex; }
   .layout > div:nth-child(2) { top: calc(var(--ds-spacing-11) + var(--ds-spacing-3)); }
   .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: 0; }

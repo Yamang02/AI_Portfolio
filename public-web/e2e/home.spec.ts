@@ -52,7 +52,7 @@ test('list navigation animates once with an accessible name, but Back and filter
   await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
   await page.goBack();
   await page.getByRole('button', { name: '필터', exact: true }).click();
-  await page.getByLabel('팀', { exact: false }).check();
+  await page.getByRole('checkbox', { name: '팀' }).check();
   await expect(page).toHaveURL(/participation=team/);
   await expect(page.locator('[data-jamo-motion]')).toHaveCount(0);
   if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '필터 닫기' }).click();
