@@ -47,7 +47,11 @@ test('event opens over teaching, changes content, closes, and supports direct en
   });
   await expect(dialog.locator('[class*="modalHeader"]')).toHaveAttribute('data-scrolled', 'true');
   await expect(dialog.locator('[class*="titleRow"]')).toHaveCSS('border-bottom-width', '1px');
-  await expect(activityRow.getByRole('link', { name: '기록 워크숍' })).toHaveCSS('text-decoration-line', 'underline');
+  const activityTitle = activityRow.getByRole('link', { name: '기록 워크숍' });
+  await expect(activityTitle).toHaveCSS('text-decoration-line', 'none');
+  await activityTitle.hover();
+  await expect(activityTitle).toHaveCSS('text-decoration-line', 'none');
+  await expect(activityTitle).toHaveCSS('color', 'rgb(56, 104, 75)');
   await dialog.getByRole('link', { name: '가을 행사' }).click();
   await expect(page.getByRole('dialog', { name: '가을 행사' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -176,8 +180,15 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     const backBar = page.locator('main [class*="backBar"]');
     await page.evaluate(() => window.scrollTo(0, 500));
     const backBarBox = await backBar.boundingBox();
-    expect(Math.abs(backBarBox!.x)).toBeLessThanOrEqual(2);
-    expect(Math.abs(backBarBox!.width - 1440)).toBeLessThanOrEqual(2);
+    const detailPage = await page.locator('main [class*="detailPage"]').boundingBox();
+    expect(Math.abs(backBarBox!.x - detailPage!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(backBarBox!.width - detailPage!.width)).toBeLessThanOrEqual(1);
+    const backBarBackground = await backBar.evaluate((element) => {
+      const style = getComputedStyle(element, '::before');
+      return { left: Number.parseFloat(style.left), width: Number.parseFloat(style.width), root: document.documentElement.getBoundingClientRect().width };
+    });
+    expect(backBarBackground.left).toBe(0);
+    expect(Math.abs(backBarBackground.width - backBarBackground.root)).toBeLessThanOrEqual(1);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const toc = page.locator('main [class*="tocGroup"]');
     await expect(toc).toBeVisible();
@@ -235,11 +246,11 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
   const row = await page.locator('main [class*="backBar"]').boundingBox();
   const backdrop = await page.locator('main [class*="backBar"]').evaluate((element) => {
     const style = getComputedStyle(element, '::before');
-    return { left: style.left, width: style.width, position: style.position };
+    return { left: style.left, width: Number.parseFloat(style.width), position: style.position, root: document.documentElement.getBoundingClientRect().width };
   });
   expect(backdrop.position).toBe('fixed');
   expect(backdrop.left).toBe('0px');
-  expect(backdrop.width).toBe(`${page.viewportSize()!.width}px`);
+  expect(Math.abs(backdrop.width - backdrop.root)).toBeLessThanOrEqual(1);
   const shellHeader = await page.locator('header').first().boundingBox();
   expect(Math.abs(row!.y - (shellHeader!.y + shellHeader!.height))).toBeLessThanOrEqual(1);
   if (testInfo.project.name === 'narrow') await expect(page.getByRole('button', { name: '목차 열기' })).toBeVisible();
@@ -364,7 +375,8 @@ test('event close controls, Back, backdrop, focus and activity navigation', asyn
   const dialog = page.getByRole('dialog', { name: '봄 행사' });
   if (testInfo.project.name === 'narrow') {
     const box = await dialog.boundingBox();
-    expect(box?.width).toBe(375);
+    const viewportWidth = await page.evaluate(() => window.innerWidth);
+    expect(box!.width).toBeLessThanOrEqual(viewportWidth);
     expect(box?.height).toBeGreaterThanOrEqual(812);
   }
   await dialog.getByRole('link', { name: '기록 모임' }).click();

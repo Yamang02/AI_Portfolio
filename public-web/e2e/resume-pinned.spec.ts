@@ -4,7 +4,7 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/resume');
   const headings = page.locator('main section > div:first-child h2');
-  await expect(headings).toHaveText(['경력', '자격', '주요 프로젝트', '전체 이력']);
+  await expect(headings).toHaveText(['경력', '학력', '자격', '주요 프로젝트', '전체 이력']);
   await expect(page.locator('[class*="_year"] h2').first()).toHaveText('2024');
   const workRows = page.locator('main section').first().locator(':scope > div:nth-child(2) > div[class*="_row"]');
   await expect(workRows).toHaveCount(2);
@@ -13,9 +13,9 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await expect(page.locator('main section').first().locator('> div').first()).toHaveCSS('border-top-width', '0px');
   await expect(page.locator('main section').nth(1).locator('> div').first()).toHaveCSS('border-top-width', '0px');
   await expect(page.locator('main section').nth(2).locator('> div').first()).toHaveCSS('border-top-width', '0px');
-  await expect(page.locator('main section').nth(3).locator('> div').first()).toHaveCSS('border-top-width', '0px');
-  await expect(page.locator('main section').nth(2).locator('article')).toHaveCount(3);
-  const firstProjectCard = page.locator('main section').nth(2).locator('article').first();
+  await expect(page.locator('main section').nth(4).locator('> div').first()).toHaveCSS('border-top-width', '0px');
+  await expect(page.locator('main section').nth(3).locator('article')).toHaveCount(3);
+  const firstProjectCard = page.locator('main section').nth(3).locator('article').first();
   const cardPeriod = firstProjectCard.locator('[class*="period"]');
   const cardTitle = firstProjectCard.locator('h3');
   const cardSummary = firstProjectCard.locator('p');
@@ -27,15 +27,15 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await expect(cardTitle.getByRole('link')).toHaveCSS('text-decoration-line', 'none');
   await cardTitle.getByRole('link').hover();
   await expect(cardTitle.getByRole('link')).toHaveCSS('color', 'rgb(56, 104, 75)');
-  await expect(page.locator('main section').nth(3)).toContainText('수석 개발자');
+  await expect(page.locator('main section').nth(4)).toContainText('수석 개발자');
   await expect(page.getByRole('link', { name: '기록 아카이브' }).last()).toHaveAttribute('href', '/projects/archive');
-  const projectLinks = page.locator('main section').nth(2).locator('article h3 a');
+  const projectLinks = page.locator('main section').nth(3).locator('article h3 a');
   for (const link of await projectLinks.all()) {
     const href = await link.getAttribute('href');
     const response = await page.request.get(href!);
     expect(response.status()).toBe(200);
   }
-  const projectTops = await page.locator('main section').nth(2).locator('article').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  const projectTops = await page.locator('main section').nth(3).locator('article').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
   expect(projectTops.every((top) => Math.abs(top - projectTops[0]!) <= 1)).toBe(true);
   const eventAlignment = await page.evaluate(() => {
     const columnHeader = document.querySelector('main section:last-of-type [class*="columnHeader"]')!;
@@ -61,8 +61,8 @@ test('timeline pins work and recent projects above the full history', async ({ p
   expect(Math.abs(eventAlignment.iconStart - (eventAlignment.recordStart + 16))).toBeLessThanOrEqual(1);
   await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
   await page.setViewportSize({ width: 375, height: 800 });
-  await expect(page.locator('main section').nth(2).locator('article')).toHaveCount(3);
-  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 375);
+  await expect(page.locator('main section').nth(3).locator('article')).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.getBoundingClientRect().width)).toBeLessThanOrEqual(0);
 });
 
 test('developer shows all configured projects in a single column without a list link', async ({ page }) => {

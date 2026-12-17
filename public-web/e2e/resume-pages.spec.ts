@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격'], headers: 3 },
+    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격', '학력'], headers: 4 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
-    { path: '/resume/educator', kinds: ['교육', '행사'], headers: 1 },
+    { path: '/resume/educator', kinds: ['교육', '행사', '학력'], headers: 3 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
   ];
   for (const item of cases) {
@@ -81,6 +81,15 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
   await page.goto('/resume/educator');
   await expect(page.getByRole('link', { name: '교육 활동 전체 보기' })).toHaveAttribute('href', '/teaching');
+  await expect(page.locator('main section h2')).toHaveText(['교육 활동', '교직 경력', '학력']);
+  await expect(page.locator('main section').filter({ has: page.getByRole('heading', { name: '학력' }) }).getByText('과정:')).toHaveCount(0);
+  await page.goto('/resume');
+  await expect(page.locator('main section h2').first()).toHaveText('경력');
+  await expect(page.locator('main section h2').nth(1)).toHaveText('학력');
+  await expect(page.locator('main section h2').nth(2)).toHaveText('자격');
+  await expect(page.locator('main section h2').nth(3)).toHaveText('주요 프로젝트');
+  await page.goto('/resume/entrepreneur');
+  await expect(page.locator('main a[href="https://example.com"]')).toHaveCount(0);
 });
 
 test('resume event opens in a modal and Back restores focus', async ({ page }) => {

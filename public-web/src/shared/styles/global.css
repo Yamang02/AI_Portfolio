@@ -19,6 +19,7 @@
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
 html { color-scheme: light dark; }
+html { scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--ds-color-bg-base);

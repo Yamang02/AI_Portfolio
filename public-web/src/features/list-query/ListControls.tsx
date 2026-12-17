@@ -149,7 +149,7 @@ export function ListControls({ query: serverQuery,
           navigate({ ...query, sort: key });
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
-        <div id="list-results-header"><ListHeader count={total} loading={pending} conditions={conditions}
+        <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
           onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
             <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} /></div>
         <LoadingContent loading={pending}>
@@ -166,7 +166,7 @@ export function ListControls({ query: serverQuery,
             {pageNumbers(query.page ?? 1, ending.pageCount).map((number, index) => number === null ?
               <span className={styles.ellipsis} key={`ellipsis-${index}`} aria-hidden="true">…</span> :
               <Link key={number} href={pageHref(number)} onNavigate={() => rememberPageNavigation(pageHref(number))}
-                aria-current={number === (query.page ?? 1) ? 'page' : undefined}>{number}</Link>)}
+                aria-current={number === (query.page ?? 1) ? 'page' : undefined}><span className={styles.pageNumber}>{number}</span></Link>)}
             {(query.page ?? 1) === ending.pageCount ? <span aria-disabled="true" aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></span> :
               <Link href={pageHref((query.page ?? 1) + 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) + 1))} aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></Link>}
           </div>

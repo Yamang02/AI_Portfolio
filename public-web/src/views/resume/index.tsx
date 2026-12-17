@@ -27,7 +27,7 @@ const pages = [
 
 const sectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonly string[]> = {
   developer: ['work', 'projects', 'learning', 'certifications'],
-  educator: ['teaching', 'teaching-career', 'certifications'],
+  educator: ['teaching', 'teaching-career', 'education', 'certifications'],
   entrepreneur: ['ventures'],
 };
 const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur: '창업가' } as const;
@@ -100,20 +100,23 @@ function Group({ group }: Readonly<{ group: ResumeGroup }>) {
 function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly ResumeRow[]; cards: boolean; developer?: boolean }>) {
   return (
     <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
-      {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => (
-        <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
+      {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
+        const content = <>
           {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
             <DefaultThumbnail icon={<FolderKanban />} />}
           <div className={styles.projectText}>
             <span className={styles.period}>{formatPeriod(row.period)}</span>
-            <h3><RowTitle row={row} /></h3>
+            <h3>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
             {row.summary && <p>{row.summary}</p>}
             {cards && row.technologies
               && <div
               className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech}>{tech}</Chip>)}</div>}
           </div>
-        </article>
-      ))}
+        </>;
+        return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
+          {!cards && !developer && row.href ? <Link className={styles.projectLink} href={row.href}>{content}</Link> : content}
+        </article>;
+      })}
     </div>
   );
 }
@@ -123,6 +126,7 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
   const pinnedProjects = data.page === 'timeline' ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? [] : [];
   const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
   const workRows = timelineRows.filter((row) => row.kind === 'work').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value) || (b.period.end?.value ?? '').localeCompare(a.period.end?.value ?? ''));
+  const educationRows = timelineRows.filter((row) => row.kind === 'education').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
   const certificationRows = timelineRows.filter((row) => row.kind === 'certification').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
   const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
   const sections = data.page === 'timeline'
@@ -166,6 +170,7 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && <>
         <Section title="경력"><ColumnHeader />{workRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>
+        {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
         <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
@@ -190,13 +195,6 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         );
       })}
       </div>
-      {data.page === 'entrepreneur' && data.company && (
-        <p
-          className={styles.company}><a
-          href={data.company.url}
-          target="_blank"
-          rel="noreferrer">{data.company.name} ↗</a> · {data.company.description}</p>
-      )}
     </ResumeLayout>
   );
 }

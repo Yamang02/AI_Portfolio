@@ -30,13 +30,11 @@
   align-items: center;
   min-height: var(--ds-spacing-11);
   color: var(--ds-color-text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--ds-color-border-default);
-  text-underline-offset: var(--ds-spacing-2);
+  text-decoration: none;
 }
 .titleLink:hover {
   color: var(--ds-color-action-primary-default);
-  text-decoration-color: currentColor;
+  text-decoration: none;
 }
 .chip, .selectedChip {
   display: inline-flex;

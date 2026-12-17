@@ -39,15 +39,18 @@
 .group .singleOption[aria-pressed='true']::before { content: ''; position: absolute; inset: 0 auto 0 0;
   width: var(--ds-border-width-medium); background: var(--ds-color-action-primary-default); }
 .more { text-align: center; border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
-.pagination { height: 40px; display: flex; align-items: center; justify-content: center; }
-.widePages, .narrowPages { display: flex; align-items: center; justify-content: center; gap: var(--ds-spacing-2); }
+.pagination { height: var(--ds-spacing-11); display: flex; align-items: center; justify-content: center; }
+.widePages, .narrowPages { display: flex; align-items: center; justify-content: center; gap: 0; }
 .widePages a, .widePages > span, .narrowPages a, .narrowPages > span {
   min-width: var(--ds-spacing-11); height: var(--ds-spacing-11); display: inline-flex; align-items: center; justify-content: center;
-  color: var(--ds-color-text-secondary); text-decoration: none; font-size: var(--ds-text-body-sm-size); font-variant-numeric: tabular-nums;
+  color: var(--ds-color-text-secondary); text-decoration: none; font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); font-variant-numeric: tabular-nums;
 }
-.widePages svg, .narrowPages svg { width: 18px; height: 18px; }
-.widePages [aria-current='page'] { color: var(--ds-color-text-primary); border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default); font-weight: 600; }
+.widePages svg, .narrowPages svg { width: 16px; height: 16px; color: var(--ds-color-text-muted); }
+.widePages [aria-current='page'] { color: var(--ds-color-text-primary); font-weight: 600; }
+.pageNumber { position: relative; line-height: 1; }
+.widePages [aria-current='page'] .pageNumber::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default); }
 .widePages [aria-disabled='true'], .narrowPages [aria-disabled='true'] { color: var(--ds-color-text-muted); }
+.widePages [aria-disabled='true'] svg, .narrowPages [aria-disabled='true'] svg { opacity: .5; }
 .widePages .ellipsis { min-width: 12px; }
 .narrowPages { display: none; }
 @media (pointer: fine) {

@@ -18,18 +18,20 @@ test('목록 컨트롤과 결과의 기준선', async ({ page }) => {
     };
     return { h1: rect(h1).bottom, input: rect(input).bottom, inputTop: rect(input).top,
       sortTop: rect(sort).top, countTop: rect(count).top, countBottom: rect(count).bottom, cardTop: rect(card).top,
-      visibleCountBottom: textRect(count).bottom };
+      visibleCountBottom: textRect(count).bottom,
+      resultHeaderTop: rect(document.querySelector('#list-results-header')!).top,
+      resultHeaderBottom: rect(document.querySelector('#list-results-header')!).bottom };
   });
   expect(measurements.inputTop).toBeGreaterThan(measurements.h1);
   if (page.viewportSize()!.width >= 640) {
     expect(Math.abs(measurements.inputTop - measurements.sortTop)).toBeLessThan(2);
-    expect(Math.abs(measurements.countTop - measurements.input - 24)).toBeLessThan(1);
+    expect(Math.abs(measurements.resultHeaderTop - measurements.input - 24)).toBeLessThan(1);
   } else {
     expect(measurements.sortTop).toBeGreaterThanOrEqual(measurements.input);
   }
   expect(measurements.countTop - measurements.input).toBeGreaterThanOrEqual(24);
-  expect(measurements.cardTop - measurements.countBottom).toBeGreaterThanOrEqual(8);
-  expect(measurements.cardTop - measurements.countBottom).toBeLessThanOrEqual(16);
+  expect(measurements.cardTop - measurements.resultHeaderBottom).toBeGreaterThanOrEqual(8);
+  expect(measurements.cardTop - measurements.resultHeaderBottom).toBeLessThanOrEqual(16);
   expect(measurements.cardTop - measurements.visibleCountBottom).toBeLessThanOrEqual(24);
 });
 

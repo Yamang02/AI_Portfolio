@@ -155,11 +155,8 @@ test('contact dialog validates, copies, reports the disabled sender and restores
   await expect(trigger).toBeFocused();
 });
 
-test('resume timeline has certifications immediately after work', async ({ page }) => {
+test('resume timeline places education and certifications after work', async ({ page }) => {
   await page.goto('/resume');
-  const sections = page.locator('main section');
-  const workIndex = await sections.locator('h2').allTextContents().then((titles) => titles.indexOf('경력'));
-  const certIndex = await sections.locator('h2').allTextContents().then((titles) => titles.indexOf('자격'));
-  expect(certIndex).toBe(workIndex + 1);
+  await expect(page.locator('main section > div:first-child h2')).toHaveText(['경력', '학력', '자격', '주요 프로젝트', '전체 이력']);
   await expect(page.locator('#certifications > div:last-child > div')).toHaveCount(2);
 });

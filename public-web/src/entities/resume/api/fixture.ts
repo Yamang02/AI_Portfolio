@@ -64,6 +64,12 @@ const workRows: ResumeRow[] = [
   { title: "수석 개발자", kind: "work", period: { start: { value: "2022-03", precision: "month" }, ongoing: true }, organization: "가상 연구소", role: "개발" },
   { title: "소프트웨어 개발자", kind: "work", period: { start: { value: "2018-01", precision: "month" }, end: { value: "2022-02", precision: "month" } }, organization: "가상 회사", role: "개발" },
 ];
+const educationRow: ResumeRow = {
+  title: "문헌정보학 학사",
+  kind: "education",
+  period: { start: { value: "2014", precision: "year" }, end: { value: "2018", precision: "year" } },
+  organization: "가상대학교"
+};
 
 const exampleTimeline = Array.from({ length: 13 }, (_, offset) => {
   const year = 2021 - offset;
@@ -155,7 +161,7 @@ export const resumePages: readonly ResumePage[] = [
         id: "timeline-2023",
         title: "2023",
         groups: [
-          { rows: [row, ...workRows, {
+          { rows: [row, ...workRows, educationRow, {
             // Public certification without a detail page exercises plain-text Resume titles.
             title: "가상 자격 인증",
             kind: "certification",
@@ -243,7 +249,18 @@ export const resumePages: readonly ResumePage[] = [
             ]
           }
         ]
-      }
+      },
+      {
+        id: "teaching-career",
+        title: "교직 경력",
+        groups: [{ rows: [{
+          title: "기록 교육 강사",
+          kind: "teaching",
+          period: { start: { value: "2020-03", precision: "month" }, ongoing: true },
+          organization: "가상 도서관"
+        }] }]
+      },
+      { id: "education", title: "학력", groups: [{ rows: [educationRow] }] }
     ]
   },
   {

@@ -108,20 +108,24 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
 type ListHeaderProps = Readonly<{
   count: number;
   loading?: boolean;
+  keepCountWhileLoading?: boolean;
   conditions: readonly (string | Readonly<{ id: string; label: string; ariaLabel: string }>)[];
   onRemove: (id: string) => void;
   onReset: () => void;
   legend?: ReactNode;
 }>;
 
-export function ListHeader({ count, loading, conditions, onRemove, onReset, legend }: ListHeaderProps) {
+export function ListHeader({ count, loading, keepCountWhileLoading = false, conditions, onRemove, onReset, legend }: ListHeaderProps) {
   const chips = conditions.map((condition) => typeof condition === 'string'
     ? { id: condition, label: condition, ariaLabel: `${condition} 조건 해제`, removeId: condition }
     : { ...condition, removeId: condition.id });
   return (
     <div className={styles.listHeader}>
       <div className={styles.listHeaderMain}>
-        <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
+        <strong aria-label={loading ? (keepCountWhileLoading ? '목록 불러오는 중' : '… 불러오는 중') : `${count}건`}
+          data-loading={loading && keepCountWhileLoading ? true : undefined}>
+          {loading && !keepCountWhileLoading ? '… 불러오는 중' : `${count}건`}
+        </strong>
         {conditions.length > 0 && <IconButton label="조건 모두 해제" onClick={onReset}><RotateCcw size={14} strokeWidth={2} aria-hidden="true" /></IconButton>}
         {conditions.length > 0 && <div className={styles.conditionChips}>
           {chips.map(({ id, label, ariaLabel, removeId }) => <RemovableChip key={id} label={label} ariaLabel={ariaLabel} onRemove={() => onRemove(removeId)} />)}
