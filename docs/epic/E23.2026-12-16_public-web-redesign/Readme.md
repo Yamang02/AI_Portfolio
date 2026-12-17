@@ -28,6 +28,7 @@
 | [P17](./P17.resume-pinned-sections.md) 활동 이력 경력·주요 프로젝트 고정, Developer 주요 프로젝트 확대 | P16 | sequential | `src/entities/resume/**`, `src/views/resume/**`, `e2e/resume-pinned.spec.ts` | — |
 | [P18](./P18.list-endings-and-sticky-footer.md) 목록 끝 처리(전부·더 보기·번호 페이지)와 스티키 푸터 | P17 | sequential | `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `src/entities/{project,teaching,writing}/api/**`(페이지 범위만), `src/widgets/shell/**`, `app/layout.tsx`(높이만), `src/entities/common/model/list.ts`, `e2e/list-endings.spec.ts` | — |
 | [P19](./P19.search-input-and-dot-badge.md) 검색 입력(아이콘·지우기·초점)과 조건 점 표시 | P18 | sequential | `src/shared/ui/{Panels,Primitives}.tsx`·`panels.module.css`·`ui.module.css`(컨트롤·배지만), `src/features/list-query/ListControls.tsx`(지우기 연결만), `e2e/search-input.spec.ts` | — |
+| [P20](./P20.remove-section-rules.md) 섹션·본문 제목 위 굵은 선 제거 | P19 | sequential | `src/shared/ui/layout/**`, `src/features/markdown/markdown.module.css`, `src/views/**` CSS(섹션 선만), 영향받는 e2e 기대값 | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -98,6 +99,7 @@
 - 2026-12-17 (사용자 결정): 무한 스크롤은 두지 않는다(푸터 사업자 정보 접근). 목록 끝은 Projects 전부 표시, Teaching 더 보기 24건, Writing 번호 페이지 12건으로 나눈다(2026-12-16 "세 목록 더 보기 12건" 결정 변경). 셸은 최소 높이로 푸터를 화면 바닥에 붙인다. 구현은 P18.
 - 2026-12-17 (사용자 결정): 프로젝트 썸네일 참여 형태 배지는 검정 64% 반투명 바탕(`--ds-color-overlay-scrim`)에 흰 아이콘(`--ds-color-overlay-on`), 테두리 없음. 이미지 위 표시라 테마와 무관하며 유형 아이콘 보조색 규칙의 예외다. P16 REVISE로 반영.
 - 2026-12-17 (사용자 결정): 필터·분류 버튼의 조건 수 배지를 아이콘 위 녹색 점으로 바꾸고 수는 접근성 이름에만 둔다. 검색 입력은 초점 시 아래 선만 녹색 2px(상자 바깥선 없음), 왼쪽 돋보기 아이콘, 내용이 있으면 오른쪽 끝 × 고스트 지우기. 구현은 P19.
+- 2026-12-17 (사용자 결정): 섹션 제목 행 위 먹색 2px 선과 Markdown h2 위 2px 선을 모든 곳에서 없앤다(프로젝트 톤과 맞지 않음). 섹션 사이는 간격 64만 둔다. 표 머리 줄 아래 먹색 1px, 행 사이 회색 1px, 현재 위치 밑줄·callout 선·포커스는 유지. 구현은 P20.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
