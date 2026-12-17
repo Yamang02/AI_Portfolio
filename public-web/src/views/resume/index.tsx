@@ -3,7 +3,6 @@ import { ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
   CalendarCheck,
-  ExternalLink,
   FolderKanban,
   GraduationCap,
   Award,
@@ -14,7 +13,7 @@ import { EventLink } from '@/features/event';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, ResumeLayout, Section } from '@/shared/ui';
+import { Chip, DefaultThumbnail, ResumeLayout, Section, SiteIconLink } from '@/shared/ui';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -141,14 +140,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
           </div>
           <p className={styles.summary}>{data.summary}</p>
           {data.links.length > 0 && <div className={styles.links}>{data.links.map((link) => (
-            <a key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={link.label}
-              title={link.label}>
-              <ExternalLink aria-hidden="true" />
-            </a>
+            <SiteIconLink key={link.url} label={link.label} url={link.url} />
           ))}</div>}
         </div></>
       }

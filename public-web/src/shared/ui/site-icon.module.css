@@ -1,0 +1,12 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-spacing-11);
+  height: var(--ds-spacing-11);
+  color: var(--ds-color-text-secondary);
+}
+.link:hover { color: var(--ds-color-text-primary); }
+.link:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: 2px; }
+.icon { width: 18px; height: 18px; display: grid; place-items: center; }
+.icon svg { display: block; width: 16px; height: 16px; }

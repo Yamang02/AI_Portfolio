@@ -53,7 +53,12 @@ const base = {
   name: "가상의 이름",
   headline: "기록을 만드는 사람",
   summary: "가상의 소개 문장입니다.",
-  links: []
+  imageUrl: "/fixtures/character.svg",
+  links: [
+    { label: "GitHub", url: "https://github.com/example" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/example" },
+    { label: "개인 블로그", url: "https://blog.example.com" }
+  ]
 };
 const workRows: ResumeRow[] = [
   { title: "수석 개발자", kind: "work", period: { start: { value: "2022-03", precision: "month" }, ongoing: true }, organization: "가상 연구소", role: "개발" },

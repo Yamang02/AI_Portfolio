@@ -73,7 +73,8 @@ test('project card and filter group presentation follows the viewport', async ({
 
   const firstCard = page.locator('main article').first();
   await expect(firstCard.getByRole('link')).toHaveAccessibleName(/기록 아카이브/);
-  const badge = firstCard.getByRole('img', { name: /^(팀|개인)$/ });
+  const placeholderCard = page.locator('main article').nth(1);
+  const badge = placeholderCard.getByRole('img', { name: /^(팀|개인)$/ });
   await expect(badge).toBeVisible();
   await expect(badge).toHaveAttribute('data-placeholder', '');
   await expect(firstCard.getByRole('img')).toHaveCount(1);

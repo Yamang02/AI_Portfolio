@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="가상 캐릭터 일러스트">
+  <rect width="240" height="240" fill="#E8F1EB"/>
+  <circle cx="120" cy="120" r="84" fill="#B7D0BE"/>
+  <path d="M51 215c8-43 33-65 69-65s61 22 69 65" fill="#38684B"/>
+  <path d="M77 99c0-31 18-52 44-52s44 21 44 52v23c0 26-19 46-44 46s-44-20-44-46z" fill="#F1C9A5"/>
+  <path d="M74 104c-3-40 16-65 48-65 27 0 48 21 47 57-10-7-18-16-23-27-13 18-39 29-72 35" fill="#34453B"/>
+  <circle cx="104" cy="111" r="3" fill="#1E2427"/>
+  <circle cx="138" cy="111" r="3" fill="#1E2427"/>
+  <path d="M108 133c8 7 18 7 26 0" fill="none" stroke="#9C5E54" stroke-linecap="round" stroke-width="3"/>
+  <path d="M88 174l32 23 32-23 15 41H73z" fill="#FFFFFF"/>
+  <path d="M116 194h8l7 21h-22z" fill="#A9C6B0"/>
+</svg>

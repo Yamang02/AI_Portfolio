@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="추상 기록 아카이브 표지">
+  <rect width="1600" height="900" fill="#E8F1EB"/>
+  <path d="M0 660 330 410l280 197 319-326 294 269 377-318v668H0z" fill="#B7D0BE"/>
+  <path d="M0 747 343 522l300 205 301-266 320 258 336-222v403H0z" fill="#6F9478"/>
+  <rect x="138" y="132" width="470" height="544" fill="#FFFFFF"/>
+  <rect x="184" y="184" width="285" height="18" fill="#38684B"/>
+  <rect x="184" y="235" width="360" height="10" fill="#B7D0BE"/>
+  <rect x="184" y="263" width="324" height="10" fill="#B7D0BE"/>
+  <circle cx="395" cy="438" r="115" fill="#E8F1EB" stroke="#38684B" stroke-width="6"/>
+  <path d="M395 323v115l91 70" fill="none" stroke="#38684B" stroke-linecap="round" stroke-width="8"/>
+  <circle cx="395" cy="438" r="12" fill="#38684B"/>
+  <path d="M850 180h376v376H850z" fill="#38684B"/>
+  <path d="M910 443c71-191 184-191 256 0" fill="none" stroke="#FFFFFF" stroke-width="18"/>
+  <circle cx="1038" cy="308" r="35" fill="#FFFFFF"/>
+  <circle cx="1230" cy="670" r="113" fill="#F1C9A5"/>
+  <path d="M1180 670h100M1230 620v100" stroke="#38684B" stroke-linecap="round" stroke-width="12"/>
+</svg>

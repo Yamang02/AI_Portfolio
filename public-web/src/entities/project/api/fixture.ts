@@ -7,7 +7,7 @@ const month = (value: string) => ({
 });
 
 export const projects: readonly Project[] = [
-  // No cover image; bidirectional Related Content with Writing, Teaching and Activity; Markdown extensions body.
+  // Abstract cover image; bidirectional Related Content with Writing, Teaching and Activity; Markdown extensions body.
   {
     publicId: "archive",
     title: "기록 아카이브",
@@ -25,7 +25,8 @@ export const projects: readonly Project[] = [
     },
     roles: ["개발"],
     technologies: ["TypeScript", "React"],
-    links: [],
+    coverUrl: "/fixtures/archive-cover.svg",
+    links: [{ label: "Repository", url: "https://github.com/example/archive" }],
     related: [
       {
         kind: "writing",

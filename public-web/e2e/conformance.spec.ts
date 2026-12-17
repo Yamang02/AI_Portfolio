@@ -203,15 +203,14 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   await page.goto('/resume');
   const resumeTitle = page.getByRole('heading', { name: '이력', level: 1 });
   const identity = page.getByRole('heading', { name: '가상의 이름', level: 2 });
-  const resumeGap = await page.evaluate(() => {
-    const title = document.querySelector('main h1')!;
-    const name = document.querySelector('main [class*="identity"] h2')!;
-    const rect = (element: Element) => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect(); };
-    return rect(name).top - rect(title).bottom;
+  const avatarIdentityAlignment = await page.evaluate(() => {
+    const avatar = document.querySelector('main [class*="avatar"]')!.getBoundingClientRect();
+    const identity = document.querySelector('main [class*="identity"]')!.getBoundingClientRect();
+    return Math.abs((avatar.top + avatar.height / 2) - (identity.top + identity.height / 2));
   });
   await expect(resumeTitle).toBeVisible();
   await expect(identity).toBeVisible();
-  expect(Math.abs(resumeGap - 24)).toBeLessThanOrEqual(2);
+  expect(avatarIdentityAlignment).toBeLessThanOrEqual(1);
   const year = page.locator('main [class*="year"] h2').first();
   expect(await style(year)).toMatchObject({ size: '24px', weight: '700', numeric: 'tabular-nums' });
   expect((await style(year)).family).toContain('Pretendard');

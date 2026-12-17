@@ -4,7 +4,7 @@ import type { Project } from '@/entities/project';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DetailLayout, Section, TableOfContents } from '@/shared/ui';
+import { Chip, DetailLayout, Section, SiteIconLink, TableOfContents } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './detail.module.css';
 
@@ -28,10 +28,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
         completed: '완료',
         on_hold: '보류' })[project.status],
         ...project.roles].filter(Boolean).join(' · ')}</p>
-      {project.links.map((link) => <a key={link.url}
-        href={link.url}
-        target="_blank"
-        rel="noopener noreferrer">{link.label} ↗ </a>)}
+      {project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} />)}
     </header>}>
     <div className={styles.content}>
       <div className={styles.body}>

@@ -14,7 +14,7 @@ describe('project detail', () => {
     const html = renderToStaticMarkup(<ProjectDetail project={project} />);
     expect(html).toContain('팀');
     expect(html).toContain('target="_blank"');
-    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain('rel="noreferrer"');
     expect(html).toContain('/projects?technology=TypeScript');
   });
 });
