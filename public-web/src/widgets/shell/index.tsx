@@ -17,8 +17,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Link href="/resume">Portfolio</Link>
-          <a href="https://www.yamang02.com/">프로필 ↗</a>
+          <Link href="/resume" aria-label="야망록">야망록</Link>
         </div>
         <nav className={styles.nav} aria-label="주 메뉴">
           {links.map(({ href, label }) => (

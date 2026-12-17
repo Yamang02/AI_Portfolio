@@ -8,7 +8,7 @@ import { Header, Footer } from '@/widgets/shell';
 import styles from '@/widgets/shell/shell.module.css';
 
 export const metadata: Metadata = {
-  title: 'Portfolio',
+  title: { default: 'YamangLog', template: '%s | YamangLog' },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

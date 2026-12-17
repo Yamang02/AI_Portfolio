@@ -5,8 +5,8 @@ import { visibleRelations } from '../../(details)/related';
 
 export async function generateMetadata({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
   const activity = await getActivity((await params).publicId);
-  if (!activity) return { title: '찾을 수 없음 | Portfolio', description: '찾는 기록이 없습니다.' };
-  return { title: `${activity.title} | Portfolio`, description: activity.description || '활동 기록입니다.' };
+  if (!activity) return { title: '찾을 수 없음', description: '찾는 기록이 없습니다.' };
+  return { title: activity.title, description: activity.description || '활동 기록입니다.' };
 }
 
 export default async function Page({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {

@@ -17,8 +17,8 @@ test('resume and project detail render accessible site icons and fixture images'
   expect(avatarResponse.status()).toBe(200);
 
   const links = page.locator('[data-site]');
-  await expect(links).toHaveCount(3);
-  for (const [label, site] of [['GitHub', 'github'], ['LinkedIn', 'linkedin'], ['개인 블로그', 'web']] as const) {
+  await expect(links).toHaveCount(2);
+  for (const [label, site] of [['GitHub', 'github'], ['LinkedIn', 'linkedin']] as const) {
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('data-site', site);
     await expect(link).toHaveAttribute('target', '_blank');

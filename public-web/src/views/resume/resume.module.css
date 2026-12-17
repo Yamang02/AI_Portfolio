@@ -14,6 +14,8 @@
   width: var(--ds-spacing-11);
   height: var(--ds-spacing-11);
 }
+.profileLink { composes: link from '../../shared/ui/site-icon.module.css'; }
+.profileLink svg { display: block; width: 16px; height: 16px; }
 .navigation { display: flex; align-items: center; gap: var(--ds-spacing-6); }
 .navigationLine { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-spacing-3); }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-spacing-3); margin: 0; padding: 0; list-style: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-caption-size); }

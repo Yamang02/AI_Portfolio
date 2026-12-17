@@ -59,7 +59,8 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.locator('footer')).toHaveText(
     '© 2026 야망솔루션 · 대표 이정준 · 사업자등록번호 882-30-01752 · 정보통신업 · 컴퓨터 프로그래밍 서비스업',
   );
-  await expect(page.getByRole('link', { name: '프로필 ↗' })).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: '프로필' })).toBeVisible();
+  await expect(page.locator('header').getByRole('link', { name: '프로필' })).toHaveCount(0);
   const plainTitle = page.getByText('가상 자격 인증', { exact: true });
   await expect(plainTitle).toBeVisible();
   await expect(plainTitle).toHaveJSProperty('tagName', 'SPAN');

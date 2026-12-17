@@ -8,11 +8,11 @@ test('root redirects permanently to resume', async ({ request }) => {
 
 test('public routes expose titles and descriptions', async ({ page }) => {
   for (const [path, title] of [
-    ['/resume', '이력'], ['/resume/developer', '개발자 이력'], ['/projects', '프로젝트'],
-    ['/teaching', '교육'], ['/writing', '글'],
+    ['/resume', 'YamangLog'], ['/resume/developer', '개발자 이력 | YamangLog'], ['/projects', '프로젝트 | YamangLog'],
+    ['/teaching', '교육 | YamangLog'], ['/writing', '글 | YamangLog'],
   ] as const) {
     await page.goto(path);
-    await expect(page).toHaveTitle(`${title} | Portfolio`);
+    await expect(page).toHaveTitle(title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /[가-힣]/);
   }
   await page.goto('/projects');

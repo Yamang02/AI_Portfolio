@@ -56,8 +56,7 @@ const base = {
   imageUrl: "/fixtures/character.svg",
   links: [
     { label: "GitHub", url: "https://github.com/example" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/example" },
-    { label: "개인 블로그", url: "https://blog.example.com" }
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/example" }
   ]
 };
 const workRows: ResumeRow[] = [

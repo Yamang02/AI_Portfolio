@@ -8,6 +8,7 @@ import { ArrowUpRight,
   Award,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
+import { User } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { MotionTitle } from '@/features/jamo-motion';
@@ -139,9 +140,19 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
             <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
           </div>
           <p className={styles.summary}>{data.summary}</p>
-          {data.links.length > 0 && <div className={styles.links}>{data.links.map((link) => (
-            <SiteIconLink key={link.url} label={link.label} url={link.url} />
-          ))}</div>}
+          <div className={styles.links}>
+            <a
+              className={styles.profileLink}
+              href="https://www.yamang02.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="프로필"
+              title="프로필"
+            ><User aria-hidden="true" focusable="false" /></a>
+            {data.links.map((link) => (
+              <SiteIconLink key={link.url} label={link.label} url={link.url} />
+            ))}
+          </div>
         </div></>
       }
       navigation={

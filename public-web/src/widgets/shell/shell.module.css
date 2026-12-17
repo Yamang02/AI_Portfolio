@@ -28,6 +28,7 @@
   min-height: var(--ds-spacing-11);
 }
 .brand a:first-child {
+  font-family: var(--ds-font-brand);
   font-weight: 700;
 }
 .brand a:hover, .nav a:hover {

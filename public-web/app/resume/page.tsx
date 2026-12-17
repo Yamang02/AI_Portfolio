@@ -1,4 +1,4 @@
-export const metadata = { title: '이력 | Portfolio', description: '이력 기록을 살펴봅니다.' };
+export const metadata = { description: '이력 기록을 살펴봅니다.' };
 
 import { notFound } from 'next/navigation';
 import { getResumePage } from '@/entities/resume/api';
