@@ -90,15 +90,11 @@ profile/public/*
 !profile/public/favicons/
 !profile/public/favicons/**
 !profile/public/*.ttf
-# public-web: committed fixtures and brand subset font only (licensed REATIC stays ignored)
+# public-web: committed fixtures only (licensed REATIC stays ignored)
 !public-web/public/
 public-web/public/*
 !public-web/public/fixtures/
 !public-web/public/fixtures/**
-!public-web/public/fonts/
-public-web/public/fonts/*
-!public-web/public/fonts/brand/
-!public-web/public/fonts/brand/**
 !profile/public/*.woff
 !profile/public/*.woff2
 !profile/public/*.otf

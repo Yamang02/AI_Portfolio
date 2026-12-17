@@ -8,7 +8,7 @@ import { ArrowUpRight,
   Award,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
-import { User } from 'lucide-react';
+import { CircleUser } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { MotionTitle } from '@/features/jamo-motion';
@@ -148,7 +148,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
               rel="noreferrer"
               aria-label="프로필"
               title="프로필"
-            ><User aria-hidden="true" focusable="false" /></a>
+            ><CircleUser aria-hidden="true" focusable="false" /></a>
             {data.links.map((link) => (
               <SiteIconLink key={link.url} label={link.label} url={link.url} />
             ))}

@@ -6,6 +6,9 @@ test('필터를 열고 조건을 변경한다', async ({ page }, testInfo) => {
   const before = await search.boundingBox();
   const button = page.locator('main button[aria-controls]');
   await button.click();
+  if (testInfo.project.name === 'narrow') {
+    await expect(page.getByRole('dialog', { name: '필터' }).getByRole('button', { name: '필터 닫기' })).toBeFocused();
+  }
   const after = await search.boundingBox();
   expect(after).toEqual(before);
   await expect(button).toHaveAttribute('aria-expanded', 'true');

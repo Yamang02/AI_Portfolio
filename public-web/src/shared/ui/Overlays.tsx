@@ -23,6 +23,7 @@ export function Dialog({ open, onClose, label, children, kind = 'modal' }: Dialo
     const trap = createFocusTrap(dialog, {
       escapeDeactivates: false,
       allowOutsideClick: true,
+      initialFocus: () => dialog.querySelector<HTMLElement>('button[aria-label$="닫기"]') ?? dialog,
       fallbackFocus: dialog,
     });
     trap.activate();

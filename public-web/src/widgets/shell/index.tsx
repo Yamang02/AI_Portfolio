@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import styles from './shell.module.css';
 
 const links = [
@@ -13,11 +14,20 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
+  const [english, setEnglish] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const interval = window.setInterval(() => setEnglish((current) => !current), 3000);
+    return () => window.clearInterval(interval);
+  }, []);
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Link href="/resume" aria-label="야망록">야망록</Link>
+          <Link href="/resume" aria-label="야망록" className={styles.brandName}>
+            <span aria-hidden="true" data-visible={!english}>야망록</span>
+            <span aria-hidden="true" data-visible={english}>YamangLog</span>
+          </Link>
         </div>
         <nav className={styles.nav} aria-label="주 메뉴">
           {links.map(({ href, label }) => (

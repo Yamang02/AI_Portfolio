@@ -62,7 +62,7 @@ test('modal traps focus and closes by escape, close button and backdrop', async 
   const dialog = page.getByRole('dialog', { name: '견본 행사' });
   await opener.click();
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(':focus')).toHaveCount(1);
+  await expect(dialog.getByRole('button', { name: '닫기' })).toBeFocused();
   for (let i = 0; i < 5; i++) {
     await page.keyboard.press('Tab');
     await expect(dialog.locator(':focus')).toHaveCount(1);
@@ -91,6 +91,7 @@ test('category panel responds to viewport', async ({ page }, testInfo) => {
     const opener = page.getByRole('button', { name: '분류' });
     await opener.click();
     await expect(page.getByRole('dialog', { name: '분류' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: '분류' }).getByRole('button', { name: '분류 닫기' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: '분류' })).not.toBeVisible();
     await expect(opener).toBeFocused();
@@ -103,6 +104,7 @@ test('narrow contents sheet navigates and header tabs have a 44px target', async
   for (const tab of await tabs.all()) expect((await tab.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   await page.getByRole('button', { name: '목차 열기' }).click();
   const sheet = page.getByRole('dialog', { name: '목차' });
+  await expect(sheet.getByRole('button', { name: '목차 닫기' })).toBeFocused();
   await sheet.getByRole('link', { name: '두 번째' }).click();
   await expect(sheet).not.toBeVisible();
   await expect(page).toHaveURL(/#second$/);

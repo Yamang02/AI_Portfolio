@@ -1,12 +1,6 @@
 @import './tokens.css';
 
 @font-face {
-  font-family: "Griun PolSensibility";
-  src: url("/fonts/brand/griun-yamanglog-v1.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
   font-family: REATICFixed;
   src: local('REATICFixed'), url('/fonts/reatic/REATICFixed-Regular.otf') format('opentype');
   font-weight: 400;

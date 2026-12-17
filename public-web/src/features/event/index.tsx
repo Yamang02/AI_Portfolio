@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
-import { Modal } from '@/shared/ui';
+import { X } from 'lucide-react';
+import { Dialog, IconButton } from '@/shared/ui';
+import styles from './event-modal.module.css';
 
 let opener: { element: HTMLElement; path: string; href: string; scrollY: number } | null = null;
 
@@ -26,8 +28,8 @@ export function EventLink({ publicId, children, replace = false }: Readonly<{
   }}>{children}</Link>;
 }
 
-export function EventModal({ title, meta, children }: Readonly<{
-  title: string; meta?: ReactNode; children: ReactNode;
+export function EventModal({ title, meta, introduction, children }: Readonly<{
+  title: string; meta?: ReactNode; introduction?: ReactNode; children: ReactNode;
 }>) {
   const router = useRouter();
   useEffect(() => () => {
@@ -38,5 +40,12 @@ export function EventModal({ title, meta, children }: Readonly<{
       }
     }, 50);
   }, []);
-  return <Modal open onClose={() => router.back()} label="행사" title={title} meta={meta}>{children}</Modal>;
+  return <Dialog open onClose={() => router.back()} label={title}>
+    <header className={styles.modalHeader}>
+      <div className={styles.titleRow}><h2>{title}</h2><IconButton label="닫기" onClick={() => router.back()}><X /></IconButton></div>
+      {meta && <p className={styles.meta}>{meta}</p>}
+      {introduction && <div className={styles.introduction}>{introduction}</div>}
+    </header>
+    <div className={styles.modalBody}>{children}</div>
+  </Dialog>;
 }

@@ -8,7 +8,6 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "fonts:brand": "node scripts/build-brand-font.mjs",
     "dev": "next dev --port 3100",
     "build": "next build",
     "start": "next start",
@@ -44,7 +43,6 @@
     "eslint-config-next": "16.5.2",
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
-    "subset-font": "2.9.0",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
