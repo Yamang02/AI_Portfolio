@@ -224,7 +224,7 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
 
   if (info.project.name === 'wide') {
     const spacing = await page.evaluate(() => {
-      const header = document.querySelector('main [class*="columnHeader"]')!;
+      const header = document.querySelector('main section:last-of-type [class*="columnHeader"]')!;
       const firstYear = document.querySelector('main [class*="year"] h2')!;
       const firstRow = document.querySelector('main [class*="year"] [class*="row"]')!;
       const nextYear = document.querySelectorAll('main [class*="year"] h2')[1]!;

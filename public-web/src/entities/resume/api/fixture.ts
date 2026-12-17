@@ -13,6 +13,7 @@ const row: ResumeRow = {
     }
   },
   href: "/projects/archive",
+  publishedAt: "2024-04-01",
   summary: "기록을 탐색하는 도구",
   technologies: ["TypeScript", "React"]
 };
@@ -27,6 +28,7 @@ const garden: ResumeRow = {
     ongoing: true
   },
   href: "/projects/garden",
+  publishedAt: "2023-01-01",
   technologies: ["TypeScript"]
 };
 const map: ResumeRow = {
@@ -43,6 +45,7 @@ const map: ResumeRow = {
     }
   },
   href: "/projects/map",
+  publishedAt: "2021-01-01",
   summary: "가상의 장소를 잇는 지도",
   technologies: ["React"]
 };
@@ -52,6 +55,10 @@ const base = {
   summary: "가상의 소개 문장입니다.",
   links: []
 };
+const workRows: ResumeRow[] = [
+  { title: "수석 개발자", kind: "work", period: { start: { value: "2022-03", precision: "month" }, ongoing: true }, organization: "가상 연구소", role: "개발" },
+  { title: "소프트웨어 개발자", kind: "work", period: { start: { value: "2018-01", precision: "month" }, end: { value: "2022-02", precision: "month" } }, organization: "가상 회사", role: "개발" },
+];
 
 const exampleTimeline = Array.from({ length: 13 }, (_, offset) => {
   const year = 2021 - offset;
@@ -143,7 +150,7 @@ export const resumePages: readonly ResumePage[] = [
         id: "timeline-2023",
         title: "2023",
         groups: [
-          { rows: [row, {
+          { rows: [row, ...workRows, {
             // Public certification without a detail page exercises plain-text Resume titles.
             title: "가상 자격 인증",
             kind: "certification",
@@ -184,7 +191,7 @@ export const resumePages: readonly ResumePage[] = [
         id: "projects",
         title: "주요 프로젝트",
         groups: [
-          { rows: [row, garden, map] }
+          { rows: [row, garden, map, { ...row, title: "가상 프로젝트 1", href: "/projects/project-example-1", publishedAt: "2019-07-01" }] }
         ]
       },
       {

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['교육', '활동', '행사', '프로젝트', '자격'], headers: 1 },
+    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격'], headers: 2 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
     { path: '/resume/educator', kinds: ['교육', '행사'], headers: 1 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
@@ -64,7 +64,7 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(plainTitle).toBeVisible();
   await expect(plainTitle).toHaveJSProperty('tagName', 'SPAN');
   await expect(page.getByRole('link', { name: '가상 자격 인증' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '기록 아카이브' })).toHaveAttribute('href', '/projects/archive');
+  await expect(page.getByRole('link', { name: '기록 아카이브' }).first()).toHaveAttribute('href', '/projects/archive');
   const nav = page.getByRole('navigation', { name: '이력 페이지' });
   for (const [label, path] of [
     ['개발', '/resume/developer'], ['교육', '/resume/educator'],
@@ -77,7 +77,9 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   }
   await nav.getByRole('link', { name: '개발', exact: true }).click();
   await expect(page.getByRole('heading', { name: '학습' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveAttribute('href', '/projects');
+  await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
+  await page.goto('/resume/educator');
+  await expect(page.getByRole('link', { name: '교육 활동 전체 보기' })).toHaveAttribute('href', '/teaching');
 });
 
 test('resume event opens in a modal and Back restores focus', async ({ page }) => {

@@ -97,10 +97,10 @@ function Group({ group }: Readonly<{ group: ResumeGroup }>) {
   );
 }
 
-function Projects({ rows, cards }: Readonly<{ rows: readonly ResumeRow[]; cards: boolean }>) {
+function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly ResumeRow[]; cards: boolean; developer?: boolean }>) {
   return (
-    <div className={cards ? styles.cards : styles.projects}>
-      {rows.slice(0, cards ? 3 : undefined).map((row, i) => (
+    <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
+      {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => (
         <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
           {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
             <DefaultThumbnail icon={<FolderKanban />} />}
@@ -119,8 +119,13 @@ function Projects({ rows, cards }: Readonly<{ rows: readonly ResumeRow[]; cards:
 }
 
 export function Resume({ data }: Readonly<{ data: ResumePage }>) {
+  const timelineSections = data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : [];
+  const pinnedProjects = data.page === 'timeline' ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? [] : [];
+  const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
+  const workRows = timelineRows.filter((row) => row.kind === 'work').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value) || (b.period.end?.value ?? '').localeCompare(a.period.end?.value ?? ''));
+  const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
   const sections = data.page === 'timeline'
-    ? data.sections
+    ? timelineSections
     : sectionIds[data.page].flatMap((id) => data.sections.filter((section) => section.id === id));
   const visibleSections = sections.filter((section) => section.groups.some((group) => group.rows.length > 0));
   const presentKinds = new Set(visibleSections.flatMap((section) => section.groups.flatMap((group) => [
@@ -163,14 +168,18 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
       }
     >
       <div className={styles.resumeSections}>
-      {data.page === 'timeline' && visibleSections.length > 0 && <ColumnHeader />}
-      {visibleSections.map((section) => {
-        if (data.page === 'timeline') return <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
+      {data.page === 'timeline' && <>
+        <Section title="경력"><ColumnHeader />{workRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>
+        {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
+        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
           <h2>{section.title}</h2>{section.groups.map((group, i) => <Group key={i} group={group} />)}
-        </div>;
+        </div>)}</Section>
+      </>}
+      {visibleSections.map((section) => {
+        if (data.page === 'timeline') return null;
         const isProjects = data.page === 'developer' && section.id === 'projects';
         const isVentures = data.page === 'entrepreneur' && section.id === 'ventures';
-        const actionHref = isProjects ? '/projects' : data.page === 'educator' && section.id === 'teaching' ? '/teaching' : null;
+        const actionHref = data.page === 'educator' && section.id === 'teaching' ? '/teaching' : null;
         return (
           <Section key={section.id} title={section.title} action={actionHref && (
             <Link className={styles.allLink} href={actionHref} aria-label={`${section.title} 전체 보기`} title="전체 보기">
@@ -178,7 +187,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
             </Link>
           )}>
             {isProjects || isVentures ? (
-              <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} />
+              <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} developer={isProjects} />
             ) : <><ColumnHeader />{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
           </Section>
         );

@@ -9,6 +9,7 @@ export type ResumeRow = {
   readonly summary?: string;
   readonly coverUrl?: string;
   readonly technologies?: readonly string[]
+  readonly publishedAt?: string
 };
 export type ResumeGroup = {
   readonly title?: string;
