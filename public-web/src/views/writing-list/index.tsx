@@ -37,8 +37,8 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     <div><h2>{series.title}</h2>{series.summary
       && <p>{series.summary}</p>}<span>{series.writingIds.length}편</span></div>
   </div>}>
-    <ListControls query={query} config={config} categories={categories} filters={filters}
-      total={result.total} overall={all.total} area="글이">
+    <ListControls query={{ ...query, page: result.page }} config={config} categories={categories} filters={filters}
+      total={result.total} overall={all.total} area="글이" ending={{ kind: 'pages', size: 12, pageCount: result.pageCount }}>
       <div>{result.items.map((item) => <article key={item.publicId} className={styles.row}>
         <ListDetailLink href={`/writing/${encodeURIComponent(item.publicId)}${query.series ?
           `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>

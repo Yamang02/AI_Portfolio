@@ -12,8 +12,8 @@ describe("project list", () => {
     expect(result.categoryCounts.participation?.find((item) => item.id === "individual")?.count).toBe(0);
     expect(result.categoryCounts.status?.find((item) => item.id === "on_hold")?.count).toBe(0);
   });
-  it("returns accumulated pages from the real fixture", () => {
-    expect(listProjectsFixture({ page: 1 }).items).toHaveLength(12);
+  it("returns every matching project regardless of page", () => {
+    expect(listProjectsFixture({ page: 1 }).items).toHaveLength(15);
     expect(listProjectsFixture({ page: 2 }).items).toHaveLength(15);
   });
 });

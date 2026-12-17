@@ -1,8 +1,9 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useState, useTransition, type ReactNode } from 'react';
-import { User, Users } from 'lucide-react';
+import { ChevronLeft, ChevronRight, User, Users } from 'lucide-react';
 import { CategoryPanel, ControlBox, EmptyState, ListHeader, LoadingContent } from '@/shared/ui';
 import type { CategoryCount } from '@/entities/common';
 import { serializeListQuery, type ListQuery, type QueryConfig } from './query';
@@ -10,6 +11,8 @@ import { ListRestoration } from './restoration';
 import styles from './list.module.css';
 
 type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean }>;
+type Ending = Readonly<{ kind: 'all' }> | Readonly<{ kind: 'more'; size: number }> |
+  Readonly<{ kind: 'pages'; size: number; pageCount: number }>;
 type Props = Readonly<{
   query: ListQuery;
   config: QueryConfig;
@@ -18,6 +21,7 @@ type Props = Readonly<{
   total: number;
   overall: number;
   area: string;
+  ending: Ending;
   children: ReactNode;
 }>;
 
@@ -28,8 +32,10 @@ export function ListControls({ query: serverQuery,
   total,
   overall,
   area,
+  ending,
   children }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [query, setOptimisticQuery] = useOptimistic(serverQuery);
   const [search, setSearch] = useState(query.search ?? '');
@@ -39,13 +45,20 @@ export function ListControls({ query: serverQuery,
     window.addEventListener('popstate', update);
     return () => window.removeEventListener('popstate', update);
   }, []);
+  useEffect(() => {
+    const target = `${window.location.pathname}${window.location.search}`;
+    if (ending.kind === 'pages' && sessionStorage.getItem('list-scroll-header') === target) {
+      sessionStorage.removeItem('list-scroll-header');
+      requestAnimationFrame(() => document.getElementById('list-results-header')?.scrollIntoView());
+    }
+  }, [ending.kind, query.page]);
   const sortKey = query.sort ?? Object.keys(config.sorts)[0] ?? '';
   const sortLabel = config.sorts[sortKey] ?? '';
   function navigate(next: ListQuery, keepPage = false) {
     const nextQuery = keepPage ? next : { ...next, page: 1 };
     startTransition(() => {
       setOptimisticQuery(nextQuery);
-      router.push(`${window.location.pathname}${serializeListQuery(nextQuery)}`, { scroll: false });
+      router.push(`${window.location.pathname}${serializeListQuery(nextQuery, ending.kind !== 'all')}`, { scroll: false });
     });
   }
   function select(group: Group, id: string) {
@@ -100,8 +113,7 @@ export function ListControls({ query: serverQuery,
     const condition = conditions.find((item) => item.label === label);
     if (!condition) return;
     if (condition.id === 'search') {
-      setSearch('');
-      navigate({ ...query, search: undefined });
+      clearSearch();
       return;
     }
     const [key, ...rest] = condition.id.split(':');
@@ -109,9 +121,19 @@ export function ListControls({ query: serverQuery,
       ...query.selections, [key]: (query.selections[key] ?? []).filter((value) => value !== rest.join(':')),
     } });
   }
+  function clearSearch() {
+    setSearch('');
+    navigate({ ...query, search: undefined });
+  }
   function reset() {
     setSearch('');
     navigate({ selections: {}, page: 1 });
+  }
+  function rememberPageNavigation(href: string) {
+    sessionStorage.setItem('list-scroll-header', href);
+  }
+  function pageHref(page: number) {
+    return `${pathname}${serializeListQuery({ ...query, page })}`;
   }
   if (!overall) return <p>아직 공개한 {area} 없습니다.</p>;
   return (
@@ -121,7 +143,7 @@ export function ListControls({ query: serverQuery,
         (count, group) => count + (query.selections[group.key]?.length ?? 0), 0,
       )}>{categories.map((group) => groupControls(group))}</CategoryPanel>}
       <div className={styles.main}>
-        <ControlBox query={search} onQueryChange={(value) => {
+        <ControlBox query={search} onClearQuery={clearSearch} onQueryChange={(value) => {
           setSearch(value);
           navigate({ ...query, search: value.trim() || undefined });
         }} sortLabel={query.selections.series?.length ? '연재 순서' : sortLabel}
@@ -130,18 +152,43 @@ export function ListControls({ query: serverQuery,
           navigate({ ...query, sort: key });
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
-        <ListHeader count={total} loading={pending} conditions={conditions.map((item) => item.label)}
+        <div id="list-results-header"><ListHeader count={total} loading={pending} conditions={conditions.map((item) => item.label)}
           onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
-            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} />
+            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} /></div>
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
-            '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? () => {
-              setSearch(''); navigate({ ...query, search: undefined });
-            } : reset}>{query.search ? '검색어 지우기' : '조건 모두 해제'}</button>} />}
+            '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? clearSearch : reset}>
+              {query.search ? '검색어 지우기' : '조건 모두 해제'}</button>} />}
         </LoadingContent>
-        {total > (query.page ?? 1) * 12 && <button type="button" className={styles.more}
+        {ending.kind === 'more' && total > (query.page ?? 1) * ending.size && <button type="button" className={styles.more}
           onClick={() => navigate({ ...query, page: (query.page ?? 1) + 1 }, true)}>더 보기</button>}
+        {ending.kind === 'pages' && ending.pageCount > 1 && <nav className={styles.pagination} aria-label="페이지">
+          <div className={styles.widePages}>
+            {(query.page ?? 1) === 1 ? <span aria-disabled="true" aria-label="이전 페이지"><ChevronLeft aria-hidden="true" /></span> :
+              <Link href={pageHref((query.page ?? 1) - 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) - 1))} aria-label="이전 페이지"><ChevronLeft aria-hidden="true" /></Link>}
+            {pageNumbers(query.page ?? 1, ending.pageCount).map((number, index) => number === null ?
+              <span className={styles.ellipsis} key={`ellipsis-${index}`} aria-hidden="true">…</span> :
+              <Link key={number} href={pageHref(number)} onNavigate={() => rememberPageNavigation(pageHref(number))}
+                aria-current={number === (query.page ?? 1) ? 'page' : undefined}>{number}</Link>)}
+            {(query.page ?? 1) === ending.pageCount ? <span aria-disabled="true" aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></span> :
+              <Link href={pageHref((query.page ?? 1) + 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) + 1))} aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></Link>}
+          </div>
+          <div className={styles.narrowPages}>
+            {(query.page ?? 1) === 1 ? <span aria-disabled="true" aria-label="이전 페이지"><ChevronLeft aria-hidden="true" /> 이전</span> :
+              <Link href={pageHref((query.page ?? 1) - 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) - 1))} aria-label="이전 페이지"><ChevronLeft aria-hidden="true" /> 이전</Link>}
+            <span>{query.page ?? 1} / {ending.pageCount}</span>
+            {(query.page ?? 1) === ending.pageCount ? <span aria-disabled="true" aria-label="다음 페이지">다음 <ChevronRight aria-hidden="true" /></span> :
+              <Link href={pageHref((query.page ?? 1) + 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) + 1))} aria-label="다음 페이지">다음 <ChevronRight aria-hidden="true" /></Link>}
+          </div>
+        </nav>}
       </div>
     </div>
   );
+}
+
+function pageNumbers(current: number, count: number): (number | null)[] {
+  if (count <= 7) return Array.from({ length: count }, (_, index) => index + 1);
+  if (current <= 3) return [1, 2, 3, 4, null, count];
+  if (current >= count - 2) return [1, null, count - 3, count - 2, count - 1, count];
+  return [1, null, current - 1, current, current + 1, null, count];
 }

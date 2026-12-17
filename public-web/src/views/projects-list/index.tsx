@@ -9,7 +9,7 @@ import styles from './projects.module.css';
 
 export async function ProjectsList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
   const all = await listProjects();
-  const config = { groups: all.categoryCounts, sorts: { manual: '관리자 지정', recent: '최근 수행', published: '최근 발행' } };
+  const config = { groups: all.categoryCounts, sorts: { manual: '관리자 지정', recent: '최근 수행', published: '최근 발행' }, ignorePage: true };
   const query = parseListQuery(searchParams, config);
   const sort = query.sort === 'recent' || query.sort === 'published' ? query.sort : 'manual';
   const result = await listProjects({ search: query.search, sort, page: query.page, ...query.selections });
@@ -20,7 +20,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
   ];
   return <ListLayout title={<MotionTitle title="프로젝트" />}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
-      overall={all.total} area="프로젝트가">
+      overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
       <div className={styles.grid}>
         {result.items.map((item) => <article key={item.publicId} className={styles.card}>
           <ListDetailLink href={`/projects/${encodeURIComponent(item.publicId)}`} className={styles.link}>

@@ -83,12 +83,12 @@ test('modal traps focus and closes by escape, close button and backdrop', async 
 
 test('category panel responds to viewport', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'wide') {
-    await page.getByRole('button', { name: '분류 접기' }).click();
+    await page.getByRole('button', { name: '분류' }).click();
     await expect(page.getByRole('complementary', { name: '분류 패널' })).toHaveCSS('width', '44px');
     await page.reload();
-    await expect(page.getByRole('button', { name: '분류 펼치기' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '분류' })).toBeVisible();
   } else {
-    const opener = page.getByRole('button', { name: '분류 열기' });
+    const opener = page.getByRole('button', { name: '분류' });
     await opener.click();
     await expect(page.getByRole('dialog', { name: '분류' })).toBeVisible();
     await page.keyboard.press('Escape');

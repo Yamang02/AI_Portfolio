@@ -10,8 +10,11 @@ describe("writing list", () => {
     expect(result.categoryCounts.type?.find((item) => item.id === "article")?.count).toBe(0);
     expect(listWritingFixture({ search: "소박한" }).items[0]?.publicId).toBe("essay");
   });
-  it("returns accumulated pages from the real fixture", () => {
+  it("returns one page at a time and clamps to the final page", () => {
     expect(listWritingFixture({ page: 1 }).items).toHaveLength(12);
-    expect(listWritingFixture({ page: 2 }).items).toHaveLength(15);
+    expect(listWritingFixture({ page: 2 }).items).toHaveLength(12);
+    expect(listWritingFixture({ page: 3 }).items).toHaveLength(3);
+    expect(listWritingFixture({ page: 99 }).page).toBe(3);
+    expect(listWritingFixture({ page: 99 }).items).toHaveLength(3);
   });
 });

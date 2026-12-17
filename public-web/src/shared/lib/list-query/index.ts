@@ -7,9 +7,19 @@ export function searchMatches(search: string | undefined, values: readonly (stri
   return !term || values.some((value) => value?.toLocaleLowerCase().includes(term));
 }
 
-export function paginate<T>(items: readonly T[], page: number | undefined, pageSize: number): readonly T[] {
-  const safePage = page !== undefined && Number.isSafeInteger(page) && page > 0 ? page : 1;
-  return items.slice(0, safePage * pageSize);
+function safePage(page: number | undefined): number {
+  return page !== undefined && Number.isSafeInteger(page) && page > 0 ? page : 1;
+}
+
+export function paginateCumulative<T>(items: readonly T[], page: number | undefined, pageSize: number): readonly T[] {
+  return items.slice(0, safePage(page) * pageSize);
+}
+
+export function paginatePage<T>(items: readonly T[], page: number | undefined, pageSize: number) {
+  const pageCount = Math.ceil(items.length / pageSize);
+  const currentPage = Math.min(safePage(page), Math.max(pageCount, 1));
+  const start = (currentPage - 1) * pageSize;
+  return { items: items.slice(start, start + pageSize), page: currentPage, pageCount };
 }
 
 export function counts<T>(

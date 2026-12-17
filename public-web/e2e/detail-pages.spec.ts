@@ -153,25 +153,32 @@ test('Markdown supports Mermaid, theme change, keyboard disclosure and copying',
   await expect(summary.locator('..')).not.toHaveAttribute('open', '');
 });
 
-for (const section of ['projects', 'teaching', 'writing']) {
-  test(`${section}: detail returns to conditions, loaded range and scroll`, async ({ page }) => {
-    await page.goto(`/${section}?sort=recent`);
-    await page.getByRole('button', { name: '더 보기' }).click();
-    await expect(page).toHaveURL(/page=2/);
-    const links = page.locator(`main a[href^="/${section}/"]`);
-    await expect(links).toHaveCount(15);
+for (const section of [
+  { path: 'projects', count: 15, mode: 'all' },
+  { path: 'teaching', count: 30, mode: 'more' },
+  { path: 'writing', count: 12, mode: 'pages' },
+]) {
+  test(`${section.path}: detail returns to conditions, loaded range and scroll`, async ({ page }, testInfo) => {
+    await page.goto(`/${section.path}?sort=recent`);
+    if (section.mode === 'more') await page.getByRole('button', { name: '더 보기' }).click();
+    if (section.mode === 'pages') await (testInfo.project.name === 'narrow'
+      ? page.locator('[class*="narrowPages"] a[aria-label="다음 페이지"]')
+      : page.getByRole('link', { name: '2', exact: true })).click();
+    await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
+    const links = page.locator(`main a[href^="/${section.path}/"]`);
+    await expect(links).toHaveCount(section.count);
     await links.last().scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     await links.last().click();
     await page.getByRole('link', { name: '← 목록' }).click();
-    await expect(page).toHaveURL(/page=2/);
-    await expect(links).toHaveCount(15);
+    await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
+    await expect(links).toHaveCount(section.count);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
     await links.last().click();
-    await expect(page).toHaveURL(new RegExp(`/${section}/[^?]+`));
+    await expect(page).toHaveURL(new RegExp(`/${section.path}/[^?]+`));
     await page.goBack();
-    await expect(page).toHaveURL(/page=2/);
-    await expect(links).toHaveCount(15);
+    await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
+    await expect(links).toHaveCount(section.count);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
   });
 }

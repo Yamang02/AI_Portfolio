@@ -13,7 +13,7 @@ describe("teaching list", () => {
     expect(result.summary.organizationCount).toBe(2);
   });
   it("returns accumulated pages from the real fixture", () => {
-    expect(listTeachingFixture({ page: 1 }).items).toHaveLength(12);
-    expect(listTeachingFixture({ page: 2 }).items).toHaveLength(15);
+    expect(listTeachingFixture({ page: 1 }).items).toHaveLength(24);
+    expect(listTeachingFixture({ page: 2 }).items).toHaveLength(30);
   });
 });

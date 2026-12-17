@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('필터를 열고 조건을 변경한다', async ({ page }, testInfo) => {
   await page.goto('/projects');
-  const search = page.getByRole('textbox', { name: '검색' });
+  const search = page.getByRole('searchbox', { name: '검색' });
   const before = await search.boundingBox();
-  const button = page.getByRole('button', { name: '필터', exact: true });
+  const button = page.locator('main button[aria-controls]');
   await button.click();
   const after = await search.boundingBox();
   expect(after).toEqual(before);
@@ -28,13 +28,13 @@ test('필터를 열고 조건을 변경한다', async ({ page }, testInfo) => {
 test('분류 패널을 접고 펼친다', async ({ page }, testInfo) => {
   await page.goto('/writing');
   if (testInfo.project.name === 'narrow') {
-    await page.getByRole('button', { name: '분류 열기' }).click();
+    await page.getByRole('button', { name: '분류' }).click();
     await expect(page.getByRole('dialog', { name: '분류' })).toBeVisible();
     await page.getByRole('button', { name: '분류 닫기' }).click();
   } else {
-    await page.getByRole('button', { name: '분류 접기' }).click();
-    await page.getByRole('button', { name: '분류 펼치기' }).click();
-    await expect(page.getByRole('button', { name: '분류 접기' })).toBeVisible();
+    await page.getByRole('button', { name: '분류' }).click();
+    await page.getByRole('button', { name: '분류' }).click();
+    await expect(page.getByRole('button', { name: '분류' })).toBeVisible();
     await page.goto('/projects/archive');
     await page.getByRole('button', { name: '목차 접기' }).click();
     await page.getByRole('button', { name: '목차 펼치기' }).click();

@@ -5,6 +5,7 @@ import '@/shared/styles/global.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Header, Footer } from '@/widgets/shell';
+import styles from '@/widgets/shell/shell.module.css';
 
 export const metadata: Metadata = {
   title: 'Portfolio',
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko">
-      <body>
+      <body className={styles.root}>
         <Header />
         {children}
         <Footer />

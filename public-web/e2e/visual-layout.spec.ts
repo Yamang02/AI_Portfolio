@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('목록 컨트롤과 결과의 기준선', async ({ page }) => {
   await page.goto('/projects');
-  await expect(page.getByRole('textbox', { name: '검색' })).toBeVisible();
+  await expect(page.getByRole('searchbox', { name: '검색' })).toBeVisible();
   await expect(page.locator('main article').first()).toBeVisible();
   const measurements = await page.evaluate(() => {
     const input = document.querySelector('main input')!;
@@ -73,16 +73,16 @@ test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', asyn
 test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) => {
   await page.goto('/writing');
   if (testInfo.project.name === 'narrow') {
-    const categoryButton = await page.getByRole('button', { name: '분류 열기' }).boundingBox();
-    const search = await page.getByRole('textbox', { name: '검색' }).boundingBox();
+    const categoryButton = await page.getByRole('button', { name: '분류' }).boundingBox();
+    const field = await page.getByRole('searchbox', { name: '검색' }).locator('..').boundingBox();
     const sort = await page.getByRole('button', { name: /^정렬:/ }).boundingBox();
-    expect(Math.abs(categoryButton!.x - search!.x)).toBeLessThan(2);
+    expect(Math.abs(categoryButton!.x - field!.x)).toBeLessThan(2);
     expect(Math.abs(categoryButton!.y - sort!.y)).toBeLessThan(2);
     return;
   }
-  const category = await page.getByRole('button', { name: '분류 접기' }).boundingBox();
+  const category = await page.getByRole('button', { name: '분류' }).boundingBox();
   const categoryLabel = await page.getByRole('complementary', { name: '분류 패널' }).getByText('분류', { exact: true }).boundingBox();
-  const search = await page.getByRole('textbox', { name: '검색' }).boundingBox();
+  const search = await page.getByRole('searchbox', { name: '검색' }).boundingBox();
   expect(Math.abs(category!.y - search!.y)).toBeLessThan(2);
   expect(categoryLabel!.x).toBeLessThan(category!.x);
   await page.goto('/projects/archive');
@@ -97,7 +97,7 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
 
 test('분류 머리와 첫 묶음의 보이는 간격', async ({ page }, testInfo) => {
   await page.goto('/writing');
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류' }).click();
   const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
   const gap = await panel.evaluate((node) => {
     const rect = (element: Element) => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect(); };

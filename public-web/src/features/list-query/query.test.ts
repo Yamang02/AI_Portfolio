@@ -25,4 +25,9 @@ describe('list query', () => {
     expect(serializeListQuery(query)).toBe('?type=note&series=two');
     expect(parseListQuery({ page: '999999999999999999999' }, config).page).toBe(1);
   });
+  it('ignores page for all-results lists and omits it from query serialization', () => {
+    const query = parseListQuery({ page: '2' }, { ...config, ignorePage: true });
+    expect(query.page).toBeUndefined();
+    expect(serializeListQuery({ ...query, page: 2 }, false)).toBe('');
+  });
 });

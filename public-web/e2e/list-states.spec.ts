@@ -32,7 +32,7 @@ test('정렬 메뉴 위치, 레일과 올림 상태', async ({ page }) => {
 
 test('분류 선택 항목의 레일과 올림 상태', async ({ page }, testInfo) => {
   await page.goto('/writing');
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류' }).click();
   const group = page.getByRole('group', { name: '연재' }).filter({ visible: true });
   const items = group.locator('button[aria-pressed]');
   await items.first().click();
@@ -52,7 +52,7 @@ test('분류 선택 항목의 레일과 올림 상태', async ({ page }, testInf
 test('포인터에 따른 선택지 높이와 패널 글자 및 아이콘 단계', async ({ page }, testInfo) => {
   const rowHeight = testInfo.project.name === 'wide' ? '32px' : '44px';
   await page.goto('/writing');
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류' }).click();
   const panel = testInfo.project.name === 'wide'
     ? page.getByRole('complementary', { name: '분류 패널' }) : page.getByRole('dialog', { name: '분류' });
   const title = panel.getByText('분류', { exact: true });
@@ -66,7 +66,7 @@ test('포인터에 따른 선택지 높이와 패널 글자 및 아이콘 단계
   await expect(group.locator('button[aria-pressed]').first()).toHaveCSS('min-height', rowHeight);
   const checkbox = panel.getByRole('group', { name: '글 유형' }).locator('label').first();
   await expect(checkbox).toHaveCSS('min-height', rowHeight);
-  const icon = panel.getByRole('button', { name: testInfo.project.name === 'wide' ? '분류 접기' : '분류 닫기' });
+  const icon = panel.getByRole('button', { name: testInfo.project.name === 'wide' ? '분류' : '분류 닫기' });
   await expect(icon).toHaveCSS('width', '44px');
   await expect(icon.locator('svg')).toHaveCSS('width', '18px');
   await expect(icon.locator('svg')).toHaveCSS('height', '18px');

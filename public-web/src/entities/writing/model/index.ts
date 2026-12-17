@@ -28,4 +28,4 @@ export type WritingQuery = {
   readonly sort?: "recent" | "oldest";
   readonly page?: number
 };
-export type WritingList = ListResult<Writing>;
+export type WritingList = ListResult<Writing> & { readonly pageCount: number; readonly page: number };

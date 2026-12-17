@@ -30,7 +30,7 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
     <small>{summary.calculatedAt.replaceAll('-', '.')} 기준</small>
   </div>}>
     <ListControls query={query} config={config} categories={categories} filters={filters}
-      total={result.total} overall={all.total} area="교육이">
+      total={result.total} overall={all.total} area="교육이" ending={{ kind: 'more', size: 24 }}>
       <div role="table" aria-label="교육 목록">
       <div role="row" className={`${styles.tableHeader} ${yearTable.header}`}>{['기간', '기관', '과정', '역할', '회차', '시간'].map((label) =>
         <span role="columnheader" key={label}>{label}</span>)}</div>

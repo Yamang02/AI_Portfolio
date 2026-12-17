@@ -1,6 +1,6 @@
-import { PAGE_SIZE } from "@/entities/common";
+import { LIST_ENDINGS } from "@/entities/common";
 import type { Teaching, TeachingList, TeachingQuery, TeachingSummary } from "../model";
-import { counts, matches, paginate, searchMatches } from "@/shared/lib/list-query";
+import { counts, matches, paginateCumulative, searchMatches } from "@/shared/lib/list-query";
 const month = (value: string) => ({
   value,
   precision: "month" as const
@@ -101,7 +101,7 @@ export const teachings: readonly Teaching[] = [
     events: [],
     related: []
   },
-  ...Array.from({ length: 13 }, (_, index): Teaching => ({
+  ...Array.from({ length: 28 }, (_, index): Teaching => ({
     publicId: `teaching-example-${index + 1}`,
     title: `가상 교육 ${index + 1}`,
     type: index % 2 === 0 ? {
@@ -237,7 +237,7 @@ export function listTeachingFixture(q: TeachingQuery = {}): TeachingList {
     ? a.period.start.value.localeCompare(b.period.start.value)
     : b.period.start.value.localeCompare(a.period.start.value));
   return {
-    items: paginate(items, q.page, PAGE_SIZE),
+    items: paginateCumulative(items, q.page, LIST_ENDINGS.teaching.size),
     total: items.length,
     summary: teachingSummary,
     categoryCounts: {

@@ -1,2 +1,2 @@
 export type * from "./model";
-export { PAGE_SIZE } from "./model/list";
+export { LIST_ENDINGS } from "./model/list";

@@ -12,6 +12,7 @@ export type QueryConfig = Readonly<{
   groups: Readonly<Record<string, readonly CategoryCount[]>>;
   sorts: Readonly<Record<string, string>>;
   single?: readonly string[];
+  ignorePage?: boolean;
 }>;
 
 export function parseListQuery(raw: RawSearchParams, config: QueryConfig): ListQuery {
@@ -34,20 +35,20 @@ export function parseListQuery(raw: RawSearchParams, config: QueryConfig): ListQ
   return {
     search: first('search')?.trim() || undefined,
     sort: sort && Object.hasOwn(config.sorts, sort) ? sort : undefined,
-    page: Number.isSafeInteger(page) ? page : 1,
+    page: config.ignorePage ? undefined : Number.isSafeInteger(page) ? page : 1,
     series,
     selections,
   };
 }
 
-export function serializeListQuery(query: ListQuery): string {
+export function serializeListQuery(query: ListQuery, includePage = true): string {
   const params = new URLSearchParams();
   if (query.search) params.set('search', query.search);
   for (const [key, values] of Object.entries(query.selections)) {
     for (const value of values) params.append(key, value);
   }
   if (query.sort) params.set('sort', query.sort);
-  if (query.page && query.page > 1) params.set('page', String(query.page));
+  if (includePage && query.page && query.page > 1) params.set('page', String(query.page));
   const result = params.toString();
   return result ? `?${result}` : '';
 }

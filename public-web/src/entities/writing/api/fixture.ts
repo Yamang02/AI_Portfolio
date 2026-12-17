@@ -1,6 +1,6 @@
-import { PAGE_SIZE } from "@/entities/common";
+import { LIST_ENDINGS } from "@/entities/common";
 import type { Writing, WritingList, WritingQuery } from "../model";
-import { counts, matches, paginate, searchMatches } from "@/shared/lib/list-query";
+import { counts, matches, paginatePage, searchMatches } from "@/shared/lib/list-query";
 
 export const writings: readonly Writing[] = [
   // No cover image; bidirectional Related Content; writing in multiple Series; Series first and last writing.
@@ -83,7 +83,7 @@ export const writings: readonly Writing[] = [
     ],
     related: []
   },
-  ...Array.from({ length: 12 }, (_, index): Writing => ({
+  ...Array.from({ length: 24 }, (_, index): Writing => ({
     publicId: `writing-example-${index + 1}`,
     type: index % 2 === 0 ? "dev_log" : "essay",
     title: `가상 글 ${index + 1}`,
@@ -188,8 +188,9 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
       ? a.publishedAt.localeCompare(b.publishedAt)
       : b.publishedAt.localeCompare(a.publishedAt);
   });
+  const page = paginatePage(items, q.page, LIST_ENDINGS.writing.size);
   return {
-    items: paginate(items, q.page, PAGE_SIZE),
+    ...page,
     total: items.length,
     categoryCounts: {
       type: counts(options.type, filter("type"), values.type),

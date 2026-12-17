@@ -1,6 +1,6 @@
-import { PAGE_SIZE } from "@/entities/common";
+import { LIST_ENDINGS } from "@/entities/common";
 import type { Project, ProjectQuery, ProjectList } from "../model";
-import { counts, matches, paginate, searchMatches } from "@/shared/lib/list-query";
+import { counts, matches, searchMatches } from "@/shared/lib/list-query";
 const month = (value: string) => ({
   value,
   precision: "month" as const
@@ -151,7 +151,7 @@ export function listProjectsFixture(q: ProjectQuery = {}): ProjectList {
     return a.order - b.order;
   });
   return {
-    items: paginate(items, q.page, PAGE_SIZE),
+    items: LIST_ENDINGS.projects.kind === "all" ? items : [],
     total: items.length,
     categoryCounts: {
       participation: counts(

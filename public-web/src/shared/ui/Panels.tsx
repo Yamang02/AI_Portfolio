@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowUpDown, ListFilter, PanelLeft, X } from 'lucide-react';
-import { Badge } from './Primitives';
+import { ArrowUpDown, ListFilter, PanelLeft, Search, X } from 'lucide-react';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
 import { Dialog } from './Overlays';
 import styles from './panels.module.css';
@@ -10,6 +9,7 @@ import styles from './panels.module.css';
 type ControlBoxProps = Readonly<{
   query: string;
   onQueryChange: (value: string) => void;
+  onClearQuery?: () => void;
   sortLabel: string;
   sortOptions: readonly string[];
   onSort: (value: string) => void;
@@ -18,7 +18,7 @@ type ControlBoxProps = Readonly<{
   sortDisabled?: boolean;
 }>;
 
-export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false }: ControlBoxProps) {
+export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false }: ControlBoxProps) {
   const id = useId();
   const filterId = useId();
   const sortButtonRef = useRef<HTMLButtonElement>(null);
@@ -54,7 +54,13 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
     <div className={styles.controls}>
       <label className={styles.search}>
         <span className={styles.visuallyHidden}>검색</span>
-        <input placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)} />
+        <span className={styles.searchField}>
+          <Search size={18} aria-hidden="true" />
+          <input type="search" placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)}
+            onKeyDown={(event) => { if (event.key === 'Escape' && query) { event.preventDefault(); onClearQuery(); } }} />
+          {query && <button type="button" className={styles.clearSearch} aria-label="검색어 지우기" title="검색어 지우기"
+            onMouseDown={(event) => event.preventDefault()} onClick={onClearQuery}><X size={18} aria-hidden="true" /></button>}
+        </span>
       </label>
       <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
         disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
@@ -75,13 +81,13 @@ export function ControlBox({ query, onQueryChange, sortLabel, sortOptions, onSor
         ))}
       </div>
       <button type="button" className={styles.controlButton}
-        aria-label="필터" title="필터" data-active={filterCount > 0 || filterOpen || sheetOpen}
+        aria-label={filterCount > 0 ? `필터, ${filterCount}개 적용` : '필터'} title={filterCount > 0 ? `필터, ${filterCount}개 적용` : '필터'} data-active={filterCount > 0 || filterOpen || sheetOpen}
         aria-expanded={filterOpen || sheetOpen} aria-controls={sheetOpen ? `${filterId}-sheet` : filterId}
         onClick={() => {
           if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
           else setFilterOpen(!filterOpen);
         }}>
-        <ListFilter size={18} /><span>필터</span>{filterCount > 0 && <Badge active>{filterCount}</Badge>}
+        <span className={styles.conditionIcon}><ListFilter size={18} aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span><span>필터</span>
       </button>
     </div>
     {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
@@ -149,14 +155,14 @@ export function CategoryPanel({ children, count = 0, storageKey = 'category-pane
       <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
         <div className={styles.panelBar}>
           {!collapsed && <strong>분류</strong>}
-          <IconButton label={collapsed ? '분류 펼치기' : '분류 접기'} onClick={toggle}><PanelLeft /></IconButton>
-          {collapsed && count > 0 && <Badge active>{count}</Badge>}
+          <IconButton label={count > 0 ? `분류, ${count}개 적용` : '분류'} onClick={toggle}>
+            <span className={styles.conditionIcon}><PanelLeft aria-hidden="true" />{count > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span></IconButton>
         </div>
         {!collapsed && children}
       </aside>
       <div className={styles.mobilePanelButton}>
-        <IconButton label="분류 열기" onClick={() => setOpen(true)}><PanelLeft />
-          {count > 0 && <Badge active>{count}</Badge>}</IconButton>
+        <IconButton label={count > 0 ? `분류, ${count}개 적용` : '분류'} onClick={() => setOpen(true)}>
+          <span className={styles.conditionIcon}><PanelLeft aria-hidden="true" />{count > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span></IconButton>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)} label="분류" kind="panel">
         <div className={styles.panelBar}>

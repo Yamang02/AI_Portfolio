@@ -14,7 +14,7 @@ async function geometry(group: Locator) {
 
 test('분류와 필터의 선택지 정렬 및 묶음별 지우기', async ({ page }, testInfo) => {
   await page.goto('/writing');
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류 열기' }).click();
+  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류' }).click();
   const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
   const series = panel.getByRole('group', { name: '연재' });
   const types = panel.getByRole('group', { name: '글 유형' });
@@ -72,7 +72,7 @@ test('분류와 필터의 선택지 정렬 및 묶음별 지우기', async ({ pa
   await year.getByRole('button', { name: '발행 연도 선택 지우기' }).click();
   await expect(page).not.toHaveURL(/year=/);
   if (testInfo.project.name === 'wide') {
-    const searchX = await page.getByRole('textbox', { name: '검색' }).evaluate((node) => node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft));
+    const searchX = await page.getByRole('searchbox', { name: '검색' }).locator('..').evaluate((node) => node.getBoundingClientRect().left);
     expect(Math.abs(c.x - searchX)).toBeLessThanOrEqual(1);
     const first = await groups.nth(0).boundingBox();
     const second = await groups.nth(1).boundingBox();
