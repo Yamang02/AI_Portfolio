@@ -8,6 +8,7 @@ export type { InfoGroupItem } from './InfoGroups';
 export { DetailInfoPanel } from './DetailInfoPanel';
 export { TimelineList } from './TimelineList';
 export type { TimelineItem } from './TimelineList';
+export { TeachingPerformanceBand } from './TeachingPerformanceBand';
 export { SiteIconLink } from './SiteIconLink';
 export { getSiteFromUrl } from './site';
 export type { SiteName } from './site';

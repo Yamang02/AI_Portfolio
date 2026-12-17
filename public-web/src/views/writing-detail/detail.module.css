@@ -13,6 +13,7 @@
 .summary { max-width: 720px; margin: var(--ds-spacing-6) 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-lg-size); line-height: var(--ds-text-body-lg-leading); }
 .body { width: 100%; max-width: none; min-width: 0; }
 .body:first-child { margin-top: 48px; }
+.cover + section, .summary + section, .detailsections > section:first-child { margin-top: 48px; }
 .body > :first-child { margin-top: 0; }
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .cover + .summary { margin-top: var(--ds-spacing-6); }

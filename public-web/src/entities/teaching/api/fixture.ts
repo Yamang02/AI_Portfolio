@@ -101,7 +101,31 @@ export const teachings: readonly Teaching[] = [
     events: [],
     related: []
   },
-  ...Array.from({ length: 28 }, (_, index): Teaching => ({
+  {
+    publicId: "teaching-many-sessions",
+    title: "열두 회차 워크숍",
+    type: { id: "workshop", name: "워크숍" },
+    period: { start: month("2023-03"), end: month("2023-06") },
+    organizations: [{ id: "library", name: "가상 도서관" }],
+    roles: ["강사"],
+    performance: { count: 12, hours: 24 },
+    description: "회차별 실습과 기록으로 구성한 워크숍입니다.",
+    sessions: Array.from({ length: 12 }, (_, index) => ({
+      date: { value: `2023-${String(Math.floor(index / 4) + 3).padStart(2, "0")}-${String((index % 4) * 7 + 3).padStart(2, "0")}`, precision: "day" as const },
+      topic: `워크숍 주제 ${index + 1}`,
+      summary: index % 2 === 0 ? `실습과 기록 ${index + 1}` : undefined,
+      minutes: 120,
+      ...(index % 3 === 0 ? { content: `회차 ${index + 1}의 실습 내용입니다.` } : {}),
+      ...(index % 4 === 0 ? { result: `회차 ${index + 1}의 결과입니다.` } : {}),
+      resources: [],
+    })),
+    resources: [],
+    skills: [],
+    technologies: [],
+    events: [],
+    related: [],
+  },
+  ...Array.from({ length: 27 }, (_, index): Teaching => ({
     publicId: `teaching-example-${index + 1}`,
     title: `가상 교육 ${index + 1}`,
     type: index % 2 === 0 ? {

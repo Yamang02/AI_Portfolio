@@ -3,7 +3,9 @@
 .metadata { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
 .summary { max-width: 720px; margin-top: var(--ds-spacing-6); color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-lg-size); line-height: var(--ds-text-body-lg-leading); }
 .summary > :first-child { margin-top: 0; }
-.summary + section { margin-top: 48px; }
+.summary + section, .performanceBand + section, .detailsections > section:first-child { margin-top: 48px; }
+.summary + .performanceBand { margin-top: var(--ds-spacing-6); }
+.performanceBand > span { font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
 .infoInline { display: flex; flex-wrap: wrap; gap: 0 var(--ds-spacing-2); }
 .infoInline > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); color: var(--ds-color-text-secondary); }
 .infoInline svg { vertical-align: -3px; }
@@ -11,4 +13,3 @@
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .infoChips > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .infoChips > span { display: block; }
-.performance { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }

@@ -69,16 +69,17 @@ test('type scale, numeric font and named display font follow the system', async 
   const sectionTitle = page.getByRole('heading', { name: '회차', level: 2 });
   expect(await style(sectionTitle)).toMatchObject({ size: '20px', line: '27.5px', weight: '700' });
   expect((await style(sectionTitle)).family).toContain('Pretendard');
-  const sessionSummary = page.locator('main details summary').first();
-  expect(await style(sessionSummary))
+  await page.goto('/teaching/teaching-many-sessions');
+  const sessionRow = page.locator('main [role="table"] summary[aria-controls]').first();
+  expect(await style(sessionRow))
     .toMatchObject({ size: '16px', line: '28px', weight: '400', numeric: 'tabular-nums' });
-  expect(await sessionSummary.evaluate((element) => getComputedStyle(element).minHeight)).toBe('44px');
+  expect(await sessionRow.evaluate((element) => getComputedStyle(element).minHeight)).toBe('44px');
 
   await page.goto('/activities/community');
   for (const icon of await page.locator('main [class*="infoInline"] svg').all()) await expect(icon).toHaveAttribute('aria-hidden', 'true');
 
   await page.goto('/teaching/workshop');
-  expect(await style(page.locator('main [class*="performance"] span').first()))
+  expect(await style(page.locator('main [class*="performanceBand"] span').first()))
     .toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });
   await page.getByRole('link', { name: '봄 행사' }).first().click();
   const dialogTitle = page.getByRole('dialog').getByRole('heading', { name: '봄 행사', level: 2 });
