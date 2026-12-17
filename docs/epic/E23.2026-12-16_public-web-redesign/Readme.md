@@ -26,6 +26,7 @@
 | [P15](./P15.design-system-conformance.md) 디자인 시스템 정합: 글자 단계·상세·모달·이력·모션 | P14 | sequential | `src/shared/{styles,ui}/**`, `src/features/{markdown,event,jamo-motion}/**`, `src/views/**`, `e2e/conformance.spec.ts` | — |
 | [P16](./P16.project-card-and-filter-divider.md) 프로젝트 카드 압축·필터 묶음 구분선 | P15 | sequential | `src/features/list-query/**`(CSS·필터 묶음 마크업), `src/views/projects-list/**`(카드·마퀴 클라이언트 컴포넌트), `e2e/project-card.spec.ts` | — |
 | [P17](./P17.resume-pinned-sections.md) 활동 이력 경력·주요 프로젝트 고정, Developer 주요 프로젝트 확대 | P16 | sequential | `src/entities/resume/**`, `src/views/resume/**`, `e2e/resume-pinned.spec.ts` | — |
+| [P18](./P18.list-endings-and-sticky-footer.md) 목록 끝 처리(전부·더 보기·번호 페이지)와 스티키 푸터 | P17 | sequential | `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `src/entities/{project,teaching,writing}/api/**`(페이지 범위만), `src/widgets/shell/**`, `app/layout.tsx`(높이만), `src/entities/common/model/list.ts`, `e2e/list-endings.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -92,6 +93,8 @@
 - 2026-12-17 (사용자 결정): 화면 글꼴은 Pretendard와 리틱체 두 가지로 줄인다. 숫자용 IBM Plex Mono는 실제로 불러오지 않아 시스템 고정폭으로 보이고 있었다. 숫자는 Pretendard `tabular-nums`, 고정폭은 코드에만. 리틱체는 h1·헤더 내비·404 한 줄에만 쓰고 섹션 제목·패널 이름·본문 제목은 Pretendard 700(P11 T07의 패널 이름 리틱체를 대체). 디자인 시스템 §4를 고쳤고 P15 T01이 맡는다.
 - 2026-12-17 (사용자 결정): 필터 묶음 사이 얇은 구분선(위아래 8 짧게, 좁은 시트는 가로선). 프로젝트 카드는 참여 형태를 썸네일 왼쪽 아래 아이콘 배지(글자 없음, 범례 유지)로 옮기고, 넓은 화면은 기간을 제목 줄 오른쪽에 두며 긴 제목은 호버·초점 마퀴, 좁은 화면·호버 없는 기기는 지금처럼 기간 줄과 제목 줄을 따로 둔다. 기간을 배지로 묶는 안은 기간이 정보이고 썸네일을 가려 채택하지 않았다. 구현은 P16.
 - 2026-12-17 (사용자 결정): 활동 이력 맨 위에 경력(공개 경력 전체)과 주요 프로젝트(Admin 주요 프로젝트 섹션 선택 중 최근 발행 최대 3건, Developer와 같은 카드·기술 칩, 한 행)를 고정하고, 연표는 그대로 두되 섹션 제목 "전체 이력"을 단다. 주요 프로젝트에서 Project List로 가는 링크는 활동 이력·Developer 모두 빼고 카드만 상세로 연결한다. Developer 주요 프로젝트는 설정한 전체를 큰 썸네일 2열로 보인다. 구현은 P17.
+- 2026-12-17 (사용자 결정): 행사 묶음 바탕은 열 시작선 밖으로 좌우 12 넓히고 글자는 열 선에 둔다. 640 이상 하위 행은 기록 열만 16 들여쓰고, 640 미만은 하위 행 전체 12 들여쓰기 + `border-strong` 왼쪽 선. 구현은 P17 T06.
+- 2026-12-17 (사용자 결정): 무한 스크롤은 두지 않는다(푸터 사업자 정보 접근). 목록 끝은 Projects 전부 표시, Teaching 더 보기 24건, Writing 번호 페이지 12건으로 나눈다(2026-12-16 "세 목록 더 보기 12건" 결정 변경). 셸은 최소 높이로 푸터를 화면 바닥에 붙인다. 구현은 P18.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
