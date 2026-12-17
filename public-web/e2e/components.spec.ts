@@ -29,7 +29,7 @@ test('component states, loading and frame spacing', async ({ page }) => {
   await expect(layout).toHaveCSS('row-gap', '24px');
   await expect(layout.locator(':scope > div').last()).toHaveCSS('row-gap', '12px');
   await expect(page.locator('#first')).toHaveCSS('row-gap', '12px');
-  await expect(page.locator('#first h2').locator('..')).toHaveCSS('border-top-width', '2px');
+  await expect(page.locator('#first h2').locator('..')).toHaveCSS('border-top-width', '0px');
 });
 
 test('contents follows scrolling and retains collapsed state', async ({ page }, testInfo) => {

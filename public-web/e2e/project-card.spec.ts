@@ -75,15 +75,28 @@ test('project card and filter group presentation follows the viewport', async ({
   await expect(firstCard.getByRole('link')).toHaveAccessibleName(/기록 아카이브/);
   const badge = firstCard.getByRole('img', { name: /^(팀|개인)$/ });
   await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute('data-placeholder', '');
   await expect(firstCard.getByRole('img')).toHaveCount(1);
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
-    const colors = await badge.evaluate((element) => ({
+    const colors = await badge.evaluate((element) => {
+      const sample = document.createElement('span');
+      sample.style.color = 'var(--ds-color-text-primary)';
+      document.body.append(sample);
+      const primary = getComputedStyle(sample).color;
+      sample.remove();
+      return {
       background: getComputedStyle(element).backgroundColor,
       icon: getComputedStyle(element.querySelector('svg')!).color,
       borderWidth: getComputedStyle(element).borderTopWidth,
-    }));
-    expect(colors).toEqual({ background: 'rgba(0, 0, 0, 0.64)', icon: 'rgb(255, 255, 255)', borderWidth: '0px' });
+      primary,
+    };
+    });
+    expect(colors).toEqual({ background: 'rgba(0, 0, 0, 0)', icon: colors.primary, borderWidth: '0px', primary: colors.primary });
+    await badge.evaluate((element) => element.removeAttribute('data-placeholder'));
+    await expect(badge).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.64)');
+    await expect(badge.locator('svg')).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await badge.evaluate((element) => element.setAttribute('data-placeholder', ''));
   }
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.getByRole('list', { name: '참여 형태 범례' }).locator('li')).toHaveText(['팀', '개인']);

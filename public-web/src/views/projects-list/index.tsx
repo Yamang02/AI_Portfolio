@@ -27,7 +27,8 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
             <div className={styles.thumbnail}>
               {item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
                 <DefaultThumbnail icon={<FolderKanban />} />}
-              {item.participation && <span className={styles.participationBadge} role="img"
+              {item.participation && <span className={styles.participationBadge}
+                data-placeholder={item.coverUrl ? undefined : ''} role="img"
                 aria-label={item.participation === 'team' ? '팀' : '개인'}>
                 {item.participation === 'team' ? <Users size={16} aria-hidden="true" /> : <User size={16} aria-hidden="true" />}
               </span>}

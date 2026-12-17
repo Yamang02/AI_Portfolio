@@ -5,7 +5,6 @@
 .markdown code { font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: var(--ds-text-body-sm-weight); }
 .markdown > * + * { margin-top: var(--ds-spacing-6); }
 .markdown > h2 {
-  border-top: var(--ds-border-width-medium) solid var(--ds-color-border-strong);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-heading-2-size);
   line-height: var(--ds-text-heading-2-leading);

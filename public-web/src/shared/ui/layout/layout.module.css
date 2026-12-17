@@ -35,7 +35,6 @@
   gap: var(--ds-spacing-8);
 }
 .sectionHeader {
-  border-top: var(--ds-border-width-medium) solid var(--ds-color-border-strong);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -53,7 +52,6 @@
   gap: var(--ds-spacing-3);
   scroll-margin-top: 160px;
 }
-.section > div:last-child { margin-top: -2px; }
 @media (max-width: 639px) {
   .list > div:first-child { margin-bottom: 6px; }
 }

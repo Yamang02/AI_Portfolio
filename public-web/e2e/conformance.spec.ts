@@ -104,21 +104,26 @@ test('detail spacing and one responsive table of contents tree', async ({ page }
   await expect(nav.getByRole('link', { name: '회차', exact: true })).toBeVisible();
 
   const distances = await page.locator('main [class*="body"] > section').evaluateAll((sections) => {
-    const rect = (element: Element) => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return range.getBoundingClientRect();
-    };
     const first = sections[0];
     const second = sections[1];
     if (!first || !second) return null;
+    const header = first.querySelector(':scope > :first-child');
+    const content = first.querySelector(':scope > div:last-child');
     const title = first.querySelector('h2');
-    const content = first.querySelector(':scope > div:last-child > *');
     const next = second.querySelector('h2');
-    if (!title || !content || !next) return null;
+    if (!header || !content || !title || !next) return null;
     return {
-      titleToContent: rect(content).top - rect(title).bottom,
-      sectionToSection: rect(next).top - rect(content).bottom,
+      titleToContent: content.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
+      sectionToSection: (() => {
+        const range = document.createRange();
+        range.selectNodeContents(next);
+        const nextTitleTop = range.getBoundingClientRect().top;
+        const lastContent = first.querySelector(':scope > div:last-child > *:last-child');
+        if (!lastContent) return Number.NaN;
+        const contentRange = document.createRange();
+        contentRange.selectNodeContents(lastContent);
+        return nextTitleTop - contentRange.getBoundingClientRect().bottom;
+      })(),
     };
   });
   expect(distances).not.toBeNull();

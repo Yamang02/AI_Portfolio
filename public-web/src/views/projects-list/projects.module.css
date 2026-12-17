@@ -18,6 +18,10 @@
   background: var(--ds-color-overlay-scrim);
   color: var(--ds-color-overlay-on);
 }
+.participationBadge[data-placeholder] {
+  background: transparent;
+  color: var(--ds-color-text-primary);
+}
 .text { display: flex; flex-direction: column; }
 .titleRow { display: flex; flex-direction: column; }
 .cardTitle { min-width: 0; margin: 0; font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }

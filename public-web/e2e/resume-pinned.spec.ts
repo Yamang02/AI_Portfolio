@@ -11,8 +11,8 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await expect(workRows.nth(0)).toContainText('수석 개발자');
   await expect(workRows.nth(1)).toContainText('소프트웨어 개발자');
   await expect(page.locator('main section').first().locator('> div').first()).toHaveCSS('border-top-width', '0px');
-  await expect(page.locator('main section').nth(1).locator('> div').first()).toHaveCSS('border-top-width', '2px');
-  await expect(page.locator('main section').nth(2).locator('> div').first()).toHaveCSS('border-top-width', '2px');
+  await expect(page.locator('main section').nth(1).locator('> div').first()).toHaveCSS('border-top-width', '0px');
+  await expect(page.locator('main section').nth(2).locator('> div').first()).toHaveCSS('border-top-width', '0px');
   await expect(page.locator('main section').nth(1).locator('article')).toHaveCount(3);
   await expect(page.locator('main section').nth(2)).toContainText('수석 개발자');
   await expect(page.getByRole('link', { name: '기록 아카이브' }).last()).toHaveAttribute('href', '/projects/archive');
@@ -52,23 +52,44 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 375);
 });
 
-test('developer shows all configured projects in two columns without a list link', async ({ page }) => {
+test('developer shows all configured projects in a single column without a list link', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/resume/developer');
   const cards = page.locator('main section').first().locator('article');
   await expect(cards).toHaveCount(4);
   await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
-  const positions = await cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
-  expect(Math.abs(positions[0]! - positions[1]!)).toBeLessThanOrEqual(1);
-  expect(positions[2]!).toBeGreaterThan(positions[0]!);
-  const developerCardWidth = await cards.first().evaluate((element) => element.getBoundingClientRect().width);
-  await page.goto('/resume');
-  const timelineCardWidth = await page.locator('main section').nth(1).locator('article').first().evaluate((element) => element.getBoundingClientRect().width);
-  expect(developerCardWidth).toBeGreaterThan(timelineCardWidth);
-  await page.goto('/resume/developer');
+  const wideLayout = await cards.evaluateAll((elements) => elements.map((element) => {
+    const card = element.getBoundingClientRect();
+    const thumbnail = element.querySelector(':scope > div:first-child')!.getBoundingClientRect();
+    const info = element.querySelector('[class*="projectText"]')!.getBoundingClientRect();
+    return { left: card.left, top: card.top, width: card.width, thumbnailLeft: thumbnail.left,
+      thumbnailRight: thumbnail.right, thumbnailWidth: thumbnail.width, infoLeft: info.left, infoTop: info.top,
+      infoBottom: info.bottom, thumbnailBottom: thumbnail.bottom,
+      borderTop: getComputedStyle(element).borderTopWidth, borderBottom: getComputedStyle(element).borderBottomWidth };
+  }));
+  expect(wideLayout.every((card) => card.left === wideLayout[0]!.left)).toBe(true);
+  for (const card of wideLayout) {
+    expect(Math.abs(card.thumbnailWidth / card.width - 0.6)).toBeLessThanOrEqual(0.02);
+    expect(Math.abs(card.thumbnailRight + 32 - card.infoLeft)).toBeLessThanOrEqual(2);
+    expect(card.infoTop).toBe(card.top);
+    expect(card.borderTop).toBe('0px');
+    expect(card.borderBottom).toBe('0px');
+  }
+  expect(wideLayout[1]!.top - wideLayout[0]!.top).toBeGreaterThan(wideLayout[0]!.thumbnailBottom - wideLayout[0]!.top + 63);
   const narrowCards = page.locator('main section').first().locator('article');
   await page.setViewportSize({ width: 375, height: 800 });
-  const narrow = await narrowCards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
+  const narrow = await narrowCards.evaluateAll((elements) => elements.map((element) => {
+    const card = element.getBoundingClientRect();
+    const thumbnail = element.querySelector(':scope > div:first-child')!.getBoundingClientRect();
+    const info = element.querySelector('[class*="projectText"]')!.getBoundingClientRect();
+    return { left: card.left, width: card.width, thumbnailLeft: thumbnail.left, thumbnailWidth: thumbnail.width,
+      thumbnailBottom: thumbnail.bottom, infoTop: info.top };
+  }));
   expect(narrow.length).toBe(4);
-  expect(new Set(narrow).size).toBe(1);
+  expect(new Set(narrow.map((card) => card.left)).size).toBe(1);
+  for (const card of narrow) {
+    expect(Math.abs(card.thumbnailLeft - card.left)).toBeLessThanOrEqual(1);
+    expect(Math.abs(card.thumbnailWidth - card.width)).toBeLessThanOrEqual(1);
+    expect(card.infoTop).toBeGreaterThanOrEqual(card.thumbnailBottom);
+  }
 });

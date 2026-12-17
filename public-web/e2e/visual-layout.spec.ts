@@ -46,15 +46,30 @@ test('404와 푸터 기준선 및 링크 색', async ({ page }) => {
   expect(result.color).toBe(result.primary);
 });
 
-test('상세의 Markdown 및 공통 섹션 제목은 같은 선을 가진다', async ({ page }) => {
-  await page.goto('/projects/archive');
-  const widths = await page.locator('main h2').evaluateAll((elements) => elements.map((element) => {
-    const own = getComputedStyle(element).borderTopWidth;
-    const parent = element.parentElement ? getComputedStyle(element.parentElement).borderTopWidth : '0px';
-    return Math.max(parseFloat(own), parseFloat(parent));
-  }));
-  expect(widths.length).toBeGreaterThan(1);
-  expect(widths.every((width) => width === 2)).toBeTruthy();
+test('상세와 Resume의 섹션 제목 및 Markdown h2 위에는 선이 없다', async ({ page }) => {
+  for (const path of ['/projects/archive', '/teaching/workshop', '/writing/archive-story']) {
+    await page.goto(path);
+    const sectionHeaders = page.locator('main section > [class*="sectionHeader"]');
+    expect(await sectionHeaders.count()).toBeGreaterThan(0);
+    for (const header of await sectionHeaders.all()) {
+      await expect(header).toHaveCSS('border-top-width', '0px');
+    }
+  }
+  for (const path of ['/projects/archive', '/writing/archive-story']) {
+    await page.goto(path);
+    const markdownHeadings = page.locator('main [class*="markdown"] > h2');
+    expect(await markdownHeadings.count()).toBeGreaterThan(0);
+    for (const heading of await markdownHeadings.all()) {
+      await expect(heading).toHaveCSS('border-top-width', '0px');
+    }
+  }
+  for (const path of ['/resume', '/resume/developer', '/resume/educator', '/resume/entrepreneur']) {
+    await page.goto(path);
+    const sectionHeaders = page.locator('main section > [class*="sectionHeader"]');
+    for (const header of await sectionHeaders.all()) {
+      await expect(header).toHaveCSS('border-top-width', '0px');
+    }
+  }
 });
 
 test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', async ({ page }, testInfo) => {
