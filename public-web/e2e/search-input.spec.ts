@@ -44,7 +44,7 @@ test('search control keeps its geometry and clears search from the field or Esca
   await expect(input).toBeFocused();
 });
 
-test('selected filter and category controls show a stable attention dot and accessible count', async ({ page }) => {
+test('filter retains its attention dot while category buttons do not show one', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('button', { name: '필터', exact: true })).toHaveAttribute('title', '필터');
   await expect(page.locator('main button[title="필터"] [class*="conditionDot"]')).toHaveCount(0);
@@ -98,8 +98,8 @@ test('selected filter and category controls show a stable attention dot and acce
     return { width: box.width, height: box.height, iconX: icon.x, iconY: icon.y };
   });
   await page.goto('/teaching?type=course');
-  const category = page.getByRole('button', { name: '분류, 1개 적용' });
-  await expect(category.locator('[class*="conditionDot"]')).toHaveCount(1);
+  const category = page.getByRole('button', { name: '분류', exact: true });
+  await expect(category.locator('[class*="conditionDot"]')).toHaveCount(0);
   await expect(category).not.toContainText('1');
   const categoryBounds = await category.boundingBox();
   expect(categoryBounds?.width).toBeGreaterThanOrEqual(44);
@@ -111,6 +111,6 @@ test('selected filter and category controls show a stable attention dot and acce
   });
   expect(selectedCategoryGeometry).toEqual(initialCategoryGeometry);
   await page.goto('/writing?series=building');
-  await expect(page.getByRole('button', { name: '분류, 1개 적용' }).locator('[class*="conditionDot"]')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: '분류', exact: true }).locator('[class*="conditionDot"]')).toHaveCount(0);
 });
 

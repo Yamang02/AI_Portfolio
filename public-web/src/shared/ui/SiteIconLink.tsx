@@ -22,7 +22,7 @@ const BRAND_ICONS: Partial<Record<SiteName, SimpleIcon>> = {
   tistory: siTistory,
 };
 
-type SiteIconLinkProps = Readonly<{ label: string; url: string }>;
+type SiteIconLinkProps = Readonly<{ label: string; url: string; variant?: 'icon' | 'text' }>;
 
 function Mark({ site }: Readonly<{ site: SiteName }>) {
   if (site === 'linkedin') {
@@ -35,23 +35,25 @@ function Mark({ site }: Readonly<{ site: SiteName }>) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={icon.path} /></svg>;
 }
 
-export function SiteIconLink({ label, url }: SiteIconLinkProps) {
+export function SiteIconLink({ label, url, variant = 'icon' }: SiteIconLinkProps) {
   const site = getSiteFromUrl(url);
   if (!site) return null;
+  let parsed: URL;
   try {
-    const parsed = new URL(url);
+    parsed = new URL(url);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
   } catch {
     return null;
   }
+  const printAddress = `${parsed.host.replace(/^www\./, '')}${parsed.pathname}${parsed.search}${parsed.hash}`.replace(/\/$/, '');
 
   return <a
-    className={styles.link}
+    className={`${styles.link} ${variant === 'text' ? styles.textLink : ''}`}
     href={url}
     target="_blank"
     rel="noreferrer"
     aria-label={label}
     title={label}
     data-site={site}
-  ><span className={styles.icon}><Mark site={site} /></span></a>;
+  ><span className={styles.icon}><Mark site={site} /></span>{variant === 'text' && <><span>{label}</span><span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span></>}</a>;
 }

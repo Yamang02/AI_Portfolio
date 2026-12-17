@@ -32,6 +32,7 @@ export type ResumePage = {
   readonly headline: string;
   readonly summary: string;
   readonly links: readonly Link[];
+  readonly email?: string;
   readonly sections: readonly ResumeSection[];
   readonly company?: {
     readonly name: string;

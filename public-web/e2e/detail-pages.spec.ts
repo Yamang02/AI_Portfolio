@@ -24,11 +24,29 @@ test('event opens over teaching, changes content, closes, and supports direct en
   const relatedPeriod = relatedRow.locator('[class*="period"]');
   if (testInfo.project.name === 'wide') {
     const [linkBox, periodBox] = await Promise.all([relatedLink.boundingBox(), relatedPeriod.boundingBox()]);
+    expect(Math.abs((linkBox!.y + linkBox!.height / 2) - (periodBox!.y + periodBox!.height / 2))).toBeLessThanOrEqual(1);
     expect(periodBox!.x).toBeGreaterThan(linkBox!.x + linkBox!.width);
     await expect(relatedPeriod).toHaveCSS('color', 'rgb(88, 96, 100)');
   } else {
     expect((await relatedLink.boundingBox())!.y).toBeLessThan((await relatedPeriod.boundingBox())!.y);
   }
+  const headerBottom = await dialog.locator('[class*="modalHeader"]').evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return { bottom: box.bottom, border: getComputedStyle(element).borderBottomWidth };
+  });
+  expect(headerBottom.border).toBe('1px');
+  const introduction = dialog.locator('[class*="introduction"]');
+  const introBox = await introduction.boundingBox();
+  expect(headerBottom.bottom).toBeGreaterThanOrEqual(introBox!.y + introBox!.height);
+  await dialog.evaluate((element) => {
+    const filler = document.createElement('div');
+    filler.style.height = '1000px';
+    element.append(filler);
+    element.scrollTop = 240;
+    element.dispatchEvent(new Event('scroll'));
+  });
+  await expect(dialog.locator('[class*="modalHeader"]')).toHaveAttribute('data-scrolled', 'true');
+  await expect(dialog.locator('[class*="titleRow"]')).toHaveCSS('border-bottom-width', '1px');
   await expect(activityRow.getByRole('link', { name: '기록 워크숍' })).toHaveCSS('text-decoration-line', 'underline');
   await dialog.getByRole('link', { name: '가을 행사' }).click();
   await expect(page.getByRole('dialog', { name: '가을 행사' })).toBeVisible();
@@ -43,9 +61,10 @@ test('event opens over teaching, changes content, closes, and supports direct en
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-test('detail navigation, empty contents, series and relations', async ({ page }) => {
+test('detail navigation, empty contents, series and relations', async ({ page }, testInfo) => {
   await page.goto('/writing/note');
-  await expect(page.getByRole('button', { name: /목차/ })).toHaveCount(1);
+  if (testInfo.project.name === 'wide') await expect(page.getByRole('complementary', { name: '목차' })).toBeVisible();
+  else await expect(page.getByRole('button', { name: /목차/ })).toHaveCount(1);
   await expect(page.getByRole('link', { name: '만드는 과정' })).toBeVisible();
   await page.goto('/writing/archive-story?series=building');
   await expect(page.getByRole('link', { name: /다음/ })).toBeVisible();

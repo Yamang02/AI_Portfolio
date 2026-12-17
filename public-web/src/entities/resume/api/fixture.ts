@@ -53,6 +53,7 @@ const base = {
   name: "가상의 이름",
   headline: "기록을 만드는 사람",
   summary: "가상의 소개 문장입니다.",
+  email: "hello@example.com",
   imageUrl: "/fixtures/character.svg",
   links: [
     { label: "GitHub", url: "https://github.com/example" },
@@ -158,7 +159,8 @@ export const resumePages: readonly ResumePage[] = [
             // Public certification without a detail page exercises plain-text Resume titles.
             title: "가상 자격 인증",
             kind: "certification",
-            period: { start: { value: "2023-01", precision: "month" } }
+            period: { start: { value: "2023-01", precision: "month" } },
+            organization: "가상 인증 기관"
           }] }
         ]
       },

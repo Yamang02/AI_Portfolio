@@ -3,6 +3,11 @@ const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢ
 const FINALS = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
 type Parts = [string, string, string];
 
+export function frameTimes(count: number, total = 700): number[] {
+  if (!Number.isFinite(count) || count <= 0 || !Number.isFinite(total) || total < 0) return [];
+  return Array.from({ length: count }, (_, index) => total * (1 - (1 - (index + 1) / count) ** 0.25));
+}
+
 function split(char: string): Parts {
   const n = char.charCodeAt(0) - 0xac00;
   if (n < 0 || n >= 11172) return [char, '', ''];

@@ -30,9 +30,9 @@ export async function EventContent({ event, modal }: Readonly<{ event: Event; mo
       })}
     </ModalSection>}
     {event.relatedEvents.length > 0 && <ModalSection title="관련 행사">
-      {related.map(({ item, event: relatedEvent }) => <div className={`${styles.row} ${styles.relatedRow} ${!relatedEvent ? styles.noPeriod : ''}`} key={item.id}>{relatedEvent && <span className={styles.period}>{formatPeriod(relatedEvent.period)}</span>}<EventLink
+      {related.map(({ item, event: relatedEvent }) => <div className={`${styles.row} ${styles.relatedRow} ${!relatedEvent ? styles.noPeriod : ''}`} key={item.id}><EventLink
         publicId={item.id}
-        replace={modal}>{item.name}</EventLink></div>)}
+        replace={modal}>{item.name}</EventLink>{relatedEvent && <span className={styles.period}>{formatPeriod(relatedEvent.period)}</span>}</div>)}
     </ModalSection>}
   </SmallLayout>;
   if (modal) return <EventModal title={event.title} meta={metaLine} introduction={event.description && <Markdown>{event.description}</Markdown>}>{content}</EventModal>;

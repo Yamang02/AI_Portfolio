@@ -122,7 +122,7 @@ export function ListHeader({ count, loading, conditions, onRemove, onReset, lege
     <div className={styles.listHeader}>
       <div className={styles.listHeaderMain}>
         <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
-        {conditions.length > 0 && <IconButton label="조건 모두 해제" onClick={onReset}><RotateCcw size={18} aria-hidden="true" /></IconButton>}
+        {conditions.length > 0 && <IconButton label="조건 모두 해제" onClick={onReset}><RotateCcw size={14} strokeWidth={2} aria-hidden="true" /></IconButton>}
         {conditions.length > 0 && <div className={styles.conditionChips}>
           {chips.map(({ id, label, ariaLabel, removeId }) => <RemovableChip key={id} label={label} ariaLabel={ariaLabel} onRemove={() => onRemove(removeId)} />)}
         </div>}
@@ -148,7 +148,7 @@ function useSessionCollapsed(storageKey: string) {
   return [collapsed, toggle] as const;
 }
 
-export function CategoryPanel({ children, count = 0, storageKey = 'category-panel' }: Readonly<{
+export function CategoryPanel({ children, storageKey = 'category-panel' }: Readonly<{
   children: ReactNode;
   count?: number;
   storageKey?: string;
@@ -160,14 +160,12 @@ export function CategoryPanel({ children, count = 0, storageKey = 'category-pane
       <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
         <div className={styles.panelBar}>
           {!collapsed && <strong>분류</strong>}
-          <IconButton label={count > 0 ? `분류, ${count}개 적용` : '분류'} onClick={toggle}>
-            <span className={styles.conditionIcon}><PanelLeft aria-hidden="true" />{count > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span></IconButton>
+          <IconButton label="분류" onClick={toggle}><PanelLeft aria-hidden="true" /></IconButton>
         </div>
         {!collapsed && children}
       </aside>
       <div className={styles.mobilePanelButton}>
-        <IconButton label={count > 0 ? `분류, ${count}개 적용` : '분류'} onClick={() => setOpen(true)}>
-          <span className={styles.conditionIcon}><PanelLeft aria-hidden="true" />{count > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span></IconButton>
+        <IconButton label="분류" onClick={() => setOpen(true)}><PanelLeft aria-hidden="true" /></IconButton>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)} label="분류" kind="panel">
         <div className={styles.panelBar}>
@@ -184,7 +182,6 @@ type TocItem = Readonly<{ id: string; label: string }>;
 
 export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
   const [open, setOpen] = useState(false);
-  const [collapsed, toggle] = useSessionCollapsed('toc-panel');
   const tocRef = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
   const [current, setCurrent] = useState(items[0]?.id ?? '');
@@ -230,12 +227,11 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
   );
   return (
     <>
-      <aside ref={tocRef} style={{ marginTop: offset }} className={`${styles.toc} ${collapsed ? styles.tocCollapsed : ''}`}>
+      <aside ref={tocRef} aria-label="목차" style={{ marginTop: offset }} className={styles.toc}>
         <div className={styles.panelBar}>
-        <IconButton label={collapsed ? '목차 펼치기' : '목차 접기'} onClick={toggle}><PanelLeft /></IconButton>
-        {!collapsed && <strong>목차</strong>}
+          <strong>목차</strong>
         </div>
-        {!collapsed && links}
+        {links}
       </aside>
       <div className={styles.tocBar}>
         <button type="button" onClick={() => setOpen(true)}>목차 열기</button>

@@ -30,10 +30,8 @@
   align-items: center;
   min-height: var(--ds-spacing-11);
 }
-.brand a:first-child { color: var(--ds-color-text-primary); font-size: 20px; line-height: 1; }
+.brand a:first-child { color: var(--ds-color-text-primary); font-size: 20px; line-height: 1; font-family: var(--ds-font-point); font-weight: 700; }
 .brand a:hover { text-decoration: none; }
-.brandAmbition { font-family: var(--ds-font-point); font-weight: 700; }
-.brandLog { display: inline-block; width: 1em; font-family: REATICFixedWide, var(--ds-font-point); font-weight: 700; transform-origin: left; }
 .nav a:hover { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .nav {
   display: flex;
@@ -49,7 +47,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 12px;
+  bottom: 10px;
   border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
 }
 .footer {

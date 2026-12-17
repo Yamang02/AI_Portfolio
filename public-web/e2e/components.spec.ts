@@ -32,7 +32,7 @@ test('component states, loading and frame spacing', async ({ page }) => {
   await expect(page.locator('#first h2').locator('..')).toHaveCSS('border-top-width', '0px');
 });
 
-test('contents follows scrolling and retains collapsed state', async ({ page }, testInfo) => {
+test('contents follows scrolling and stays expanded on wide screens', async ({ page }, testInfo) => {
   if (testInfo.project.name !== 'wide') return;
   const toc = page.getByRole('navigation', { name: '목차 항목' }).first();
   await page.locator('#second').scrollIntoViewIfNeeded();
@@ -41,9 +41,7 @@ test('contents follows scrolling and retains collapsed state', async ({ page }, 
   await page.locator('#first').scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, -300));
   await expect(toc.getByRole('link', { name: '첫 번째' })).toHaveAttribute('aria-current', 'location');
-  await page.getByRole('button', { name: '목차 접기' }).click();
-  await page.reload();
-  await expect(page.getByRole('button', { name: '목차 펼치기' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /목차 접기|목차 펼치기/ })).toHaveCount(0);
 });
 
 test('sort popover selects an option and closes on Escape', async ({ page }) => {

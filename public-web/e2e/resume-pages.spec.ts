@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격'], headers: 2 },
+    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격'], headers: 3 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
     { path: '/resume/educator', kinds: ['교육', '행사'], headers: 1 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
@@ -61,7 +61,7 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   );
   await expect(page.locator('main').getByRole('link', { name: '프로필' })).toBeVisible();
   await expect(page.locator('header').getByRole('link', { name: '프로필' })).toHaveCount(0);
-  const plainTitle = page.getByText('가상 자격 인증', { exact: true });
+  const plainTitle = page.locator('#certifications').getByText('가상 자격 인증', { exact: true });
   await expect(plainTitle).toBeVisible();
   await expect(plainTitle).toHaveJSProperty('tagName', 'SPAN');
   await expect(page.getByRole('link', { name: '가상 자격 인증' })).toHaveCount(0);

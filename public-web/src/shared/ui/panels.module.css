@@ -135,6 +135,8 @@
 }
 .listHeader { justify-content: flex-start; flex-wrap: wrap; column-gap: var(--ds-spacing-6); }
 .listHeaderMain { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--ds-spacing-2); row-gap: var(--ds-spacing-2); }
+.listHeader button[aria-label='조건 모두 해제'] { color: var(--ds-color-text-secondary); }
+.listHeader button[aria-label='조건 모두 해제']:hover, .listHeader button[aria-label='조건 모두 해제']:focus-visible { color: var(--ds-color-text-primary); }
 .conditionChips { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-spacing-2); }
 .panelBar > strong {
   font-family: var(--ds-font-sans);
@@ -177,11 +179,7 @@
   flex: none;
   border-left: var(--ds-border-width-thin) solid var(--ds-color-border-default);
 }
-.tocCollapsed {
-  width: var(--ds-spacing-11);
-}
 .toc .panelBar { position: relative; justify-content: flex-start; min-height: var(--ds-spacing-11); }
-.toc .panelBar > button { position: absolute; right: 100%; }
 .toc .panelBar strong { padding-left: var(--ds-spacing-3); }
 .tocLinks {
   display: flex;

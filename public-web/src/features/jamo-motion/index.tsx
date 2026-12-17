@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { makeFrames } from './model';
+import { frameTimes, makeFrames } from './model';
 import styles from './motion.module.css';
 
 const titles: Record<string, string> = { '/resume': '이력', '/projects': '프로젝트', '/teaching': '교육', '/writing': '글' };
@@ -28,22 +28,16 @@ export function MotionTitle({ title, notFound = false }: Readonly<{ title: strin
     const from = notFound || first ? '' : pending?.split('|')[1];
     const shouldPlay = notFound || (pending?.split('|')[0] === location.pathname) || first;
     const frames = shouldPlay && !media.matches && from !== undefined ? makeFrames(from, title) : [];
-    let timer: ReturnType<typeof setInterval> | undefined;
+    let timers: ReturnType<typeof setTimeout>[] = [];
     if (frames.length) {
-      let index = 0;
-      timer = setInterval(() => {
-        if (media.matches) index = frames.length - 1;
+      timers = frameTimes(frames.length).map((time, index) => setTimeout(() => {
         setDisplay(frames[index] ?? title);
-        index++;
-        if (index >= frames.length) {
-          clearInterval(timer);
-          setMoving(false);
-        }
-      }, 600 / frames.length);
+        if (index === frames.length - 1) setMoving(false);
+      }, time));
       const start = setTimeout(() => setMoving(true), 0);
-      const stop = () => { clearInterval(timer); setDisplay(title); setMoving(false); };
+      const stop = () => { timers.forEach(clearTimeout); setDisplay(title); setMoving(false); };
       media.addEventListener('change', stop);
-      return () => { clearTimeout(start); clearInterval(timer); media.removeEventListener('change', stop); };
+      return () => { clearTimeout(start); timers.forEach(clearTimeout); media.removeEventListener('change', stop); };
     }
   }, [title, notFound]);
 

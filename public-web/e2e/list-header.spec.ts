@@ -64,7 +64,9 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   await expect(chip).toHaveText('팀 ×');
   const reset = page.getByRole('button', { name: '조건 모두 해제' });
   await expect(reset).toHaveAttribute('title', '조건 모두 해제');
-  await expect(reset.locator('svg')).toHaveAttribute('width', '18');
+  await expect(reset.locator('svg')).toHaveAttribute('width', '14');
+  await expect(reset.locator('svg')).toHaveAttribute('stroke-width', '2');
+  await expect(reset.locator('svg')).toHaveCSS('color', 'rgb(88, 96, 100)');
   const countIndex = await count.evaluate((node) => [...node.parentElement!.children].indexOf(node));
   expect(await reset.evaluate((node) => [...node.parentElement!.children].indexOf(node))).toBe(countIndex + 1);
   expect((await reset.boundingBox())!.width).toBe(44);
@@ -135,23 +137,21 @@ test('연재 선택과 검색 크기', async ({ page }, testInfo) => {
   await expect(page.getByRole('button', { name: '정렬: 연재 순서' })).toBeDisabled();
 });
 
-test('좁은 화면의 선택된 분류 배지가 컨트롤을 침범하지 않는다', async ({ page }, testInfo) => {
+test('분류 선택 여부와 무관하게 좁은 화면 패널 버튼에 점을 표시하지 않는다', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'narrow');
   for (const path of ['/teaching?type=course', '/writing?series=building']) {
     await page.goto(path);
     const panel = page.getByRole('button', { name: /^분류/ });
     const sort = page.getByRole('button', { name: /^정렬:/ });
     const filter = page.locator('main button[aria-controls]');
-    await expect(panel).toHaveAccessibleName('분류, 1개 적용');
-    await expect(panel.locator('[class*="conditionDot"]')).toHaveCount(1);
+    await expect(panel).toHaveAccessibleName('분류');
+    await expect(panel.locator('[class*="conditionDot"]')).toHaveCount(0);
     await expect(panel).not.toContainText('1');
-    const [p, s, f, badge] = await Promise.all([
-      panel.boundingBox(), sort.boundingBox(), filter.boundingBox(), panel.locator('[class*="conditionDot"]').boundingBox(),
+    const [p, s, f] = await Promise.all([
+      panel.boundingBox(), sort.boundingBox(), filter.boundingBox(),
     ]);
     expect(p!.width).toBeGreaterThanOrEqual(44);
     expect(p!.height).toBeGreaterThanOrEqual(44);
-    expect(badge!.x).toBeGreaterThanOrEqual(p!.x);
-    expect(badge!.x + badge!.width).toBeLessThanOrEqual(p!.x + p!.width);
     expect(s!.x - (p!.x + p!.width)).toBeGreaterThanOrEqual(8);
     expect(f!.x - (s!.x + s!.width)).toBeGreaterThanOrEqual(8);
   }

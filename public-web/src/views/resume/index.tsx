@@ -8,13 +8,13 @@ import { ArrowUpRight,
   Award,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
-import { CircleUser } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
+import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, ResumeLayout, Section, SiteIconLink } from '@/shared/ui';
+import { Chip, DefaultThumbnail, ResumeLayout, Section } from '@/shared/ui';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -123,6 +123,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
   const pinnedProjects = data.page === 'timeline' ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? [] : [];
   const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
   const workRows = timelineRows.filter((row) => row.kind === 'work').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value) || (b.period.end?.value ?? '').localeCompare(a.period.end?.value ?? ''));
+  const certificationRows = timelineRows.filter((row) => row.kind === 'certification').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
   const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
   const sections = data.page === 'timeline'
     ? timelineSections
@@ -136,23 +137,13 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
       header={
         <><MotionTitle title="이력" /><div className={styles.header}>
           {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
-          <div className={styles.identity}>
+          <div className={styles.bio}>
+            <div className={styles.identity}>
             <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+            </div>
+            <p className={styles.summary}>{data.summary}</p>
           </div>
-          <p className={styles.summary}>{data.summary}</p>
-          <div className={styles.links}>
-            <a
-              className={styles.profileLink}
-              href="https://www.yamang02.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="프로필"
-              title="프로필"
-            ><CircleUser aria-hidden="true" focusable="false" /></a>
-            {data.links.map((link) => (
-              <SiteIconLink key={link.url} label={link.label} url={link.url} />
-            ))}
-          </div>
+          <ResumeContact links={data.links} />
         </div></>
       }
       navigation={
@@ -173,6 +164,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && <>
         <Section title="경력"><ColumnHeader />{workRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>
+        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
         <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
           <h2>{section.title}</h2>{section.groups.map((group, i) => <Group key={i} group={group} />)}

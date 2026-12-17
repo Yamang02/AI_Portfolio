@@ -39,9 +39,7 @@ test('분류 패널을 접고 펼친다', async ({ page }, testInfo) => {
     await page.getByRole('button', { name: '분류' }).click();
     await expect(page.getByRole('button', { name: '분류' })).toBeVisible();
     await page.goto('/projects/archive');
-    await page.getByRole('button', { name: '목차 접기' }).click();
-    await page.getByRole('button', { name: '목차 펼치기' }).click();
-    await expect(page.getByRole('button', { name: '목차 접기' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /목차 접기|목차 펼치기/ })).toHaveCount(0);
   }
 });
 

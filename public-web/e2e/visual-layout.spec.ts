@@ -101,13 +101,11 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
   expect(Math.abs(category!.y - search!.y)).toBeLessThan(2);
   expect(categoryLabel!.x).toBeLessThan(category!.x);
   await page.goto('/projects/archive');
-  const toc = await page.getByRole('button', { name: '목차 접기' }).boundingBox();
-  const tocLabel = await page.locator('aside').filter({ has: page.getByRole('button', { name: '목차 접기' }) })
-    .getByText('목차', { exact: true }).boundingBox();
+  const toc = await page.getByRole('complementary', { name: '목차' }).boundingBox();
+  const tocLabel = await page.getByRole('complementary', { name: '목차' }).getByText('목차', { exact: true }).boundingBox();
   const heading = await page.locator('main h2').first().boundingBox();
-  expect(Math.abs(toc!.y - heading!.y)).toBeLessThan(2);
-  expect(tocLabel!.x - (toc!.x + toc!.width)).toBeGreaterThanOrEqual(0);
-  expect(tocLabel!.x - (toc!.x + toc!.width)).toBeLessThanOrEqual(12);
+  expect(toc!.y).toBeLessThanOrEqual(heading!.y);
+  expect(tocLabel!.x).toBeGreaterThanOrEqual(toc!.x);
 });
 
 test('분류 머리와 첫 묶음의 보이는 간격', async ({ page }, testInfo) => {

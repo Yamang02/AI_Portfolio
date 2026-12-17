@@ -11,7 +11,7 @@ test('resume and project detail render accessible site icons and fixture images'
 
   const avatar = page.locator('[class*="avatar"]');
   await expect(avatar).toBeVisible();
-  await expect(avatar).toHaveCSS('width', narrow ? '80px' : '120px');
+  await expect(avatar).toHaveCSS('width', narrow ? '80px' : '180px');
   await expect(avatar).toHaveCSS('background-image', /character\.svg/);
   const avatarResponse = await page.request.get('/fixtures/character.svg');
   expect(avatarResponse.status()).toBe(200);
@@ -21,6 +21,7 @@ test('resume and project detail render accessible site icons and fixture images'
   for (const [label, site] of [['GitHub', 'github'], ['LinkedIn', 'linkedin']] as const) {
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('data-site', site);
+    await expect(link).toContainText(label);
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noreferrer');
   }
