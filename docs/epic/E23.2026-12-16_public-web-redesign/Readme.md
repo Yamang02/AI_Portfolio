@@ -35,6 +35,7 @@
 | [P24](./P24.filter-dot-and-chips.md) 빨간 조건 점, 묶음 지우기 제거, 초기화 아이콘, 값만 보이는 칩 | P23 | sequential | `shared/styles`(토큰 1개), `shared/ui/Panels`·`panels.module.css`, `features/list-query` | — |
 | [P25](./P25.resume-contact-and-certifications.md) 이력 연락처 줄, 메일 모달 UI, 활동 이력 자격 섹션 | P24 | sequential | `views/resume`, `entities/resume`(fixture·모델 선택 필드), 새 `features/contact` | — |
 | [P26](./P26.event-direct-entry-modal.md) Event 직접 진입을 활동 이력 위 모달로 | P25 | sequential | `app/events`, `features/event`, `views/event` | — |
+| [P27](./P27.resume-head-grid-and-nav-line.md) Resume 머리 열 맞춤, 내비 선 간격 | P26 | sequential | `views/resume`, `features/contact`, `widgets/shell` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -118,6 +119,7 @@
 - 2026-12-17 (사용자 결정): 셸 이름 "록"의 WideBold는 가독성이 낮아 빼고 "야망록" 세 글자 모두 리틱체 Bold, 움직임 없음. `REATICFixedWide` 글꼴 선언과 로컬 WideBold 파일을 지우고 운영 업로드 대상은 다시 2개. 구현은 P25 T08.
 - 2026-12-17 (사용자 결정): 조건 점은 필터 버튼에만 둔다. 분류 패널 버튼(접기·펼치기·좁은 화면)에는 두지 않고, 선택된 분류는 목록 헤더 칩으로 충분하다. 구현은 P25 T10.
 - 2026-12-17 (사용자 결정): 내비 현재 위치 선은 글자 아래 4(2에서 늘림). 목차 패널은 접지 않는다(넓은 화면 늘 펼침, 1024 미만은 상단 고정 줄 오른쪽 버튼). 목록 헤더 초기화 아이콘은 14·`text-secondary`로 낮춘다. 구현은 P25 T11–T13.
+- 2026-12-17 (사용자 결정): Resume 머리 연락처 열은 오른쪽 끝 붙임 대신 연표 "기관·역할" 열과 같은 시작선에서 왼쪽 정렬한다. 내비 현재 위치 선의 4 간격은 보이는 글자 획 기준이다(P25의 줄 상자 기준 측정은 실제로 거의 붙어 보였다). 구현은 P27.
 - 2026-12-17 (사용자 결정): Event 단독 페이지를 없앤다. `/events/[id]` 직접 진입은 활동 이력을 뒤에 그리고 같은 모달을 연 상태이며, 닫으면 `/resume`으로 교체 이동한다. 구현은 P26.
 
 ## 후속
