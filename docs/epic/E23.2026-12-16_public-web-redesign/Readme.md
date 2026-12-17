@@ -25,6 +25,7 @@
 | [P14](./P14.list-header-legend-and-controls.md) 목록 헤더 범례·정렬 버튼·교육 표 머리·목록 상태 정비 | P13 | sequential | `src/shared/ui/**`, `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `global.css`(링크 올림), `e2e/list-header.spec.ts` | — |
 | [P15](./P15.design-system-conformance.md) 디자인 시스템 정합: 글자 단계·상세·모달·이력·모션 | P14 | sequential | `src/shared/{styles,ui}/**`, `src/features/{markdown,event,jamo-motion}/**`, `src/views/**`, `e2e/conformance.spec.ts` | — |
 | [P16](./P16.project-card-and-filter-divider.md) 프로젝트 카드 압축·필터 묶음 구분선 | P15 | sequential | `src/features/list-query/**`(CSS·필터 묶음 마크업), `src/views/projects-list/**`(카드·마퀴 클라이언트 컴포넌트), `e2e/project-card.spec.ts` | — |
+| [P17](./P17.resume-pinned-sections.md) 활동 이력 경력·주요 프로젝트 고정, Developer 주요 프로젝트 확대 | P16 | sequential | `src/entities/resume/**`, `src/views/resume/**`, `e2e/resume-pinned.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -90,6 +91,7 @@
 - 2026-12-17 (사용자 결정): 이력 연표와 교육 표를 같은 "연도별 표" 문법으로 맞춘다. 연도 위 2px 선과 64 간격을 없애고(연도는 섹션이 아닌 표 안 묶음), 열 머리 줄은 32 높이에 글자 세로 가운데, 선 → 첫 연도 24, 연도 → 첫 행 12, 연도 사이 40, 행 사이에만 회색 1px. 디자인 시스템 §6에 정의했고 교육은 P14 T04, 이력은 P15 T11이 맡는다. PM 결정: 목록 h1 → 컨트롤 24는 검색 입력에 위 선이 없으므로 컨트롤 행의 보이는 위 끝(아이콘·글자)까지 잰다(P14 BLOCKED 해소).
 - 2026-12-17 (사용자 결정): 화면 글꼴은 Pretendard와 리틱체 두 가지로 줄인다. 숫자용 IBM Plex Mono는 실제로 불러오지 않아 시스템 고정폭으로 보이고 있었다. 숫자는 Pretendard `tabular-nums`, 고정폭은 코드에만. 리틱체는 h1·헤더 내비·404 한 줄에만 쓰고 섹션 제목·패널 이름·본문 제목은 Pretendard 700(P11 T07의 패널 이름 리틱체를 대체). 디자인 시스템 §4를 고쳤고 P15 T01이 맡는다.
 - 2026-12-17 (사용자 결정): 필터 묶음 사이 얇은 구분선(위아래 8 짧게, 좁은 시트는 가로선). 프로젝트 카드는 참여 형태를 썸네일 왼쪽 아래 아이콘 배지(글자 없음, 범례 유지)로 옮기고, 넓은 화면은 기간을 제목 줄 오른쪽에 두며 긴 제목은 호버·초점 마퀴, 좁은 화면·호버 없는 기기는 지금처럼 기간 줄과 제목 줄을 따로 둔다. 기간을 배지로 묶는 안은 기간이 정보이고 썸네일을 가려 채택하지 않았다. 구현은 P16.
+- 2026-12-17 (사용자 결정): 활동 이력 맨 위에 경력(공개 경력 전체)과 주요 프로젝트(Admin 주요 프로젝트 섹션 선택 중 최근 발행 최대 3건, Developer와 같은 카드·기술 칩, 한 행)를 고정하고, 연표는 그대로 두되 섹션 제목 "전체 이력"을 단다. 주요 프로젝트에서 Project List로 가는 링크는 활동 이력·Developer 모두 빼고 카드만 상세로 연결한다. Developer 주요 프로젝트는 설정한 전체를 큰 썸네일 2열로 보인다. 구현은 P17.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
