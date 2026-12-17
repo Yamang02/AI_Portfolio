@@ -39,6 +39,8 @@
 | [P28](./P28.detail-head-and-toc.md) 상세 머리·메타·섹션·목차, 이력 카드 글자 | P27 | sequential | `views/*-detail`, `shared/ui` 상세 장치, `views/resume` 카드 | — |
 | [P29](./P29.list-results-row-stability.md) 목록 결과 줄과 그리드 흔들림 분리 | P28 | sequential | `features/list-query`, `shared/ui` `ListHeader`·`LoadingContent`, `views/projects-list`, `views/resume` 회사 줄·학력, `entities/resume` | — |
 | [P30](./P30.teaching-detail-structure.md) 교육 상세 실적 띠·회차 표 행, 첫 섹션 간격, 상세 행 밑줄 | P29 | sequential | `views/teaching-detail`, 상세 공용 간격, `shared/ui` 연재·관련 행 | — |
+| [P31](./P31.teaching-activity-cover.md) 교육·활동 대표 이미지(Public 모델·상세) | P30 | sequential | `entities/teaching`·`entities/activity`, `views/teaching-detail`·`views/activity-detail` | — |
+| [P32](./P32.teaching-and-writing-list-rows.md) 교육 목록 두 보기·펼침, 글 목록 행 위계 | P31 | sequential | `views/teaching-list`, `views/writing-list`, `features/list-query`, `shared/ui` 목록 행·세그먼트 | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -129,6 +131,8 @@
 - 2026-12-17 (사용자 결정): 활동 이력 고정 영역에 학력(정규 학력만, 경력 다음)을 두고 Educator 페이지도 교직 경력 다음에 둔다. 과정은 연표·학습에만. 구현은 P29 T09.
 - 2026-12-17 (사용자 결정): 교육 요약 띠 숫자는 녹색(`action-primary-default`), 단위 글자는 그대로. 구현은 P29 T11.
 - 2026-12-17 (사용자 결정): 교육 상세는 실적(그 Teaching의 회차·시간, 기관 2곳 이상이면 기관 수)을 정보 열에서 본문 맨 위 실적 띠로 옮기고, 회차는 연표와 같은 표 행으로 내용 있는 행만 펼친다. "모두 펼치기"는 펼칠 행 2개 이상일 때만. 구현은 P30.
+- 2026-12-18 (사용자 결정): 교육·활동은 선택 대표 이미지를 가진다(상세 머리 아래 16:9, 없으면 자리 없음). Admin 원본은 Portfolio_Admin `feat/teaching-activity-cover`, Public은 P31.
+- 2026-12-18 (사용자 결정): 교육 목록은 "목록 | 표" 세그먼트(목록 헤더 오른쪽 끝, 기본 목록, `view=table`, 좁은 화면은 목록만)로 두 보기를 두고, 둘 다 행 전체 펼침(1차)과 패널 우하단 "상세 보기 ›"(2차)다. 이동 링크 표시는 화살표 대신 쉐브론. 글·교육 목록 행은 썸네일 + 위첨자(분류·날짜) → 제목 한 줄 → 보조 줄의 같은 뼈대. 구현은 P32.
 - 2026-12-17 (사용자 결정): 상세 머리는 늘 있는 값(늘 있는 줄)과 선택 값(값 있는 행만 그리는 세로 메타)을 나눈다. 제목 위에는 시리즈명만. 돌아가기는 쉐브론 아이콘 버튼만(글자·밑줄 없음)이고 넓음·좁음 모두 스크롤 때 붙는 줄이며 h1이 사라지면 제목이 붙는다. 제목 없는 메모는 h1 "메모". 목차는 섹션 3개 미만이면 숨긴다. 이력 프로젝트 카드 제목은 밑줄 없이 올림 때 녹색, 제목·요약 위계를 벌리고 위 여백을 줄인다. 구현은 P28.
 - 2026-12-17 (사용자 결정): Resume 머리 연락처 열은 오른쪽 끝 붙임 대신 연표 "기관·역할" 열과 같은 시작선에서 왼쪽 정렬한다. 내비 현재 위치 선의 4 간격은 보이는 글자 획 기준이다(P25의 줄 상자 기준 측정은 실제로 거의 붙어 보였다). 구현은 P27.
 - 2026-12-17 (사용자 결정): Event 단독 페이지를 없앤다. `/events/[id]` 직접 진입은 활동 이력을 뒤에 그리고 같은 모달을 연 상태이며, 닫으면 `/resume`으로 교체 이동한다. 구현은 P26.
