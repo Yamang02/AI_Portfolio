@@ -10,7 +10,7 @@
 
 | 영역 | 정보 및 동작 |
 |---|---|
-| Header | 이름 "야망록"(브랜드 글꼴, `/resume`으로 이동), 이력 / 프로젝트 / 교육 / 글(Resume / Projects / Teaching / Writing). Profile 진입점은 머리에 두지 않고 Resume 머리의 프로필 버튼으로 옮겼다(2026-12-17 사용자 결정) |
+| Header | 이름 "야망록" ↔ "YamangLog" 번갈아 보임(`/resume`으로 이동). 반투명 머리, 현재 위치 아래 얇은 선(Profile과 같은 느낌, 2026-12-17 사용자 결정), 이력 / 프로젝트 / 교육 / 글(Resume / Projects / Teaching / Writing). Profile 진입점은 머리에 두지 않고 Resume 머리의 프로필 버튼으로 옮겼다(2026-12-17 사용자 결정) |
 | Main | 현재 Surface |
 | Footer | Profile과 같은 사업자 표기 문구만(2026-12-16 사용자 결정). 내용이 짧은 페이지에서도 화면 바닥에 붙는다(최소 높이 셸, 2026-12-17 사용자 결정) |
 
