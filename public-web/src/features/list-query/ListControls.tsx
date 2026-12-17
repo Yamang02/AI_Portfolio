@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, User, Users } from 'lucide-react';
 import { CategoryPanel, ControlBox, EmptyState, ListHeader, LoadingContent } from '@/shared/ui';
 import type { CategoryCount } from '@/entities/common';
 import { serializeListQuery, type ListQuery, type QueryConfig } from './query';
+import { removeConditionById } from './remove-condition';
 import { ListRestoration } from './restoration';
 import styles from './list.module.css';
 
@@ -71,10 +72,7 @@ export function ListControls({ query: serverQuery,
     const options = group.key === 'series' && !visibleSeries ? group.options.slice(0, 5) : group.options;
     return (
       <fieldset key={group.key} className={`${styles.group} ${isFilter ? styles.filterGroup : ''}`}>
-        <legend><span>{group.label}</span>{!group.single && (query.selections[group.key]?.length ?? 0) > 0 &&
-          <button type="button" aria-label={`${group.label} 선택 지우기`} onClick={() => navigate({ ...query, selections: {
-            ...query.selections, [group.key]: [],
-          } })}>지우기</button>}</legend>
+        <legend><span>{group.label}</span></legend>
         <div className={`${styles.options} ${group.single ? styles.singleOptions : ''} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
         {group.single && <button type="button" className={styles.singleOption} aria-pressed={(query.selections[group.key]?.length ?? 0) === 0} onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
@@ -103,23 +101,22 @@ export function ListControls({ query: serverQuery,
     );
   }
   const conditions = [
-    ...(query.search ? [{ id: 'search', label: query.search }] : []),
+    ...(query.search ? [{ id: 'search', label: `“${query.search}”`, ariaLabel: `검색어 ${query.search} 조건 해제` }] : []),
     ...[...categories, ...filters].flatMap((group) => (query.selections[group.key] ?? []).map((id) => ({
       id: `${group.key}:${id}`,
-        label: `${group.label}: ${group.options.find((option) => option.id === id)?.name ?? id}`,
+      label: group.options.find((option) => option.id === id)?.name ?? id,
+      ariaLabel: `${group.label}: ${group.options.find((option) => option.id === id)?.name ?? id} 조건 해제`,
     }))),
   ];
-  function remove(label: string) {
-    const condition = conditions.find((item) => item.label === label);
+  function remove(id: string) {
+    const condition = conditions.find((item) => item.id === id);
     if (!condition) return;
     if (condition.id === 'search') {
       clearSearch();
       return;
     }
-    const [key, ...rest] = condition.id.split(':');
-    if (key) navigate({ ...query, selections: {
-      ...query.selections, [key]: (query.selections[key] ?? []).filter((value) => value !== rest.join(':')),
-    } });
+    const nextQuery = removeConditionById(query, condition.id);
+    if (nextQuery) navigate(nextQuery);
   }
   function clearSearch() {
     setSearch('');
@@ -152,7 +149,7 @@ export function ListControls({ query: serverQuery,
           navigate({ ...query, sort: key });
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
-        <div id="list-results-header"><ListHeader count={total} loading={pending} conditions={conditions.map((item) => item.label)}
+        <div id="list-results-header"><ListHeader count={total} loading={pending} conditions={conditions}
           onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
             <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} /></div>
         <LoadingContent loading={pending}>

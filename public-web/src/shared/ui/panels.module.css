@@ -64,12 +64,13 @@
 .conditionIcon > svg { width: 18px; height: 18px; }
 .conditionDot {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 6px;
-  height: 6px;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--ds-color-action-primary-default);
+  background: var(--ds-color-attention);
+  box-shadow: 0 0 0 2px var(--ds-color-bg-base);
 }
 .controlButton, .listHeader button, .tocBar button, .popover button {
   min-height: var(--ds-spacing-11);
@@ -133,6 +134,8 @@
   gap: var(--ds-spacing-2);
 }
 .listHeader { justify-content: flex-start; flex-wrap: wrap; column-gap: var(--ds-spacing-6); }
+.listHeaderMain { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--ds-spacing-2); row-gap: var(--ds-spacing-2); }
+.conditionChips { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-spacing-2); }
 .panelBar > strong {
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body-md-size);

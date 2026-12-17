@@ -42,6 +42,9 @@
   --ds-global-border-focus-light: #38684B;
   --ds-global-border-focus-dark: #6FA884;
   --ds-color-border-focus: var(--ds-global-border-focus-light);
+  --ds-global-attention-light: #C2553F;
+  --ds-global-attention-dark: #E07A63;
+  --ds-color-attention: var(--ds-global-attention-light);
   --ds-text-display-lg-size: 36px;
   --ds-text-display-lg-leading: 1.25;
   --ds-text-display-lg-weight: 700;
@@ -95,5 +98,6 @@
     --ds-color-border-strong: var(--ds-global-border-strong-dark);
     --ds-color-border-default: var(--ds-global-border-default-dark);
     --ds-color-border-focus: var(--ds-global-border-focus-dark);
+    --ds-color-attention: var(--ds-global-attention-dark);
   }
 }

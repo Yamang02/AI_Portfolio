@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowUpDown, ListFilter, PanelLeft, Search, X } from 'lucide-react';
+import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
 import { Dialog } from './Overlays';
 import styles from './panels.module.css';
@@ -108,20 +108,25 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
 type ListHeaderProps = Readonly<{
   count: number;
   loading?: boolean;
-  conditions: readonly string[];
-  onRemove: (value: string) => void;
+  conditions: readonly (string | Readonly<{ id: string; label: string; ariaLabel: string }>)[];
+  onRemove: (id: string) => void;
   onReset: () => void;
   legend?: ReactNode;
 }>;
 
 export function ListHeader({ count, loading, conditions, onRemove, onReset, legend }: ListHeaderProps) {
+  const chips = conditions.map((condition) => typeof condition === 'string'
+    ? { id: condition, label: condition, ariaLabel: `${condition} 조건 해제`, removeId: condition }
+    : { ...condition, removeId: condition.id });
   return (
     <div className={styles.listHeader}>
-      <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
-      {conditions.length > 0 && <div>
-        {conditions.map((value) => <RemovableChip key={value} label={value} onRemove={() => onRemove(value)} />)}
-        {conditions.length > 0 && <button type="button" aria-label="조건 모두 해제" onClick={onReset}>초기화 ↺</button>}
-      </div>}
+      <div className={styles.listHeaderMain}>
+        <strong>{loading ? '… 불러오는 중' : `${count}건`}</strong>
+        {conditions.length > 0 && <IconButton label="조건 모두 해제" onClick={onReset}><RotateCcw size={18} aria-hidden="true" /></IconButton>}
+        {conditions.length > 0 && <div className={styles.conditionChips}>
+          {chips.map(({ id, label, ariaLabel, removeId }) => <RemovableChip key={id} label={label} ariaLabel={ariaLabel} onRemove={() => onRemove(removeId)} />)}
+        </div>}
+      </div>
       {legend}
     </div>
   );

@@ -24,9 +24,9 @@ export function IconButton({ label, children, active, ...props }: IconButtonProp
   );
 }
 
-export function RemovableChip({ label, onRemove }: Readonly<{ label: string; onRemove: () => void }>) {
+export function RemovableChip({ label, ariaLabel, onRemove }: Readonly<{ label: string; ariaLabel: string; onRemove: () => void }>) {
   return (
-    <button type="button" className={styles.selectedChip} onClick={onRemove} aria-label={`${label} 조건 제거`}>
+    <button type="button" className={styles.selectedChip} onClick={onRemove} aria-label={ariaLabel}>
       {label} ×
     </button>
   );

@@ -9,6 +9,14 @@
   unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
 }
 @font-face {
+  font-family: REATICFixedWide;
+  src: local('REATICFixed WideBold'), url('/fonts/reatic/REATICFixed-WideBold.otf') format('opentype');
+  font-weight: 700;
+  size-adjust: 89%;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
+}
+@font-face {
   font-family: REATICFixed;
   src: local('REATICFixed Bold'), url('/fonts/reatic/REATICFixed-Bold.otf') format('opentype');
   font-weight: 700;

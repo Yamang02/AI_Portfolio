@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('event opens over teaching, changes content, closes, and supports direct entry', async ({ page }) => {
+test('event opens over teaching, changes content, closes, and supports direct entry', async ({ page }, testInfo) => {
   await page.goto('/teaching/workshop');
   const opener = page.getByRole('link', { name: '봄 행사' });
   await opener.click();
@@ -12,6 +12,7 @@ test('event opens over teaching, changes content, closes, and supports direct en
   await expect(dialog.getByRole('button', { name: '닫기' })).toBeFocused();
   await expect(dialog.getByRole('heading', { name: '소개' })).toHaveCount(0);
   await expect(dialog.getByText('행사', { exact: true })).toHaveCount(0);
+  await expect(dialog.locator('[class*="meta"]')).toContainText('행사 ·');
   const titleBox = await dialog.getByRole('heading', { name: '봄 행사' }).boundingBox();
   const closeBox = await dialog.getByRole('button', { name: '닫기' }).boundingBox();
   expect(Math.abs((titleBox!.y + titleBox!.height / 2) - (closeBox!.y + closeBox!.height / 2))).toBeLessThanOrEqual(1);
@@ -19,6 +20,15 @@ test('event opens over teaching, changes content, closes, and supports direct en
   await expect(activityRow).not.toContainText('2024.03');
   const relatedRow = dialog.locator('[class*="relatedRow"]');
   await expect(relatedRow.locator('svg')).toHaveCount(0);
+  const relatedLink = relatedRow.getByRole('link').first();
+  const relatedPeriod = relatedRow.locator('[class*="period"]');
+  if (testInfo.project.name === 'wide') {
+    const [linkBox, periodBox] = await Promise.all([relatedLink.boundingBox(), relatedPeriod.boundingBox()]);
+    expect(periodBox!.x).toBeGreaterThan(linkBox!.x + linkBox!.width);
+    await expect(relatedPeriod).toHaveCSS('color', 'rgb(88, 96, 100)');
+  } else {
+    expect((await relatedLink.boundingBox())!.y).toBeLessThan((await relatedPeriod.boundingBox())!.y);
+  }
   await expect(activityRow.getByRole('link', { name: '기록 워크숍' })).toHaveCSS('text-decoration-line', 'underline');
   await dialog.getByRole('link', { name: '가을 행사' }).click();
   await expect(page.getByRole('dialog', { name: '가을 행사' })).toBeVisible();
@@ -29,6 +39,7 @@ test('event opens over teaching, changes content, closes, and supports direct en
   await expect(page).toHaveURL(/\/events\/spring$/);
   await page.reload();
   await expect(page.getByRole('heading', { name: '봄 행사', level: 1 })).toBeVisible();
+  await expect(page.locator('main header').getByText('행사 ·')).toHaveCount(0);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 

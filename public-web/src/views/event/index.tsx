@@ -12,7 +12,7 @@ import styles from './event.module.css';
 export async function EventContent({ event, modal }: Readonly<{ event: Event; modal: boolean }>) {
   const related = await Promise.all(event.relatedEvents.map(async (item) => ({ item, event: await getEvent(item.id) })));
   const meta = [formatPeriod(event.period), ...event.organizations.map((item) => item.name)].filter(Boolean);
-  const metaLine = <>{['행사', ...meta].join(' · ')}</>;
+  const metaLine = <>{(modal ? ['행사', ...meta] : meta).join(' · ')}</>;
   const content = <SmallLayout>
     {event.activities.length > 0 && <ModalSection title="이 행사의 활동">
       {event.activities.map((item) => {

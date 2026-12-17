@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRef } from 'react';
 import styles from './shell.module.css';
 
 const links = [
@@ -14,19 +14,24 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
-  const [english, setEnglish] = useState(false);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const interval = window.setInterval(() => setEnglish((current) => !current), 3000);
-    return () => window.clearInterval(interval);
-  }, []);
+  const brandLogRef = useRef<HTMLSpanElement>(null);
+  function animateBrandLog() {
+    const brandLog = brandLogRef.current;
+    if (!brandLog || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    brandLog.getAnimations().forEach((animation) => animation.cancel());
+    brandLog.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.15)', offset: 0.5 }, { transform: 'scaleX(1)' }], {
+      duration: 400,
+      iterations: 1,
+      easing: 'ease-in-out',
+    });
+  }
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Link href="/resume" aria-label="야망록" className={styles.brandName}>
-            <span aria-hidden="true" data-visible={!english}>야망록</span>
-            <span aria-hidden="true" data-visible={english}>YamangLog</span>
+          <Link href="/resume" aria-label="야망록" className={styles.brandName} onMouseEnter={animateBrandLog} onFocus={animateBrandLog}>
+            <span className={styles.brandAmbition} aria-hidden="true">야망</span>
+            <span className={styles.brandLog} ref={brandLogRef} aria-hidden="true">록</span>
           </Link>
         </div>
         <nav className={styles.nav} aria-label="주 메뉴">

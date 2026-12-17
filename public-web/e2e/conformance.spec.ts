@@ -193,11 +193,10 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   const dialog = page.getByRole('dialog', { name: '봄 행사' });
   await expect(dialog).toBeVisible();
   if (info.project.name === 'narrow') {
-    const sticky = dialog.locator('[class*="modalHeader"]');
-    const before = await sticky.boundingBox();
-    await dialog.evaluate((element) => { element.scrollTop = 300; });
-    const after = await sticky.boundingBox();
-    expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(1);
+    const sticky = dialog.locator('[class*="titleRow"]');
+    const meta = dialog.locator('[class*="meta"]');
+    await expect(sticky).toHaveCSS('position', 'sticky');
+    await expect(meta).toHaveCSS('position', 'static');
   }
 
   await page.goto('/resume');

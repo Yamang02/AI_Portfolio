@@ -59,13 +59,30 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   await expect(filter).toHaveAccessibleName('필터, 1개 적용');
   await expect(filter.locator('[class*="conditionDot"]')).toHaveCount(1);
   await expect(filter).not.toContainText('1');
-  const chip = page.getByRole('button', { name: '참여 형태: 팀 조건 제거' });
+  const chip = page.getByRole('button', { name: '참여 형태: 팀 조건 해제' });
   await expect(chip).toBeVisible();
+  await expect(chip).toHaveText('팀 ×');
+  const reset = page.getByRole('button', { name: '조건 모두 해제' });
+  await expect(reset).toHaveAttribute('title', '조건 모두 해제');
+  await expect(reset.locator('svg')).toHaveAttribute('width', '18');
+  const countIndex = await count.evaluate((node) => [...node.parentElement!.children].indexOf(node));
+  expect(await reset.evaluate((node) => [...node.parentElement!.children].indexOf(node))).toBe(countIndex + 1);
+  expect((await reset.boundingBox())!.width).toBe(44);
+  expect((await reset.boundingBox())!.height).toBe(44);
   await expect(count).toHaveText(/건$/);
   if (testInfo.project.name === 'wide') {
-    const [c, ch] = await Promise.all([count.boundingBox(), chip.boundingBox()]);
-    expect(Math.abs(ch!.x - (c!.x + c!.width) - 24)).toBeLessThanOrEqual(1);
+    const [resetBox, chipBox] = await Promise.all([reset.boundingBox(), chip.boundingBox()]);
+    expect(Math.abs(chipBox!.x - (resetBox!.x + resetBox!.width) - 8)).toBeLessThanOrEqual(1);
   }
+  await reset.click();
+  await expect(page).toHaveURL('/projects');
+  const search = page.getByRole('searchbox', { name: '검색' });
+  await search.fill('기록');
+  await expect(page).toHaveURL(/search=%EA%B8%B0%EB%A1%9D/);
+  const searchChip = page.getByRole('button', { name: '검색어 기록 조건 해제' });
+  await expect(searchChip).toHaveText('“기록” ×');
+  await searchChip.click();
+  await expect(page).toHaveURL('/projects');
 });
 
 test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {

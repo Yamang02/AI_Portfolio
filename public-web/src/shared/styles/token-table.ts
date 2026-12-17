@@ -12,6 +12,7 @@ export const colors = {
   'border-strong': ['#1E2427', '#E6EAEC'],
   'border-default': ['#E3E8EA', '#2C3337'],
   'border-focus': ['#38684B', '#6FA884'],
+  attention: ['#C2553F', '#E07A63'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export const typography = {

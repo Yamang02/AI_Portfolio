@@ -30,16 +30,10 @@
   align-items: center;
   min-height: var(--ds-spacing-11);
 }
-.brand a:first-child {
-  font-family: var(--ds-font-sans);
-  font-size: 18px;
-  font-weight: 700;
-}
-.brand a:hover {
-  color: var(--ds-color-action-primary-default);
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-}
+.brand a:first-child { color: var(--ds-color-text-primary); font-size: 20px; line-height: 1; }
+.brand a:hover { text-decoration: none; }
+.brandAmbition { font-family: var(--ds-font-point); font-weight: 700; }
+.brandLog { display: inline-block; width: 1em; font-family: REATICFixedWide, var(--ds-font-point); font-weight: 700; transform-origin: left; }
 .nav a:hover { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .nav {
   display: flex;
@@ -55,14 +49,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 3px;
-  border-bottom: var(--ds-border-width-thin) solid var(--ds-color-action-primary-default);
+  bottom: 12px;
+  border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
 }
-.brandName { display: grid; }
-.brandName span { grid-area: 1 / 1; transition: opacity 400ms ease; white-space: nowrap; }
-.brandName [data-visible='false'] { opacity: 0; }
-.brandName [data-visible='true'] { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .brandName span { transition: none; } }
 .footer {
   max-width: 1232px;
   margin: var(--ds-spacing-16) auto 0;
@@ -86,7 +75,7 @@
   .brand {
     justify-content: space-between;
   }
-  .brand a:first-child { font-size: 16px; }
+  .brand a:first-child { font-size: 20px; }
   .nav {
     gap: 0;
   }

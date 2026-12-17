@@ -23,8 +23,8 @@ test('component states, loading and frame spacing', async ({ page }) => {
   await page.getByRole('button', { name: '불러오는 중 전환' }).click();
   await expect(page.getByText('… 불러오는 중')).toBeVisible();
   await expect(page.locator('[aria-busy="true"]')).toHaveCSS('opacity', '0.5');
-  await page.getByRole('button', { name: '교육 조건 제거' }).click();
-  await expect(page.getByRole('button', { name: '교육 조건 제거' })).toHaveCount(0);
+  await page.getByRole('button', { name: '교육 조건 해제' }).click();
+  await expect(page.getByRole('button', { name: '교육 조건 해제' })).toHaveCount(0);
   const layout = page.getByRole('heading', { name: '컴포넌트 견본' }).locator('..').locator('..');
   await expect(layout).toHaveCSS('row-gap', '24px');
   await expect(layout.locator(':scope > div').last()).toHaveCSS('row-gap', '12px');

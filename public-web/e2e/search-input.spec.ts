@@ -44,10 +44,17 @@ test('search control keeps its geometry and clears search from the field or Esca
   await expect(input).toBeFocused();
 });
 
-test('selected filter and category controls show a dot and an accessible count without visible numbers', async ({ page }) => {
+test('selected filter and category controls show a stable attention dot and accessible count', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('button', { name: '필터', exact: true })).toHaveAttribute('title', '필터');
   await expect(page.locator('main button[title="필터"] [class*="conditionDot"]')).toHaveCount(0);
+  const initialFilter = page.getByRole('button', { name: '필터', exact: true });
+  const initialFilterGeometry = await initialFilter.evaluate((button) => {
+    const icon = button.querySelector('svg')!.getBoundingClientRect();
+    const label = button.querySelector(':scope > span:last-child')!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    return { width: box.width, height: box.height, iconX: icon.x, iconY: icon.y, labelX: label.x, labelY: label.y };
+  });
   await page.goto('/projects?participation=team');
   const filter = page.getByRole('button', { name: '필터, 1개 적용' });
   const filterDot = filter.locator('[class*="conditionDot"]');
@@ -58,16 +65,24 @@ test('selected filter and category controls show a dot and an accessible count w
     color: getComputedStyle(dot).backgroundColor,
     token: (() => {
       const probe = document.createElement('span');
-      probe.style.backgroundColor = 'var(--ds-color-action-primary-default)';
+      probe.style.backgroundColor = 'var(--ds-color-attention)';
       document.body.append(probe);
       const value = getComputedStyle(probe).backgroundColor;
       probe.remove();
       return value;
     })(),
   }));
-  expect(filterDotStyle.width).toBe('6px');
-  expect(filterDotStyle.height).toBe('6px');
+  expect(filterDotStyle.width).toBe('7px');
+  expect(filterDotStyle.height).toBe('7px');
   expect(filterDotStyle.color).toBe(filterDotStyle.token);
+  expect(await filterDot.evaluate((dot) => getComputedStyle(dot).boxShadow)).toBe('rgb(255, 255, 255) 0px 0px 0px 2px');
+  const selectedFilterGeometry = await filter.evaluate((button) => {
+    const icon = button.querySelector('svg')!.getBoundingClientRect();
+    const label = button.querySelector(':scope > span:last-child')!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    return { width: box.width, height: box.height, iconX: icon.x, iconY: icon.y, labelX: label.x, labelY: label.y };
+  });
+  expect(selectedFilterGeometry).toEqual(initialFilterGeometry);
   await expect(filter).not.toContainText('1');
   await filter.click();
   await page.getByRole('checkbox', { name: '팀' }).uncheck();
@@ -76,10 +91,25 @@ test('selected filter and category controls show a dot and an accessible count w
 
   await page.goto('/teaching');
   await expect(page.getByRole('button', { name: '분류', exact: true })).toHaveAttribute('title', '분류');
+  const initialCategory = page.getByRole('button', { name: '분류', exact: true });
+  const initialCategoryGeometry = await initialCategory.evaluate((button) => {
+    const icon = button.querySelector('svg')!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    return { width: box.width, height: box.height, iconX: icon.x, iconY: icon.y };
+  });
   await page.goto('/teaching?type=course');
   const category = page.getByRole('button', { name: '분류, 1개 적용' });
   await expect(category.locator('[class*="conditionDot"]')).toHaveCount(1);
   await expect(category).not.toContainText('1');
+  const categoryBounds = await category.boundingBox();
+  expect(categoryBounds?.width).toBeGreaterThanOrEqual(44);
+  expect(categoryBounds?.height).toBeGreaterThanOrEqual(44);
+  const selectedCategoryGeometry = await category.evaluate((button) => {
+    const icon = button.querySelector('svg')!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    return { width: box.width, height: box.height, iconX: icon.x, iconY: icon.y };
+  });
+  expect(selectedCategoryGeometry).toEqual(initialCategoryGeometry);
   await page.goto('/writing?series=building');
   await expect(page.getByRole('button', { name: '분류, 1개 적용' }).locator('[class*="conditionDot"]')).toHaveCount(1);
 });
