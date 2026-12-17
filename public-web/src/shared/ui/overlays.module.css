@@ -19,12 +19,21 @@
 }
 .modalHeader h2 {
   font-size: var(--ds-text-heading-1-size);
+  line-height: var(--ds-text-heading-1-leading);
+  font-weight: var(--ds-text-heading-1-weight);
 }
 .modalLabel {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: var(--ds-spacing-11);
+  border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default);
   color: var(--ds-color-action-primary-default);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ds-color-bg-base);
+  padding: 0 var(--ds-spacing-6);
 }
 .modalBody {
   padding: var(--ds-spacing-6);
@@ -34,6 +43,7 @@
 }
 .sectionTitle {
   font-size: var(--ds-text-heading-3-size);
+  line-height: var(--ds-text-heading-3-leading);
   margin-bottom: var(--ds-spacing-3);
 }
 .rows > * + * {

@@ -8,6 +8,7 @@ import { ArrowUpRight,
   GraduationCap,
   Award,
   School } from 'lucide-react';
+import { Ticket } from 'lucide-react';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { MotionTitle } from '@/features/jamo-motion';
@@ -15,6 +16,7 @@ import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, ResumeLayout, Section } from '@/shared/ui';
 import styles from './resume.module.css';
+import yearTable from '@/shared/styles/year-table.module.css';
 
 const pages = [
   { page: 'timeline', href: '/resume', label: '활동 이력' },
@@ -34,7 +36,7 @@ const kinds = {
   work: { label: '경력', Icon: BriefcaseBusiness },
   teaching: { label: '교육', Icon: GraduationCap },
   activity: { label: '활동', Icon: CalendarCheck },
-  event: { label: '행사', Icon: CalendarCheck },
+  event: { label: '행사', Icon: Ticket },
   project: { label: '프로젝트', Icon: FolderKanban },
   course: { label: '과정', Icon: BookOpen },
   certification: { label: '자격', Icon: Award },
@@ -47,7 +49,7 @@ function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
 }
 
 function ColumnHeader() {
-  return <div className={styles.columnHeader} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
+  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
 }
 
 function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
@@ -163,6 +165,9 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && visibleSections.length > 0 && <ColumnHeader />}
       {visibleSections.map((section) => {
+        if (data.page === 'timeline') return <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
+          <h2>{section.title}</h2>{section.groups.map((group, i) => <Group key={i} group={group} />)}
+        </div>;
         const isProjects = data.page === 'developer' && section.id === 'projects';
         const isVentures = data.page === 'entrepreneur' && section.id === 'ventures';
         const actionHref = isProjects ? '/projects' : data.page === 'educator' && section.id === 'teaching' ? '/teaching' : null;
@@ -174,7 +179,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
           )}>
             {isProjects || isVentures ? (
               <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} />
-            ) : <>{data.page !== 'timeline' && <ColumnHeader />}{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
+            ) : <><ColumnHeader />{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
           </Section>
         );
       })}

@@ -20,13 +20,17 @@ test('resume titles, legends and column headers match each page', async ({ page 
       await expect(kind.locator('span')).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
     }
     const section = page.locator('main section').first();
-    await expect(section.locator(':scope > div').first()).toHaveCSS('border-top-width', '0px');
+    if (item.path !== '/resume') {
+      await expect(section.locator(':scope > div').first()).toHaveCSS('border-top-width', '0px');
+    } else {
+      await expect(page.locator('main [class*="year"] h2').first()).toHaveCSS('border-top-width', '0px');
+    }
     const headers = page.locator('main [class*="columnHeader"]');
     await expect(headers).toHaveCount(item.headers);
     if (testInfo.project.name === 'wide') {
       const nav = await page.getByRole('navigation', { name: '이력 페이지' }).boundingBox();
       const box = await legend.boundingBox();
-      const content = await section.boundingBox();
+      const content = await (item.path === '/resume' ? page.locator('main [class*="year"]').first() : section).boundingBox();
       expect(Math.abs(box!.x + box!.width - (content!.x + content!.width))).toBeLessThanOrEqual(1);
       expect(box!.y).toBeLessThan(nav!.y + nav!.height);
       expect(box!.y + box!.height).toBeGreaterThan(nav!.y);

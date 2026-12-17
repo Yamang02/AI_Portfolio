@@ -23,7 +23,7 @@ test('event opens over teaching, changes content, closes, and supports direct en
 
 test('detail navigation, empty contents, series and relations', async ({ page }) => {
   await page.goto('/writing/note');
-  await expect(page.getByRole('button', { name: /목차/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /목차/ })).toHaveCount(1);
   await expect(page.getByRole('link', { name: '만드는 과정' })).toBeVisible();
   await page.goto('/writing/archive-story?series=building');
   await expect(page.getByRole('link', { name: /다음/ })).toBeVisible();

@@ -1,8 +1,12 @@
 .content { display: flex; gap: var(--ds-spacing-8); align-items: flex-start; }
-.body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-8); }
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-16); }
+.body > section + section { margin-top: -4px; }
+.body > p { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
+.header > p { font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: var(--ds-text-body-sm-weight); font-variant-numeric: tabular-nums; }
+.body section > div:last-child > a { margin-right: var(--ds-spacing-2); }
 .mobileToc { display: none; }
 @media (max-width: 1023px) {
-  .desktopToc { display: none; }
+  .desktopToc { display: contents; }
   .mobileToc { display: block; }
   .back {
     position: fixed;

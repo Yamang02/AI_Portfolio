@@ -43,6 +43,8 @@
   align-items: center;
   padding: 0 var(--ds-spacing-2);
   font-size: var(--ds-text-body-sm-size);
+  line-height: var(--ds-text-body-sm-leading);
+  font-weight: var(--ds-text-body-sm-weight);
 }
 .chip {
   border: var(--ds-border-width-thin) solid var(--ds-color-border-default);
@@ -74,8 +76,11 @@
   align-items: center;
   min-width: var(--ds-spacing-6);
   color: var(--ds-color-text-secondary);
-  font-family: var(--ds-font-mono);
+  font-family: var(--ds-font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--ds-text-caption-size);
+  line-height: var(--ds-text-caption-leading);
+  font-weight: var(--ds-text-caption-weight);
 }
 .badge[data-active='true'] {
   background: var(--ds-color-action-primary-default);

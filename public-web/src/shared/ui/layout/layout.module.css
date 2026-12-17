@@ -42,12 +42,18 @@
   gap: var(--ds-spacing-3);
 }
 .sectionHeader h2 {
-  font-family: var(--ds-font-point);
+  font-family: var(--ds-font-sans);
   font-size: var(--ds-text-heading-2-size);
+  line-height: var(--ds-text-heading-2-leading);
+  font-weight: var(--ds-text-heading-2-weight);
 }
 .section {
   display: flex;
   flex-direction: column;
   gap: var(--ds-spacing-3);
   scroll-margin-top: 160px;
+}
+.section > div:last-child { margin-top: -2px; }
+@media (max-width: 639px) {
+  .list > div:first-child { margin-bottom: 6px; }
 }

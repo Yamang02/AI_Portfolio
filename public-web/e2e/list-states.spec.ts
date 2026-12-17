@@ -58,7 +58,7 @@ test('포인터에 따른 선택지 높이와 패널 글자 및 아이콘 단계
   const title = panel.getByText('분류', { exact: true });
   await expect(title).toHaveCSS('font-size', '16px');
   await expect(title).toHaveCSS('font-weight', '700');
-  expect(await title.evaluate((element) => getComputedStyle(element).fontFamily)).toContain('REATICFixed');
+  expect(await title.evaluate((element) => getComputedStyle(element).fontFamily)).toContain('Pretendard');
   const group = panel.getByRole('group', { name: '연재' });
   const legend = group.locator('legend');
   await expect(legend).toHaveCSS('font-size', '14px');

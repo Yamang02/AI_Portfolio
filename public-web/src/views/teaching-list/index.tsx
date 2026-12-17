@@ -4,6 +4,7 @@ import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } fr
 import { formatPeriod } from '@/shared/lib/format';
 import { ListLayout } from '@/shared/ui';
 import styles from './teaching.module.css';
+import yearTable from '@/shared/styles/year-table.module.css';
 
 export async function TeachingList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
   const all = await listTeaching();
@@ -31,9 +32,9 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
     <ListControls query={query} config={config} categories={categories} filters={filters}
       total={result.total} overall={all.total} area="교육이">
       <div role="table" aria-label="교육 목록">
-      <div role="row" className={styles.tableHeader}>{['기간', '기관', '과정', '역할', '회차', '시간'].map((label) =>
+      <div role="row" className={`${styles.tableHeader} ${yearTable.header}`}>{['기간', '기관', '과정', '역할', '회차', '시간'].map((label) =>
         <span role="columnheader" key={label}>{label}</span>)}</div>
-      {years.map((year) => <section key={year} className={styles.year} role="rowgroup">
+      {years.map((year) => <section key={year} className={`${styles.year} ${yearTable.year}`} role="rowgroup">
         <h2>{year}</h2>
         {result.items.filter((item) => item.period.start.value.startsWith(year)).map((item) => <div
           key={item.publicId} className={styles.row} role="row">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { makeFrames } from './model';
 import styles from './motion.module.css';
 
@@ -11,15 +11,20 @@ const pendingKey = 'jamo-navigation';
 export function MotionTitle({ title, notFound = false }: Readonly<{ title: string; notFound?: boolean }>) {
   const [display, setDisplay] = useState(title);
   const [moving, setMoving] = useState(false);
+  const initial = useRef<{ pending: string | null; first: boolean } | null>(null);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pending = sessionStorage.getItem(pendingKey);
-    sessionStorage.removeItem(pendingKey);
-    const navigation = performance.getEntriesByType('navigation')[0];
-    const entryPath = navigation ? new URL(navigation.name).pathname : location.pathname;
-    const first = !sessionStorage.getItem(seenKey) && entryPath === location.pathname;
-    if (!notFound) sessionStorage.setItem(seenKey, '1');
+    if (!initial.current) {
+      const pending = sessionStorage.getItem(pendingKey);
+      sessionStorage.removeItem(pendingKey);
+      const navigation = performance.getEntriesByType('navigation')[0];
+      const entryPath = navigation ? new URL(navigation.name).pathname : location.pathname;
+      const first = !sessionStorage.getItem(seenKey) && entryPath === location.pathname;
+      if (!notFound) sessionStorage.setItem(seenKey, '1');
+      initial.current = { pending, first };
+    }
+    const { pending, first } = initial.current;
     const from = notFound || first ? '' : pending?.split('|')[1];
     const shouldPlay = notFound || (pending?.split('|')[0] === location.pathname) || first;
     const frames = shouldPlay && !media.matches && from !== undefined ? makeFrames(from, title) : [];

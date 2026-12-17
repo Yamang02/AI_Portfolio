@@ -26,6 +26,7 @@ body {
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body-md-size);
   line-height: var(--ds-text-body-md-leading);
+  font-weight: var(--ds-text-body-md-weight);
 }
 h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -39,7 +40,17 @@ h1 {
   line-height: var(--ds-text-display-lg-leading);
   font-weight: var(--ds-text-display-lg-weight);
 }
-@media (max-width: 639px) { h1 { font-size: var(--ds-text-display-md-size); } }
+h2 {
+  font-size: var(--ds-text-heading-2-size);
+  line-height: var(--ds-text-heading-2-leading);
+  font-weight: var(--ds-text-heading-2-weight);
+}
+h3 {
+  font-size: var(--ds-text-heading-3-size);
+  line-height: var(--ds-text-heading-3-leading);
+  font-weight: var(--ds-text-heading-3-weight);
+}
+@media (max-width: 639px) { h1 { font-size: var(--ds-text-display-md-size); line-height: var(--ds-text-display-md-leading); } }
 @media (prefers-reduced-motion: reduce) {
   *:not([id^='dmermaid-'] *), *:not([id^='dmermaid-'] *)::before, *:not([id^='dmermaid-'] *)::after {
     animation-duration: 0.01ms !important;

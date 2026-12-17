@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Building2, CalendarRange, IdCard } from 'lucide-react';
 import type { Activity } from '@/entities/activity';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
@@ -14,12 +15,11 @@ export { ActivityLink } from './ActivityNavigation';
 export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
   const sections = activitySections(activity);
   return <DetailLayout back={<div className={styles.back}><ActivityBack publicId={activity.publicId} />
-    {sections.length > 0 && <div className={styles.mobileToc}><TableOfContents items={sections} /></div>}
   </div>}
     header={<header className={styles.header}><p>{activity.type.name}</p><h1>{activity.title}</h1>
-      <p>{[...activity.organizations.map((item) => item.name),
-        ...activity.roles,
-        formatPeriod(activity.period)].join(' · ')}</p>
+      <p className={styles.metadata}>{activity.organizations.length > 0 && <span role="group" aria-label={`기관: ${activity.organizations.map((item) => item.name).join(', ')}`}><Building2 aria-hidden="true" />{activity.organizations.map((item) => item.name).join(', ')}</span>}
+        {activity.roles.length > 0 && <span role="group" aria-label={`역할: ${activity.roles.join(', ')}`}><IdCard aria-hidden="true" />{activity.roles.join(', ')}</span>}
+        <span role="group" aria-label={`기간: ${formatPeriod(activity.period)}`}><CalendarRange aria-hidden="true" />{formatPeriod(activity.period)}</span></p>
       {activity.events.map((item) => <p key={item.id}><EventLink publicId={item.id}>{item.name}</EventLink></p>)}
     </header>}>
     <div className={styles.content}><div className={styles.body}>
@@ -29,7 +29,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
         {activity.performance.count != null && <span>{activity.performance.count}회</span>}
         {activity.performance.hours != null && <span>{activity.performance.hours}시간</span>}
       </div>}
-      {activity.description && <Section id="overview" title="소개"><Markdown>{activity.description}</Markdown></Section>}
+      {activity.description && <Section id="overview" title="소개"><Markdown headingPrefix="overview-">{activity.description}</Markdown></Section>}
       {activity.sessions.length > 0 && <Sessions sessions={activity.sessions} />}
       {activity.resources.length > 0 && <Section id="resources" title="관련 자료">{activity.resources.map((item) =>
         <p key={item.url}><a

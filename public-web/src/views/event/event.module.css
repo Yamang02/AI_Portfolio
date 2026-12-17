@@ -1,0 +1,6 @@
+.page { max-width: 1280px; margin: auto; padding: var(--ds-spacing-10) var(--ds-spacing-6) 0; }
+.row { padding: var(--ds-spacing-3) 0; }
+.row + .row { border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.row span { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: var(--ds-text-body-sm-weight); font-variant-numeric: tabular-nums; }
+.row svg { width: 16px; height: 16px; }
+.row > a { display: block; font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); font-weight: var(--ds-text-body-md-weight); }

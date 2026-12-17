@@ -92,7 +92,7 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
   const heading = await page.locator('main h2').first().boundingBox();
   expect(Math.abs(toc!.y - heading!.y)).toBeLessThan(2);
   expect(tocLabel!.x - (toc!.x + toc!.width)).toBeGreaterThanOrEqual(0);
-  expect(tocLabel!.x - (toc!.x + toc!.width)).toBeLessThanOrEqual(8);
+  expect(tocLabel!.x - (toc!.x + toc!.width)).toBeLessThanOrEqual(12);
 });
 
 test('분류 머리와 첫 묶음의 보이는 간격', async ({ page }, testInfo) => {

@@ -1,0 +1,267 @@
+import { expect, test } from '@playwright/test';
+
+const style = async (locator: import('@playwright/test').Locator) => locator.evaluate((element) => {
+  const value = getComputedStyle(element);
+  return {
+    family: value.fontFamily,
+    size: value.fontSize,
+    line: value.lineHeight,
+    weight: value.fontWeight,
+    numeric: value.fontVariantNumeric,
+  };
+});
+
+test('type scale, numeric font and named display font follow the system', async ({ page }, info) => {
+  const narrow = info.project.name === 'narrow';
+  await page.goto('/projects');
+  await page.evaluate(() => document.fonts.ready);
+
+  const listTitle = page.getByRole('heading', { name: '프로젝트', level: 1 });
+  const titleStyle = await style(listTitle);
+  expect(titleStyle.family).toContain('REATI');
+  expect(titleStyle.size).toBe(narrow ? '30px' : '36px');
+  expect(titleStyle.line).toBe(narrow ? '30px' : '45px');
+  expect(titleStyle.weight).toBe('700');
+  const listSlotGap = await page.evaluate(() => {
+    const input = document.querySelector<HTMLInputElement>('main input[placeholder]')!;
+    const heading = document.querySelector('main h1')!;
+    const inputRect = input.getBoundingClientRect();
+    const mirror = document.createElement('span');
+    mirror.textContent = input.placeholder;
+    Object.assign(mirror.style, { position: 'fixed', left: `${inputRect.left}px`, top: `${inputRect.top}px`,
+      height: `${inputRect.height}px`, font: getComputedStyle(input).font, display: 'flex', alignItems: 'center' });
+    document.body.append(mirror);
+    const range = document.createRange();
+    range.selectNodeContents(mirror);
+    const placeholderTop = range.getBoundingClientRect().top;
+    mirror.remove();
+    range.selectNodeContents(heading);
+    const headingBottom = range.getBoundingClientRect().bottom;
+    const icons = [...document.querySelectorAll('main button[title^="정렬:"] svg, main button[title="필터"] svg')];
+    return Math.min(placeholderTop, ...icons.map((icon) => icon.getBoundingClientRect().top)) - headingBottom;
+  });
+  expect(Math.abs(listSlotGap - 24)).toBeLessThanOrEqual(2);
+  expect(await style(page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link').first())
+    .then((value) => value.family)).toContain('REATI');
+
+  const count = page.locator('main').getByText(/\d+건/).first();
+  const countStyle = await style(count);
+  expect(countStyle).toMatchObject({ size: '20px', line: '27.5px', weight: '700', numeric: 'tabular-nums' });
+  expect(countStyle.family).toContain('Pretendard');
+  const cardTitle = page.locator('main article h2').first();
+  expect(await style(cardTitle)).toMatchObject({ size: '18px', line: '31.5px', weight: '500' });
+  expect(await style(page.locator('main article h2 + p').first()))
+    .toMatchObject({ size: '16px', line: '28px', weight: '400' });
+
+  await page.goto('/teaching');
+  const metric = page.locator('main [class*="band"] strong').first();
+  expect(await style(metric)).toMatchObject({ size: '30px', line: '30px', weight: '600', numeric: 'tabular-nums' });
+  expect(await style(page.locator('main [class*="band"] small')))
+    .toMatchObject({ size: '12px', line: '18px', weight: '400' });
+
+  await page.goto('/teaching/workshop');
+  const detailTitle = page.getByRole('heading', { name: '기록 워크숍', level: 1 });
+  expect(await style(detailTitle)).toMatchObject({
+    size: narrow ? '30px' : '36px', line: narrow ? '30px' : '45px', weight: '700',
+  });
+  const metadata = page.getByRole('group', { name: /^기간:/ }).first();
+  expect(await style(metadata)).toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });
+  const sectionTitle = page.getByRole('heading', { name: '소개', level: 2 });
+  expect(await style(sectionTitle)).toMatchObject({ size: '20px', line: '27.5px', weight: '700' });
+  expect((await style(sectionTitle)).family).toContain('Pretendard');
+  const sessionSummary = page.locator('main details summary').first();
+  expect(await style(sessionSummary))
+    .toMatchObject({ size: '16px', line: '28px', weight: '400', numeric: 'tabular-nums' });
+  expect(await sessionSummary.evaluate((element) => getComputedStyle(element).minHeight)).toBe('44px');
+
+  await page.goto('/activities/community');
+  for (const name of [/^기관:/, /^역할:/, /^기간:/]) {
+    const group = page.getByRole('group', { name }).first();
+    if (await group.count()) await expect(group.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  }
+
+  await page.goto('/teaching/workshop');
+  expect(await style(page.locator('main [class*="performance"] span').first()))
+    .toMatchObject({ size: '30px', line: '30px', weight: '600', numeric: 'tabular-nums' });
+  await page.getByRole('link', { name: '봄 행사' }).first().click();
+  const dialogTitle = page.getByRole('dialog').getByRole('heading', { name: '봄 행사', level: 2 });
+  expect(await style(dialogTitle)).toMatchObject({ size: '24px', line: '33px', weight: '700' });
+
+  const code = page.locator('main code').first();
+  if (await code.count()) {
+    expect(await style(code)).toMatchObject({ size: '14px', line: '21px', weight: '400' });
+    expect((await style(code)).family).toContain('IBM Plex Mono');
+  }
+});
+
+test('detail spacing and one responsive table of contents tree', async ({ page }, info) => {
+  await page.goto('/teaching/workshop');
+  const toc = page.locator('main aside[class*="toc"]');
+  await expect(toc).toHaveCount(1);
+  if (info.project.name === 'narrow') await page.getByRole('button', { name: '목차 열기' }).click();
+  const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
+  await expect(nav.getByRole('link', { name: '소개', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: '회차', exact: true })).toBeVisible();
+
+  const distances = await page.locator('main [class*="body"] > section').evaluateAll((sections) => {
+    const rect = (element: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect();
+    };
+    const first = sections[0];
+    const second = sections[1];
+    if (!first || !second) return null;
+    const title = first.querySelector('h2');
+    const content = first.querySelector(':scope > div:last-child > *');
+    const next = second.querySelector('h2');
+    if (!title || !content || !next) return null;
+    return {
+      titleToContent: rect(content).top - rect(title).bottom,
+      sectionToSection: rect(next).top - rect(content).bottom,
+    };
+  });
+  expect(distances).not.toBeNull();
+  expect(Math.abs(distances!.titleToContent - 12)).toBeLessThanOrEqual(2);
+  expect(Math.abs(distances!.sectionToSection - 64)).toBeLessThanOrEqual(2);
+
+  const heading = page.locator('main h2').first();
+  expect((await style(heading)).family).toContain('Pretendard');
+  const rail = await page.evaluate(() => {
+    const aside = document.querySelector('main aside[class*="toc"]')!;
+    const header = aside.querySelector('strong')!;
+    const link = aside.querySelector('nav a')!;
+    const headerRange = document.createRange(); headerRange.selectNodeContents(header);
+    const linkRange = document.createRange(); linkRange.selectNodeContents(link);
+    return { labelX: headerRange.getBoundingClientRect().x, railTextX: linkRange.getBoundingClientRect().x };
+  });
+  expect(Math.abs(rail.labelX - rail.railTextX)).toBeLessThanOrEqual(1);
+});
+
+test('icons, callout and Mermaid colors follow the system', async ({ page }) => {
+  await page.goto('/activities/community');
+  for (const name of [/^기관:/, /^역할:/, /^기간:/]) {
+    const group = page.getByRole('group', { name }).first();
+    if (await group.count()) await expect(group.locator('svg')).toBeVisible();
+  }
+  await page.goto('/projects/archive');
+  await expect(page.locator('main svg[id^="mermaid-"]')).toBeVisible();
+  const diagram = page.locator('main svg[id^="mermaid-"]');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect.poll(() => diagram.locator('.node rect').first().evaluate((node) => getComputedStyle(node).stroke))
+      .toMatch(/^rgb\(/);
+    const colors = await page.evaluate(() => {
+      const callout = document.querySelector('main aside[class*="callout"]')!;
+      const node = document.querySelector('main svg[id^="mermaid-"] .node rect')!;
+      const sample = document.createElement('span');
+      sample.style.backgroundColor = 'var(--ds-color-bg-subtle)';
+      sample.style.borderColor = 'var(--ds-color-border-strong)';
+      document.body.append(sample);
+      const subtle = getComputedStyle(sample).backgroundColor;
+      const border = getComputedStyle(sample).borderColor;
+      sample.remove();
+      return {
+        callout: getComputedStyle(callout).backgroundColor,
+        subtle,
+        nodeFill: getComputedStyle(node).fill,
+        nodeStroke: getComputedStyle(node).stroke,
+        border,
+        edge: getComputedStyle(document.querySelector('main svg[id^="mermaid-"] .flowchart-link')!).stroke,
+      };
+    });
+    expect(colors.callout).toBe(colors.subtle);
+    expect(colors.nodeFill).toBe(colors.subtle);
+    expect(colors.nodeStroke).toBe(colors.border);
+    expect(colors.edge).toBe(colors.border);
+  }
+});
+
+test('event direct entry, modal pinning and timeline table details', async ({ page }, info) => {
+  if (info.project.name === 'wide') await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/events/spring');
+  const eventStart = await page.locator('main > *').first().evaluate((element) => element.getBoundingClientRect().left);
+  expect(Math.abs(eventStart - (info.project.name === 'wide' ? 104 : 24))).toBeLessThanOrEqual(1);
+
+  await page.goto('/resume');
+  await page.getByRole('link', { name: '봄 행사' }).first().click();
+  const dialog = page.getByRole('dialog', { name: '봄 행사' });
+  await expect(dialog).toBeVisible();
+  if (info.project.name === 'narrow') {
+    const sticky = dialog.locator('[class*="modalLabel"]');
+    const before = await sticky.boundingBox();
+    await dialog.evaluate((element) => { element.scrollTop = 300; });
+    const after = await sticky.boundingBox();
+    expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(1);
+  }
+
+  await page.goto('/resume');
+  const resumeTitle = page.getByRole('heading', { name: '이력', level: 1 });
+  const identity = page.getByRole('heading', { name: '가상의 이름', level: 2 });
+  const resumeGap = await page.evaluate(() => {
+    const title = document.querySelector('main h1')!;
+    const name = document.querySelector('main [class*="identity"] h2')!;
+    const rect = (element: Element) => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect(); };
+    return rect(name).top - rect(title).bottom;
+  });
+  await expect(resumeTitle).toBeVisible();
+  await expect(identity).toBeVisible();
+  expect(Math.abs(resumeGap - 24)).toBeLessThanOrEqual(2);
+  const year = page.locator('main [class*="year"] h2').first();
+  expect(await style(year)).toMatchObject({ size: '24px', weight: '700', numeric: 'tabular-nums' });
+  expect((await style(year)).family).toContain('Pretendard');
+  await expect(year).toHaveCSS('color', await page.evaluate(() => {
+    const sample = document.createElement('span');
+    sample.style.color = 'var(--ds-color-action-primary-default)';
+    document.body.append(sample);
+    const result = getComputedStyle(sample).color;
+    sample.remove();
+    return result;
+  }));
+  const eventIcon = page.locator('main [title="행사"] svg').first();
+  const activityIcon = page.locator('main [title="활동"] svg').first();
+  expect(await eventIcon.innerHTML()).not.toBe(await activityIcon.innerHTML());
+
+  if (info.project.name === 'wide') {
+    const spacing = await page.evaluate(() => {
+      const header = document.querySelector('main [class*="columnHeader"]')!;
+      const firstYear = document.querySelector('main [class*="year"] h2')!;
+      const firstRow = document.querySelector('main [class*="year"] [class*="row"]')!;
+      const nextYear = document.querySelectorAll('main [class*="year"] h2')[1]!;
+      const firstYearGroup = firstYear.closest('[class*="year"]')!;
+      const rows = firstYearGroup.querySelectorAll('[class*="row"]');
+      const lastRow = rows[rows.length - 1] ?? firstRow;
+      const rect = (element: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect();
+      };
+      return {
+        headerToYear: rect(firstYear).top - header.getBoundingClientRect().bottom,
+        yearToRow: rect(firstRow).top - rect(firstYear).bottom,
+        rowToYear: rect(nextYear).top - rect(lastRow).bottom,
+        rowPadding: getComputedStyle(firstRow).paddingTop,
+        yearBorder: getComputedStyle(firstYear).borderTopWidth,
+        headerHeight: getComputedStyle(header).height,
+        headerAlign: getComputedStyle(header).alignItems,
+      };
+    });
+    expect(Math.abs(spacing.headerToYear - 24)).toBeLessThanOrEqual(2);
+    expect(Math.abs(spacing.yearToRow - 12)).toBeLessThanOrEqual(2);
+    expect(Math.abs(spacing.rowToYear - 40)).toBeLessThanOrEqual(2);
+    expect(spacing.rowPadding).toBe('12px');
+    expect(spacing.yearBorder).toBe('0px');
+    expect(spacing.headerHeight).toBe('32px');
+    expect(spacing.headerAlign).toBe('center');
+  }
+});
+
+test('no non-code element computes to the system monospace font', async ({ page }) => {
+  await page.goto('/projects/archive');
+  const offenders = await page.locator('body *').evaluateAll((elements) => elements.flatMap((element) => {
+    if (element.closest('code, pre, kbd, samp')) return [];
+    return getComputedStyle(element).fontFamily.includes('IBM Plex Mono')
+      ? [`${element.tagName}.${(element as HTMLElement).className}`] : [];
+  }));
+  expect(offenders).toEqual([]);
+});

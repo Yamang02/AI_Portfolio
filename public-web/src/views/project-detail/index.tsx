@@ -11,11 +11,13 @@ import styles from './detail.module.css';
 export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const headings = [
     ...(project.overview ? extractHeadings(project.overview, 'overview-') : []),
+    ...(project.contributions ? [{ id: 'contributions', label: '기여' }] : []),
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
+    ...(project.technologies.length ? [{ id: 'technologies', label: '사용 기술' }] : []),
+    ...(project.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : []),
   ];
   return <DetailLayout back={<div className={styles.back}>
     <ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} />
-    {headings.length > 0 && <div className={styles.mobileToc}><TableOfContents items={headings} /></div>}
   </div>}
     header={<header className={styles.header}>
       {project.participation && <p>{project.participation === 'team' ? <Users size={16} /> : <User size={16} />}
@@ -38,11 +40,11 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
         {project.overview && <Markdown headingPrefix="overview-">{project.overview}</Markdown>}
         {project.contributions
           && <Section
-          title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
-        {project.technologies.length > 0 && <Section title="사용 기술">{project.technologies.map((item) =>
+          id="contributions" title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
+        {project.technologies.length > 0 && <Section id="technologies" title="사용 기술">{project.technologies.map((item) =>
           <Link key={item}
             href={`/projects?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}</Section>}
-        {project.related.length > 0 && <Section title="관련 콘텐츠">{project.related.map((item) =>
+        {project.related.length > 0 && <Section id="related" title="관련 콘텐츠">{project.related.map((item) =>
           <p key={`${item.kind}-${item.publicId}`}>{item.kind === 'activity' ?
             <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> :
             <Link href={`/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`}>

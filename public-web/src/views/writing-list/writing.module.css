@@ -16,6 +16,7 @@
 .link h2 { text-decoration: underline; text-decoration-color: var(--ds-color-border-default); text-underline-offset: 2px; }
 .thumbnail { width: 160px; flex: none; aspect-ratio: 16 / 9; }
 .thumbnail > div { height: 100%; }
-.row h2 { font-size: var(--ds-text-heading-3-size); }
-.meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
+.row h2 { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
+.band h2 { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
+.meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
 @media (max-width: 639px) { .thumbnail { width: 100px; } .link { gap: var(--ds-spacing-3); } }

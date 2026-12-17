@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Building2, CalendarRange, IdCard } from 'lucide-react';
 import type { Teaching } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListBackLink } from '@/features/list-query';
@@ -18,10 +19,11 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
     : organization;
   return <DetailLayout back={<div className={styles.back}>
     <ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} />
-    {sections.length > 0 && <div className={styles.mobileToc}><TableOfContents items={sections} /></div>}
   </div>}
     header={<header className={styles.header}><p>{teaching.type.name}</p><h1>{teaching.title}</h1>
-      <p>{[organizationLabel, ...teaching.roles, formatPeriod(teaching.period)].filter(Boolean).join(' · ')}</p>
+      <p className={styles.metadata}>{organizationLabel && <span role="group" aria-label={`기관: ${organizationLabel}`}><Building2 aria-hidden="true" />{organizationLabel}</span>}
+        {teaching.roles.length > 0 && <span role="group" aria-label={`역할: ${teaching.roles.join(', ')}`}><IdCard aria-hidden="true" />{teaching.roles.join(', ')}</span>}
+        <span role="group" aria-label={`기간: ${formatPeriod(teaching.period)}`}><CalendarRange aria-hidden="true" />{formatPeriod(teaching.period)}</span></p>
       {teaching.events.map((item) => <p key={item.id}><EventLink publicId={item.id}>{item.name}</EventLink></p>)}
     </header>}>
     <div className={styles.content}><div className={styles.body}>
@@ -31,7 +33,7 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
         {teaching.performance.count != null && <span>{teaching.performance.count}회</span>}
         {teaching.performance.hours != null && <span>{teaching.performance.hours}시간</span>}
       </div>}
-      {teaching.description && <Section id="overview" title="소개"><Markdown>{teaching.description}</Markdown></Section>}
+      {teaching.description && <Section id="overview" title="소개"><Markdown headingPrefix="overview-">{teaching.description}</Markdown></Section>}
       {teaching.sessions.length > 0 && <Sessions sessions={teaching.sessions} />}
       {teaching.resources.length > 0 && <Section id="resources" title="관련 자료">{teaching.resources.map((item) =>
         <p key={item.url}><a

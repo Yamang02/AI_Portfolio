@@ -62,11 +62,11 @@ type ModalProps = Readonly<{
 export function Modal({ open, onClose, label, title, meta, children }: ModalProps) {
   return (
     <Dialog open={open} onClose={onClose} label={title}>
+      <div className={styles.modalLabel}>
+        <span>{label}</span>
+        <IconButton label="닫기" onClick={onClose}><X /></IconButton>
+      </div>
       <div className={styles.modalHeader}>
-        <div className={styles.modalLabel}>
-          <span>{label}</span>
-          <IconButton label="닫기" onClick={onClose}><X /></IconButton>
-        </div>
         <h2>{title}</h2>
         {meta}
       </div>

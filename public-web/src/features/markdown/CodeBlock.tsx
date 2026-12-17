@@ -19,14 +19,19 @@ export function CodeBlock({ code, language }: Readonly<{ code: string; language?
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
-          themeCSS: '.node rect, .node polygon, .node circle { filter: none !important; }',
+          themeCSS: `.node rect, .node polygon, .node circle, .node ellipse, .node path {
+            fill: ${color('bg-subtle')} !important;
+            stroke: ${color('border-strong')} !important;
+            filter: none !important;
+          }
+          .flowchart-link { stroke: ${color('border-strong')} !important; }`,
           themeVariables: {
             darkMode: media.matches,
             background: color('bg-base'),
-            primaryColor: color('bg-surface-brand'),
+            primaryColor: color('bg-subtle'),
             primaryTextColor: color('text-primary'),
-            primaryBorderColor: color('action-primary-default'),
-            lineColor: color('text-secondary'),
+            primaryBorderColor: color('border-strong'),
+            lineColor: color('border-strong'),
             secondaryColor: color('bg-subtle'),
             tertiaryColor: color('bg-base'),
             textColor: color('text-primary'),

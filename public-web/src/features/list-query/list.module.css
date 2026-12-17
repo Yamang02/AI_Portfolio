@@ -14,7 +14,7 @@
 .group button, .more { min-height: var(--ds-spacing-11); border: 0; background: transparent;
   padding: 0; color: var(--ds-color-text-primary); cursor: pointer; text-align: left; }
 .group legend button { min-height: 0; }
-.count { font-family: var(--ds-font-mono); font-size: var(--ds-text-body-sm-size); font-weight: 400; color: var(--ds-color-text-muted); }
+.count { font-family: var(--ds-font-sans); font-variant-numeric: tabular-nums; font-size: var(--ds-text-body-sm-size); font-weight: 400; color: var(--ds-color-text-muted); }
 .singleOption { display: flex; align-items: center; gap: var(--ds-spacing-2); }
 :global(aside[aria-label='분류 패널']) .count, :global(dialog[aria-label='분류']) .count { margin-left: auto; }
 .group .zero { color: var(--ds-color-text-muted); }

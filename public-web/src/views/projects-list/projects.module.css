@@ -7,10 +7,10 @@
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .link > div:first-child { aspect-ratio: 16 / 9; }
 .text { display: flex; flex-direction: column; }
-.text h2 { line-height: var(--ds-text-heading-2-leading); }
-.text p { line-height: var(--ds-text-body-md-leading); }
+.text h2 { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
+.text p { font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); font-weight: var(--ds-text-body-md-weight); }
 .image { background-position: center; background-size: cover; }
-.meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
+.meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
 .meta svg { vertical-align: middle; }
 .card h2, .card p { margin: 0; }
 .card h2 { font-size: var(--ds-text-heading-3-size); }
