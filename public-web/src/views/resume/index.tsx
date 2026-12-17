@@ -136,12 +136,14 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
     <ResumeLayout
       header={
         <><MotionTitle title="이력" animate={animateTitle} /><div className={styles.header}>
-          {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
-          <div className={styles.bio}>
-            <div className={styles.identity}>
-            <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+          <div className={styles.profile}>
+            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
+            <div className={styles.bio}>
+              <div className={styles.identity}>
+                <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+              </div>
+              <p className={styles.summary}>{data.summary}</p>
             </div>
-            <p className={styles.summary}>{data.summary}</p>
           </div>
           <ResumeContact links={data.links} />
         </div></>

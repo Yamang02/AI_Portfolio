@@ -42,12 +42,16 @@
   color: var(--ds-color-action-primary-default);
   position: relative;
 }
-.nav a[aria-current='page']::after {
+.nav a[aria-current='page'] .navLabel {
+  position: relative;
+  line-height: 1;
+}
+.nav a[aria-current='page'] .navLabel::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 10px;
+  bottom: -5px;
   border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
 }
 .footer {

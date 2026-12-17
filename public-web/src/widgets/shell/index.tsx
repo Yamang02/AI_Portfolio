@@ -26,7 +26,7 @@ export function Header() {
               href={href}
               aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined}
             >
-              {label}
+              <span className={styles.navLabel}>{label}</span>
             </Link>
           ))}
         </nav>

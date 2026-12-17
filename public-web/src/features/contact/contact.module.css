@@ -24,7 +24,7 @@
 .actions button[type='submit']:disabled { opacity: .6; cursor: default; }
 .dialogBody form > [role='alert'] { margin: -8px 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .honey { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (min-width: 1024px) { .links { grid-column: 3; grid-row: 1; justify-self: end; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; } }
+@media (min-width: 1024px) { .links { grid-column: 3; grid-row: 1; justify-self: start; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; } }
 @media (max-width: 1023px) { .links { row-gap: 0; column-gap: 16px; } }
 @media (hover: none) { .textLink { min-height: 44px; } }
 @media print { .links { display: flex; } .links button { display: none; } .printAddress { display: inline; } .printEmail { display: inline; } }
