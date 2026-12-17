@@ -22,7 +22,7 @@ const BRAND_ICONS: Partial<Record<SiteName, SimpleIcon>> = {
   tistory: siTistory,
 };
 
-type SiteIconLinkProps = Readonly<{ label: string; url: string; variant?: 'icon' | 'text' }>;
+type SiteIconLinkProps = Readonly<{ label: string; url: string; variant?: 'icon' | 'text' | 'button' }>;
 
 function Mark({ site }: Readonly<{ site: SiteName }>) {
   if (site === 'linkedin') {
@@ -48,12 +48,12 @@ export function SiteIconLink({ label, url, variant = 'icon' }: SiteIconLinkProps
   const printAddress = `${parsed.host.replace(/^www\./, '')}${parsed.pathname}${parsed.search}${parsed.hash}`.replace(/\/$/, '');
 
   return <a
-    className={`${styles.link} ${variant === 'text' ? styles.textLink : ''}`}
+    className={`${styles.link} ${variant === 'text' ? styles.textLink : ''} ${variant === 'button' ? styles.button : ''}`}
     href={url}
     target="_blank"
     rel="noreferrer"
     aria-label={label}
     title={label}
     data-site={site}
-  ><span className={styles.icon}><Mark site={site} /></span>{variant === 'text' && <><span>{label}</span><span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span></>}</a>;
+  ><span className={styles.icon}><Mark site={site} /></span>{variant !== 'icon' && <><span>{label}</span>{variant === 'text' && <span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span>}</>}</a>;
 }

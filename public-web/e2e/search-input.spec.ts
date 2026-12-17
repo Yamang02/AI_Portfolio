@@ -5,7 +5,7 @@ test('search control keeps its geometry and clears search from the field or Esca
   const input = page.getByRole('searchbox', { name: '검색' });
   const field = input.locator('..');
   const icon = field.locator(':scope > svg');
-  const heading = page.locator('main h1');
+  const heading = page.locator('main h1').first();
   const initial = await Promise.all([field.boundingBox(), input.boundingBox(), icon.boundingBox(), heading.boundingBox()]);
   expect(initial[0]!.height).toBe(44);
   expect(initial[1]!.height).toBe(44);

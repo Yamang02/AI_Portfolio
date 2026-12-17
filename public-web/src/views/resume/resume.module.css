@@ -82,6 +82,14 @@
   align-items: start;
   gap: var(--ds-spacing-8);
 }
+.card .projectText { display: flex; flex-direction: column; align-items: flex-start; }
+.card .projectText .period { margin-top: var(--ds-spacing-3); }
+.card .projectText h3 { margin: 4px 0 0; font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: 600; }
+.card .projectText p { margin: 4px 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.card .projectText .chips { margin-top: var(--ds-spacing-3); }
+.card .projectText h3 a { text-decoration: none; }
+.card:hover .projectText h3 a, .card:focus-within .projectText h3 a { color: var(--ds-color-action-primary-default); text-decoration: none; }
+.developerCards .card .projectText .period { margin-top: 0; }
 .card, .project { min-width: 0; }
 .card img, .card > div:first-child { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project {

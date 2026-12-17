@@ -36,7 +36,7 @@ test('teaching loads 24 at a time and restores its range after detail', async ({
   expect(new Set(yearTitles).size).toBe(yearTitles.length);
   const titleLink = page.locator('[role="rowgroup"] a').first();
   await titleLink.click();
-  await page.getByRole('link', { name: '← 목록' }).click();
+  await page.getByRole('link', { name: '교육 목록으로 돌아가기' }).click();
   await expect(page).toHaveURL(/\/teaching\?page=2$/);
   await expect(rows).toHaveCount(30);
   await expect(page.getByRole('button', { name: '더 보기' })).toHaveCount(0);

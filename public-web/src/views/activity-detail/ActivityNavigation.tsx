@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import { getEventOrigin } from '@/features/event';
 
 type ActivitySource = Readonly<{ activityId: string; href: string; scrollY: number }>;
@@ -28,5 +29,5 @@ export function ActivityBack({ publicId }: Readonly<{ publicId: string }>) {
     source = null;
     router.push(previous.href, { scroll: false });
     window.setTimeout(() => window.scrollTo(0, previous.scrollY), 100);
-  }}>← 목록</Link>;
+  }} aria-label="이력으로 돌아가기" title="이력으로 돌아가기"><ChevronLeft size={18} aria-hidden="true" /></Link>;
 }

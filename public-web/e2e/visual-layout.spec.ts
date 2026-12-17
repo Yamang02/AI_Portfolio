@@ -73,8 +73,11 @@ test('상세와 Resume의 섹션 제목 및 Markdown h2 위에는 선이 없다'
 });
 
 test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', async ({ page }, testInfo) => {
-  await page.goto('/dev/components');
-  if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '목차 열기' }).click();
+  await page.goto('/projects/archive');
+  if (testInfo.project.name === 'narrow') {
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await page.getByRole('button', { name: '목차 열기' }).click();
+  }
   const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
   const positions = await nav.locator('a').evaluateAll((elements) => elements.map((element) => {
     const range = document.createRange();
@@ -101,10 +104,12 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
   expect(Math.abs(category!.y - search!.y)).toBeLessThan(2);
   expect(categoryLabel!.x).toBeLessThan(category!.x);
   await page.goto('/projects/archive');
-  const toc = await page.getByRole('complementary', { name: '목차' }).boundingBox();
-  const tocLabel = await page.getByRole('complementary', { name: '목차' }).getByText('목차', { exact: true }).boundingBox();
-  const heading = await page.locator('main h2').first().boundingBox();
-  expect(toc!.y).toBeLessThanOrEqual(heading!.y);
+  const tocGroup = page.locator('main [class*="tocGroup"]');
+  const toc = await tocGroup.boundingBox();
+  const tocLabel = await tocGroup.getByRole('heading', { name: '목차' }).boundingBox();
+  const info = await page.locator('main [class*="detailInfo"]').boundingBox();
+  const titleRow = await page.locator('main h1').boundingBox();
+  expect(Math.abs(info!.y - titleRow!.y)).toBeLessThanOrEqual(4);
   expect(tocLabel!.x).toBeGreaterThanOrEqual(toc!.x);
 });
 

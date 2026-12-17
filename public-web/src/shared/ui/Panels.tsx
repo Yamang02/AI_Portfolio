@@ -182,23 +182,7 @@ type TocItem = Readonly<{ id: string; label: string }>;
 
 export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
   const [open, setOpen] = useState(false);
-  const tocRef = useRef<HTMLElement>(null);
-  const [offset, setOffset] = useState(0);
   const [current, setCurrent] = useState(items[0]?.id ?? '');
-  useEffect(() => {
-    const toc = tocRef.current;
-    const container = toc?.parentElement?.parentElement;
-    const body = container?.firstElementChild;
-    if (!toc || !container || !body) return;
-    const update = () => {
-      const heading = body.querySelector('h2');
-      if (heading) setOffset(Math.max(0, heading.getBoundingClientRect().top - container.getBoundingClientRect().top));
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(body);
-    update();
-    return () => observer.disconnect();
-  }, []);
   useEffect(() => {
     const update = () => {
       const visible = items.filter(({ id }) =>
@@ -225,16 +209,14 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
       ))}
     </nav>
   );
+  if (items.length < 3) return null;
   return (
     <>
-      <aside ref={tocRef} aria-label="목차" style={{ marginTop: offset }} className={styles.toc}>
-        <div className={styles.panelBar}>
-          <strong>목차</strong>
-        </div>
+      <aside aria-label="목차" className={styles.toc}>
         {links}
       </aside>
       <div className={styles.tocBar}>
-        <button type="button" onClick={() => setOpen(true)}>목차 열기</button>
+        <button type="button" aria-label="목차 열기" title="목차 열기" onClick={() => setOpen(true)}>목차 열기</button>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)} label="목차" kind="sheet">
         <div className={styles.panelBar}>

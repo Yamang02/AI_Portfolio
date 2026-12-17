@@ -64,9 +64,9 @@ test('type scale, numeric font and named display font follow the system', async 
   expect(await style(detailTitle)).toMatchObject({
     size: narrow ? '30px' : '36px', line: narrow ? '30px' : '45px', weight: '700',
   });
-  const metadata = page.getByRole('group', { name: /^기간:/ }).first();
+  const metadata = page.locator('main header [class*="metadata"]');
   expect(await style(metadata)).toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });
-  const sectionTitle = page.getByRole('heading', { name: '소개', level: 2 });
+  const sectionTitle = page.getByRole('heading', { name: '회차', level: 2 });
   expect(await style(sectionTitle)).toMatchObject({ size: '20px', line: '27.5px', weight: '700' });
   expect((await style(sectionTitle)).family).toContain('Pretendard');
   const sessionSummary = page.locator('main details summary').first();
@@ -75,14 +75,11 @@ test('type scale, numeric font and named display font follow the system', async 
   expect(await sessionSummary.evaluate((element) => getComputedStyle(element).minHeight)).toBe('44px');
 
   await page.goto('/activities/community');
-  for (const name of [/^기관:/, /^역할:/, /^기간:/]) {
-    const group = page.getByRole('group', { name }).first();
-    if (await group.count()) await expect(group.locator('svg')).toHaveAttribute('aria-hidden', 'true');
-  }
+  for (const icon of await page.locator('main [class*="infoInline"] svg').all()) await expect(icon).toHaveAttribute('aria-hidden', 'true');
 
   await page.goto('/teaching/workshop');
   expect(await style(page.locator('main [class*="performance"] span').first()))
-    .toMatchObject({ size: '30px', line: '30px', weight: '600', numeric: 'tabular-nums' });
+    .toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });
   await page.getByRole('link', { name: '봄 행사' }).first().click();
   const dialogTitle = page.getByRole('dialog').getByRole('heading', { name: '봄 행사', level: 2 });
   expect(await style(dialogTitle)).toMatchObject({ size: '24px', line: '33px', weight: '700' });
@@ -95,15 +92,18 @@ test('type scale, numeric font and named display font follow the system', async 
 });
 
 test('detail spacing and one responsive table of contents tree', async ({ page }, info) => {
-  await page.goto('/teaching/workshop');
-  const toc = page.locator('main aside[class*="toc"]');
+  await page.goto('/projects/archive');
+  const toc = page.locator('main aside[aria-label="목차"]');
   await expect(toc).toHaveCount(1);
-  if (info.project.name === 'narrow') await page.getByRole('button', { name: '목차 열기' }).click();
+  if (info.project.name === 'narrow') {
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await page.getByRole('button', { name: '목차 열기' }).click();
+  }
   const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
-  await expect(nav.getByRole('link', { name: '소개', exact: true })).toBeVisible();
-  await expect(nav.getByRole('link', { name: '회차', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: '구조', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: '관련 콘텐츠', exact: true })).toBeVisible();
 
-  const distances = await page.locator('main [class*="body"] > section').evaluateAll((sections) => {
+  const distances = await page.locator('main [class*="sections"] > section').evaluateAll((sections) => {
     const first = sections[0];
     const second = sections[1];
     if (!first || !second) return null;
@@ -133,14 +133,20 @@ test('detail spacing and one responsive table of contents tree', async ({ page }
   const heading = page.locator('main h2').first();
   expect((await style(heading)).family).toContain('Pretendard');
   const rail = await page.evaluate(() => {
-    const aside = document.querySelector('main aside[class*="toc"]')!;
-    const header = aside.querySelector('strong')!;
-    const link = aside.querySelector('nav a')!;
+    const header = document.querySelector('main [class*="tocGroup"] h2')!;
+    const link = document.querySelector('main [class*="tocGroup"] nav a')!;
     const headerRange = document.createRange(); headerRange.selectNodeContents(header);
     const linkRange = document.createRange(); linkRange.selectNodeContents(link);
-    return { labelX: headerRange.getBoundingClientRect().x, railTextX: linkRange.getBoundingClientRect().x };
+    return { labelX: headerRange.getBoundingClientRect().x, railTextX: linkRange.getBoundingClientRect().x,
+      headerVisible: header.getBoundingClientRect().width > 0 };
   });
-  expect(Math.abs(rail.labelX - rail.railTextX)).toBeLessThanOrEqual(1);
+  if (info.project.name === 'wide') expect(Math.abs(rail.railTextX - rail.labelX - 14)).toBeLessThanOrEqual(1);
+  else {
+    expect(rail.headerVisible).toBe(false);
+    const sheetTitle = page.getByRole('dialog', { name: '목차' }).locator('strong').first();
+    await expect(sheetTitle).toHaveCSS('font-weight', '400');
+    await expect(sheetTitle).toHaveCSS('font-size', '12px');
+  }
 });
 
 test('icons, callout and Mermaid colors follow the system', async ({ page }) => {

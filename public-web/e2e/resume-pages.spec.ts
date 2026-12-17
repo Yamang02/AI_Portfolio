@@ -99,7 +99,7 @@ test('activity detail returns to resume by link and browser Back', async ({ page
   const activity = page.getByRole('link', { name: '기록 모임' });
   await activity.click();
   await expect(page).toHaveURL(/\/activities\/community$/);
-  await page.getByRole('link', { name: '← 목록' }).click();
+  await page.getByRole('link', { name: '이력으로 돌아가기' }).click();
   await expect(page).toHaveURL(/\/resume$/);
   await activity.click();
   await expect(page).toHaveURL(/\/activities\/community$/);

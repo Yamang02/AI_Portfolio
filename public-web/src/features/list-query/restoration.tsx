@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
+import { ChevronLeft } from 'lucide-react';
 
 type ReturnContext = Readonly<{ listHref: string; detailPath: string; scrollY: number }>;
 let returnContext: ReturnContext | null = null;
@@ -53,8 +54,9 @@ export function ListBackLink({ listPath, detailPath, children = '← 목록' }: 
   children?: ReactNode;
 }>) {
   const router = useRouter();
-  return <Link href={listPath} onNavigate={(event) => {
+  const destination = listPath === '/resume' ? '이력' : ({ '/projects': '프로젝트 목록', '/teaching': '교육 목록', '/writing': '글 목록' }[listPath] ?? '목록');
+  return <Link href={listPath} aria-label={`${destination}으로 돌아가기`} title={`${destination}으로 돌아가기`} onNavigate={(event) => {
     event.preventDefault();
     router.push(getListReturnHref(listPath, detailPath), { scroll: false });
-  }}>{children}</Link>;
+  }}><ChevronLeft size={18} aria-hidden="true" />{children === '← 목록' ? null : children}</Link>;
 }

@@ -4,52 +4,45 @@ import type { Series } from '@/entities/series';
 import { getWriting } from '@/entities/writing/api';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
-import { Chip, DetailLayout, Section, TableOfContents } from '@/shared/ui';
+import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, Section, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './detail.module.css';
 
 const labels = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
 
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
-  const headings = [...extractHeadings(writing.body),
-    ...((writing.tags.length || writing.technologies.length) ? [{ id: 'classification', label: '분류' }] : []),
-    ...(series || writing.series.length ? [{ id: 'series', label: '연재' }] : []),
-    ...(writing.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;
+  const headings = [...extractHeadings(writing.body),
+    ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : []),
+    ...(writing.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
   const ids = index >= 0 && series ? [series.writingIds[index - 1], series.writingIds[index + 1]] : [];
   const neighbors = await Promise.all(ids.map((id) => id ? getWriting(id) : null));
-  return <DetailLayout back={<div className={styles.back}>
-    <ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} />
-  </div>}
-    header={<header className={styles.header}><p>{labels[writing.type]} · {writing.publishedAt.replaceAll('-', '.')}</p>
-      <h1 className={writing.title ? undefined : styles.visuallyHidden}>{writing.title || '제목 없는 메모'}</h1>
+  const back = <div className={styles.back}><ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} /></div>;
+  const infoGroups = [{ label: '기술·태그', content: <div className={styles.infoChips}>
+    {writing.technologies.map((item) => <Link key={`technology-${item}`} href={`/writing?technology=${encodeURIComponent(item)}`} title={item}><Chip>{item}</Chip></Link>)}
+    {writing.tags.map((item) => <Link key={`tag-${item}`} href={`/writing?tag=${encodeURIComponent(item)}`} title={item}><Chip>{item}</Chip></Link>)}
+  </div> }];
+  const tocItems = headings.map(({ id, label }) => ({ id, label }));
+  return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={tocItems} />}
+    header={<header className={styles.header}>
+      {(series ? [series] : writing.series).length > 0 && <div className={styles.seriesHeader}>{(series ? [series] : writing.series).map((item) => <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link>)}{series && index >= 0 && <span>{index + 1}/{series.writingIds.length}</span>}</div>}
+      <DetailTitle back={back}><h1>{writing.title || '메모'}</h1></DetailTitle>
+      <p>{labels[writing.type]} · {writing.publishedAt.replaceAll('-', '.')}</p>
     </header>}>
-    <div className={styles.content}><div className={styles.body}>
-      {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} />}
-      <Markdown>{writing.body}</Markdown>
-      {(writing.tags.length > 0 || writing.technologies.length > 0) && <Section id="classification" title="분류">
-        {writing.technologies.map((item) => <Link key={`technology-${item}`}
-          href={`/writing?technology=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
-        {writing.tags.map((item) => <Link key={`tag-${item}`}
-          href={`/writing?tag=${encodeURIComponent(item)}`}><Chip>{item}</Chip></Link>)}
-      </Section>}
+      {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} role="img" aria-label="글 대표 이미지" />}
+      {writing.summary && <p className={styles.summary}>{writing.summary}</p>}
+      <div className={styles.body}><Markdown>{writing.body}</Markdown></div>
       {series && index >= 0 ? <Section id="series" title="연재">
-        <Link
-          href={`/writing?series=${encodeURIComponent(series.publicId)}`}>{series.title}</Link> {index + 1}/{series.writingIds.length}
-        {neighbors.map((item,
-          i) => item
-            && <p key={item.publicId}><Link
-            href={`/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`}>
-          {i === 0 ? '이전' : '다음'} · {item.title || '제목 없는 메모'}</Link></p>)}
-      </Section> : writing.series.length > 0 && <Section id="series" title="연재">{writing.series.map((item) =>
-        <p key={item.publicId}><Link
-          href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link></p>)}</Section>}
-      {writing.related.length > 0 && <Section id="related" title="관련 콘텐츠">{writing.related.map((item) =>
-        <p key={`${item.kind}-${item.publicId}`}>{item.kind === 'activity' ?
-          <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> :
-          <Link href={`/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`}>
-            {item.title}
-          </Link>}</p>)}</Section>}
-    </div>{headings.length > 0 && <div className={styles.desktopToc}><TableOfContents items={headings} /></div>}</div>
+        <TimelineList items={neighbors.flatMap((item, neighborIndex) => item ? [{
+          href: `/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`,
+          title: item.title || '메모',
+          kind: 'writing', date: item.publishedAt.replaceAll('-', '.'), direction: neighborIndex === 0 ? '이전' as const : '다음' as const,
+        }] : [])} />
+      </Section> : null}
+      {writing.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={writing.related.map((item) => ({
+        href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
+        title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
+        content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
+      }))} /></Section>}
   </DetailLayout>;
 }

@@ -34,13 +34,17 @@ test('component states, loading and frame spacing', async ({ page }) => {
 
 test('contents follows scrolling and stays expanded on wide screens', async ({ page }, testInfo) => {
   if (testInfo.project.name !== 'wide') return;
+  await page.goto('/projects/archive');
   const toc = page.getByRole('navigation', { name: '목차 항목' }).first();
-  await page.locator('#second').scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollBy(0, 300));
-  await expect(toc.getByRole('link', { name: '두 번째' })).toHaveAttribute('aria-current', 'location');
-  await page.locator('#first').scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollBy(0, -300));
-  await expect(toc.getByRole('link', { name: '첫 번째' })).toHaveAttribute('aria-current', 'location');
+  await page.locator('main').evaluate((main) => {
+    const spacer = document.createElement('div');
+    spacer.style.height = '1200px';
+    main.append(spacer);
+  });
+  await page.locator('#related').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 100));
+  await expect(toc.getByRole('link', { name: '관련 콘텐츠' })).toHaveAttribute('aria-current', 'location');
+  await page.locator('#overview-구조').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 100));
+  await expect(toc.getByRole('link', { name: '구조' })).toHaveAttribute('aria-current', 'location');
   await expect(page.getByRole('button', { name: /목차 접기|목차 펼치기/ })).toHaveCount(0);
 });
 
@@ -98,13 +102,15 @@ test('category panel responds to viewport', async ({ page }, testInfo) => {
 
 test('narrow contents sheet navigates and header tabs have a 44px target', async ({ page }, testInfo) => {
   if (testInfo.project.name !== 'narrow') return;
+  await page.goto('/projects/archive');
   const tabs = page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link');
   for (const tab of await tabs.all()) expect((await tab.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await page.evaluate(() => window.scrollTo(0, 500));
   await page.getByRole('button', { name: '목차 열기' }).click();
   const sheet = page.getByRole('dialog', { name: '목차' });
   await expect(sheet.getByRole('button', { name: '목차 닫기' })).toBeFocused();
-  await sheet.getByRole('link', { name: '두 번째' }).click();
+  await sheet.getByRole('link', { name: '구조' }).click();
   await expect(sheet).not.toBeVisible();
-  await expect(page).toHaveURL(/#second$/);
-  await expect(page.locator('#second')).toBeInViewport();
+  await expect(page).toHaveURL(/#overview-%EA%B5%AC%EC%A1%B0$/i);
+  await expect(page.locator('#overview-구조')).toBeInViewport();
 });

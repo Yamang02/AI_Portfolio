@@ -15,6 +15,18 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await expect(page.locator('main section').nth(2).locator('> div').first()).toHaveCSS('border-top-width', '0px');
   await expect(page.locator('main section').nth(3).locator('> div').first()).toHaveCSS('border-top-width', '0px');
   await expect(page.locator('main section').nth(2).locator('article')).toHaveCount(3);
+  const firstProjectCard = page.locator('main section').nth(2).locator('article').first();
+  const cardPeriod = firstProjectCard.locator('[class*="period"]');
+  const cardTitle = firstProjectCard.locator('h3');
+  const cardSummary = firstProjectCard.locator('p');
+  const [periodBox, titleBox, summaryBox] = await Promise.all([cardPeriod.boundingBox(), cardTitle.boundingBox(), cardSummary.boundingBox()]);
+  expect(Math.abs(titleBox!.y - periodBox!.y - periodBox!.height - 4)).toBeLessThanOrEqual(1);
+  expect(Math.abs(summaryBox!.y - titleBox!.y - titleBox!.height - 4)).toBeLessThanOrEqual(1);
+  expect(Number.parseFloat(await cardTitle.evaluate((element) => getComputedStyle(element).fontSize)))
+    .toBeGreaterThan(Number.parseFloat(await cardSummary.evaluate((element) => getComputedStyle(element).fontSize)));
+  await expect(cardTitle.getByRole('link')).toHaveCSS('text-decoration-line', 'none');
+  await cardTitle.getByRole('link').hover();
+  await expect(cardTitle.getByRole('link')).toHaveCSS('color', 'rgb(56, 104, 75)');
   await expect(page.locator('main section').nth(3)).toContainText('수석 개발자');
   await expect(page.getByRole('link', { name: '기록 아카이브' }).last()).toHaveAttribute('href', '/projects/archive');
   const projectLinks = page.locator('main section').nth(2).locator('article h3 a');

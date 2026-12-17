@@ -144,6 +144,7 @@
   line-height: var(--ds-text-body-md-leading);
   font-weight: 700;
 }
+.toc .panelBar strong { font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: 600; color: var(--ds-color-text-secondary); }
 .listHeader strong {
   font-family: var(--ds-font-sans);
   font-variant-numeric: tabular-nums;
@@ -175,17 +176,14 @@
   display: none;
 }
 .toc {
-  width: 240px;
-  flex: none;
-  border-left: var(--ds-border-width-thin) solid var(--ds-color-border-default);
+  width: 100%;
 }
-.toc .panelBar { position: relative; justify-content: flex-start; min-height: var(--ds-spacing-11); }
-.toc .panelBar strong { padding-left: var(--ds-spacing-3); }
 .tocLinks {
   display: flex;
   flex-direction: column;
   font-size: var(--ds-text-body-sm-size);
   line-height: var(--ds-text-body-sm-leading);
+  border-left: var(--ds-border-width-thin) solid var(--ds-color-border-default);
 }
 .tocLinks a {
   position: relative;
@@ -195,11 +193,13 @@
   color: var(--ds-color-text-primary);
   text-decoration: none;
   padding-left: var(--ds-spacing-3);
-  background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
+  background: transparent;
 }
 .tocLinks a[aria-current] {
   color: var(--ds-color-action-primary-default);
   font-weight: 700;
+  border-left: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
+  margin-left: -1px;
 }
 @media (pointer: fine) {
   .popover button, .tocLinks a { min-height: var(--ds-spacing-8); }
@@ -218,11 +218,13 @@
   .tocBar {
     display: block;
     position: fixed;
-    top: 44px;
+    top: var(--ds-spacing-11);
     right: var(--ds-spacing-6);
     z-index: 10;
     background: var(--ds-color-bg-base);
   }
+  :global(main[data-detail-title-visible='true']) .tocBar { display: none; }
+  :global(dialog[aria-label='목차']) > .panelBar strong { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); font-weight: 400; }
   :global(dialog[aria-label='목차']) > .panelBar { border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 }
 @media (max-width: 639px) {
@@ -231,6 +233,6 @@
   .search { flex-basis: 100%; }
   .filterArea:not([hidden]) { display: none; }
   .tocBar {
-    top: 88px;
+    top: calc(var(--ds-spacing-11) * 2);
   }
 }
