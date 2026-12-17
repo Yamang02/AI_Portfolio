@@ -33,6 +33,7 @@
 | [P22](./P22.brand-name-and-profile-button.md) 야망록 이름, 탭 제목, 프로필 버튼 이동 | P21 | sequential | `widgets/shell`, `app/layout.tsx`, 페이지 metadata, `shared/styles`(브랜드 글꼴), `public/fonts/brand`, `views/resume` 머리 | — |
 | [P23](./P23.header-and-event-modal.md) Profile 느낌 셸 머리, 행사 모달 정리, 프로필 아이콘 | P22 | sequential | `widgets/shell`, `shared/styles`, `shared/ui/Overlays`, `views/event`, `views/resume` 머리, 브랜드 글꼴 제거 | — |
 | [P24](./P24.filter-dot-and-chips.md) 빨간 조건 점, 묶음 지우기 제거, 초기화 아이콘, 값만 보이는 칩 | P23 | sequential | `shared/styles`(토큰 1개), `shared/ui/Panels`·`panels.module.css`, `features/list-query` | — |
+| [P25](./P25.resume-contact-and-certifications.md) 이력 연락처 줄, 메일 모달 UI, 활동 이력 자격 섹션 | P24 | sequential | `views/resume`, `entities/resume`(fixture·모델 선택 필드), 새 `features/contact` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -112,6 +113,7 @@
 - 2026-12-17 (사용자 결정): 셸 머리를 Profile과 비슷하게 한다: 이름 "야망록" ↔ "YamangLog" 번갈아(Pretendard 700), 현재 위치 아래 얇은 1px 선, 반투명 흐림 바탕. Griun 붓글씨는 가독성이 낮아 빼고 P22의 부분 글꼴·스크립트·의존성을 지운다. 프로필 버튼은 `circle-user`. 영문 글꼴은 Pretendard 유지(Manrope 안 씀). 행사 모달은 PM 제안대로 머리 합치기·소개 제목 없애기·연표 순서 행·반복 기간 생략·링크 밑줄·초점 테두리 버그 수정. 구현은 P23.
 - 2026-12-17 (사용자 결정): 조건 점은 녹색에서 톤 맞춘 빨강(`--ds-color-attention`, 밝음 `#C2553F`/어두움 `#E07A63`)으로, 지름 7·아이콘 모서리 바깥·`bg-base` 2px 테두리. 필터 묶음별 "지우기"를 없앤다. 초기화는 건수 바로 뒤 고정 자리의 아이콘 버튼. 조건 칩은 값 이름만(검색어는 따옴표), 접근성 이름에는 분류 포함. 구현은 P24.
 - 2026-12-17 (사용자 결정): 셸 이름의 번갈아 보이기를 없앤다. "야망록" 한 가지, 리틱체: "야망" Bold, "록"만 WideBold(원본 `REATICFixed-WideBold.otf`, git 제외 로컬 폴더에 둠, 운영 S3 업로드 대상 3개로 늘어남). 올림·초점 때만 "록"이 0.4초 늘었다 돌아온다. 내비 밑줄: 올림 밑줄 없음, 현재 위치 2px·글자와 간격 2. 구현은 P24.
+- 2026-12-17 (사용자 결정): 이력 연락처는 이름 아래 아이콘 + 이름 텍스트 링크 줄로 모은다(주소는 인쇄에서만). 메일은 Profile처럼 바로 보내는 모달(주소 복사 포함)로 하되 지금은 UI만 만들고 EmailJS 발송·Admin 메일 필드는 Profile 템플릿과 함께 나중에 정리한다. 활동 이력에 경력 다음 "자격" 섹션을 둔다. 구현은 P25.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
