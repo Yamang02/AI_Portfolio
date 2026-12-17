@@ -8,7 +8,7 @@ const titles: Record<string, string> = { '/resume': '이력', '/projects': '프�
 const seenKey = 'jamo-list-seen';
 const pendingKey = 'jamo-navigation';
 
-export function MotionTitle({ title, notFound = false }: Readonly<{ title: string; notFound?: boolean }>) {
+export function MotionTitle({ title, notFound = false, animate = true }: Readonly<{ title: string; notFound?: boolean; animate?: boolean }>) {
   const [display, setDisplay] = useState(title);
   const [moving, setMoving] = useState(false);
   const initial = useRef<{ pending: string | null; first: boolean } | null>(null);
@@ -27,7 +27,7 @@ export function MotionTitle({ title, notFound = false }: Readonly<{ title: strin
     const { pending, first } = initial.current;
     const from = notFound || first ? '' : pending?.split('|')[1];
     const shouldPlay = notFound || (pending?.split('|')[0] === location.pathname) || first;
-    const frames = shouldPlay && !media.matches && from !== undefined ? makeFrames(from, title) : [];
+    const frames = animate && shouldPlay && !media.matches && from !== undefined ? makeFrames(from, title) : [];
     let timers: ReturnType<typeof setTimeout>[] = [];
     if (frames.length) {
       timers = frameTimes(frames.length).map((time, index) => setTimeout(() => {
@@ -39,7 +39,7 @@ export function MotionTitle({ title, notFound = false }: Readonly<{ title: strin
       media.addEventListener('change', stop);
       return () => { clearTimeout(start); timers.forEach(clearTimeout); media.removeEventListener('change', stop); };
     }
-  }, [title, notFound]);
+  }, [title, notFound, animate]);
 
   useEffect(() => {
     if (notFound) return;

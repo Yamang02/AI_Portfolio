@@ -29,17 +29,26 @@ export function makeFrames(from: string, to: string): string[] {
   const current: Parts[] = Array.from({ length: size }, (_, i) => source[i] ?? ['', '', '']);
   const frames: string[] = [];
   const save = () => frames.push(current.map(join).join(''));
-  for (let i = 0; i < size; i++) {
+  const change = (i: number, order: (0 | 1 | 2)[]) => {
     const next = target[i] ?? ['', '', ''];
-    const order: (0 | 1 | 2)[] = source[i] ? [2, 1, 0] : [0, 1, 2];
     const parts = current[i];
-    if (!parts) continue;
+    if (!parts) return;
     for (const part of order) {
       if (parts[part] !== next[part]) {
         parts[part] = next[part];
         save();
       }
     }
+  };
+  const shared = Math.min(source.length, target.length);
+  if (target.length < source.length) {
+    for (let i = source.length - 1; i >= target.length; i--) change(i, [2, 1, 0]);
+    for (let i = shared - 1; i >= 0; i--) change(i, [2, 1, 0]);
+  } else if (target.length > source.length) {
+    for (let i = 0; i < shared; i++) change(i, [2, 1, 0]);
+    for (let i = shared; i < target.length; i++) change(i, [0, 1, 2]);
+  } else {
+    for (let i = 0; i < shared; i++) change(i, [2, 1, 0]);
   }
   return frames;
 }

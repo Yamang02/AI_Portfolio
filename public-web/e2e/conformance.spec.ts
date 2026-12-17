@@ -185,8 +185,12 @@ test('icons, callout and Mermaid colors follow the system', async ({ page }) => 
 test('event direct entry, modal pinning and timeline table details', async ({ page }, info) => {
   if (info.project.name === 'wide') await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/events/spring');
-  const eventStart = await page.locator('main > *').first().evaluate((element) => element.getBoundingClientRect().left);
-  expect(Math.abs(eventStart - (info.project.name === 'wide' ? 104 : 24))).toBeLessThanOrEqual(1);
+  const directDialog = page.getByRole('dialog', { name: '봄 행사' });
+  await expect(directDialog).toBeVisible();
+  const directTitle = page.getByRole('heading', { name: '이력', level: 1 });
+  await expect(directTitle).toBeVisible();
+  await expect(directTitle).not.toHaveAttribute('data-jamo-motion', 'playing');
+  await expect(directDialog.getByRole('button', { name: '닫기' })).toBeFocused();
 
   await page.goto('/resume');
   await page.getByRole('link', { name: '봄 행사' }).first().click();

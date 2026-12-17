@@ -9,10 +9,12 @@ import { ModalSection, SmallLayout } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './event.module.css';
 
-export async function EventContent({ event, modal }: Readonly<{ event: Event; modal: boolean }>) {
+export async function EventContent({ event, dismiss = 'back' }: Readonly<{
+  event: Event; modal?: true; dismiss?: 'back' | 'replace-resume';
+}>) {
   const related = await Promise.all(event.relatedEvents.map(async (item) => ({ item, event: await getEvent(item.id) })));
   const meta = [formatPeriod(event.period), ...event.organizations.map((item) => item.name)].filter(Boolean);
-  const metaLine = <>{(modal ? ['행사', ...meta] : meta).join(' · ')}</>;
+  const metaLine = <>행사 · {meta.join(' · ')}</>;
   const content = <SmallLayout>
     {event.activities.length > 0 && <ModalSection title="이 행사의 활동">
       {event.activities.map((item) => {
@@ -32,9 +34,8 @@ export async function EventContent({ event, modal }: Readonly<{ event: Event; mo
     {event.relatedEvents.length > 0 && <ModalSection title="관련 행사">
       {related.map(({ item, event: relatedEvent }) => <div className={`${styles.row} ${styles.relatedRow} ${!relatedEvent ? styles.noPeriod : ''}`} key={item.id}><EventLink
         publicId={item.id}
-        replace={modal}>{item.name}</EventLink>{relatedEvent && <span className={styles.period}>{formatPeriod(relatedEvent.period)}</span>}</div>)}
+        replace>{item.name}</EventLink>{relatedEvent && <span className={styles.period}>{formatPeriod(relatedEvent.period)}</span>}</div>)}
     </ModalSection>}
   </SmallLayout>;
-  if (modal) return <EventModal title={event.title} meta={metaLine} introduction={event.description && <Markdown>{event.description}</Markdown>}>{content}</EventModal>;
-  return <main className={styles.page}><SmallLayout><header><p>행사</p><h1>{event.title}</h1><p>{metaLine}</p>{event.description && <Markdown>{event.description}</Markdown>}</header>{content}</SmallLayout></main>;
+  return <EventModal title={event.title} meta={metaLine} introduction={event.description && <Markdown>{event.description}</Markdown>} dismiss={dismiss}>{content}</EventModal>;
 }

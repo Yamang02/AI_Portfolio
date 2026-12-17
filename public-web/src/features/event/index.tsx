@@ -8,9 +8,10 @@ import { Dialog, IconButton } from '@/shared/ui';
 import styles from './event-modal.module.css';
 
 let opener: { element: HTMLElement; path: string; href: string; scrollY: number } | null = null;
+let directOrigin: Readonly<{ href: string; scrollY: number }> | null = null;
 
 export function getEventOrigin(): Readonly<{ href: string; scrollY: number }> | null {
-  return opener;
+  return directOrigin ?? opener;
 }
 
 export function EventLink({ publicId, children, replace = false }: Readonly<{
@@ -28,11 +29,21 @@ export function EventLink({ publicId, children, replace = false }: Readonly<{
   }}>{children}</Link>;
 }
 
-export function EventModal({ title, meta, introduction, children }: Readonly<{
+export function EventModal({ title, meta, introduction, children, dismiss = 'back' }: Readonly<{
   title: string; meta?: ReactNode; introduction?: ReactNode; children: ReactNode;
+  dismiss?: 'back' | 'replace-resume';
 }>) {
   const router = useRouter();
+  const close = () => dismiss === 'replace-resume' ? router.replace('/resume', { scroll: false }) : router.back();
   const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (dismiss !== 'replace-resume') return;
+    const origin = { href: '/resume', scrollY: 0 };
+    directOrigin = origin;
+    return () => {
+      if (directOrigin === origin) directOrigin = null;
+    };
+  }, [dismiss]);
   useEffect(() => {
     const header = headerRef.current;
     const dialog = header?.closest('dialog');
@@ -50,9 +61,9 @@ export function EventModal({ title, meta, introduction, children }: Readonly<{
       }
     }, 50);
   }, []);
-  return <Dialog open onClose={() => router.back()} label={title}>
+  return <Dialog open onClose={close} label={title}>
     <header ref={headerRef} className={styles.modalHeader}>
-      <div className={styles.titleRow}><h2>{title}</h2><IconButton label="닫기" onClick={() => router.back()}><X /></IconButton></div>
+      <div className={styles.titleRow}><h2>{title}</h2><IconButton label="닫기" onClick={close}><X /></IconButton></div>
       {meta && <p className={styles.meta}>{meta}</p>}
       {introduction && <div className={styles.introduction}>{introduction}</div>}
     </header>

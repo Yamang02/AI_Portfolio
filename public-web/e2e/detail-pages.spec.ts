@@ -56,9 +56,36 @@ test('event opens over teaching, changes content, closes, and supports direct en
   await opener.click();
   await expect(page).toHaveURL(/\/events\/spring$/);
   await page.reload();
-  await expect(page.getByRole('heading', { name: '봄 행사', level: 1 })).toBeVisible();
-  await expect(page.locator('main header').getByText('행사 ·')).toHaveCount(0);
+  const directDialog = page.getByRole('dialog', { name: '봄 행사' });
+  await expect(directDialog).toBeVisible();
+  await expect(page.getByRole('heading', { name: '이력', level: 1 })).toBeVisible();
+  await expect(directDialog.getByRole('button', { name: '닫기' })).toBeFocused();
+  await directDialog.getByRole('link', { name: '기록 모임' }).click();
+  await expect(page).toHaveURL(/\/activities\/community$/);
   await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('link', { name: '← 목록' }).click();
+  await expect(page).toHaveURL(/\/resume$/);
+  await page.goto('/events/spring');
+  await expect(page.getByRole('dialog', { name: '봄 행사' })).toBeVisible();
+  const historyLength = await page.evaluate(() => history.length);
+  await page.getByRole('dialog', { name: '봄 행사' }).getByRole('link', { name: '가을 행사' }).click();
+  await expect(page).toHaveURL(/\/events\/autumn$/);
+  await expect(page.getByRole('dialog', { name: '가을 행사' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
+  await page.goto('/events/spring');
+  await page.getByRole('dialog', { name: '봄 행사' }).getByRole('button', { name: '닫기' }).click();
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.goto('/events/spring');
+  await expect(page.getByRole('dialog', { name: '봄 행사' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect((await page.goto('/events/missing'))?.status()).toBe(404);
 });
 
 test('detail navigation, empty contents, series and relations', async ({ page }, testInfo) => {

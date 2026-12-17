@@ -118,7 +118,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
   );
 }
 
-export function Resume({ data }: Readonly<{ data: ResumePage }>) {
+export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePage; animateTitle?: boolean }>) {
   const timelineSections = data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : [];
   const pinnedProjects = data.page === 'timeline' ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? [] : [];
   const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
@@ -135,7 +135,7 @@ export function Resume({ data }: Readonly<{ data: ResumePage }>) {
   return (
     <ResumeLayout
       header={
-        <><MotionTitle title="이력" /><div className={styles.header}>
+        <><MotionTitle title="이력" animate={animateTitle} /><div className={styles.header}>
           {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
           <div className={styles.bio}>
             <div className={styles.identity}>
