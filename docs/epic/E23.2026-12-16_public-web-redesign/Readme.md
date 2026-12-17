@@ -24,6 +24,7 @@
 | [P13](./P13.resume-title-and-legend.md) 이력 제목·유형 범례 | P12 | sequential | `src/views/resume/**`, `src/features/jamo-motion/**`(경로 표), `e2e/resume-pages.spec.ts` | — |
 | [P14](./P14.list-header-legend-and-controls.md) 목록 헤더 범례·정렬 버튼·교육 표 머리·목록 상태 정비 | P13 | sequential | `src/shared/ui/**`, `src/features/list-query/**`, `src/views/{projects,teaching,writing}-list/**`, `global.css`(링크 올림), `e2e/list-header.spec.ts` | — |
 | [P15](./P15.design-system-conformance.md) 디자인 시스템 정합: 글자 단계·상세·모달·이력·모션 | P14 | sequential | `src/shared/{styles,ui}/**`, `src/features/{markdown,event,jamo-motion}/**`, `src/views/**`, `e2e/conformance.spec.ts` | — |
+| [P16](./P16.project-card-and-filter-divider.md) 프로젝트 카드 압축·필터 묶음 구분선 | P15 | sequential | `src/features/list-query/**`(CSS·필터 묶음 마크업), `src/views/projects-list/**`(카드·마퀴 클라이언트 컴포넌트), `e2e/project-card.spec.ts` | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -88,6 +89,7 @@
 - 2026-12-17 (사용자 요청·결정): 사용자 리뷰 전에 디자인 시스템·공개 Surface 대비 감사를 PM이 돌려 누락을 먼저 고친다. 확인된 어긋남은 목록 범위를 P14 T07–T09, 나머지(글자 단계 상속, 상세 간격·목차, Event, 이력, dev 모션)를 P15로 묶었다. 사용자 결정: 행사 아이콘 `ticket`, 유형 아이콘 보조색(디자인 시스템 §3의 "유형 표시 녹색" 삭제), 연재 선택 시 정렬 버튼은 "연재 순서" 비활성, 상세 목차에 섹션 제목 포함. PM 판단: 0건 선택지는 §7 비활성 열대로 누를 수 없게, 상세 메타 아이콘 `building-2`·`id-card`·`calendar-range`. 문서 정리: Footer 사업자 문구, 좁은 화면 컨트롤 두 줄, Flow의 "전체" 문구, §11 상태 단계.
 - 2026-12-17 (사용자 결정): 이력 연표와 교육 표를 같은 "연도별 표" 문법으로 맞춘다. 연도 위 2px 선과 64 간격을 없애고(연도는 섹션이 아닌 표 안 묶음), 열 머리 줄은 32 높이에 글자 세로 가운데, 선 → 첫 연도 24, 연도 → 첫 행 12, 연도 사이 40, 행 사이에만 회색 1px. 디자인 시스템 §6에 정의했고 교육은 P14 T04, 이력은 P15 T11이 맡는다. PM 결정: 목록 h1 → 컨트롤 24는 검색 입력에 위 선이 없으므로 컨트롤 행의 보이는 위 끝(아이콘·글자)까지 잰다(P14 BLOCKED 해소).
 - 2026-12-17 (사용자 결정): 화면 글꼴은 Pretendard와 리틱체 두 가지로 줄인다. 숫자용 IBM Plex Mono는 실제로 불러오지 않아 시스템 고정폭으로 보이고 있었다. 숫자는 Pretendard `tabular-nums`, 고정폭은 코드에만. 리틱체는 h1·헤더 내비·404 한 줄에만 쓰고 섹션 제목·패널 이름·본문 제목은 Pretendard 700(P11 T07의 패널 이름 리틱체를 대체). 디자인 시스템 §4를 고쳤고 P15 T01이 맡는다.
+- 2026-12-17 (사용자 결정): 필터 묶음 사이 얇은 구분선(위아래 8 짧게, 좁은 시트는 가로선). 프로젝트 카드는 참여 형태를 썸네일 왼쪽 아래 아이콘 배지(글자 없음, 범례 유지)로 옮기고, 넓은 화면은 기간을 제목 줄 오른쪽에 두며 긴 제목은 호버·초점 마퀴, 좁은 화면·호버 없는 기기는 지금처럼 기간 줄과 제목 줄을 따로 둔다. 기간을 배지로 묶는 안은 기간이 정보이고 썸네일을 가려 채택하지 않았다. 구현은 P16.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
