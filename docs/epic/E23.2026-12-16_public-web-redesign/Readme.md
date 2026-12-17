@@ -30,6 +30,7 @@
 | [P19](./P19.search-input-and-dot-badge.md) 검색 입력(아이콘·지우기·초점)과 조건 점 표시 | P18 | sequential | `src/shared/ui/{Panels,Primitives}.tsx`·`panels.module.css`·`ui.module.css`(컨트롤·배지만), `src/features/list-query/ListControls.tsx`(지우기 연결만), `e2e/search-input.spec.ts` | — |
 | [P20](./P20.remove-section-rules.md) 섹션·본문 제목 위 굵은 선 제거 | P19 | sequential | `src/shared/ui/layout/**`, `src/features/markdown/markdown.module.css`, `src/views/**` CSS(섹션 선만), 영향받는 e2e 기대값 | — |
 | [P21](./P21.profile-links-and-fixture-images.md) 사이트별 링크 아이콘, 예시 캐릭터·대표 이미지 | P20 | sequential | `src/shared/ui/**`(사이트 아이콘), `views/resume`·Project 상세 머리 링크, resume·project fixture, `public/fixtures/**`, `package.json`(`simple-icons`) | — |
+| [P22](./P22.brand-name-and-profile-button.md) 야망록 이름, 탭 제목, 프로필 버튼 이동 | P21 | sequential | `widgets/shell`, `app/layout.tsx`, 페이지 metadata, `shared/styles`(브랜드 글꼴), `public/fonts/brand`, `views/resume` 머리 | — |
 
 - 먼저 시작할 위험 조사: P00의 결정 제안(T03)은 다른 일과 무관하게 바로 시작한다. URL·아이콘 결정이 늦으면 P03 이후가 멈춘다.
 - 단독 소유 자원:
@@ -104,7 +105,8 @@
 - 2026-12-17 (사용자 결정): 참여 배지가 Placeholder 위에서는 너무 튀므로, Placeholder 위에서만 바탕 없이 `text-primary` 아이콘(밝음 검정, 어두움 흰색)으로 둔다. 이미지 위는 검정 64% 바탕·흰 아이콘 유지. 구현은 P20 T05.
 - 2026-12-17 (사용자 결정): Developer 주요 프로젝트는 2열 대신 1열 큰 썸네일 카드. 넓은 화면은 왼쪽 썸네일(약 60%)·오른쪽 인포, 좁은 화면은 썸네일 아래 인포. 오버레이·좌우 교차 없음. P17의 2열은 P20 T06에서 바꾼다.
 - 2026-12-17 (사용자 결정): 외부 링크 아이콘은 사이트별로 다르게 보인다(주소 호스트로 판별, 링크 데이터 형식은 그대로). 이력 머리가 빈 것은 예시 데이터가 비어서이므로 P21에서 가상 캐릭터 이미지·링크와 대표 이미지 Project를 fixture에 채운다.
-- 2026-12-17 (사용자 결정): 제품 공개 이름은 YamangLog(야망록). 셸 머리 이름은 한글 "야망록"만, Profile의 "야망솔루션"과 같은 Griun PolSensibility(브랜드 글꼴)로 보인다. 탭 제목은 루트 레이아웃 한 곳의 형식 `… | YamangLog`로 모은다. 구현은 P22(글꼴 원본 확보 후). 저장소·내부 문서 이름은 바꾸지 않는다.
+- 2026-12-17 (사용자 결정): 제품 공개 이름은 YamangLog(야망록). 셸 머리 이름은 한글 "야망록"만, Profile의 "야망솔루션"과 같은 Griun PolSensibility(브랜드 글꼴)로 보인다. 탭 제목은 루트 레이아웃 한 곳의 형식 `… | YamangLog`로 모은다. 원본은 `frontend/public/Griun_PolSensibility-Rg.ttf`(읽기만)에서 "야망록"만 부분 글꼴로 만든다. 구현은 P22. 저장소·내부 문서 이름은 바꾸지 않는다.
+- 2026-12-17 (사용자 결정): 머리의 "프로필 ↗"을 없애고 Resume 머리 링크 줄 맨 앞 프로필 버튼(Lucide `user` 재사용)으로 옮긴다. 이 사이트가 블로그 역할도 하므로 개인 블로그 링크 자리를 대신한다. 구현은 P22.
 
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
