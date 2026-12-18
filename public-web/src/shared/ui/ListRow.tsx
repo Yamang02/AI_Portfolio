@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import styles from './list-row.module.css';
 
 type Props = Readonly<{
-  thumbnail: ReactNode;
+  thumbnail?: ReactNode;
   caption: ReactNode;
   title: string;
   summary?: ReactNode;
@@ -14,8 +14,9 @@ type Props = Readonly<{
 }>;
 
 export function ListRow({ thumbnail, caption, title, summary, footer, trailing, untitledBody, untitledMeta, children }: Props) {
-  return <div className={trailing ? `${styles.row} ${styles.withTrailing}` : styles.row}>
-    <div className={styles.thumbnail}>{thumbnail}</div>
+  const rowClassName = [styles.row, !thumbnail && styles.withoutThumbnail, trailing && styles.withTrailing].filter(Boolean).join(' ');
+  return <div className={rowClassName}>
+    {thumbnail && <div className={styles.thumbnail}>{thumbnail}</div>}
     <div className={styles.content}>
       <div className={styles.caption}>{caption}</div>
         {untitledBody ? <div className={styles.untitledRow}><p className={styles.untitled}>{untitledBody}</p>{untitledMeta}</div> : <>

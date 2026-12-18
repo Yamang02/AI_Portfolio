@@ -121,8 +121,8 @@ export const teachings: readonly Teaching[] = [
       resources: [],
     })),
     resources: [],
-    skills: [],
-    technologies: [],
+    skills: ["설계", "기록", "진행", "협업"],
+    technologies: ["Google Docs", "Miro"],
     events: [],
     related: [],
   },
@@ -140,7 +140,7 @@ export const teachings: readonly Teaching[] = [
       start: month(`${2009 + index}-04`),
       end: month(`${2009 + index}-05`)
     },
-    organizations: [
+    organizations: index === 1 ? [] : [
       {
         id: "library",
         name: "가상 도서관"
