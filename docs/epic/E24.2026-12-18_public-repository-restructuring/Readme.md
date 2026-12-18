@@ -1,6 +1,6 @@
 # E24 — Public Repository Restructuring & Legacy Retirement
 
-> Status: draft (로컬 검토 전, 구현 미승인)
+> Status: 진행 중 (P00·P01 완료, P02 착수 — 2026-12-18)
 > Date: 2026-12-18
 > Repository: Yamang02/AI_Portfolio
 > 조사 기준: redesign/portfolio-v2 @ ab27ac3f9dd5767208eb49db7ab567939d172c58
@@ -80,12 +80,13 @@ pnpm-lock.yaml
 - D7 범위 밖: 비추적 로컬 디렉터리 `ai-service/`, `database/`, `model_cache/`와 루트 `.env.*`는 E24에서 다루지 않는다.
 - D8 Push: P02 완료 전에는 원격 배포 trigger가 작동하는 브랜치에 push하지 않는다.
 - D9 디스크: P01 설치·빌드 전 C: 여유 3 GB 이상(권장 10 GB)을 확인하고 미달이면 중단한다. 2026-12-18 PM이 재생성 가능한 `public-web/.next`(1.9 GB)를 삭제해 약 3.1 GB를 확보했다.
+- D11 P03 통합 검증 전 C: 여유 3 GB 이상을 다시 확보한다(P01 빌드 중 2.1 GB까지 하회). Root lockfile의 전이 의존성 해석 차이(`resolve-uri` 3.1.2→3.1.3)와 pnpm 재기록 시 형식 변경은 P03 T03에서 검증한다.
 - D10 Public Web 호스팅(Railway/AWS 등) 선택은 E24 비목표이며 후속 Infrastructure Epic에서 정한다.
 
 ## Acceptance
 
-- [ ] P00 검토 결과 및 삭제/유지 목록 승인.
-- [ ] 기존 두 앱이 새 경로에서 독립 검증 가능하며 Root lockfile 하나로 설치된다.
+- [x] P00 검토 결과 및 삭제/유지 목록 승인. (2026-12-18, D1–D10)
+- [x] 기존 두 앱이 새 경로에서 독립 검증 가능하며 Root lockfile 하나로 설치된다. (P01 `38158b85`; P03 통합 검증에서 재확인)
 - [ ] 승인된 legacy 코드 및 의존성·실행 설정 제거, 유효 자산 보존.
 - [ ] Profile 및 Public Web의 기존 제품 동작과 공개 경계 보존.
 - [ ] 현행 Dev SSOT, Agent 명령, 활성 문서와 소스 참조가 새 구조와 일치.
