@@ -1,6 +1,6 @@
 # E25 — Public Web UI 공통 문법 정비
 
-> Status: 구현 완료(사용자 검증 대기, 2026-12-19 P01–P04 PM ACCEPT)
+> Status: 사용자 검증 의견 반영 중(2026-12-19 P01–P04 PM ACCEPT 뒤 사용자 검증 1·2차 의견을 P02로 재작업. 새 값은 docs/dev/frontend/design-system.md §5·§6에 먼저 기록됨)
 > Date: 2026-12-19
 
 ## 실행 표
