@@ -70,7 +70,7 @@ test('P30 T03: teaching detail shares the summary band metrics and hides absent 
   await page.setViewportSize({ width: testInfo.project.name === 'wide' ? 1440 : 375, height: 900 });
   await page.goto('/teaching/workshop');
   await expect(page.getByRole('heading', { name: '주제' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: '도구' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '기술' })).toBeVisible();
   await expect(page.getByRole('heading', { name: '기술·역량' })).toHaveCount(0);
   const band = page.locator('main [class*="performanceBand"]');
   await expect(band.locator('strong')).toHaveText(['3', '6', '2']);
@@ -87,7 +87,7 @@ test('P30 T03: teaching detail shares the summary band metrics and hides absent 
   await page.goto('/teaching/mentoring');
   await expect(page.locator('main [class*="performanceBand"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '주제' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: '도구' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: '기술' })).toHaveCount(0);
 });
 
 test('P30 T04: session rows disclose only available details and support keyboard and bulk actions', async ({ page }, testInfo) => {

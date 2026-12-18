@@ -25,7 +25,7 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
     { label: '행사', content: teaching.events.map((item) => <EventLink key={item.id} publicId={item.id}>{item.name}</EventLink>) },
     { label: '자료', content: <div className={styles.linkButtons}>{teaching.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
     { label: '주제', content: <div className={styles.infoChips}>{teaching.skills.map((item) => <span key={item} title={item}><Chip>{item}</Chip></span>)}</div> },
-    { label: '도구', content: <div className={styles.infoChips}>{teaching.technologies.map((item) => <span key={item} title={item}><Chip>{item}</Chip></span>)}</div> },
+    { label: '기술', content: <div className={styles.infoChips}>{teaching.technologies.map((item) => <span key={item} title={item}><Chip tone="technology">{item}</Chip></span>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
     header={<><header className={styles.header}><DetailTitle back={back}><h1>{teaching.title}</h1></DetailTitle>

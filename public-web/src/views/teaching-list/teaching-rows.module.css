@@ -6,6 +6,7 @@
 .listTrigger :global([class*="content"]) { position: relative; }
 .listTrigger :global(h2[class*="title"]) { padding-right: 28px; }
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
 .captionPair, .bodyPair { display: inline-flex; align-items: center; flex: none; }
 .captionPair { gap: 4px; }
 .bodyPair { gap: 6px; }

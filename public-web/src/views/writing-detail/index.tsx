@@ -19,7 +19,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
   const neighbors = await Promise.all(ids.map((id) => id ? getWriting(id) : null));
   const back = <div className={styles.back}><ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} /></div>;
   const infoGroups = [{ label: '기술·태그', content: <div className={styles.infoChips}>
-    {writing.technologies.map((item) => <Link key={`technology-${item}`} href={`/writing?technology=${encodeURIComponent(item)}`} title={item}><Chip>{item}</Chip></Link>)}
+    {writing.technologies.map((item) => <Link key={`technology-${item}`} href={`/writing?technology=${encodeURIComponent(item)}`} title={item}><Chip tone="technology">{item}</Chip></Link>)}
     {writing.tags.map((item) => <Link key={`tag-${item}`} href={`/writing?tag=${encodeURIComponent(item)}`} title={item}><Chip>{item}</Chip></Link>)}
   </div> }];
   const tocItems = headings.map(({ id, label }) => ({ id, label }));

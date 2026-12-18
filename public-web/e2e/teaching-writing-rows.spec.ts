@@ -146,11 +146,10 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   await workshopRow.click();
   await expect(workshopRow).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator('#teaching-details-workshop');
-  await expect(panel.locator('dt')).toHaveText(['실적', '기간', '기관', '행사', '도구']);
+  await expect(panel.locator('dt')).toHaveText(['실적', '기간', '기관', '행사', '기술']);
   await expect(panel.getByRole('table')).toHaveCount(0);
-  await expect(panel.locator('dd').nth(4)).toHaveText('TypeScript');
-  await expect(panel).not.toContainText('기술');
-  await expect(panel.locator('[class*="chip"]')).toHaveCount(0);
+  await expect(panel.locator('dd').nth(4).locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveText(['TypeScript']);
+  await expect(panel.locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveCount(1);
   await expect(panel.getByRole('img')).toHaveCount(0);
   const metadataLabel = await panel.locator('dt').first().boundingBox();
   expect(metadataLabel!.width).toBeCloseTo(48, 0);
@@ -168,9 +167,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
       const openPanel = page.locator('#teaching-details-teaching-many-sessions');
       const panelImage = openPanel.getByRole('img', { name: '열두 회차 워크숍 대표 이미지' });
       await expect(panelImage).toBeVisible();
-      await expect(openPanel.locator('dt')).toHaveText(['실적', '기간', '도구']);
-      await expect(openPanel.locator('dd').nth(2)).toHaveText('Google Docs · Miro');
-      await expect(openPanel.locator('[class*="chip"]')).toHaveCount(0);
+      await expect(openPanel.locator('dt')).toHaveText(['실적', '기간', '기술']);
+      await expect(openPanel.locator('dd').nth(2).locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveText(['Google Docs', 'Miro']);
       const imageBox = await panelImage.boundingBox();
       expect(imageBox!.width).toBeCloseTo(240, 0);
       expect(imageBox!.height).toBeCloseTo(135, 0);

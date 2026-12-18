@@ -110,7 +110,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
             {row.summary && <p>{row.summary}</p>}
             {cards && row.technologies
               && <div
-              className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech}>{tech}</Chip>)}</div>}
+              className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech} tone="technology">{tech}</Chip>)}</div>}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>

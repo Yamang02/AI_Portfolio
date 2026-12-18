@@ -47,6 +47,11 @@
 .chip {
   border: var(--ds-border-width-thin) solid var(--ds-color-border-default);
 }
+.technologyChip {
+  border-color: transparent;
+  background: var(--ds-color-bg-surface-brand);
+  color: var(--ds-color-action-primary-default);
+}
 .selectedChip {
   min-height: var(--ds-spacing-11);
   border: 0;

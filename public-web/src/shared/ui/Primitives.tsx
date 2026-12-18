@@ -9,8 +9,8 @@ export function TitleLink({ href, children }: Readonly<{ href: string; children:
   return <a className={styles.titleLink} href={href}>{children}</a>;
 }
 
-export function Chip({ children }: Readonly<{ children: ReactNode }>) {
-  return <span className={styles.chip}>{children}</span>;
+export function Chip({ children, tone = 'default' }: Readonly<{ children: ReactNode; tone?: 'default' | 'technology' }>) {
+  return <span className={`${styles.chip}${tone === 'technology' ? ` ${styles.technologyChip}` : ''}`}>{children}</span>;
 }
 
 export function Badge({ children, active = false }: Readonly<{ children: ReactNode; active?: boolean }>) {

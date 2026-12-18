@@ -50,7 +50,8 @@ function DisclosurePanel({ teaching }: Readonly<{
     { label: '기관', content: teaching.organizations.length > 1 ? organizations : '' },
     { label: '행사', content: teaching.events.length ? <div className={styles.actions}>{teaching.events.map((event) =>
       <EventLink key={event.id} publicId={event.id}>{event.name}</EventLink>)}</div> : null },
-    { label: '도구', content: technologies.length ? technologies.join(' · ') : null },
+    { label: '기술', content: technologies.length ? <div className={styles.technologyChips}>{technologies.map((technology) =>
+      <Chip key={technology} tone="technology">{technology}</Chip>)}</div> : null },
     { label: '자료', content: teaching.resources.length ? <div className={styles.actions}>{teaching.resources.map((resource) =>
       <SiteIconLink key={resource.url} label={resource.label} url={resource.url} variant="button" />)}</div> : null },
   ].filter((row) => row.content);
