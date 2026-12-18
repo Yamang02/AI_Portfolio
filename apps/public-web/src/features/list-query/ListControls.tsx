@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useState, useTransition, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, User, Users } from 'lucide-react';
-import { CategoryPanel, ControlBox, EmptyState, ListHeader, LoadingContent } from '@/shared/ui';
+import { CategoryPanel, ControlBox, EmptyState, IconText, ListHeader, LoadingContent } from '@/shared/ui';
 import type { CategoryCount } from '@/entities/common';
 import { serializeListQuery, type ListQuery, type QueryConfig } from './query';
 import { removeConditionById } from './remove-condition';
 import { ListRestoration } from './restoration';
 import styles from './list.module.css';
+import selection from '@/shared/ui/selection.module.css';
 
 type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean }>;
 type Ending = Readonly<{ kind: 'all' }> | Readonly<{ kind: 'more'; size: number }> |
@@ -76,11 +77,11 @@ export function ListControls({ query: serverQuery,
       <fieldset key={group.key} className={`${styles.group} ${isFilter ? styles.filterGroup : ''}`}>
         <legend><span>{group.label}</span></legend>
         <div className={`${styles.options} ${group.single ? styles.singleOptions : ''} ${group.key === 'year' && options.length > 6 ? styles.longOptions : ''}`}>
-        {group.single && <button type="button" className={styles.singleOption} aria-pressed={(query.selections[group.key]?.length ?? 0) === 0} onClick={() => navigate({ ...query, selections: {
+        {group.single && <button type="button" className={`${styles.singleOption} ${selection.railOption}`} aria-pressed={(query.selections[group.key]?.length ?? 0) === 0} onClick={() => navigate({ ...query, selections: {
           ...query.selections, [group.key]: [],
         } })}><span>전체</span></button>}
         {options.map((option) => group.single ? (
-          <button type="button" key={option.id} className={`${styles.singleOption} ${option.count === 0 ? styles.zero : ''}`}
+          <button type="button" key={option.id} className={`${styles.singleOption} ${selection.railOption} ${option.count === 0 ? styles.zero : ''}`}
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
             disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
@@ -153,7 +154,8 @@ export function ListControls({ query: serverQuery,
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
       <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
           onRemove={remove} onReset={reset} legend={viewControl ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
-            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined)} /></div>
+            <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
+            <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li></ul> : undefined)} /></div>
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
             '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? clearSearch : reset}>
@@ -168,7 +170,7 @@ export function ListControls({ query: serverQuery,
             {pageNumbers(query.page ?? 1, ending.pageCount).map((number, index) => number === null ?
               <span className={styles.ellipsis} key={`ellipsis-${index}`} aria-hidden="true">…</span> :
               <Link key={number} href={pageHref(number)} onNavigate={() => rememberPageNavigation(pageHref(number))}
-                aria-current={number === (query.page ?? 1) ? 'page' : undefined}><span className={styles.pageNumber}>{number}</span></Link>)}
+                aria-current={number === (query.page ?? 1) ? 'page' : undefined}><span className={`${styles.pageNumber}${number === (query.page ?? 1) ? ` ${selection.underlineTab}` : ''}`}>{number}</span></Link>)}
             {(query.page ?? 1) === ending.pageCount ? <span aria-disabled="true" aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></span> :
               <Link href={pageHref((query.page ?? 1) + 1)} onNavigate={() => rememberPageNavigation(pageHref((query.page ?? 1) + 1))} aria-label="다음 페이지"><ChevronRight aria-hidden="true" /></Link>}
           </div>

@@ -49,7 +49,7 @@ test('type scale, numeric font and named display font follow the system', async 
   expect(countStyle).toMatchObject({ size: '20px', line: '27.5px', weight: '700', numeric: 'tabular-nums' });
   expect(countStyle.family).toContain('Pretendard');
   const cardTitle = page.locator('main article h2').first();
-  expect(await style(cardTitle)).toMatchObject({ size: '18px', line: '31.5px', weight: '500' });
+  expect(await style(cardTitle)).toMatchObject({ size: '18px', line: '31.5px', weight: '600' });
   expect(await style(page.locator('main article [class*="titleRow"] + p').first()))
     .toMatchObject({ size: '16px', line: '28px', weight: '400' });
 

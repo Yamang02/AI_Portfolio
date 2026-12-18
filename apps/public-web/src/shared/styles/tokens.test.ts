@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 import { colors, spaces, typography } from './token-table';
@@ -33,5 +33,22 @@ describe('design system tokens and specimen values', () => {
     }
     expect(light.get('--ds-border-width-thin')).toBe('1px');
     expect(light.get('--ds-border-width-medium')).toBe('2px');
+  });
+
+  it('defines every referenced design-system token in shared styles', () => {
+    const sourceRoot = new URL('../..', import.meta.url);
+    const stylesRoot = new URL('./', import.meta.url);
+    const readFiles = (directory: URL, extension: RegExp): URL[] => readdirSync(directory, { withFileTypes: true })
+      .flatMap((entry) => {
+        const entryUrl = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, directory);
+        return entry.isDirectory() ? readFiles(entryUrl, extension) : extension.test(entry.name) ? [entryUrl] : [];
+      });
+    const sourceFiles = readFiles(sourceRoot, /\.(?:css|tsx|ts)$/);
+    const styleFiles = readFiles(stylesRoot, /\.css$/);
+    const definitions = new Set(styleFiles.flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/(--ds-[\w-]+)\s*:/g)].map((match) => match[1])));
+    const references = new Set(sourceFiles.flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/var\(\s*(--ds-[\w-]+)\s*(?:,|\))/g)].map((match) => match[1])));
+    expect([...references].filter((name) => !definitions.has(name)).sort()).toEqual([]);
   });
 });

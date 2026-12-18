@@ -9,6 +9,8 @@ export { DetailInfoPanel } from './DetailInfoPanel';
 export { CoverImage } from './CoverImage';
 export { ListRow } from './ListRow';
 export { ViewSegment } from './ViewSegment';
+export { IconText } from './IconText';
+export type { IconTextSize } from './IconText';
 export { TimelineList } from './TimelineList';
 export type { TimelineItem } from './TimelineList';
 export { TeachingPerformanceBand } from './TeachingPerformanceBand';

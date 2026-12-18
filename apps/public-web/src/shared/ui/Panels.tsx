@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
+import { IconText } from './IconText';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
+import selection from './selection.module.css';
 import { Dialog } from './Overlays';
 import styles from './panels.module.css';
 
@@ -64,12 +66,13 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
       </label>
       <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
         disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
-        <ArrowUpDown size={18} /><span>{sortLabel}</span></button>
+        <IconText size="body-sm" icon={<ArrowUpDown size={18} />} className={styles.controlPair}>{sortLabel}</IconText></button>
       <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
         {sortOptions.map((option) => (
           <button
             type="button"
             key={option}
+            className={selection.railOption}
             onClick={(event) => {
               onSort(option);
               event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
@@ -87,7 +90,7 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
           if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
           else setFilterOpen(!filterOpen);
         }}>
-        <span className={styles.conditionIcon}><ListFilter size={18} aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span><span>필터</span>
+        <IconText size="body-sm" icon={<span className={styles.conditionIcon}><ListFilter size={18} aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span>} className={styles.controlPair}>필터</IconText>
       </button>
     </div>
     {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
@@ -204,6 +207,7 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
       {items.map(({ id, label }) => (
         <a
           key={id}
+          className={selection.railOption}
           href={`#${id}`}
           aria-current={current === id ? 'location' : undefined}
           onClick={() => { setCurrent(id); setOpen(false); }}

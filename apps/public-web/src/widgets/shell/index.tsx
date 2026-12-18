@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import selection from '@/shared/ui/selection.module.css';
 import styles from './shell.module.css';
 
 const links = [
@@ -20,15 +21,12 @@ export function Header() {
           <Link href="/resume" aria-label="야망록" className={styles.brandName}>야망록</Link>
         </div>
         <nav className={styles.nav} aria-label="주 메뉴">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined}
-            >
-              <span className={styles.navLabel}>{label}</span>
-            </Link>
-          ))}
+          {links.map(({ href, label }) => {
+            const current = pathname === href || pathname.startsWith(`${href}/`);
+            return <Link key={href} href={href} aria-current={current ? 'page' : undefined}>
+              <span className={`${styles.navLabel}${current ? ` ${selection.underlineTab}` : ''}`}>{label}</span>
+            </Link>;
+          })}
         </nav>
       </div>
     </header>

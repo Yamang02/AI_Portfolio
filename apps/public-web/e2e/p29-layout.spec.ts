@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectGap, measureInk, type InkBounds } from './support/ink';
 
 async function sampleListLayout(page: import('@playwright/test').Page) {
   return page.evaluate(async () => {
@@ -234,6 +235,7 @@ test('P29: entrepreneur row thumbnails and text follow the approved geometry', a
 });
 
 test('P29: pagination current marker follows the page number glyph', async ({ page }) => {
+  await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/writing');
   await page.locator('nav[aria-label="페이지"] [class*="widePages"]').getByRole('link', { name: '2' }).click();
@@ -246,11 +248,14 @@ test('P29: pagination current marker follows the page number glyph', async ({ pa
     const text = range.getBoundingClientRect();
     const box = element.getBoundingClientRect();
     const underline = getComputedStyle(element, '::after');
+    const height = Number.parseFloat(underline.borderBottomWidth);
+    const top = box.bottom - Number.parseFloat(underline.bottom) - height;
     return { textWidth: text.width, lineWidth: box.width,
-      gap: box.bottom - Number.parseFloat(underline.bottom) - Number.parseFloat(underline.borderBottomWidth) - text.bottom };
+      line: { top, bottom: top + height, left: box.left, right: box.right } };
   });
   expect(Math.abs(geometry.lineWidth - geometry.textWidth)).toBeLessThanOrEqual(2);
-  expect(Math.abs(geometry.gap - 4)).toBeLessThanOrEqual(1);
+  const ink = await current.evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));
+  expectGap(ink, geometry.line as InkBounds, 4);
   const numberOne = await page.locator('nav[aria-label="페이지"] [class*="widePages"]').getByRole('link', { name: '1', exact: true }).boundingBox();
   const currentBox = await current.locator('..').boundingBox();
   expect(Math.abs(Math.abs((numberOne!.x + numberOne!.width / 2) -

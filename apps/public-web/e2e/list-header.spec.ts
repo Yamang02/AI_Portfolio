@@ -31,7 +31,7 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   for (const button of [sort, filter]) {
     await expect(button.locator('svg')).toBeVisible();
     await expect(button).toHaveAttribute('title', /.+/);
-    const label = button.locator(':scope > span:not([class*="conditionIcon"])').last();
+    const label = button.locator('span').last();
     if (testInfo.project.name === 'wide') await expect(label).toBeVisible();
     else await expect(label).toBeHidden();
   }
