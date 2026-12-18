@@ -213,6 +213,7 @@ test('P29: teaching summary metrics use the action color', async ({ page }) => {
 });
 
 test('P29: entrepreneur row thumbnails and text follow the approved geometry', async ({ page }, testInfo) => {
+  await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
   await page.setViewportSize({ width: testInfo.project.name === 'wide' ? 1440 : 375, height: 900 });
   await page.goto('/resume/entrepreneur');
   const row = page.locator('main article').first();
@@ -222,16 +223,13 @@ test('P29: entrepreneur row thumbnails and text follow the approved geometry', a
     const period = link.querySelector('[class*="period"]')!;
     const title = link.querySelector('h3')!;
     const summary = link.querySelector('p')!;
-    const rect = (element: Element) => {
-      const box = element.getBoundingClientRect();
-      return { x: box.x, y: box.y, width: box.width, height: box.height, bottom: box.bottom };
-    };
-    return { article: rect(article), thumbnail: rect(thumbnail), period: rect(period), title: rect(title), summary: rect(summary) };
+    const box = thumbnail.getBoundingClientRect();
+    const measure = (element: Element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element);
+    return { thumbnail: { width: box.width, height: box.height }, period: measure(period), title: measure(title), summary: measure(summary) };
   });
   expect(Math.abs(geometry.thumbnail.width / geometry.thumbnail.height - 16 / 9)).toBeLessThan(0.02);
-  expect(Math.abs(geometry.period.y - geometry.thumbnail.y)).toBeLessThanOrEqual(2);
-  expect(Math.abs(geometry.title.y - geometry.period.bottom - 4)).toBeLessThanOrEqual(1);
-  expect(Math.abs(geometry.summary.y - geometry.title.bottom - 4)).toBeLessThanOrEqual(1);
+  expectGap(geometry.period, geometry.title, 6);
+  expectGap(geometry.title, geometry.summary, 8);
 });
 
 test('P29: pagination current marker follows the page number glyph', async ({ page }) => {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { measureInk } from './support/ink';
 
 const style = async (locator: import('@playwright/test').Locator) => locator.evaluate((element) => {
   const value = getComputedStyle(element);
@@ -49,9 +50,9 @@ test('type scale, numeric font and named display font follow the system', async 
   expect(countStyle).toMatchObject({ size: '20px', line: '27.5px', weight: '700', numeric: 'tabular-nums' });
   expect(countStyle.family).toContain('Pretendard');
   const cardTitle = page.locator('main article h2').first();
-  expect(await style(cardTitle)).toMatchObject({ size: '18px', line: '31.5px', weight: '600' });
+  expect(await style(cardTitle)).toMatchObject({ size: '18px', line: '24px', weight: '600' });
   expect(await style(page.locator('main article [class*="titleRow"] + p').first()))
-    .toMatchObject({ size: '16px', line: '28px', weight: '400' });
+    .toMatchObject({ size: '16px', line: '24px', weight: '400' });
 
   await page.goto('/teaching');
   const metric = page.locator('main [class*="band"] strong').first();
@@ -190,6 +191,7 @@ test('icons, callout and Mermaid colors follow the system', async ({ page }) => 
 });
 
 test('event direct entry, modal pinning and timeline table details', async ({ page }, info) => {
+  await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
   if (info.project.name === 'wide') await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/events/spring');
   const directDialog = page.getByRole('dialog', { name: '봄 행사' });
@@ -239,22 +241,21 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   if (info.project.name === 'wide') {
     const spacing = await page.evaluate(() => {
       const header = document.querySelector('main section:last-of-type [class*="columnHeader"]')!;
-      const firstYear = document.querySelector('main [class*="year"] h2')!;
-      const firstRow = document.querySelector('main [class*="year"] [class*="row"]')!;
-      const nextYear = document.querySelectorAll('main [class*="year"] h2')[1]!;
-      const firstYearGroup = firstYear.closest('[class*="year"]')!;
-      const rows = firstYearGroup.querySelectorAll('[class*="row"]');
+      const historySection = document.querySelector('main [class*="resumeSections"] > section:has(> div > section[class*="yearGroup"])')!;
+      const firstYearGroup = historySection.querySelector('section[class*="yearGroup"]')!;
+      const firstYear = firstYearGroup.querySelector('h2')!;
+      const firstRow = firstYearGroup.querySelector('[class*="rowTitle"]')!;
+      const firstRowContainer = firstRow.parentElement!;
+      const nextYear = historySection.querySelectorAll('section[class*="yearGroup"] h2')[1]!;
+      const rows = firstYearGroup.querySelectorAll('[class*="rowTitle"]');
       const lastRow = rows[rows.length - 1] ?? firstRow;
-      const rect = (element: Element) => {
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        return range.getBoundingClientRect();
-      };
+      const measure = (element: Element, line: 'first' | 'last' = 'first') =>
+        (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       return {
-        headerToYear: rect(firstYear).top - header.getBoundingClientRect().bottom,
-        yearToRow: rect(firstRow).top - rect(firstYear).bottom,
-        rowToYear: rect(nextYear).top - rect(lastRow).bottom,
-        rowPadding: getComputedStyle(firstRow).paddingTop,
+        headerToYear: firstYear.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
+        yearToRow: measure(firstRow).top - measure(firstYear).bottom,
+        rowToYear: measure(nextYear).top - measure(lastRow, 'last').bottom,
+        rowPadding: getComputedStyle(firstRowContainer).paddingTop,
         yearBorder: getComputedStyle(firstYear).borderTopWidth,
         headerHeight: getComputedStyle(header).height,
         headerAlign: getComputedStyle(header).alignItems,

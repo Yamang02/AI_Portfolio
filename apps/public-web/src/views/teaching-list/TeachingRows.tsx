@@ -6,7 +6,7 @@ import type { Teaching } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, ListRow, SiteIconLink } from '@/shared/ui';
+import { Chip, IconText, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
@@ -17,14 +17,6 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
 function TypeIcon({ teaching, size = 14 }: Readonly<{ teaching: Teaching; size?: number }>) {
   const Icon = TYPE_ICONS[teaching.type.id];
   return Icon ? <Icon size={size} aria-hidden="true" /> : null;
-}
-
-function IconPair({ icon: Icon, children }: Readonly<{
-  icon: LucideIcon; children: React.ReactNode;
-}>) {
-  return <span className={styles.bodyPair}>
-    <Icon size={16} aria-hidden="true" /><span className={styles.pairText}>{children}</span>
-  </span>;
 }
 
 function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: Teaching; limit: number; expanded?: boolean }>) {
@@ -80,11 +72,15 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: '
   const roles = teaching.roles.join(' · ');
   const row = <ListRow title={teaching.title}>
     <div className={styles.rowMetadata}>
-      <span className={styles.metadataItem}><TypeIcon teaching={teaching} size={16} />{teaching.type.name}</span>
+      <span className={styles.metadataItem}><IconText size="body-sm" className={styles.metadataPair}
+        icon={<TypeIcon teaching={teaching} size={16} />}>{teaching.type.name}</IconText></span>
       {roles && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
-        <span className={styles.metadataItem}><IconPair icon={IdCard}>{roles}</IconPair></span></>}
+        <span className={styles.metadataItem}><IconText size="body-sm" className={styles.metadataPair}
+          icon={<IdCard size={16} aria-hidden="true" />}>{roles}</IconText></span></>}
       {!!organizationLabel && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
-        <span className={`${styles.metadataItem} ${styles.organization}`}><IconPair icon={Building2}>{organizationLabel}</IconPair></span></>}
+        <span className={`${styles.metadataItem} ${styles.organization}`}><IconText size="body-sm"
+          className={`${styles.organizationPair} ${styles.metadataPair}`}
+          icon={<Building2 size={16} aria-hidden="true" />}><span className={styles.pairText}>{organizationLabel}</span></IconText></span></>}
     </div>
     <div className={styles.subjects}><Skills teaching={teaching} limit={3} expanded={expanded} /></div>
     <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
@@ -116,10 +112,9 @@ export function TeachingRows({ items, view }: Readonly<{ items: readonly Teachin
       {['과정', '주제', '기관', '역할', ''].map((label, index) =>
         <span role="columnheader" key={label || index}>{label}</span>)}
     </div>}
-    {years.map((year) => <section key={year} className={`${styles.year} ${yearTable.year}`} role="rowgroup">
-      <h2>{year}</h2>
+    {years.map((year) => <YearGroup key={year} year={year} role="rowgroup">
       {items.filter((item) => item.period.start.value.startsWith(year)).map((item) =>
         <TeachingItem key={item.publicId} teaching={item} view={view} />)}
-    </section>)}
+    </YearGroup>)}
   </div>;
 }

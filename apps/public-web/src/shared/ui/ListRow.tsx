@@ -21,7 +21,7 @@ export function ListRow({ thumbnail, caption, title, summary, footer, trailing, 
     <div className={contentClassName}>
       {caption != null && <div className={styles.caption}>{caption}</div>}
         {untitledBody ? <div className={styles.untitledRow}><p className={styles.untitled}>{untitledBody}</p>{untitledMeta}</div> : <>
-          <h2 className={styles.title} title={title} aria-label={title}>{title}</h2>
+          <h2 className={[styles.title, caption != null ? styles.titleWithCaption : styles.titleWithoutCaption].join(' ')} title={title} aria-label={title}>{title}</h2>
           {summary && <p className={styles.summary}>{summary}</p>}
           {children}
         </>}

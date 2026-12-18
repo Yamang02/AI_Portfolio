@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { expectGap, measureInk } from './support/ink';
 
 test('timeline pins work and recent projects above the full history', async ({ page }) => {
+  await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/resume');
   const headings = page.locator('main section > div:first-child h2');
@@ -19,9 +21,11 @@ test('timeline pins work and recent projects above the full history', async ({ p
   const cardPeriod = firstProjectCard.locator('[class*="period"]');
   const cardTitle = firstProjectCard.locator('h3');
   const cardSummary = firstProjectCard.locator('p');
-  const [periodBox, titleBox, summaryBox] = await Promise.all([cardPeriod.boundingBox(), cardTitle.boundingBox(), cardSummary.boundingBox()]);
-  expect(Math.abs(titleBox!.y - periodBox!.y - periodBox!.height - 4)).toBeLessThanOrEqual(1);
-  expect(Math.abs(summaryBox!.y - titleBox!.y - titleBox!.height - 4)).toBeLessThanOrEqual(1);
+  const measure = (element: import('@playwright/test').Locator) => element.evaluate((node) =>
+    (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(node));
+  const [periodInk, titleInk, summaryInk] = await Promise.all([measure(cardPeriod), measure(cardTitle), measure(cardSummary)]);
+  expectGap(periodInk, titleInk, 6);
+  expectGap(titleInk, summaryInk, 8);
   expect(Number.parseFloat(await cardTitle.evaluate((element) => getComputedStyle(element).fontSize)))
     .toBeGreaterThan(Number.parseFloat(await cardSummary.evaluate((element) => getComputedStyle(element).fontSize)));
   await expect(cardTitle.getByRole('link')).toHaveCSS('text-decoration-line', 'none');

@@ -16,8 +16,9 @@ test('resume titles, legends and column headers match each page', async ({ page 
     const rows = page.locator('main [class*="rowTitle"]');
     for (const kind of await rows.locator('[title]').all()) {
       const label = await kind.getAttribute('title');
-      await expect(kind.locator('span')).toHaveText(label!);
-      await expect(kind.locator('span')).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
+      const accessibleLabel = kind.locator('[class*="srOnly"]');
+      await expect(accessibleLabel).toHaveText(label!);
+      await expect(accessibleLabel).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
     }
     const section = page.locator('main section').first();
     if (item.path !== '/resume') {

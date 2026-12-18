@@ -8,6 +8,7 @@ export type { InfoGroupItem } from './InfoGroups';
 export { DetailInfoPanel } from './DetailInfoPanel';
 export { CoverImage } from './CoverImage';
 export { ListRow } from './ListRow';
+export { YearGroup } from './YearGroup';
 export { ViewSegment } from './ViewSegment';
 export { IconText } from './IconText';
 export type { IconTextSize } from './IconText';

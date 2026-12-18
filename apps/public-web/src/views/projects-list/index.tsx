@@ -37,7 +37,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
               <CardTitle title={item.title} />
               <span className={styles.period}>{formatPeriod(item.period)}</span>
             </div>
-            {item.summary && <p>{item.summary}</p>}</div>
+            {item.summary && <p className={styles.summary}>{item.summary}</p>}</div>
           </ListDetailLink>
         </article>)}
       </div>

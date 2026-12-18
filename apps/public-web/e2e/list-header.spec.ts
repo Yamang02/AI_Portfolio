@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { measureInk } from './support/ink';
 
 test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   await page.goto('/projects');
@@ -88,6 +89,7 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
 });
 
 test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
+  await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
   await page.goto('/teaching?view=table');
   const table = page.getByRole('table', { name: '교육 목록' });
   const header = table.locator('[role="row"]').first();
@@ -105,12 +107,16 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
         r.selectNode(walker.nextNode()!); return r.getBoundingClientRect(); };
       const heads = [...header.children];
       const years = [...t.querySelectorAll('h2')];
-      const rows = [...t.querySelectorAll('[role="rowgroup"] [role="row"]')];
+      const firstYearRows = t.querySelector('[role="rowgroup"]')!.querySelectorAll('[role="row"]');
+      const rows = [...firstYearRows];
+      const lastRow = rows[rows.length - 1]!;
       const hr = header.getBoundingClientRect();
+      const ink = (element: Element, line: 'first' | 'last' = 'first') =>
+        (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       return { height: hr.height, center: text(heads[0]!).top + text(heads[0]!).height / 2 - (hr.top + (hr.height - 1) / 2),
         align: heads.slice(0, 4).map((h, i) => h.getBoundingClientRect().left - cells[i]!.getBoundingClientRect().left),
-        first: text(years[0]!).top - hr.bottom, row: cells[0]!.getBoundingClientRect().top - years[0]!.getBoundingClientRect().bottom,
-        between: text(years[1]!).top - text(rows[0]!.children[0]!).bottom,
+        first: text(years[0]!).top - hr.bottom, row: ink(cells[0]!).top - ink(years[0]!).bottom,
+        between: ink(years[1]!).top - ink(lastRow.children[0]!, 'last').bottom,
         borders: years.map((e) => getComputedStyle(e).borderTopWidth) };
     });
     expect(metrics.height).toBe(32);

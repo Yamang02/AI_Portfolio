@@ -18,16 +18,12 @@
 .navigation { composes: underlineNavigation from '../../shared/ui/selection.module.css'; display: flex; align-items: center; gap: var(--ds-spacing-6); --underline-tab-bottom: 4.5px; }
 .navigationLine { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-spacing-3); }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-spacing-3); margin: 0; padding: 0; list-style: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-caption-size); }
-.legend li { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); }
-.legend svg { width: 16px; height: 16px; }
 .resumeSections { display: flex; flex-direction: column; gap: var(--ds-spacing-16); }
 .resumeSections > section:first-of-type > div:first-child { border-top: 0; }
 .resumeSections:has(> .year) { gap: 0; }
 .columnHeader { display: grid; grid-template-columns: var(--resume-grid-template); gap: var(--ds-spacing-3); }
 .resumeSections > .columnHeader + .year { margin-top: var(--ds-spacing-6); }
-.resumeSections > .year + .year { margin-top: var(--ds-spacing-8); }
 .resumeSections > section:last-child > div > .columnHeader + .year { margin-top: var(--ds-spacing-6); }
-.resumeSections > section:last-child > div > .year + .year { margin-top: var(--ds-spacing-8); }
 .srOnly, .mobileLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .mobileLabel { display: none; }
 .navigation a { text-align: center; padding: var(--ds-spacing-2) var(--ds-spacing-3); text-decoration: none; }
@@ -54,13 +50,8 @@
 .period { font-variant-numeric: tabular-nums; }
 .rowTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 .kind {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-spacing-2);
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-body-sm-size);
 }
-.kind svg { width: 16px; height: 16px; }
 .rowTitle a, .projectText a { text-decoration: none; }
 .rowTitle a:hover, .rowTitle a:focus-visible, .projectText a:hover, .projectText a:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .event { background: var(--ds-color-bg-surface-brand); margin-inline: -12px; padding-inline: 12px; }
@@ -69,6 +60,8 @@
 }
 .eventRows .rowTitle { margin-left: 16px; }
 .event .row { border-bottom: 0; }
+/* First group row top inset is 22.5px; final row ink bottom is 6.5px from the group boundary. */
+.year { --year-row-ink-top-inset: 22.5px; --year-row-ink-bottom-inset: 6.5px; }
 .year .group:last-child > .row:last-child { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .developerCards { grid-template-columns: 1fr; gap: var(--ds-spacing-16); }
@@ -79,13 +72,14 @@
   gap: var(--ds-spacing-8);
 }
 .card .projectText { display: flex; flex-direction: column; align-items: flex-start; }
-.card .projectText .period { margin-top: var(--ds-spacing-3); }
-.card .projectText h3 { margin: 4px 0 0; font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: 600; }
-.card .projectText p { margin: 4px 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.card .projectText .chips { margin-top: var(--ds-spacing-3); }
+/* Period ink is 7.5px below its line box; the shared 12px target yields a 4.5px margin. */
+.cardPeriod { composes: bodySmLine bodySmCardTop from '../../shared/ui/text-stack.module.css'; --body-sm-card-top-ink-inset: 7.5px; }
+.projectPeriod { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; margin: 0; }
+.projectTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
+.projectSummary { composes: bodySmLine bodySmAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
+.cardChips { composes: bodySmAfterCardSummary from '../../shared/ui/text-stack.module.css'; }
 .card .projectText h3 a { text-decoration: none; }
 .card:hover .projectText h3 a, .card:focus-within .projectText h3 a { color: var(--ds-color-action-primary-default); text-decoration: none; }
-.developerCards .card .projectText .period { margin-top: 0; }
 .card, .project { min-width: 0; }
 .card img, .card > div:first-child { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project {
@@ -99,12 +93,11 @@
 .projectLink { display: grid; grid-column: 1 / -1; grid-template-columns: 160px minmax(0, 1fr); gap: var(--ds-spacing-6); color: inherit; text-decoration: none; }
 .projectLink > img, .projectLink > div:first-child { width: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
 .project .projectText { display: flex; flex-direction: column; align-items: flex-start; }
-.project .projectText .period { margin: 0 0 4px; }
-.project .projectText h3 { margin: 0; font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: 600; }
-.project .projectText p { margin: 4px 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .projectLink:hover h3, .projectLink:focus-visible h3 { color: var(--ds-color-action-primary-default); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); }
 @media (max-width: 639px) {
+  /* Narrow rows use a 29.5px first-ink top inset and 13px final-ink bottom inset. */
+  .year { --year-row-ink-top-inset: 29.5px; --year-row-ink-bottom-inset: 13px; }
   .header { margin-top: -4px; }
   .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
   .navigationLine { flex-direction: column; align-items: stretch; }
@@ -125,7 +118,7 @@
   .header { grid-template-columns: minmax(0, 1fr); }
   .profile { grid-template-columns: auto minmax(0, 1fr); }
   .summary { grid-column: 1 / -1; grid-row: 2; }
-  .developerCards .card { grid-template-columns: 1fr; }
+  .developerCards .card { grid-template-columns: 1fr; row-gap: 0; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .avatar { width: 120px; height: 120px; }

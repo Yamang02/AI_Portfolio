@@ -1,0 +1,8 @@
+/* The 32px heading line box leaves 9px above and 5px below measured heading ink. */
+.yearGroup { --year-heading-ink-top-inset: 9px; --year-heading-ink-bottom-inset: 5px; min-width: 0; }
+.yearGroup > h2 { margin: 0; font-family: var(--ds-font-sans); font-variant-numeric: tabular-nums;
+  font-size: var(--ds-text-heading-1-size); line-height: var(--ds-text-heading-1-leading);
+  font-weight: var(--ds-text-heading-1-weight); color: var(--ds-color-action-primary-default); border-top: 0; }
+.yearGroup > h2 + * { margin-top: calc(12px - var(--year-heading-ink-bottom-inset) - var(--year-row-ink-top-inset)); }
+/* 40px year gap - preceding row's last-ink bottom inset - next heading's top-ink inset. */
+.yearGroup + .yearGroup { margin-top: calc(40px - var(--year-row-ink-bottom-inset) - var(--year-heading-ink-top-inset)); }

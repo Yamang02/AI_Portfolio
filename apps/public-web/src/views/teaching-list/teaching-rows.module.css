@@ -1,25 +1,27 @@
-.list, .table { min-width: 0; }
-.item { border-top: 1px solid var(--ds-color-border-default); min-width: 0; }
-.table .item:last-child { padding-bottom: 3px; }
+/* Row list first and last text ink insets from its measured YearGroup boundary. */
+.list { --year-row-ink-top-inset: 16.5px; --year-row-ink-bottom-inset: 33.5px; min-width: 0; }
+/* Table first and last cell ink insets from its measured YearGroup boundary. */
+.table { --year-row-ink-top-inset: 16px; --year-row-ink-bottom-inset: 13px; min-width: 0; }
+.item { min-width: 0; }
+.item + .item { border-top: 1px solid var(--ds-color-border-default); }
 .listTrigger { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
 .listTrigger:hover :global([class*="title"]), .listTrigger:focus-visible :global([class*="title"]) { color: var(--ds-color-action-primary-default); }
 .listTrigger :global([class*="content"]) { position: relative; }
 .listTrigger :global(h2[class*="title"]) { padding-right: 28px; }
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
-.bodyPair { display: inline-flex; align-items: center; flex: none; gap: 6px; }
-.bodyPair svg { flex: none; }
-/* Pretendard's tested glyph bounds leave 2px at both line-box edges, so 4px between line boxes gives 8px ink-to-ink. */
-.rowMetadata { display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; margin-top: 4px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; white-space: nowrap; }
-.metadataItem { display: inline-flex; align-items: center; flex: none; gap: 6px; min-width: 0; }
+.metadataPair { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; }
+.rowMetadata { composes: bodySmLine bodySmAfterHeading3 from '../../shared/ui/text-stack.module.css'; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); white-space: nowrap; }
+.metadataItem { display: inline-flex; align-items: center; flex: none; min-width: 0; }
 .metadataItem > svg { flex: none; }
 .metadataDivider { flex: none; margin: 0 6px; }
 .chevron { flex: none; color: var(--ds-color-text-muted); transition: transform 160ms ease; }
 .item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
 .organization { flex: 1 1 auto; overflow: hidden; }
-.organization > .bodyPair { min-width: 0; max-width: 100%; overflow: hidden; }
-.organization > .bodyPair > .pairText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.subjects { margin-top: 8px; }
+.organizationPair { min-width: 0; max-width: 100%; overflow: hidden; }
+.organizationPair > span:last-child { min-width: 0; max-width: 100%; overflow: hidden; }
+.organizationPair .pairText { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subjects { composes: bodySmAfterMetadata from '../../shared/ui/text-stack.module.css'; }
 .moreSkills { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; white-space: nowrap; }
 /* The 24px title line centers a 16px chevron 4px below the content top. */
 .listTrigger .chevron { position: absolute; top: 4px; right: 0; }

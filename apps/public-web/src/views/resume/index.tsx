@@ -14,7 +14,7 @@ import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, ResumeLayout, Section } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -45,7 +45,8 @@ const kinds = {
 
 function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
   const { label, Icon } = kinds[kind];
-  return <span className={styles.kind} title={label}><Icon aria-hidden="true" /><span className={styles.srOnly}>{label}</span></span>;
+  return <span className={styles.kind} title={label}><IconText size="body-sm"
+    icon={<Icon size={16} aria-hidden="true" />}><span className={styles.srOnly}>{label}</span></IconText></span>;
 }
 
 function ColumnHeader() {
@@ -105,12 +106,12 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
           {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
             <DefaultThumbnail icon={<FolderKanban />} />}
           <div className={styles.projectText}>
-            <span className={styles.period}>{formatPeriod(row.period)}</span>
-            <h3>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
-            {row.summary && <p>{row.summary}</p>}
+            <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>
+            <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
+            {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
             {cards && row.technologies
               && <div
-              className={styles.chips}>{row.technologies.map((tech) => <Chip key={tech} tone="technology">{tech}</Chip>)}</div>}
+              className={`${styles.chips} ${styles.cardChips}`}>{row.technologies.map((tech) => <Chip key={tech} tone="technology">{tech}</Chip>)}</div>}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
@@ -163,7 +164,7 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         </nav><ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
           .filter((kind) => presentKinds.has(kind)).map((kind) => {
             const { label, Icon } = kinds[kind];
-            return <li key={kind}><Icon aria-hidden="true" />{label}</li>;
+            return <li key={kind}><IconText size="caption" icon={<Icon size={14} aria-hidden="true" />}>{label}</IconText></li>;
           })}</ul></div>
       }
     >
@@ -173,9 +174,9 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <div className={`${styles.year} ${yearTable.year}`} key={section.id}>
-          <h2>{section.title}</h2>{section.groups.map((group, i) => <Group key={i} group={group} />)}
-        </div>)}</Section>
+        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <YearGroup year={section.title} className={styles.year} key={section.id}>
+          {section.groups.map((group, i) => <Group key={i} group={group} />)}
+        </YearGroup>)}</Section>
       </>}
       {visibleSections.map((section) => {
         if (data.page === 'timeline') return null;

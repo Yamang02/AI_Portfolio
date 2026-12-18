@@ -155,7 +155,7 @@ test('project card and filter group presentation follows the viewport', async ({
     expect(row.periodTop).toBeLessThan(row.titleBottom);
     expect(row.periodLeft - row.titleRight).toBeGreaterThanOrEqual(12);
     expect(Math.abs(row.periodRight - row.rowRight)).toBeLessThanOrEqual(1);
-    expect(row.titleHeight).toBe(31.5);
+    expect(row.titleHeight).toBe(24);
     expect(row.whiteSpace).toBe('nowrap');
     expect(row.overflow).toBe('ellipsis');
     expect(row.periodSize).toBe('14px');

@@ -12,10 +12,16 @@
 .link:hover { color: inherit; }
 .link h2 { text-decoration: none; }
 .image { background-size: cover; background-position: center; }
-.writingFooter { display: flex; align-items: flex-end; gap: 24px; margin-top: 8px; }
-.writingSummary { display: -webkit-box; flex: 1; overflow: hidden; margin: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.publishedAt { flex: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.writingFooter { display: flex; align-items: flex-start; gap: 24px; margin: 0; }
+.writingSummary { composes: bodySmLine bodySmAfterHeading3 from '../../shared/ui/text-stack.module.css'; display: -webkit-box; flex: 1; overflow: hidden; margin-bottom: 0; padding-right: 100px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* Date line box: 90px thumbnail - 20px line height + 3px bottom ink inset = 73px top; narrow: 39px. */
+.publishedAt { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; --writing-date-line-bottom-ink-inset: 3px; position: absolute; top: calc(var(--writing-thumbnail-height) - 20px + var(--writing-date-line-bottom-ink-inset)); right: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row { --writing-thumbnail-height: 90px; }
+.row :global([class*="content"]) { position: relative; }
 .band h2 { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
 @media (max-width: 639px) {
+  .row { --writing-thumbnail-height: 56px; }
+  .writingSummary { padding-right: 84px; }
   .writingFooter { gap: 12px; }
 }
+/* The fixed summary slot reserves room for the date because its formatted width varies by content. */
