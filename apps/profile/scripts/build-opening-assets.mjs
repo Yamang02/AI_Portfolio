@@ -7,7 +7,7 @@ import subsetFont from 'subset-font';
 
 const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIRECTORY = path.resolve(SCRIPT_DIRECTORY, '..');
-const SOURCE_DIRECTORY = path.resolve(PROJECT_DIRECTORY, '..', 'asset', 'opening');
+const SOURCE_DIRECTORY = path.resolve(PROJECT_DIRECTORY, '..', '..', 'asset', 'opening');
 const OUTPUT_DIRECTORY = path.resolve(PROJECT_DIRECTORY, 'src', 'assets', 'opening');
 const FONT_OUTPUT_DIRECTORY = path.resolve(PROJECT_DIRECTORY, 'public', 'fonts');
 const PREVIEW_PATH = path.join(os.tmpdir(), `profile-p02-horizontal-tears-${Date.now()}.png`);

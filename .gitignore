@@ -75,34 +75,34 @@ jspm_packages/
 
 # Gatsby files
 .cache/
-# Exclude all public folders except frontend/public and profile/public
+# Exclude all public folders except frontend/public and apps/profile/public
 public/
 !frontend/public/
 frontend/public/*
-!profile/public/
-profile/public/*
-!profile/public/img/
-!profile/public/img/**
-!profile/public/video/
-!profile/public/video/**
-!profile/public/fonts/
-!profile/public/fonts/**
-!profile/public/favicons/
-!profile/public/favicons/**
-!profile/public/*.ttf
-# public-web: committed fixtures only (licensed REATIC stays ignored)
-!public-web/public/
-public-web/public/*
-!public-web/public/fixtures/
-!public-web/public/fixtures/**
-!profile/public/*.woff
-!profile/public/*.woff2
-!profile/public/*.otf
-!profile/public/sitemap.xml
-!profile/public/renewal.html
-!profile/public/renewal/
-!profile/public/renewal/**
-!profile/public/robots.txt
+!apps/profile/public/
+apps/profile/public/*
+!apps/profile/public/img/
+!apps/profile/public/img/**
+!apps/profile/public/video/
+!apps/profile/public/video/**
+!apps/profile/public/fonts/
+!apps/profile/public/fonts/**
+!apps/profile/public/favicons/
+!apps/profile/public/favicons/**
+!apps/profile/public/*.ttf
+# apps/public-web: committed fixtures only (licensed REATIC stays ignored)
+!apps/public-web/public/
+apps/public-web/public/*
+!apps/public-web/public/fixtures/
+!apps/public-web/public/fixtures/**
+!apps/profile/public/*.woff
+!apps/profile/public/*.woff2
+!apps/profile/public/*.otf
+!apps/profile/public/sitemap.xml
+!apps/profile/public/renewal.html
+!apps/profile/public/renewal/
+!apps/profile/public/renewal/**
+!apps/profile/public/robots.txt
 !frontend/public/sitemap.xml
 !frontend/public/robots.txt
 !frontend/public/favicons/
@@ -368,5 +368,5 @@ docs/agent/codesight-context.txt
 # Local master assets (originals, upscales, video masters) — never commit
 /asset/
 
-# Generated profile visual QA captures (not runtime assets)
-/profile/artifacts/
+# Generated Profile visual QA captures (not runtime assets)
+/apps/profile/artifacts/

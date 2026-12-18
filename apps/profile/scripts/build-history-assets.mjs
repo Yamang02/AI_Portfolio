@@ -3,7 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 
-const sourceDirectory = path.resolve(process.cwd(), '../asset/history');
+const sourceDirectory = path.resolve(process.cwd(), '../../asset/history');
 const outputDirectory = path.resolve(process.cwd(), 'src/assets/history');
 const temporaryDirectory = path.resolve(process.cwd(), 'tmp/history-assets');
 const imageWidths = [400, 800];

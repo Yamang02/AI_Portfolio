@@ -2,7 +2,7 @@ import { mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const sourceDirectory = path.resolve(process.cwd(), '../asset/intro');
+const sourceDirectory = path.resolve(process.cwd(), '../../asset/intro');
 const outputDirectory = path.resolve(process.cwd(), 'src/assets/intro');
 const sourceImages = [
   { id: 'educator', filename: 'educator.jpg' },

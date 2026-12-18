@@ -3,7 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 
-const sourceDirectory = path.resolve(process.cwd(), '../asset/connect');
+const sourceDirectory = path.resolve(process.cwd(), '../../asset/connect');
 const outputDirectory = path.resolve(process.cwd(), 'src/assets/connect');
 const temporaryDirectory = path.resolve(process.cwd(), 'tmp/connect-assets');
 const megabyte = 1024 * 1024;

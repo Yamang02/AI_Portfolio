@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
-// 저장소 루트에도 잠금 파일이 있으므로 앱 루트를 명시한다.
-const appRoot = fileURLToPath(new URL('.', import.meta.url));
+// pnpm Workspace의 의존성이 저장소 루트 node_modules에 있으므로 루트를 추적 기준으로 삼는다.
+const workspaceRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,9 +10,9 @@ const nextConfig: NextConfig = {
     ...(process.env.NODE_ENV !== 'production' || process.env.PUBLIC_WEB_DEV_ROUTES === '1' ? ['dev.tsx'] : []),
     'tsx', 'ts', 'jsx', 'js',
   ],
-  outputFileTracingRoot: appRoot,
+  outputFileTracingRoot: workspaceRoot,
   turbopack: {
-    root: appRoot,
+    root: workspaceRoot,
   },
 };
 
