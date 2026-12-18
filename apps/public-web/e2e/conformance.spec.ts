@@ -21,7 +21,7 @@ test('type scale, numeric font and named display font follow the system', async 
   const titleStyle = await style(listTitle);
   expect(titleStyle.family).toContain('REATI');
   expect(titleStyle.size).toBe(narrow ? '30px' : '36px');
-  expect(titleStyle.line).toBe(narrow ? '30px' : '45px');
+  expect(titleStyle.line).toBe(narrow ? '36px' : '45px');
   expect(titleStyle.weight).toBe('700');
   const listSlotGap = await page.evaluate(() => {
     const input = document.querySelector<HTMLInputElement>('main input[placeholder]')!;
@@ -63,7 +63,7 @@ test('type scale, numeric font and named display font follow the system', async 
   await page.goto('/teaching/workshop');
   const detailTitle = page.getByRole('heading', { name: '기록 워크숍', level: 1 });
   expect(await style(detailTitle)).toMatchObject({
-    size: narrow ? '30px' : '36px', line: narrow ? '30px' : '45px', weight: '700',
+    size: narrow ? '30px' : '36px', line: narrow ? '36px' : '45px', weight: '700',
   });
   const metadata = page.locator('main header [class*="metadata"]');
   expect(await style(metadata)).toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });

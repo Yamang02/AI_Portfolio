@@ -302,7 +302,7 @@ test('T04 related content uses timeline rows and R3 media and summary order', as
   await page.goto('/projects/archive');
   const cover = page.locator('main [class*="cover"]');
   const summary = page.locator('main [class*="summary"]');
-  const body = page.locator('main [class*="body"]').first();
+  const body = page.locator('main [class*="detailsections"] > [class*="body"]').first();
   const [coverBox, summaryBox, bodyBox] = await Promise.all([cover.boundingBox(), summary.boundingBox(), body.boundingBox()]);
   expect(Math.abs(summaryBox!.y - coverBox!.y - coverBox!.height - 24)).toBeLessThanOrEqual(1);
   expect(Math.abs(bodyBox!.y - summaryBox!.y - summaryBox!.height - 48)).toBeLessThanOrEqual(1);

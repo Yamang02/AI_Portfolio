@@ -9,6 +9,7 @@ import {
   siYoutube,
 } from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
+import { IconText } from './IconText';
 import { getSiteFromUrl, type SiteName } from './site';
 import styles from './site-icon.module.css';
 
@@ -55,5 +56,7 @@ export function SiteIconLink({ label, url, variant = 'icon' }: SiteIconLinkProps
     aria-label={label}
     title={label}
     data-site={site}
-  ><span className={styles.icon}><Mark site={site} /></span>{variant !== 'icon' && <><span>{label}</span>{variant === 'text' && <span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span>}</>}</a>;
+  >{variant === 'icon' ? <Mark site={site} /> : <IconText className={styles.pair} icon={<Mark site={site} />} size="body-sm">
+    <span className={styles.label}>{label}</span>{variant === 'text' && <span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span>}
+  </IconText>}</a>;
 }
