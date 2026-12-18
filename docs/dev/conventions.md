@@ -76,4 +76,4 @@ Framework의 표준 명명 관례를 존중한다. Manager, Helper, Handler, Dat
 
 원본의 **중첩 1단계, 상태 변화 5회, 분기 3개, 논리 연산자 2개, 명령형 루프 우선** 같은 수치·스타일 규칙은 보편적 강제 규칙으로 승격하지 않았다. 해당 숫자는 lint 규칙이나 팀 결정으로 별도 채택한 경우에만 강제한다. 구형 가이드의 특정 CRUD 파일 구조·구현 현황도 현재 규약이 아니다.
 
-프론트엔드 및 백엔드의 구체적인 관례는 각각 [Frontend conventions](./frontend/conventions.md)와 [Backend conventions](./backend/conventions.md)를 따른다.
+프론트엔드 및 백엔드의 구체적인 관례는 각각 [Frontend conventions](./frontend/conventions.md)와 [Public API conventions](./backend/public-api-conventions.md)를 따른다. 제거된 Java/Spring 규칙은 [historical reference](./backend/conventions.md)로 보존한다.
