@@ -57,6 +57,7 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
 
   const stack = await measureTextStack(page, grammar === 'teaching-table' && width < 640 ? 'teaching' : grammar);
   result['text stack'] = stack;
+  result['chips'] = await measureChipGrammar(page, grammar, width);
 
   const selectedCandidates = await page.locator('a[aria-current="page"]').all();
   const selectedTab = await (async () => {
@@ -111,24 +112,17 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
       const firstYear = groups.first().locator(':scope > h2');
       const isTableRendered = grammar === 'teaching-table' && width >= 640;
       const firstRow = isTableRendered ? groups.first().locator('[role="row"] [role="cell"]').first() : groups.first().locator('button[aria-controls^="teaching-details-"] h2').first();
-      const nextYear = groups.nth(1).locator(':scope > h2');
-      const lastRow = isTableRendered ? groups.first().locator('[role="row"]').last() : groups.first().locator('button[aria-controls^="teaching-details-"]').last();
       const yearGap = gapBetween(await ink(firstYear), await ink(firstRow));
-      const lastVisibleInkBottom = await lastRow.evaluate((row) => {
-        const measure = (element: Element, line: 'first' | 'last' = 'first') => window.__measureInk(element, line);
-        const textElements = row.querySelectorAll('[role="cell"], h2, [class*="rowMetadata"]');
-        const textBottoms = [...textElements].map((element) => measure(element, 'last').bottom);
-        const iconBottoms = [...row.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom);
-        const skills = [...row.querySelectorAll('[class*="skills"] > *')];
-        const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
-          ? measure(skill, 'last').bottom
-          : skill.getBoundingClientRect().bottom);
-        return Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
-      });
-      const yearBreak = (await ink(nextYear)).top - lastVisibleInkBottom;
-      console.log(`P04 ${grammar} ${width}: year/first ${yearGap}px; year break ${yearBreak}px`);
+      const dividers = await measureYearDividers(groups);
+      const yearBreak = dividers[0]?.gap ?? Number.NaN;
+      console.log(`P04 ${grammar} ${width}: year/first ${yearGap}px; dividers ${JSON.stringify(dividers)}`);
       expect.soft(Math.abs(yearGap - 20)).toBeLessThanOrEqual(1);
-      expect(Math.abs(yearBreak - 40)).toBeLessThanOrEqual(1);
+      expect.soft(dividers.length).toBeGreaterThan(0);
+      dividers.forEach((divider, index) => {
+        expect.soft(divider.border, `${grammar} divider ${index + 1}`).toBe(index < dividers.length - 1 ? '1px' : '0px');
+        if (divider.gap !== null) expect.soft(Math.abs(divider.gap - 24)).toBeLessThanOrEqual(1);
+      });
+      expect.soft(dividers.at(-1)?.border).toBe('0px');
       result['year group'] = `${yearGap}/${yearBreak}px`;
     } else result['year group'] = 'n/a';
   } else if (grammar === 'resume') {
@@ -138,26 +132,34 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
       if (groups.length < 2) return null;
       const measure = (element: Element, line: 'first' | 'last' = 'first') => window.__measureInk(element, line);
       const first = groups[0]!;
-      const second = groups[1]!;
       const firstYear = first.querySelector('h2')!;
       const firstTitle = first.querySelector('[class*="rowTitle"]')!;
       const firstText = innerWidth < 640 ? firstTitle.parentElement!.querySelector('[class*="period"]')! : firstTitle;
       const firstEventSurface = [...first.querySelectorAll('[class*="event"]')]
         .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)');
-      const lastTitle = first.querySelectorAll('[class*="rowTitle"]');
-      const lastRow = lastTitle[lastTitle.length - 1]!.parentElement!;
-      // Measure the title text element: the wrapper mixes icon, hidden label and link font metrics.
-      const titleWrapper = lastTitle[lastTitle.length - 1]!;
-      const titleText = [...titleWrapper.children].find((element) => !element.className.toString().includes('mobileLabel')
-        && !element.className.toString().includes('kind')) ?? titleWrapper;
-      const lastMeta = lastRow.querySelector('[class*="meta"]');
-      const lastEventSurface = [...first.querySelectorAll('[class*="event"]')]
-        .find((surface) => surface.contains(lastRow) && getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
-      const lastInkBottom = Math.max(measure(titleText, 'last').bottom,
-        ...[...lastTitle[lastTitle.length - 1]!.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom),
-        ...(lastMeta ? [measure(lastMeta, 'last').bottom] : []),
-        ...(lastEventSurface ? [lastEventSurface.getBoundingClientRect().bottom] : []));
-      const next = measure(second.querySelector('h2')!).top - lastInkBottom;
+      const dividers = Array.from(groups).slice(0, -1).map((group, index) => {
+        const bounds = group.getBoundingClientRect();
+        const nextGroup = groups[index + 1]!;
+        return { border: getComputedStyle(group).borderBottomWidth,
+          gap: measure(nextGroup.querySelector('h2')!).top - bounds.bottom };
+      });
+      const lastGroupBorder = getComputedStyle(groups[groups.length - 1]!).borderBottomWidth;
+      const eventEndingGroup = Array.from(groups).find((group) => {
+        const finalChild = group.lastElementChild;
+        return !!finalChild && [...finalChild.querySelectorAll('[class*="event"]')]
+          .some((surface) => getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
+      });
+      const eventEndingSurface = eventEndingGroup && [...eventEndingGroup.querySelectorAll('[class*="event"]')]
+        .find((surface) => getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
+      const eventEnding = eventEndingGroup && eventEndingSurface ? {
+        border: getComputedStyle(eventEndingGroup).borderBottomWidth,
+        color: getComputedStyle(eventEndingGroup).borderBottomColor,
+        surfaceGap: eventEndingGroup.getBoundingClientRect().bottom
+          - Number.parseFloat(getComputedStyle(eventEndingGroup).borderBottomWidth)
+          - eventEndingSurface.getBoundingClientRect().bottom,
+        bottomPadding: getComputedStyle(eventEndingSurface.querySelector('[class*="row"]')!).paddingBottom,
+      } : null;
+      const next = dividers[0]?.gap ?? Number.NaN;
       const firstGap = firstEventSurface
         ? firstEventSurface.getBoundingClientRect().top - measure(firstYear).bottom
         : measure(firstText).top - measure(firstYear).bottom;
@@ -173,12 +175,22 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
         alignment = { period: center(alignmentRow.querySelector('[class*="period"]')!) - titleCenter,
           meta: center(alignmentRow.querySelector('[class*="meta"]')!) - titleCenter };
       }
-      return { first: firstGap, next, eventSurfaceTop: firstEventSurface?.getBoundingClientRect().top ?? null, alignment };
+      return { first: firstGap, next, dividers, lastGroupBorder, eventEnding,
+        eventSurfaceTop: firstEventSurface?.getBoundingClientRect().top ?? null, alignment };
     });
     if (yearGaps) {
-      console.log(`P04 resume ${width}: year/first ${yearGaps.first}px, year break ${yearGaps.next}px${yearGaps.eventSurfaceTop === null ? '' : `, event surface top ${yearGaps.eventSurfaceTop}px`}`);
+      console.log(`P04 resume ${width}: year/first ${yearGaps.first}px, dividers ${JSON.stringify(yearGaps.dividers)}, last=${yearGaps.lastGroupBorder}${yearGaps.eventSurfaceTop === null ? '' : `, event surface top ${yearGaps.eventSurfaceTop}px`}`);
       expect.soft(Math.abs(yearGaps.first - 20)).toBeLessThanOrEqual(1);
-      expect.soft(Math.abs(yearGaps.next - 40)).toBeLessThanOrEqual(1);
+      yearGaps.dividers.forEach((divider, index) => {
+        expect.soft(divider.border, `resume divider ${index + 1}`).toBe('1px');
+        expect.soft(Math.abs(divider.gap - 24)).toBeLessThanOrEqual(1);
+      });
+      expect.soft(yearGaps.lastGroupBorder).toBe('0px');
+      expect.soft(yearGaps.eventEnding?.border).toBe('1px');
+      // The event surface edge is the boundary, so the divider slot stays but its line is not drawn.
+      expect.soft(yearGaps.eventEnding?.color).toBe('rgba(0, 0, 0, 0)');
+      expect.soft(yearGaps.eventEnding?.bottomPadding).toBe('12px');
+      expect.soft(Math.abs(yearGaps.eventEnding?.surfaceGap ?? Number.NaN)).toBeLessThanOrEqual(1);
       if (yearGaps.alignment) {
         console.log(`P04 resume ${width}: period/title center ${yearGaps.alignment.period}px, meta/title center ${yearGaps.alignment.meta}px`);
         expect.soft(Math.abs(yearGaps.alignment.period)).toBeLessThanOrEqual(1);
@@ -294,9 +306,8 @@ async function measureTextStack(page: Page, grammar: string) {
     const title = row.getByRole('heading');
     const metadata = row.locator('[class*="rowMetadata"]');
     const typeLabel = metadata.locator('[class*="pair"]').first().locator(':scope > span').nth(1);
-    const firstSkill = row.locator('[class*="skills"] > *').first();
     gaps.push(await gapBetween(await ink(title), await ink(typeLabel)));
-    gaps.push(await gapBetween(await ink(typeLabel), await ink(firstSkill)));
+    // The 12px metadata-ink-to-chip-box rule is measured independently below.
   } else if (grammar === 'projects') {
     const card = page.locator('main article').filter({ has: page.locator('p') }).first();
     const period = card.locator('[class*="period"]');
@@ -316,7 +327,6 @@ async function measureTextStack(page: Page, grammar: string) {
     const period = card.locator('[class*="cardPeriod"]');
     const title = card.locator('h3');
     const summary = card.locator('p');
-    const chip = card.locator('[class*="chips"] > *').first();
     if (grammar === 'resume' || page.viewportSize()!.width < 1024) {
       const thumbnail = card.locator(':scope > div').first();
       expect.soft(Math.abs(await gapBetween(await boxInk(thumbnail), await ink(period)) - 16)).toBeLessThanOrEqual(1);
@@ -326,15 +336,15 @@ async function measureTextStack(page: Page, grammar: string) {
     const summaries = page.locator('main article p');
     const wrappedIndex = await firstWrappedSummaryIndex(summaries);
     if (wrappedIndex >= 0) await expectWrappedSummaryPitch(summaries.nth(wrappedIndex), 'resume card summary');
-    if (await chip.count()) gaps.push(await gapBetween(await ink(summary), await ink(chip)));
+    // The 16px summary-ink-to-chip-box rule is measured in measureChipGrammar.
   }
   for (const [index, gap] of gaps.entries()) {
     const viewportWidth = page.viewportSize()!.width;
     const expectedGaps = grammar === 'writing' ? [8, 10]
-        : grammar === 'teaching' ? [10, 8]
+        : grammar === 'teaching' ? [10]
         : grammar === 'projects' ? (viewportWidth < 640 ? [8, 10] : [10])
-          : grammar === 'resume' ? [8, 10, 12]
-            : (viewportWidth < 1024 ? [8, 10, 12] : [10, 12]);
+          : grammar === 'resume' ? [8, 10]
+            : (viewportWidth < 1024 ? [8, 10] : [10]);
     const expected = expectedGaps[index];
     if (expected === undefined) throw new Error(`Missing expected text stack gap for ${grammar} at index ${index}`);
     expect.soft(Math.abs(gap - expected), `${grammar} text stack gap ${index + 1}`).toBeLessThanOrEqual(1);
@@ -360,6 +370,104 @@ async function firstWrappedSummaryIndex(locator: Locator): Promise<number> {
     range.selectNodeContents(element);
     return range.getClientRects().length >= 2;
   }));
+}
+
+async function measureYearDividers(groups: Locator) {
+  return groups.evaluateAll((elements) => elements.map((group, index) => {
+    const next = elements[index + 1];
+    const measure = (element: Element) => window.__measureInk(element);
+    return { border: getComputedStyle(group).borderBottomWidth,
+      gap: next ? measure(next.querySelector(':scope > h2')!).top - group.getBoundingClientRect().bottom : null };
+  }));
+}
+
+async function measureChipGrammar(page: Page, grammar: string, width: number): Promise<string> {
+  if (grammar === 'teaching' || grammar === 'teaching-table') {
+    const table = grammar === 'teaching-table' && width >= 640;
+    const row = table
+      ? page.locator('main [role="rowgroup"] article').filter({ hasText: '열두 회차 워크숍' }).first()
+      : page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
+    const badges = table
+      ? row.locator('[role="cell"] [class*="skills"] > span:not([class*="moreSkills"])')
+      : row.locator('[class*="skills"] > span:not([class*="moreSkills"])');
+    const texts = await badges.allTextContents();
+    console.log(`P04 teaching badges ${width}px (${table ? 'table' : 'list'}): ${JSON.stringify(texts)}`);
+    expect.soft(texts[0]).toBe('Google Docs');
+    if (!table) expect.soft(texts.slice(0, 3)).toEqual(['Google Docs', 'Miro', '설계']);
+    if (await badges.count()) await expectBadgeBox(badges.first(), 'technology');
+    if (!table && await badges.count() > 2) {
+      await expectBadgeBox(badges.nth(2), 'topic');
+      const chipBox = await badges.first().boundingBox();
+      const text = await row.locator('[class*="rowMetadata"]').evaluate((element) => window.__measureInk(element, 'last'));
+      const gap = chipBox!.y - text.bottom;
+      console.log(`P04 teaching text-to-chip-box ${width}px: ${gap}px`);
+      expect.soft(Math.abs(gap - 12)).toBeLessThanOrEqual(1);
+    }
+    return table ? `table ${texts[0] ?? 'none'}` : `${texts.slice(0, 3).join(',')}`;
+  }
+
+  if (grammar === 'resume') {
+    const card = page.locator('main [class*="cards"] article').first();
+    const chip = card.locator('[class*="chips"] > *').first();
+    if (await chip.count()) {
+      await expectBadgeBox(chip, 'technology');
+      const chipBox = await chip.boundingBox();
+      const summary = card.locator('p');
+      const text = await (await summary.count() ? summary : card.locator('h3')).evaluate((element) => window.__measureInk(element, 'last'));
+      const gap = chipBox!.y - text.bottom;
+      console.log(`P04 resume card text-to-chip-box ${width}px: ${gap}px`);
+      expect.soft(Math.abs(gap - 16)).toBeLessThanOrEqual(1);
+    }
+    const noSummary = page.locator('main [class*="cards"] article').filter({ hasText: '작은 정원' }).first();
+    const noSummaryChip = noSummary.locator('[class*="chips"] > *').first();
+    if (await noSummaryChip.count()) {
+      const chipBox = await noSummaryChip.boundingBox();
+      const title = await noSummary.locator('h3').evaluate((element) => window.__measureInk(element, 'last'));
+      const gap = chipBox!.y - title.bottom;
+      console.log(`P04 resume no-summary card text-to-chip-box ${width}px: ${gap}px`);
+      expect.soft(Math.abs(gap - 16)).toBeLessThanOrEqual(1);
+    }
+    return 'resume badge';
+  }
+
+  if (grammar === 'detail') {
+    const linkChip = page.locator('main [class*="infoChips"] a > span').first();
+    if (await linkChip.count()) {
+      const metrics = await chipMetrics(linkChip);
+      console.log(`P04 detail link chip ${width}px: ${JSON.stringify(metrics)}`);
+      expect.soft(metrics.border).toBe('1px');
+      expect.soft(metrics.background).toBe('rgba(0, 0, 0, 0)');
+      expect.soft(metrics.color).toBe(metrics.expectedPrimary);
+      return 'detail link chip';
+    }
+  }
+  return 'n/a';
+}
+
+async function expectBadgeBox(locator: Locator, kind: 'technology' | 'topic') {
+  const metrics = await chipMetrics(locator);
+  console.log(`P04 ${kind} badge: ${JSON.stringify(metrics)}`);
+  expect.soft(metrics.height).toBe(22);
+  expect.soft(metrics.border).toBe('0px');
+  expect.soft(metrics.background).toBe(metrics.expectedSubtle);
+  expect.soft(metrics.color).toBe(kind === 'technology' ? metrics.expectedPrimary : metrics.expectedSecondary);
+}
+
+async function chipMetrics(locator: Locator) {
+  return locator.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const sample = document.createElement('span');
+    document.body.append(sample);
+    sample.style.color = 'var(--ds-color-text-primary)';
+    const expectedPrimary = getComputedStyle(sample).color;
+    sample.style.color = 'var(--ds-color-text-secondary)';
+    const expectedSecondary = getComputedStyle(sample).color;
+    sample.style.backgroundColor = 'var(--ds-color-bg-subtle)';
+    const expectedSubtle = getComputedStyle(sample).backgroundColor;
+    sample.remove();
+    return { height: element.getBoundingClientRect().height, border: style.borderTopWidth, background: style.backgroundColor,
+      color: style.color, expectedPrimary, expectedSecondary, expectedSubtle };
+  });
 }
 
 async function boxInk(locator: Locator): Promise<InkBounds> {

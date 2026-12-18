@@ -98,7 +98,7 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     await expect(page.getByRole('radiogroup', { name: '보기' })).toBeHidden();
   }
   else {
-    await expect(header.getByRole('columnheader')).toHaveText(['과정', '주제', '기관', '역할', '']);
+    await expect(header.getByRole('columnheader')).toHaveText(['과정', '기술·주제', '기관', '역할', '']);
     const metrics = await table.evaluate((t) => {
       const header = t.querySelector('[role="row"]')!;
       const row = t.querySelector('[role="rowgroup"] [role="row"]')!;
@@ -107,16 +107,13 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
         r.selectNode(walker.nextNode()!); return r.getBoundingClientRect(); };
       const heads = [...header.children];
       const years = [...t.querySelectorAll('h2')];
-      const firstYearRows = t.querySelector('[role="rowgroup"]')!.querySelectorAll('[role="row"]');
-      const rows = [...firstYearRows];
-      const lastRow = rows[rows.length - 1]!;
       const hr = header.getBoundingClientRect();
       const ink = (element: Element, line: 'first' | 'last' = 'first') =>
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       return { height: hr.height, center: text(heads[0]!).top + text(heads[0]!).height / 2 - (hr.top + (hr.height - 1) / 2),
         align: heads.slice(0, 4).map((h, i) => h.getBoundingClientRect().left - cells[i]!.getBoundingClientRect().left),
         first: text(years[0]!).top - hr.bottom, row: ink(cells[0]!).top - ink(years[0]!).bottom,
-        between: ink(years[1]!).top - ink(lastRow.children[0]!, 'last').bottom,
+        between: ink(years[1]!).top - t.querySelector('[role="rowgroup"]')!.getBoundingClientRect().bottom,
         borders: years.map((e) => getComputedStyle(e).borderTopWidth) };
     });
     expect(metrics.height).toBe(32);
@@ -124,7 +121,7 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     expect(metrics.align.every((v) => Math.abs(v) <= 1)).toBeTruthy();
     expect(Math.abs(metrics.first - 24)).toBeLessThanOrEqual(2);
     expect(Math.abs(metrics.row - 20)).toBeLessThanOrEqual(1);
-    expect(Math.abs(metrics.between - 40)).toBeLessThanOrEqual(2);
+    expect(Math.abs(metrics.between - 24)).toBeLessThanOrEqual(1);
     expect(metrics.borders.every((v) => v === '0px')).toBeTruthy();
     const title = table.locator('[role="rowgroup"] [role="row"] [class*="tableTitle"]').first();
     const disclosure = table.locator('[role="rowgroup"] [role="row"] button[aria-expanded]').first();

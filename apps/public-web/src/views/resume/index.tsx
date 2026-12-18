@@ -111,7 +111,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
             {cards && row.technologies
               && <div
-              className={`${styles.chips} ${styles.cardChips}`}>{row.technologies.map((tech) => <Chip key={tech} tone="technology">{tech}</Chip>)}</div>}
+              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}</div>}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>

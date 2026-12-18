@@ -9,8 +9,16 @@ export function TitleLink({ href, children }: Readonly<{ href: string; children:
   return <a className={styles.titleLink} href={href}>{children}</a>;
 }
 
-export function Chip({ children, tone = 'default' }: Readonly<{ children: ReactNode; tone?: 'default' | 'technology' }>) {
-  return <span className={`${styles.chip}${tone === 'technology' ? ` ${styles.technologyChip}` : ''}`}>{children}</span>;
+type ChipKind = 'technology' | 'topic';
+type ChipProps = Readonly<{ children: ReactNode; kind: ChipKind; title?: string } & (
+  | { variant: 'badge'; href?: never }
+  | { variant: 'link'; href: string }
+)>;
+
+export function Chip({ children, kind, variant, href, title }: ChipProps) {
+  const chip = <span className={styles.chip} data-chip-kind={kind} data-chip-variant={variant} title={title}>{children}</span>;
+  if (variant === 'link') return <Link className={styles.chipLink} href={href} title={title}>{chip}</Link>;
+  return chip;
 }
 
 export function Badge({ children, active = false }: Readonly<{ children: ReactNode; active?: boolean }>) {

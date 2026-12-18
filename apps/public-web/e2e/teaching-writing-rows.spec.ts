@@ -57,7 +57,7 @@ test('teaching rows reveal metadata in both views and preserve view query state'
     await group.locator('label').filter({ hasText: '표' }).click();
     await expect(page).toHaveURL(/view=table/);
     const table = page.getByRole('table', { name: '교육 목록' });
-    await expect(table.getByRole('columnheader')).toHaveText(['과정', '주제', '기관', '역할', '']);
+    await expect(table.getByRole('columnheader')).toHaveText(['과정', '기술·주제', '기관', '역할', '']);
     await expect(table.getByRole('columnheader', { name: '기간' })).toHaveCount(0);
     await page.getByLabel('검색').fill('워크숍');
     await expect(page).toHaveURL(/search=%EC%9B%8C%ED%81%AC%EC%88%8D.*view=table|view=table.*search=%EC%9B%8C%ED%81%AC%EC%88%8D/);
@@ -79,12 +79,12 @@ test('teaching rows reveal metadata in both views and preserve view query state'
     title.boundingBox(), metadata.boundingBox(),
     workshopRow.boundingBox(), workshopRow.locator('[class*="content"]').first().boundingBox(),
   ]);
-  const [titleInk, typeInk, skillInk] = await Promise.all([
+  const [titleInk, typeInk, skillBox, metadataInk] = await Promise.all([
     title.evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element)),
     metadataItems.first().locator('[class*="pair"] > span').last().evaluate((element) =>
       (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element)),
-    skills.locator('[class*="chip"]').first().evaluate((element) =>
-      (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element)),
+    skills.locator('[class*="chip"]').first().boundingBox(),
+    metadata.evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, 'last')),
   ]);
   await expect(metadataItems).toHaveCount(3);
   await expect(workshopRow.locator('[class*="thumbnail"]')).toHaveCount(0);
@@ -94,8 +94,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   expect(Math.abs(titleBox!.y - contentBox!.y)).toBeLessThanOrEqual(1);
   expect(Math.abs(metadataBox!.y - titleBox!.y - titleBox!.height - 1.5)).toBeLessThanOrEqual(1);
   expect(Math.abs(typeInk.top - titleInk.bottom - 10)).toBeLessThanOrEqual(1);
-  expect(Math.abs(skillInk.top - typeInk.bottom - 8)).toBeLessThanOrEqual(1);
-  await expect(workshopRow.locator('[class*="skills"] > [class*="chip"]')).toHaveCount(1);
+  expect(Math.abs(skillBox!.y - metadataInk.bottom - 12)).toBeLessThanOrEqual(1);
+  await expect(workshopRow.locator('[class*="skills"] > [class*="chip"]')).not.toHaveCount(0);
   await expect(workshopRow).not.toContainText(/2024|\d+회|\d+시간/);
   const typeIcon = metadataItems.nth(0).locator('svg');
   const typePair = metadataItems.nth(0).locator('[class*="pair"]');
@@ -168,7 +168,7 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   await expect(imageRow.getByRole('img', { name: '열두 회차 워크숍 대표 이미지' })).toHaveCount(0);
   const manySkillsRow = page.locator('main button[aria-controls="teaching-details-teaching-example-25"]');
   await expect(manySkillsRow.locator('[class*="moreSkills"]')).toHaveText('+1');
-  await expect(manySkillsRow.locator('[class*="moreSkills"]')).toHaveAttribute('aria-label', '주제 1개 더');
+  await expect(manySkillsRow.locator('[class*="moreSkills"]')).toHaveAttribute('aria-label', '기술·주제 1개 더');
   await manySkillsRow.click();
   await expect(manySkillsRow.locator('[class*="moreSkills"]')).toHaveCount(0);
   await expect(manySkillsRow.locator('[class*="skills"] > [class*="chip"]')).toHaveCount(4);
@@ -200,8 +200,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   const panel = page.locator('#teaching-details-workshop');
   await expect(panel.locator('dt')).toHaveText(['실적', '기간', '기관', '행사', '기술']);
   await expect(panel.getByRole('table')).toHaveCount(0);
-  await expect(panel.locator('dd').nth(4).locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveText(['TypeScript']);
-  await expect(panel.locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveCount(1);
+  await expect(panel.locator('dd').nth(4).locator('[class*="technologyChips"] > [data-chip-kind="technology"]')).toHaveText(['TypeScript']);
+  await expect(panel.locator('[class*="technologyChips"] > [data-chip-kind="technology"]')).toHaveCount(1);
   await expect(panel.getByRole('img')).toHaveCount(0);
   const metadataLabel = await panel.locator('dt').first().boundingBox();
   expect(metadataLabel!.width).toBeCloseTo(48, 0);
@@ -220,7 +220,7 @@ test('teaching rows reveal metadata in both views and preserve view query state'
       const panelImage = openPanel.getByRole('img', { name: '열두 회차 워크숍 대표 이미지' });
       await expect(panelImage).toBeVisible();
       await expect(openPanel.locator('dt')).toHaveText(['실적', '기간', '기술']);
-      await expect(openPanel.locator('dd').nth(2).locator('[class*="technologyChips"] > [class*="technologyChip"]')).toHaveText(['Google Docs', 'Miro']);
+      await expect(openPanel.locator('dd').nth(2).locator('[class*="technologyChips"] > [data-chip-kind="technology"]')).toHaveText(['Google Docs', 'Miro']);
       const imageBox = await panelImage.boundingBox();
       expect(imageBox!.width).toBeCloseTo(240, 0);
       expect(imageBox!.height).toBeCloseTo(135, 0);
@@ -276,11 +276,11 @@ test('teaching rows reveal metadata in both views and preserve view query state'
         expect(Math.abs(tableText.iconGap - 8)).toBeLessThanOrEqual(0.5);
         await expect(titleCell).toBeVisible();
         await row.click();
-        await expect(tableRow.locator('[class*="moreSkills"]')).toHaveText('+3');
-        await expect(tableRow.locator('[class*="moreSkills"]')).toHaveAttribute('aria-label', '주제 3개 더');
+        await expect(tableRow.locator('[class*="moreSkills"]')).toHaveText('+5');
+        await expect(tableRow.locator('[class*="moreSkills"]')).toHaveAttribute('aria-label', '기술·주제 5개 더');
         await row.click();
         await expect(tableRow.locator('[class*="moreSkills"]')).toHaveCount(0);
-        await expect(tableRow.getByRole('cell').nth(1).locator('[class*="skills"] > [class*="chip"]')).toHaveCount(4);
+        await expect(tableRow.getByRole('cell').nth(1).locator('[class*="skills"] > [class*="chip"]')).toHaveCount(6);
       }
     }
   }

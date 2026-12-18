@@ -1,15 +1,7 @@
-/* The top inset is the measured first title ink; the last-row inset is set by the content variant below. */
+/* The top inset is the measured first title ink. */
 .list { --year-row-ink-top-inset: 16.5px; min-width: 0; }
-/* The table's first cell ink top inset is 16px; its last-row inset is set by the content variant below. */
+/* The table's first cell ink top inset is 16px. */
 .table { --year-row-ink-top-inset: 16px; min-width: 0; }
-/* No-chip list rows leave 12.5px from group boundary to their last text ink. */
-.yearWithoutSkills { --year-row-ink-bottom-inset: 12.5px; }
-/* Chip-border list rows leave 12px from group boundary to their lowest visible ink. */
-.yearWithSkills { --year-row-ink-bottom-inset: 12px; }
-/* No-chip table rows leave 13px from group boundary to their last cell text ink. */
-.table .yearWithoutSkills { --year-row-ink-bottom-inset: 13px; }
-/* Chip-border table rows leave 12px from group boundary to their lowest visible ink. */
-.table .yearWithSkills { --year-row-ink-bottom-inset: 12px; }
 .item { min-width: 0; }
 .item + .item { border-top: 1px solid var(--ds-color-border-default); }
 .listTrigger { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }

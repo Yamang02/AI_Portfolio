@@ -249,6 +249,22 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   });
   console.log(`conformance resume event-first surface gap: ${eventFirstYearGap}px`);
   expect.soft(Math.abs(eventFirstYearGap - 20)).toBeLessThanOrEqual(1);
+  const resumeDividers = await page.evaluate(() => {
+    const history = document.querySelector('main [class*="resumeSections"] > section:has(> div > section[class*="yearGroup"])')!;
+    const groups = [...history.querySelectorAll('section[class*="yearGroup"]')];
+    const measure = (element: Element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element);
+    const separators = groups.slice(0, -1).map((group, index) => ({
+      border: getComputedStyle(group).borderBottomWidth,
+      nextInkFromLine: measure(groups[index + 1]!.querySelector(':scope > h2')!).top - group.getBoundingClientRect().bottom,
+    }));
+    return { separators, lastBorder: getComputedStyle(groups[groups.length - 1]!).borderBottomWidth };
+  });
+  console.log(`conformance resume dividers: ${JSON.stringify(resumeDividers)}`);
+  resumeDividers.separators.forEach((divider, index) => {
+    expect.soft(divider.border, `resume divider ${index + 1}`).toBe('1px');
+    expect.soft(Math.abs(divider.nextInkFromLine - 24)).toBeLessThanOrEqual(1);
+  });
+  expect.soft(resumeDividers.lastBorder).toBe('0px');
 
   if (info.project.name === 'wide') {
     const spacing = await page.evaluate(() => {
@@ -270,10 +286,6 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       const lastEventSurface = [...firstYearGroup.querySelectorAll('[class*="event"]')]
         .find((surface) => surface.contains(lastRow) && getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
-      const visibleBottoms = [measure(lastTitle, 'last').bottom,
-        ...[...lastTitleWrapper.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom),
-        ...(lastRow.querySelector('[class*="meta"]') ? [measure(lastRow.querySelector('[class*="meta"]')!, 'last').bottom] : []),
-        ...(lastEventSurface ? [lastEventSurface.getBoundingClientRect().bottom] : [])];
       const alignmentRow = [...document.querySelectorAll('main [class*="yearGroup"] [class*="row"]')].find((row) => row.querySelector('[class*="period"]')
         && row.querySelector('[class*="rowTitle"]') && row.querySelector('[class*="meta"]'))!;
       const alignmentWrapper = alignmentRow.querySelector('[class*="rowTitle"]')!;
@@ -281,9 +293,8 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
       const center = (element: Element) => { const bounds = measure(element); return (bounds.top + bounds.bottom) / 2; };
       return {
         headerToYear: firstYear.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
-        yearToRow: [...firstYearGroup.querySelectorAll('[class*="event"]')]
-          .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')!.getBoundingClientRect().top - measure(firstYear).bottom,
-        rowToYear: measure(nextYear).top - Math.max(...visibleBottoms),
+        yearToRow: lastEventSurface!.getBoundingClientRect().top - measure(firstYear).bottom,
+        rowToYear: measure(nextYear).top - firstYearGroup.getBoundingClientRect().bottom,
         periodTitleCenter: center(alignmentRow.querySelector('[class*="period"]')!) - center(alignmentTitle),
         metaTitleCenter: center(alignmentRow.querySelector('[class*="meta"]')!) - center(alignmentTitle),
         rowPadding: getComputedStyle(firstRowContainer).paddingTop,
@@ -295,7 +306,7 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
     expect(Math.abs(spacing.headerToYear - 24)).toBeLessThanOrEqual(2);
     console.log(`conformance resume wide: year/event ${spacing.yearToRow}px; year break ${spacing.rowToYear}px; period/title center ${spacing.periodTitleCenter}px; meta/title center ${spacing.metaTitleCenter}px`);
     expect.soft(Math.abs(spacing.yearToRow - 20)).toBeLessThanOrEqual(1);
-    expect.soft(Math.abs(spacing.rowToYear - 40)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(spacing.rowToYear - 24)).toBeLessThanOrEqual(1);
     expect.soft(Math.abs(spacing.periodTitleCenter)).toBeLessThanOrEqual(1);
     expect.soft(Math.abs(spacing.metaTitleCenter)).toBeLessThanOrEqual(1);
     expect(spacing.rowPadding).toBe('12px');
@@ -303,6 +314,23 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
     expect(spacing.headerHeight).toBe('32px');
     expect(spacing.headerAlign).toBe('center');
   }
+
+  await page.goto('/projects/archive');
+  await page.mouse.move(0, 0);
+  const linkChip = page.locator('main [class*="infoChips"] a > span').first();
+  const linkChipStyle = await linkChip.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const sample = document.createElement('span');
+    sample.style.color = 'var(--ds-color-text-primary)';
+    document.body.append(sample);
+    const expectedPrimary = getComputedStyle(sample).color;
+    sample.remove();
+    return { border: style.borderTopWidth, background: style.backgroundColor, color: style.color, expectedPrimary };
+  });
+  console.log(`conformance detail link chip: ${JSON.stringify(linkChipStyle)}`);
+  expect.soft(linkChipStyle.border).toBe('1px');
+  expect.soft(linkChipStyle.background).toBe('rgba(0, 0, 0, 0)');
+  expect.soft(linkChipStyle.color).toBe(linkChipStyle.expectedPrimary);
 });
 
 test('no non-code element computes to the system monospace font', async ({ page }) => {

@@ -57,7 +57,7 @@ export default function ComponentsPage() {
               <IconButton label="검색"><Search /></IconButton>
               <IconButton label="선택됨" active><Search /></IconButton>
               <IconButton label="비활성" disabled><Search /></IconButton>
-              <Chip>기술</Chip>
+              <Chip variant="badge" kind="technology">기술</Chip>
               <Badge>3</Badge>
               <Badge active>2</Badge>
               <Checkbox label="선택됨" defaultChecked />

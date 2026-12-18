@@ -55,25 +55,7 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const listRows = firstTeachingGroup.locator('button[aria-controls^="teaching-details-"] h2');
     const listYearToFirst = (await ink(listRows.first())).top - (await ink(firstTeachingGroup.locator(':scope > h2'))).bottom;
     expect.soft(Math.abs(listYearToFirst - 20)).toBeLessThanOrEqual(1);
-    const listYearBreaks = await teachingGroups.evaluateAll((groups) => {
-      const measure = (element: Element, line: 'first' | 'last' = 'first') =>
-        (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
-      return groups.slice(0, -1).map((group, index) => {
-        const row = group.querySelector(':scope > article:last-child button[aria-controls^="teaching-details-"]')!;
-        const textBottoms = [...row.querySelectorAll('h2, [class*="rowMetadata"]')]
-          .map((element) => measure(element, 'last').bottom);
-        const iconBottoms = [...row.querySelectorAll('[class*="rowMetadata"] svg')]
-          .map((icon) => icon.getBoundingClientRect().bottom);
-        const skills = [...row.querySelectorAll('[class*="skills"] > *')];
-        const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
-          ? measure(skill, 'last').bottom
-          : skill.getBoundingClientRect().bottom);
-        const nextYear = groups[index + 1]!.querySelector(':scope > h2')!;
-        const lastBottom = Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
-        return measure(nextYear).top - lastBottom;
-      });
-    });
-    for (const gap of listYearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+    await expectGroupDividers(teachingGroups, `teaching list ${width}px`);
 
     const rowWithSkills = page.locator('main button[aria-controls^="teaching-details-"]')
       .filter({ has: page.locator('[class*="skills"] > *') }).first();
@@ -82,8 +64,36 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const typeLabel = metadata.locator('[class*="pair"]').first().locator(':scope > span').nth(1);
     const firstSkill = rowWithSkills.locator('[class*="skills"] > *').first();
     expectGap(await ink(teachingTitle), await ink(typeLabel), 10);
-    expectGap(await ink(typeLabel), await ink(firstSkill), 8);
+    const firstSkillBox = await firstSkill.boundingBox();
+    const metadataInk = await ink(metadata, 'last');
+    expect.soft(Math.abs(firstSkillBox!.y - metadataInk.bottom - 12)).toBeLessThanOrEqual(1);
     expect(await metadata.locator('[class*="pair"]').first().evaluate((element) => getComputedStyle(element).gap)).toBe('6px');
+
+    const combinedBadgeRow = page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
+    const teachingBadges = combinedBadgeRow.locator('[class*="skills"] > span:not([class*="moreSkills"])');
+    const teachingBadgeTexts = await teachingBadges.allTextContents();
+    console.log(`P02 teaching badge order ${width}px: ${JSON.stringify(teachingBadgeTexts)}`);
+    expect.soft(teachingBadgeTexts.slice(0, 3)).toEqual(['Google Docs', 'Miro', '설계']);
+    const technologyBadgeStyle = await chipBoxMetrics(teachingBadges.first());
+    const topicBadgeStyle = await chipBoxMetrics(teachingBadges.nth(2));
+    console.log(`P02 teaching badge styles ${width}px: ${JSON.stringify([technologyBadgeStyle, topicBadgeStyle])}`);
+    expect.soft(technologyBadgeStyle.height).toBe(22);
+    expect.soft(technologyBadgeStyle.border).toBe('0px');
+    expect.soft(technologyBadgeStyle.background).toBe(technologyBadgeStyle.expectedSubtle);
+    expect.soft(technologyBadgeStyle.color).toBe(technologyBadgeStyle.expectedPrimary);
+    expect.soft(topicBadgeStyle.height).toBe(22);
+    expect.soft(topicBadgeStyle.border).toBe('0px');
+    expect.soft(topicBadgeStyle.background).toBe(topicBadgeStyle.expectedSubtle);
+    expect.soft(topicBadgeStyle.color).toBe(topicBadgeStyle.expectedSecondary);
+    const rowChipBox = await teachingBadges.first().boundingBox();
+    const rowTextInk = await ink(combinedBadgeRow.locator('[class*="rowMetadata"]'), 'last');
+    const rowChipGap = rowChipBox!.y - rowTextInk.bottom;
+    console.log(`P02 teaching text-to-chip-box ${width}px: ${rowChipGap}px`);
+    expect.soft(Math.abs(rowChipGap - 12)).toBeLessThanOrEqual(1);
+    await combinedBadgeRow.click();
+    const expandedBadgeTexts = await combinedBadgeRow.locator('[class*="skills"] > span:not([class*="moreSkills"])').allTextContents();
+    expect.soft(expandedBadgeTexts).toEqual(['Google Docs', 'Miro', '설계', '기록', '진행', '협업']);
+    await combinedBadgeRow.click();
 
     if (width >= 640) {
       await page.goto('/teaching?view=table');
@@ -94,28 +104,16 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const tableFirstRowInk = await ink(firstCell);
       const tableYearToFirst = tableFirstRowInk.top - tableYearInk.bottom;
       expect.soft(Math.abs(tableYearToFirst - 20)).toBeLessThanOrEqual(1);
-      const tableYearBreaks = await tableGroups.evaluateAll((groups) => {
-        const measure = (element: Element, line: 'first' | 'last' = 'first') =>
-          (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
-        return groups.slice(0, -1).map((group, index) => {
-          const row = group.querySelector(':scope > article:last-child [role="row"]')!;
-          const textBottoms = [...row.querySelectorAll('[role="cell"]')].map((cell) => measure(cell, 'last').bottom);
-          const iconBottoms = [...row.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom);
-          const skills = [...row.querySelectorAll('[class*="skills"] > *')];
-          const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
-            ? measure(skill, 'last').bottom
-            : skill.getBoundingClientRect().bottom);
-          const nextYear = groups[index + 1]!.querySelector(':scope > h2')!;
-          const lastBottom = Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
-          return measure(nextYear).top - lastBottom;
-        });
-      });
-      for (const gap of tableYearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+      await expectGroupDividers(tableGroups, 'teaching table');
       const tableGroupWithTwoItems = tableGroups.filter({ has: page.locator('article:nth-of-type(2)') }).first();
       const firstItem = tableGroupWithTwoItems.locator('article').first();
       const secondItem = tableGroupWithTwoItems.locator('article').nth(1);
       await expect(firstItem).not.toHaveCSS('border-top-width', '1px');
       await expect(secondItem).toHaveCSS('border-top-width', '1px');
+      const tableCombinedRow = page.locator('main [role="rowgroup"] article').filter({ hasText: '열두 회차 워크숍' }).first();
+      const tableBadgeTexts = await tableCombinedRow.locator('[role="cell"] [class*="skills"] > span:not([class*="moreSkills"])').allTextContents();
+      console.log(`P02 teaching table badge order: ${JSON.stringify(tableBadgeTexts)}`);
+      expect.soft(tableBadgeTexts.slice(0, 1)).toEqual(['Google Docs']);
     }
 
     await page.goto('/projects');
@@ -155,7 +153,25 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     expect.soft(Math.abs(pinnedThumbToPeriod - 16)).toBeLessThanOrEqual(1);
     expect.soft(Math.abs(pinnedPeriodToTitle - 8)).toBeLessThanOrEqual(1);
     expect.soft(Math.abs(pinnedTitleToSummary - 10)).toBeLessThanOrEqual(1);
-    expectGap(await ink(pinnedSummary), await ink(pinnedChip), 12);
+    const pinnedChipStyle = await chipBoxMetrics(pinnedChip);
+    console.log(`P02 resume card badge style ${width}px: ${JSON.stringify(pinnedChipStyle)}`);
+    expect.soft(pinnedChipStyle.height).toBe(22);
+    expect.soft(pinnedChipStyle.border).toBe('0px');
+    expect.soft(pinnedChipStyle.background).toBe(pinnedChipStyle.expectedSubtle);
+    expect.soft(pinnedChipStyle.color).toBe(pinnedChipStyle.expectedPrimary);
+    const pinnedChipBox = await pinnedChip.boundingBox();
+    const pinnedSummaryInk = await ink(pinnedSummary, 'last');
+    const pinnedChipGap = pinnedChipBox!.y - pinnedSummaryInk.bottom;
+    console.log(`P02 card text-to-chip-box ${width}px: ${pinnedChipGap}px`);
+    expect.soft(Math.abs(pinnedChipGap - 16)).toBeLessThanOrEqual(1);
+    const noSummaryCard = page.locator('main [class*="cards"] article').filter({ hasText: '작은 정원' }).first();
+    const noSummaryTitle = noSummaryCard.locator('h3');
+    const noSummaryChip = noSummaryCard.locator('[class*="chips"] > *').first();
+    const noSummaryChipBox = await noSummaryChip.boundingBox();
+    const noSummaryTitleInk = await ink(noSummaryTitle, 'last');
+    const noSummaryChipGap = noSummaryChipBox!.y - noSummaryTitleInk.bottom;
+    console.log(`P02 card without summary text-to-chip-box ${width}px: ${noSummaryChipGap}px`);
+    expect.soft(Math.abs(noSummaryChipGap - 16)).toBeLessThanOrEqual(1);
     expect(await pinnedTitle.evaluate((element) => getComputedStyle(element).fontWeight)).toBe('600');
     const wrappedResumeIndex = await firstWrappedSummaryIndex(page.locator('main article p'));
     if (wrappedResumeIndex >= 0) {
@@ -179,7 +195,8 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const developerTitleToSummary = (await ink(developerSummary)).top - (await ink(developerTitle)).bottom;
     expect.soft(Math.abs(developerPeriodToTitle - 8)).toBeLessThanOrEqual(1);
     expect.soft(Math.abs(developerTitleToSummary - 10)).toBeLessThanOrEqual(1);
-    expectGap(await ink(developerSummary), await ink(developerChip), 12);
+    const developerChipBox = await developerChip.boundingBox();
+    expect.soft(Math.abs(developerChipBox!.y - (await ink(developerSummary)).bottom - 16)).toBeLessThanOrEqual(1);
     const wrappedDeveloperIndex = await firstWrappedSummaryIndex(page.locator('main article p'));
     if (wrappedDeveloperIndex >= 0) {
       const wrappedSummary = page.locator('main article p').nth(wrappedDeveloperIndex);
@@ -204,28 +221,23 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const firstGroup = groups[0]!;
       const firstYear = firstGroup.querySelector('h2')!;
       const yearBreaks = Array.from(groups).slice(0, -1).map((group, index) => {
-        const titles = group.querySelectorAll('[class*="rowTitle"]');
-        const lastRow = titles[titles.length - 1]!.parentElement!;
-        const rowTitle = lastRow.querySelector('[class*="rowTitle"]')!;
-        const title = [...rowTitle.children].find((element) => !element.className.toString().includes('mobileLabel')
-          && !element.className.toString().includes('kind'))!;
-        const visibleBottoms = [measure(title, 'last').bottom,
-          ...[...rowTitle.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom)];
-        const meta = lastRow.querySelector('[class*="meta"]');
-        if (meta) visibleBottoms.push(measure(meta, 'last').bottom);
-        const eventSurface = [...group.querySelectorAll('[class*="event"]')]
-          .find((surface) => surface.contains(lastRow) && getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
-        if (eventSurface) visibleBottoms.push(eventSurface.getBoundingClientRect().bottom);
         const nextYear = groups[index + 1]!.querySelector('h2')!;
-        const lastBottom = Math.max(...visibleBottoms);
-        return measure(nextYear).top - lastBottom;
+        const bounds = group.getBoundingClientRect();
+        return { border: getComputedStyle(group).borderBottomWidth,
+          nextInkFromLine: measure(nextYear).top - bounds.bottom };
       });
+      const lastGroupBorder = getComputedStyle(groups[groups.length - 1]!).borderBottomWidth;
       const firstEventSurface = [...firstGroup.querySelectorAll('[class*="event"]')]
         .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')!;
-      return { yearToEventSurface: firstEventSurface.getBoundingClientRect().top - measure(firstYear).bottom, yearBreaks };
+      return { yearToEventSurface: firstEventSurface.getBoundingClientRect().top - measure(firstYear).bottom, yearBreaks, lastGroupBorder };
     });
     expect.soft(Math.abs(resumeYearGaps.yearToEventSurface - 20)).toBeLessThanOrEqual(1);
-    for (const gap of resumeYearGaps.yearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+    console.log(`P02 resume separators ${width}px: ${JSON.stringify(resumeYearGaps.yearBreaks)}; last=${resumeYearGaps.lastGroupBorder}`);
+    for (const divider of resumeYearGaps.yearBreaks) {
+      expect.soft(divider.border).toBe('1px');
+      expect.soft(Math.abs(divider.nextInkFromLine - 24)).toBeLessThanOrEqual(1);
+    }
+    expect.soft(resumeYearGaps.lastGroupBorder).toBe('0px');
 
     if (width === 1440) {
       const resumeAlignment = await page.evaluate(() => {
@@ -248,8 +260,71 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const legendIcon = legendPair.locator('svg');
     const legendLabel = legendPair.locator('span').nth(1);
     expectGap(await ink(legendIcon), await ink(legendLabel), 4);
+
+    await page.goto('/projects/archive');
+    const detailLink = page.locator('main [class*="infoChips"] a').first();
+    const detailChip = detailLink.locator('span').first();
+    const detailChipStyle = await chipBoxMetrics(detailChip);
+    console.log(`P02 detail link chip style ${width}px: ${JSON.stringify(detailChipStyle)}`);
+    expect.soft(detailChipStyle.border).toBe('1px');
+    expect.soft(detailChipStyle.background).toBe('rgba(0, 0, 0, 0)');
+    expect.soft(detailChipStyle.color).toBe(detailChipStyle.expectedPrimary);
+    await detailLink.hover();
+    const hoveredLinkStyle = await detailChip.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { color: style.color, border: style.borderTopColor };
+    });
+    console.log(`P02 detail link chip hover ${width}px: ${JSON.stringify(hoveredLinkStyle)}`);
+    expect.soft(hoveredLinkStyle.color).toBe(detailChipStyle.expectedGreen);
+    expect.soft(hoveredLinkStyle.border).toBe(detailChipStyle.expectedGreen);
+    await detailLink.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const focusedLinkStyle = await detailChip.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { color: style.color, border: style.borderTopColor };
+    });
+    console.log(`P02 detail link chip focus ${width}px: ${JSON.stringify(focusedLinkStyle)}`);
+    expect.soft(focusedLinkStyle.color).toBe(detailChipStyle.expectedGreen);
+    expect.soft(focusedLinkStyle.border).toBe(detailChipStyle.expectedGreen);
   }
 });
+
+async function chipBoxMetrics(locator: Locator) {
+  return locator.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const sample = document.createElement('span');
+    sample.style.color = 'var(--ds-color-text-primary)';
+    document.body.append(sample);
+    const expectedPrimary = getComputedStyle(sample).color;
+    sample.style.color = 'var(--ds-color-text-secondary)';
+    const expectedSecondary = getComputedStyle(sample).color;
+    sample.style.color = 'var(--ds-color-action-primary-default)';
+    const expectedGreen = getComputedStyle(sample).color;
+    sample.style.backgroundColor = 'var(--ds-color-bg-subtle)';
+    const expectedSubtle = getComputedStyle(sample).backgroundColor;
+    sample.remove();
+    return { height: element.getBoundingClientRect().height, border: style.borderTopWidth,
+      background: style.backgroundColor, color: style.color, expectedPrimary, expectedSecondary, expectedGreen, expectedSubtle };
+  });
+}
+
+async function expectGroupDividers(groups: Locator, label: string) {
+  const dividers = await groups.evaluateAll((elements) => elements.map((group, index) => {
+    const bounds = group.getBoundingClientRect();
+    const border = getComputedStyle(group).borderBottomWidth;
+    const next = elements[index + 1];
+    const measure = (element: Element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element);
+    return { border, nextInkFromLine: next ? measure(next.querySelector(':scope > h2')!).top - bounds.bottom : null };
+  }));
+  console.log(`P02 ${label} dividers: ${JSON.stringify(dividers)}`);
+  dividers.forEach((divider, index) => {
+    expect.soft(divider.border, `${label} divider ${index + 1}`).toBe(index < dividers.length - 1 ? '1px' : '0px');
+    if (divider.nextInkFromLine !== null) {
+      expect.soft(Math.abs(divider.nextInkFromLine - 24), `${label} divider gap ${index + 1}`).toBeLessThanOrEqual(1);
+    }
+  });
+}
 
 async function firstWrappedSummaryIndex(locator: Locator): Promise<number> {
   return locator.evaluateAll((elements) => elements.findIndex((element) => {

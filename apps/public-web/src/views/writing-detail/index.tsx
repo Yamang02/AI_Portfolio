@@ -20,8 +20,8 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
   const neighbors = await Promise.all(ids.map((id) => id ? getWriting(id) : null));
   const back = <div className={styles.back}><ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} /></div>;
   const infoGroups = [{ label: '기술·태그', content: <div className={detailStyles.infoChips}>
-    {writing.technologies.map((item) => <Link key={`technology-${item}`} href={`/writing?technology=${encodeURIComponent(item)}`} title={item}><Chip tone="technology">{item}</Chip></Link>)}
-    {writing.tags.map((item) => <Link key={`tag-${item}`} href={`/writing?tag=${encodeURIComponent(item)}`} title={item}><Chip>{item}</Chip></Link>)}
+    {writing.technologies.map((item) => <Chip key={`technology-${item}`} title={item} variant="link" kind="technology" href={`/writing?technology=${encodeURIComponent(item)}`}>{item}</Chip>)}
+    {writing.tags.map((item) => <Chip key={`tag-${item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(item)}`}>{item}</Chip>)}
   </div> }];
   const tocItems = headings.map(({ id, label }) => ({ id, label }));
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={tocItems} />}

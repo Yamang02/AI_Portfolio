@@ -60,12 +60,12 @@
 }
 .eventRows .rowTitle { margin-left: 16px; }
 .event .row { border-bottom: 0; }
-/* First row title ink top is 22.5px; last-row text or icon ink is 14.5px above the group boundary. */
-.year { --year-row-ink-top-inset: 22.5px; --year-row-ink-bottom-inset: 14.5px; }
+/* First row period ink top is 22.5px. */
+.year { --year-row-ink-top-inset: 22.5px; }
 /* An event surface starts at its box edge; set its top inset to zero to keep it below the year heading. */
 .year.yearStartingEvent { --year-row-ink-top-inset: 0px; }
-/* When an event is last, its background surface is the final visible edge of the year group. */
-.year.yearEndingEvent { --year-row-ink-bottom-inset: 0px; }
+/* An event surface edge already separates the year; hide the divider line but keep its 1px slot for the 24px rule. */
+.year.yearEndingEvent { --year-divider-color: transparent; }
 .year .group:last-child > .row:last-child { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .developerCards { grid-template-columns: 1fr; gap: var(--ds-spacing-16); }
@@ -82,6 +82,7 @@
 .projectTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
 .projectSummary { composes: bodySmSummaryLine bodySmSummaryAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
 .cardChips { composes: bodySmAfterCardSummary from '../../shared/ui/text-stack.module.css'; }
+.cardChipsAfterTitle { composes: chipAfterCardTitle from '../../shared/ui/text-stack.module.css'; }
 .card .projectText h3 a { text-decoration: none; }
 .card:hover .projectText h3 a, .card:focus-within .projectText h3 a { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .card, .project { min-width: 0; }
@@ -100,8 +101,8 @@
 .projectLink:hover h3, .projectLink:focus-visible h3 { color: var(--ds-color-action-primary-default); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); }
 @media (max-width: 639px) {
-  /* Narrow first-row period ink top is 29.5px; a standard last-row text/icon ends 14.5px above the boundary. */
-  .year { --year-row-ink-top-inset: 29.5px; --year-row-ink-bottom-inset: 14.5px; }
+  /* Narrow first-row period ink top is 29.5px. */
+  .year { --year-row-ink-top-inset: 29.5px; }
   .header { margin-top: -4px; }
   .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
   .navigationLine { flex-direction: column; align-items: stretch; }

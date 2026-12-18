@@ -13,9 +13,11 @@
 .bodySmSummaryAfterHeading3 { margin-top: 0.5px; }
 /* 10px ink gap - 2.5px heading3 bottom inset - 6.5px body-md top inset = 1px. */
 .bodyMdAfterHeading3 { margin-top: 1px; }
-/* 8px ink gap - 1px body-sm metadata bottom inset - 7.5px chip top inset = -0.5px. */
-.bodySmAfterMetadata { margin-top: -0.5px; }
+/* 12px metadata-ink-to-chip-box gap - 1px metadata bottom inset = 11px. */
+.bodySmAfterMetadata { margin-top: 11px; }
 /* 16px thumbnail-to-ink target - variable body-sm first-ink top inset. */
 .bodySmCardTop { margin-top: calc(16px - var(--body-sm-card-top-ink-inset, 7.5px)); }
-/* 12px ink gap - 2px body-sm summary bottom inset - 7.5px chip top inset = 2.5px. */
-.bodySmAfterCardSummary { margin-top: 2.5px; }
+/* 16px summary-ink-to-chip-box gap - 1px summary bottom inset = 15px. */
+.bodySmAfterCardSummary { margin-top: 15px; }
+/* 16px title-ink-to-chip-box gap - 2.5px measured heading bottom inset = 13.5px. */
+.chipAfterCardTitle { margin-top: 13.5px; }

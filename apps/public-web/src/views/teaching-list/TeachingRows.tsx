@@ -20,11 +20,14 @@ function TypeIcon({ teaching, size = 14 }: Readonly<{ teaching: Teaching; size?:
 }
 
 function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: Teaching; limit: number; expanded?: boolean }>) {
-  if (!teaching.skills.length) return null;
-  const visibleSkills = expanded ? teaching.skills : teaching.skills.slice(0, limit);
-  return <div className={styles.skills}>{visibleSkills.map((skill) => <Chip key={skill}>{skill}</Chip>)}
-    {!expanded && teaching.skills.length > limit && <span className={styles.moreSkills} aria-label={`주제 ${teaching.skills.length - limit}개 더`}>
-      +{teaching.skills.length - limit}
+  const chips = [...teaching.technologies.map((label) => ({ label, kind: 'technology' as const })),
+    ...teaching.skills.map((label) => ({ label, kind: 'topic' as const }))];
+  if (!chips.length) return null;
+  const visible = expanded ? chips : chips.slice(0, limit);
+  return <div className={styles.skills}>{visible.map(({ label, kind }) =>
+    <Chip key={`${kind}-${label}`} variant="badge" kind={kind}>{label}</Chip>)}
+    {!expanded && chips.length > limit && <span className={styles.moreSkills} aria-label={`기술·주제 ${chips.length - limit}개 더`}>
+      +{chips.length - limit}
     </span>}</div>;
 }
 
@@ -43,7 +46,7 @@ function DisclosurePanel({ teaching }: Readonly<{
     { label: '행사', content: teaching.events.length ? <div className={styles.actions}>{teaching.events.map((event) =>
       <EventLink key={event.id} publicId={event.id}>{event.name}</EventLink>)}</div> : null },
     { label: '기술', content: technologies.length ? <div className={styles.technologyChips}>{technologies.map((technology) =>
-      <Chip key={technology} tone="technology">{technology}</Chip>)}</div> : null },
+      <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}</div> : null },
     { label: '자료', content: teaching.resources.length ? <div className={styles.actions}>{teaching.resources.map((resource) =>
       <SiteIconLink key={resource.url} label={resource.label} url={resource.url} variant="button" />)}</div> : null },
   ].filter((row) => row.content);
@@ -109,14 +112,12 @@ export function TeachingRows({ items, view }: Readonly<{ items: readonly Teachin
   return <div role={view === 'table' ? 'table' : undefined} aria-label={view === 'table' ? '교육 목록' : undefined}
     className={view === 'table' ? styles.table : styles.list}>
     {view === 'table' && <div role="row" className={`${styles.tableHeader} ${yearTable.header}`}>
-      {['과정', '주제', '기관', '역할', ''].map((label, index) =>
+      {['과정', '기술·주제', '기관', '역할', ''].map((label, index) =>
         <span role="columnheader" key={label || index}>{label}</span>)}
     </div>}
     {years.map((year) => {
       const yearItems = items.filter((item) => item.period.start.value.startsWith(year));
-      const lastRowHasSkills = !!yearItems.at(-1)?.skills.length;
-      return <YearGroup key={year} year={year} role="rowgroup"
-        className={lastRowHasSkills ? styles.yearWithSkills : styles.yearWithoutSkills}>
+      return <YearGroup key={year} year={year} role="rowgroup">
         {yearItems.map((item) => <TeachingItem key={item.publicId} teaching={item} view={view} />)}
       </YearGroup>;
     })}
