@@ -1,6 +1,6 @@
 # E23 — Public Web 리디자인 구현
 
-> Status: draft
+> Status: 종료(2026-12-18 `/co`, 사용자 검증·P08 미완료를 남기고 아카이브)
 > Date: 2026-12-16
 > 같은 번호의 Portfolio_Admin E23과는 다른 저장소의 다른 Epic이다.
 
@@ -146,3 +146,9 @@
 ## 후속
 - Public API Epic 작성, Admin 공개 View·Role 검증, 기존 URL 보존 Gate, 리틱체 배포 경로
 - 상세·역할·모달의 좁은 화면과 다크 시안은 그리지 않았다. 구현은 디자인 시스템 규칙으로 하고, 결과는 사용자 검증에서 본다.
+
+## Closeout (2026-12-18)
+- 결과: `public-web/`(Next.js) Public Web이 예시 데이터 어댑터로 모든 공개 Surface를 디자인 시스템대로 그린다. P00–P07, P09–P35 완료. 마감 검증(PM 재실행, `be2009cc`): `npm run check:public-web` 0, `npm run test:public-web` 66 passed, `npm run build:public-web` 0, `npm run test:e2e:public-web` 204 passed / 2 skipped.
+- 미완료: P08(Public API 연결)은 Public API가 없어 보류다. P04–P35의 `## 사용자 검증`은 사용자 차선으로 대부분 미체크이며 완료로 주장하지 않는다.
+- SSOT: 디자인 시스템(§색 칩 두 가지, §6 목록 행·펼치는 목록 행·연도별 표 위계), 공개 Surface(§6·§7 교육 목록·상세, 주제와 기술), [Public 읽기 모델 초안](../../../contracts/public-read-model.md)은 각 결정과 같은 커밋에서 갱신했다.
+- 남긴 일과 행선지: [backlog](../../../backlog.md) #13 사용자 시각 검증, #14 운영 연결(EmailJS·리틱체·배포), #15 실데이터 연결(P08, Public API Epic 승격 대상), #16 읽기 모델 열린 질문, #17 아이콘 짝 규칙 전역 적용, #18 레이아웃 잔여 보정. 감사 결과는 `findings.json`.

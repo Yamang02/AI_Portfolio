@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "kind": "incremental",
+    "since": "c0f7e007"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "summary": "Teaching table last item padding-bottom 3px fudge",
+      "state": "backlog",
+      "route": "docs/backlog.md #18"
+    },
+    {
+      "id": "F2",
+      "summary": "Footer narrower than shell width",
+      "state": "backlog",
+      "route": "docs/backlog.md #18"
+    },
+    {
+      "id": "F3",
+      "summary": "Icon+text pairing rule enforced only in teaching list/table",
+      "state": "backlog",
+      "route": "docs/backlog.md #17"
+    },
+    {
+      "id": "F4",
+      "summary": "ResumePage.email field conflicts with contract blocking personal email",
+      "state": "backlog",
+      "route": "docs/backlog.md #16"
+    },
+    {
+      "id": "F5",
+      "summary": "P08 Public API integration on hold",
+      "state": "backlog",
+      "route": "docs/backlog.md #15"
+    },
+    {
+      "id": "F6",
+      "summary": "Year headings heavier than rows on fixture data",
+      "state": "backlog",
+      "route": "docs/backlog.md #18"
+    }
+  ]
+}
