@@ -57,4 +57,4 @@ Use `test-selection-and-verification` to choose target/fast/full commands and `e
 
 ## Public Target scope
 
-Public initial server data uses Next.js Server Fetch; TanStack Query applies only to needed Client queries. Existing React/Vite and Profile code follow their current owners. Admin mutation/Editor/Preview internals are not Public Target responsibilities.
+Public initial server data uses Next.js Server Fetch; TanStack Query applies only to needed Client queries. Profile (React/Vite) code follows its current owners. Admin mutation/Editor/Preview internals are not Public Target responsibilities.

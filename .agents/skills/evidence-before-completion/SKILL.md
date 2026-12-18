@@ -18,7 +18,7 @@ Before a success claim or `[x]`, build or inspect this mapping:
 Apply the gate:
 
 1. Read the authoritative acceptance conditions from the user request and the active Phase/Brief.
-2. For claims touching `frontend/src/**` or cross-stack contracts, inspect actual changed responsibilities, owners, public contracts, consumers, and relevant Product/Dev SSOT. Confirm that the acceptance scope covers discovered impact; do not require retired capability ledgers or IDs.
+2. For claims touching `apps/*/src/**` or cross-stack contracts, inspect actual changed responsibilities, owners, public contracts, consumers, and relevant Product/Dev SSOT. Confirm that the acceptance scope covers discovered impact; do not require retired capability ledgers or IDs.
 3. Inspect the actual diff and relevant files/symbols for implemented requirements. Another agent’s summary or the mere existence of changed code is not evidence.
 4. Use `test-selection-and-verification` to select commands matching the claim scope.
 5. Run required commands in the current session and read their actual output and exit code.

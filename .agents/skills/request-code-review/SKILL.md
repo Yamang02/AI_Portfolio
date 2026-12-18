@@ -22,7 +22,7 @@ Use a separate reviewer pass or bounded review worker when the host supports it.
 
 1. Compare the diff to required outcomes: missing behavior and unrequested scope.
 2. Inspect correctness, error paths, boundaries, tests, maintainability, and project conventions.
-3. For Java/Spring Boot diffs apply `docs/dev/backend/conventions.md` and for React/TypeScript use the applicable frontend conventions.
+3. For React/TypeScript diffs apply `docs/dev/frontend/conventions.md`; `docs/dev/backend/` is historical reference since the legacy backend was removed in E24.
 4. Classify findings as Critical, Important, or Minor and cite files/symbols.
 5. Fix or explicitly disposition findings; rerun the review when material changes follow.
 
