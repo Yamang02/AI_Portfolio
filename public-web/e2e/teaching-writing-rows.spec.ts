@@ -64,43 +64,96 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   const rows = page.locator('main button[aria-controls^="teaching-details-"]');
   const workshopRow = page.locator('main button[aria-controls="teaching-details-workshop"]');
   await expect(rows).toHaveCount(24);
-  const caption = workshopRow.locator('[class*="caption"]').first();
+  const caption = workshopRow.locator('[class*="caption"]');
   const title = workshopRow.getByRole('heading');
   const skills = workshopRow.locator('[class*="skills"]');
-  const organization = workshopRow.locator('[class*="organization"]');
-  const [captionBox, titleBox, skillsBox, organizationBox] = await Promise.all([
-    caption.boundingBox(), title.boundingBox(), skills.boundingBox(), organization.boundingBox(),
+  const metadata = workshopRow.locator('div[class*="rowMetadata"]');
+  const metadataItems = metadata.locator('[class*="metadataItem"]');
+  await expect(caption).toHaveCount(0);
+  const [titleBox, skillsBox, metadataBox, rowBox, contentBox] = await Promise.all([
+    title.boundingBox(), skills.boundingBox(), metadata.boundingBox(),
+    workshopRow.boundingBox(), workshopRow.locator('[class*="content"]').first().boundingBox(),
   ]);
+  const [titleInk, typeInk] = await Promise.all([
+    title.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const box = range.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom };
+    }),
+    metadataItems.first().evaluate((element) => {
+      const text = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE)!;
+      const range = document.createRange();
+      range.selectNode(text);
+      const box = range.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom };
+    }),
+  ]);
+  await expect(metadataItems).toHaveCount(3);
   await expect(workshopRow.locator('[class*="thumbnail"]')).toHaveCount(0);
-  expect(await caption.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('16px');
   expect(await title.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('24px');
-  expect(await organization.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('20px');
-  expect(Math.abs(titleBox!.y - captionBox!.y - captionBox!.height - 6)).toBeLessThanOrEqual(1);
-  expect(Math.abs(organizationBox!.y - titleBox!.y - titleBox!.height - 8)).toBeLessThanOrEqual(1);
-  expect(Math.abs(skillsBox!.y - organizationBox!.y - organizationBox!.height - 8)).toBeLessThanOrEqual(1);
+  expect(await metadata.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('20px');
+  expect(Math.abs(titleBox!.y - (rowBox!.y + 12))).toBeLessThanOrEqual(1);
+  expect(Math.abs(titleBox!.y - contentBox!.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(metadataBox!.y - titleBox!.y - titleBox!.height - 4)).toBeLessThanOrEqual(1);
+  expect(Math.abs(typeInk.top - titleInk.bottom - 8)).toBeLessThanOrEqual(1);
+  expect(Math.abs(skillsBox!.y - metadataBox!.y - metadataBox!.height - 8)).toBeLessThanOrEqual(1);
   await expect(workshopRow.locator('[class*="skills"] > [class*="chip"]')).toHaveCount(1);
   await expect(workshopRow).not.toContainText(/2024|\d+회|\d+시간/);
-  const typeIcon = caption.locator('svg').first();
-  const roleIcon = caption.locator('svg').nth(1);
-  for (const icon of [typeIcon, roleIcon]) {
-    const [iconBox, captionLine] = await Promise.all([icon.boundingBox(), caption.boundingBox()]);
-    expect(Math.abs(iconBox!.y + iconBox!.height / 2 - captionLine!.y - captionLine!.height / 2)).toBeLessThanOrEqual(1);
+  const typeIcon = metadataItems.nth(0).locator('svg');
+  const roleIcon = metadataItems.nth(1).locator('svg');
+  const organizationPair = metadataItems.nth(2).locator('[class*="bodyPair"]');
+  for (const icon of [typeIcon, roleIcon, metadataItems.nth(2).locator('svg')]) {
+    const [iconBox, metadataLine] = await Promise.all([icon.boundingBox(), metadata.boundingBox()]);
+    expect(iconBox!.width).toBe(16);
+    expect(iconBox!.height).toBe(16);
+    expect(Math.abs(iconBox!.y + iconBox!.height / 2 - metadataLine!.y - metadataLine!.height / 2)).toBeLessThanOrEqual(1);
   }
-  for (const [pair, gap] of [[caption.locator('[class*="captionPair"]').first(), 4],
-    [caption.locator('[class*="captionPair"]').nth(1), 4], [organization.locator('[class*="bodyPair"]'), 6]] as const) {
-    expect(await pair.evaluate((element) => getComputedStyle(element).gap)).toBe(`${gap}px`);
+  for (const pair of [metadataItems.nth(1).locator('[class*="bodyPair"]'), organizationPair]) {
+    expect(await pair.evaluate((element) => getComputedStyle(element).gap)).toBe('6px');
     const iconAndText = await pair.evaluate((element) => {
       const icon = element.querySelector('svg')!.getBoundingClientRect();
       const range = document.createRange();
       range.selectNode(element.querySelector('svg')!.nextSibling!);
       const text = range.getBoundingClientRect();
       return { iconRight: icon.right, iconCenterY: icon.top + icon.height / 2,
-        textLeft: text.left, textCenterY: text.top + text.height / 2, iconWidth: icon.width };
+        textLeft: text.left, textCenterY: text.top + text.height / 2 };
     });
-    expect(iconAndText.iconWidth).toBe(gap === 4 ? 14 : 16);
-    expect(Math.abs(iconAndText.textLeft - iconAndText.iconRight - gap)).toBeLessThanOrEqual(1);
+    expect(Math.abs(iconAndText.textLeft - iconAndText.iconRight - 6)).toBeLessThanOrEqual(1);
     expect(Math.abs(iconAndText.textCenterY - iconAndText.iconCenterY)).toBeLessThanOrEqual(1);
   }
+  expect(await metadataItems.nth(0).evaluate((element) => getComputedStyle(element).gap)).toBe('6px');
+  const separators = metadata.locator('[class*="metadataDivider"]');
+  await expect(separators).toHaveCount(2);
+  for (let index = 0; index < 2; index++) {
+    const [before, separator, after] = await Promise.all([
+      metadataItems.nth(index).boundingBox(), separators.nth(index).boundingBox(), metadataItems.nth(index + 1).boundingBox(),
+    ]);
+    expect(Math.abs(separator!.x - before!.x - before!.width - 6)).toBeLessThanOrEqual(1);
+    expect(Math.abs(after!.x - separator!.x - separator!.width - 6)).toBeLessThanOrEqual(1);
+  }
+  await expect(organizationPair).toHaveCSS('min-width', '0px');
+  await expect(organizationPair.locator('[class*="pairText"]')).toHaveCSS('text-overflow', 'ellipsis');
+  await expect(metadataItems.nth(0)).toHaveCSS('flex', '0 0 auto');
+  await expect(metadataItems.nth(1)).toHaveCSS('flex', '0 0 auto');
+  await expect(metadataItems.nth(2)).toHaveCSS('overflow', 'hidden');
+  const longOrganization = await metadata.evaluate((element) => {
+    const items = [...element.querySelectorAll('[class*="metadataItem"]')];
+    const typeWidth = items[0]!.getBoundingClientRect().width;
+    const roleWidth = items[1]!.getBoundingClientRect().width;
+    const pairText = items[2]!.querySelector('[class*="pairText"]')!;
+    const original = pairText.textContent;
+    pairText.textContent = '가상 기관 이름이 매우 길어서 유형과 역할을 밀어내지 않고 기관에서만 말줄임되어야 합니다 '.repeat(3);
+    const clipped = pairText.scrollWidth > pairText.clientWidth && getComputedStyle(pairText).textOverflow === 'ellipsis';
+    const result = { clipped, typeWidth, roleWidth,
+      typeWidthAfter: items[0]!.getBoundingClientRect().width,
+      roleWidthAfter: items[1]!.getBoundingClientRect().width };
+    pairText.textContent = original;
+    return result;
+  });
+  expect(longOrganization.clipped).toBe(true);
+  expect(Math.abs(longOrganization.typeWidthAfter - longOrganization.typeWidth)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(longOrganization.roleWidthAfter - longOrganization.roleWidth)).toBeLessThanOrEqual(0.5);
   const chevronPositions = await Promise.all([rows.nth(0), rows.nth(1), rows.nth(2)].map(async (row) => {
     const [rowBox, chevronBox] = await Promise.all([
       row.boundingBox(), row.locator('svg[class*="chevron"]').boundingBox(),
@@ -125,7 +178,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   await page.goto('/teaching?search=%EA%B0%80%EC%83%81%20%EA%B5%90%EC%9C%A1%202');
   const noOrganizationRow = page.locator('main button[aria-controls="teaching-details-teaching-example-2"]');
   await expect(noOrganizationRow).toBeVisible();
-  await expect(noOrganizationRow.locator('[class*="organization"]')).toHaveCount(0);
+  await expect(noOrganizationRow.locator('[class*="metadataItem"]')).toHaveCount(2);
+  await expect(noOrganizationRow.locator('[class*="metadataDivider"]')).toHaveCount(1);
   await expect(noOrganizationRow.locator('[class*="skills"]')).toHaveCount(0);
   const [noOrgTitle, noOrgChevron, noOrgContent] = await Promise.all([
     noOrganizationRow.getByRole('heading').boundingBox(),
@@ -184,11 +238,42 @@ test('teaching rows reveal metadata in both views and preserve view query state'
         ]);
         expect(yearBox!.y - (headerBox!.y + headerBox!.height)).toBeCloseTo(24, 0);
         expect(Math.abs(rowBox!.y - (yearBox!.y + yearBox!.height) - 12)).toBeLessThanOrEqual(1);
+        await row.locator('svg[class*="chevron"]').evaluate((icon) => Promise.all(icon.getAnimations().map((animation) => animation.finished)));
         const [tableRowBox, tableTitleBox, chevronBox] = await Promise.all([
           tableRow.boundingBox(), tableRow.getByRole('cell').first().boundingBox(), row.locator('svg[class*="chevron"]').boundingBox(),
         ]);
         expect(Math.abs(chevronBox!.y + chevronBox!.height / 2 - tableTitleBox!.y - tableTitleBox!.height / 2)).toBeLessThanOrEqual(1);
         expect(Math.abs(tableRowBox!.x + tableRowBox!.width - chevronBox!.x - chevronBox!.width)).toBeLessThanOrEqual(1);
+        const titleCell = tableRow.getByRole('cell').first();
+        await page.mouse.move(0, 0);
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        const tableText = await tableRow.evaluate((element) => {
+          const style = (selector: string) => getComputedStyle(element.querySelector(selector)!);
+          const icon = element.querySelector('[class*="tableTitle"] > svg')!.getBoundingClientRect();
+          const name = element.querySelector('[class*="tableName"]')!.getBoundingClientRect();
+          return {
+            name: [style('[class*="tableName"]').fontSize, style('[class*="tableName"]').fontWeight, style('[class*="tableName"]').color],
+            type: style('[class*="tableType"]').color,
+            organization: style('[class*="tableOrganization"]').color,
+            iconSize: icon.width,
+            iconGap: name.left - icon.right,
+          };
+        });
+        const tokens = await page.evaluate(() => {
+          const probe = document.createElement('span');
+          document.body.append(probe);
+          probe.style.color = 'var(--ds-color-text-primary)';
+          const primary = getComputedStyle(probe).color;
+          probe.style.color = 'var(--ds-color-text-secondary)';
+          const secondary = getComputedStyle(probe).color;
+          probe.remove();
+          return { primary, secondary };
+        });
+        expect(tableText.name).toEqual(['16px', '600', tokens.primary]);
+        expect([tableText.type, tableText.organization]).toEqual([tokens.secondary, tokens.secondary]);
+        expect(tableText.iconSize).toBeCloseTo(16, 0);
+        expect(Math.abs(tableText.iconGap - 8)).toBeLessThanOrEqual(0.5);
+        await expect(titleCell).toBeVisible();
         await row.click();
         await expect(tableRow.locator('[class*="moreSkills"]')).toHaveText('+3');
         await expect(tableRow.locator('[class*="moreSkills"]')).toHaveAttribute('aria-label', '주제 3개 더');

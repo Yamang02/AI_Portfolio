@@ -7,20 +7,22 @@
 .listTrigger :global(h2[class*="title"]) { padding-right: 28px; }
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
-.captionPair, .bodyPair { display: inline-flex; align-items: center; flex: none; }
-.captionPair { gap: 4px; }
-.bodyPair { gap: 6px; }
-.captionPair svg, .bodyPair svg { flex: none; }
-.captionDivider { white-space: pre; }
+.bodyPair { display: inline-flex; align-items: center; flex: none; gap: 6px; }
+.bodyPair svg { flex: none; }
+/* Pretendard's tested glyph bounds leave 2px at both line-box edges, so 4px between line boxes gives 8px ink-to-ink. */
+.rowMetadata { display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; margin-top: 4px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; white-space: nowrap; }
+.metadataItem { display: inline-flex; align-items: center; flex: none; gap: 6px; min-width: 0; }
+.metadataItem > svg { flex: none; }
+.metadataDivider { flex: none; margin: 0 6px; }
 .chevron { flex: none; color: var(--ds-color-text-muted); transition: transform 160ms ease; }
 .item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
-.organization { min-width: 0; overflow: hidden; margin-top: 8px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.organization { flex: 1 1 auto; overflow: hidden; }
 .organization > .bodyPair { min-width: 0; max-width: 100%; overflow: hidden; }
 .organization > .bodyPair > .pairText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .subjects { margin-top: 8px; }
 .moreSkills { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; white-space: nowrap; }
-/* caption 16 + gap 6 + half title line 12 - half icon 8 */
-.listTrigger .chevron { position: absolute; top: 26px; right: 0; }
+/* The 24px title line centers a 16px chevron 4px below the content top. */
+.listTrigger .chevron { position: absolute; top: 4px; right: 0; }
 .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
 .panel.withCover { grid-template-columns: 240px minmax(0, 1fr); }
 .panelCover { width: 240px; aspect-ratio: 16 / 9; background-position: center; background-size: cover; }
@@ -37,8 +39,13 @@
 .tableHeader > :nth-child(2), .tableHeader > :nth-child(3), .tableHeader > :nth-child(4) { text-align: left; }
 .tableRow { position: relative; min-height: 44px; padding: 12px 0; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
 .tableRow:hover .tableTitle, .tableRow:focus-within .tableTitle { color: var(--ds-color-action-primary-default); }
-.tableTitle { display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tableTitle svg { flex: none; }
+.tableTitle { display: flex; align-items: center; gap: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableTitle svg { flex: none; margin-right: 8px; }
+/* Title is the row's primary text: body-md 600 on the row's 20px line so every cell shares one line box. */
+.tableName { min-width: 0; overflow: hidden; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); font-weight: 600; text-overflow: ellipsis; }
+.tableType { flex: none; margin-left: 6px; color: var(--ds-color-text-secondary); }
+.tableRow:hover .tableName, .tableRow:focus-within .tableName { color: var(--ds-color-action-primary-default); }
+.tableSecondary { color: var(--ds-color-text-secondary); }
 .tableRow .skills { margin: 0; }
 .tableHit { position: absolute; inset: 0 -4px; z-index: 1; width: calc(100% + 8px); height: 100%; padding: 0; border: 0; color: inherit; background: transparent; cursor: pointer; }
 .tableChevron { position: absolute; top: 12px; right: 4px; display: flex; height: 20px; align-items: center; }

@@ -19,11 +19,11 @@ function TypeIcon({ teaching, size = 14 }: Readonly<{ teaching: Teaching; size?:
   return Icon ? <Icon size={size} aria-hidden="true" /> : null;
 }
 
-function IconPair({ icon: Icon, children, caption = false }: Readonly<{
-  icon: LucideIcon; children: React.ReactNode; caption?: boolean;
+function IconPair({ icon: Icon, children }: Readonly<{
+  icon: LucideIcon; children: React.ReactNode;
 }>) {
-  return <span className={caption ? styles.captionPair : styles.bodyPair}>
-    <Icon size={caption ? 14 : 16} aria-hidden="true" /><span className={styles.pairText}>{children}</span>
+  return <span className={styles.bodyPair}>
+    <Icon size={16} aria-hidden="true" /><span className={styles.pairText}>{children}</span>
   </span>;
 }
 
@@ -78,12 +78,14 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: '
   const organization = teaching.organizations[0]?.name;
   const organizationLabel = `${organization ?? ''}${teaching.organizations.length > 1 ? ` 외 ${teaching.organizations.length - 1}곳` : ''}`;
   const roles = teaching.roles.join(' · ');
-  const caption = <>
-    <span className={styles.captionPair}><TypeIcon teaching={teaching} />{teaching.type.name}</span>
-    {roles && <><span className={styles.captionDivider}> · </span><IconPair icon={IdCard} caption>{roles}</IconPair></>}
-  </>;
-  const row = <ListRow caption={caption} title={teaching.title}>
-    {!!organizationLabel && <div className={styles.organization}><IconPair icon={Building2}>{organizationLabel}</IconPair></div>}
+  const row = <ListRow title={teaching.title}>
+    <div className={styles.rowMetadata}>
+      <span className={styles.metadataItem}><TypeIcon teaching={teaching} size={16} />{teaching.type.name}</span>
+      {roles && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
+        <span className={styles.metadataItem}><IconPair icon={IdCard}>{roles}</IconPair></span></>}
+      {!!organizationLabel && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
+        <span className={`${styles.metadataItem} ${styles.organization}`}><IconPair icon={Building2}>{organizationLabel}</IconPair></span></>}
+    </div>
     <div className={styles.subjects}><Skills teaching={teaching} limit={3} expanded={expanded} /></div>
     <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
   </ListRow>;
@@ -91,10 +93,10 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: '
     {view === 'list' ? <button type="button" className={styles.listTrigger} aria-label={`${teaching.title} 펼치기`}
       aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((value) => !value)}>{row}</button>
       : <div role="row" className={styles.tableRow}>
-        <span role="cell" className={styles.tableTitle}><TypeIcon teaching={teaching} />{teaching.title} · {teaching.type.name}</span>
+        <span role="cell" className={styles.tableTitle}><TypeIcon teaching={teaching} size={16} /><span className={styles.tableName}>{teaching.title}</span><span className={styles.tableType}>· {teaching.type.name}</span></span>
         <span role="cell"><Skills teaching={teaching} limit={1} expanded={expanded} /></span>
-        <span role="cell" className={styles.tableOrganization}>{organizationLabel}</span>
-        <span role="cell">{teaching.roles.join(' · ')}</span>
+        <span role="cell" className={`${styles.tableOrganization} ${styles.tableSecondary}`}>{organizationLabel}</span>
+        <span role="cell" className={styles.tableSecondary}>{teaching.roles.join(' · ')}</span>
         <button type="button" className={styles.tableHit} aria-label={`${teaching.title} 펼치기`}
           aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((value) => !value)}>
           <span className={styles.tableChevron}><ChevronDown className={styles.chevron} size={16} aria-hidden="true" /></span>
