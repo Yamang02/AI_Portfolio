@@ -83,7 +83,7 @@ Backend 상세 정책은 [Target Backend Architecture](./backend/target-architec
 | Public API | 공개 조회에 필요한 Table/Column SELECT; 비공개 운영 Table 및 개인정보 Column 접근 제한 |
 | Admin이 제공하는 Migration 역할 | Public과 분리된 Schema 변경 DDL; Public은 사용하지 않음 |
 
-Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Response DTO로 반환한다. Read Only만으로 공개 범위가 보장되지는 않으므로 DB 권한 및 공개 노출 방지 테스트를 요구한다. 일반 Table 직접 조회를 기본으로 유지한다. 공개 Resume 구성의 행 단위 격리를 위해 일반 View를 예외적으로 허용하고 원본 구성 Table의 Public 접근을 금지한다. RLS, Materialized View, Read Replica는 도입하지 않는다. 상세 권한은 Database Schema Conventions를 따른다.
+Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Response DTO로 반환한다. Read Only만으로 공개 범위가 보장되지는 않으므로 DB 권한 및 공개 노출 방지 테스트를 요구한다. 일반 Table 직접 조회를 기본으로 유지한다. 공개 Resume 구성의 행 단위 격리와 Admin 소유 Teaching/Activity 공개 실적 투영에 한해 일반 View를 예외적으로 허용한다. Resume 원본 구성 Table의 Public 접근을 금지하고 Public에서 Performance 산출식을 복제하지 않는다. RLS, Materialized View, Read Replica는 도입하지 않는다. 상세 권한은 Database Schema Conventions를 따른다.
 
 전체 Schema SSOT 및 Drizzle Kit Migration은 Private Repository가 소유한다. Public은 필요한 조회용 Table/Column 모델만 독립적으로 정의한다. Public이 전체 Admin Schema Package를 소비하지 않는다. 애플리케이션 시작 시 자동 Schema 변경은 금지하고 Migration은 명시적인 배포 단계로 실행한다. 독립 Schema 정합성은 CI DB Contract Test로 검증한다. 테스트 실행 위치, 안전한 공개 계약 제공 방식 및 배포 순서는 후속 설계한다. 복잡 조회·집계에서 명시적 SQL 사용을 허용한다.
 
@@ -100,9 +100,9 @@ Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Respons
 
 ## 7. Public Security / Cache
 
-Public API에는 관리자 인증·Mutation을 포함하지 않는다. Admin Cookie Session/Redis 운영은 Admin 소유 계약이다. 공개 서비스의 회원 인증과 JWT Access/Refresh Token은 도입하지 않는다. 동적 공개 콘텐츠의 Redis 및 Next.js 요청 간 영속 캐싱은 초기 범위에서 보류하고 성능 측정 후 검토한다. 정적 자원/CDN 및 요청 내 메모이제이션은 허용한다. 브라우저/공유 캐시에서도 오래된 동적 응답 재사용을 방지한다. 이미 전달된 복사본 회수는 보장하지 않는다. Rate Limiting 정책은 별도 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
+Public API에는 관리자 인증·Mutation을 포함하지 않는다. Admin Cookie Session/Redis 운영은 Admin 소유 계약이다. 초기 Public API의 직접 외부 런타임 의존성은 PostgreSQL뿐이다. Redis Cloud, Cloudinary 관리 SDK/API Secret을 Public에 도입하지 않는다. 공개 전달 URL만 DB에서 소비하며 공개 미디어 로드는 Public Web과 Cloudinary CDN의 책임이다. 공개 서비스의 회원 인증과 JWT Access/Refresh Token은 도입하지 않는다. 동적 공개 콘텐츠의 Redis 및 Next.js 요청 간 영속 캐싱은 초기 범위에서 보류하고 성능 측정 후 검토한다. 정적 자원/CDN 및 요청 내 메모이제이션은 허용한다. 브라우저/공유 캐시에서도 오래된 동적 응답 재사용을 방지한다. 이미 전달된 복사본 회수는 보장하지 않는다. Rate Limiting 정책은 별도 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
 
-공개/비공개 전환·삭제 이후 다음 조회의 정합성을 검증한다. Public의 구체 보안 설정·Rate Limit 및 외부 자산 접근은 후속 검증 대상이다. Admin Cookie/CORS/CSRF·비밀번호·인증 endpoint는 이 저장소에서 정의하지 않는다.
+공개/비공개 전환·삭제 이후 다음 조회의 정합성을 검증한다. Public의 보안·Rate Limit·Query 경계는 [Public API conventions](./backend/public-api-conventions.md)를 따른다. 배포 프록시 신뢰 범위 및 실제 외부 자산 접근은 후속 환경 검증 대상이다. Admin Cookie/CORS/CSRF·비밀번호·인증 endpoint는 이 저장소에서 정의하지 않는다.
 
 ## 8. Infrastructure 및 Environment
 
