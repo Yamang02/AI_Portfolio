@@ -80,8 +80,8 @@ pnpm-lock.yaml
 - D7 범위 밖: 비추적 로컬 디렉터리 `ai-service/`, `database/`, `model_cache/`와 루트 `.env.*`는 E24에서 다루지 않는다.
 - D8 Push: P02 완료 전에는 원격 배포 trigger가 작동하는 브랜치에 push하지 않는다.
 - D9 디스크: P01 설치·빌드 전 C: 여유 3 GB 이상(권장 10 GB)을 확인하고 미달이면 중단한다. 2026-12-18 PM이 재생성 가능한 `public-web/.next`(1.9 GB)를 삭제해 약 3.1 GB를 확보했다.
-- D11 P03 통합 검증 전 C: 여유 3 GB 이상을 다시 확보한다(P01 빌드 중 2.1 GB까지 하회). Root lockfile의 전이 의존성 해석 차이(`resolve-uri` 3.1.2→3.1.3)와 pnpm 재기록 시 형식 변경은 P03 T03에서 검증한다.
 - D10 Public Web 호스팅(Railway/AWS 등) 선택은 E24 비목표이며 후속 Infrastructure Epic에서 정한다.
+- D11 P03 통합 검증 전 C: 여유 3 GB 이상을 다시 확보한다(P01 빌드 중 2.1 GB까지 하회). Root lockfile의 전이 의존성 해석 차이(`resolve-uri` 3.1.2→3.1.3)와 pnpm 재기록 시 형식 변경은 P03 T03에서 검증한다.
 
 ## Acceptance
 

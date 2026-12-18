@@ -1,2 +1,0 @@
-export { ChatInputBar } from './ChatInputBar';
-
