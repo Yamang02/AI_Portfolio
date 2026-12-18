@@ -1,18 +1,21 @@
 .captionLine { line-height: 16px; }
 .bodySmLine { line-height: 20px; }
+.bodySmSummaryLine { line-height: 22px; }
 .heading3Line { line-height: 24px; font-weight: 600; }
 .bodyMdLine { line-height: 24px; }
-/* 6px ink gap - 2px caption bottom inset - 4.5px heading3 top inset = -0.5px. */
-.captionToHeading3 { margin-top: -0.5px; }
-/* 6px ink gap - 2.5px body-sm bottom inset - 4.5px heading3 top inset = -1px. */
-.bodySmToHeading3 { margin-top: -1px; }
-/* 8px ink gap - 2.5px heading3 bottom inset - 6px body-sm top inset = -0.5px. */
-.bodySmAfterHeading3 { margin-top: -0.5px; }
-/* 8px ink gap - 2.5px heading3 bottom inset - 6.5px body-md top inset = -1px. */
-.bodyMdAfterHeading3 { margin-top: -1px; }
+/* 8px ink gap - 2px caption bottom inset - 4.5px heading3 top inset = 1.5px. */
+.captionToHeading3 { margin-top: 1.5px; }
+/* 8px ink gap - 2.5px body-sm bottom inset - 4.5px heading3 top inset = 1px. */
+.bodySmToHeading3 { margin-top: 1px; }
+/* 10px ink gap - 2.5px heading3 bottom inset - 6px body-sm top inset = 1.5px. */
+.bodySmAfterHeading3 { margin-top: 1.5px; }
+/* 10px ink gap - 2.5px heading3 bottom inset - 7px body-sm summary top inset = 0.5px. */
+.bodySmSummaryAfterHeading3 { margin-top: 0.5px; }
+/* 10px ink gap - 2.5px heading3 bottom inset - 6.5px body-md top inset = 1px. */
+.bodyMdAfterHeading3 { margin-top: 1px; }
 /* 8px ink gap - 1px body-sm metadata bottom inset - 7.5px chip top inset = -0.5px. */
 .bodySmAfterMetadata { margin-top: -0.5px; }
-/* 12px thumbnail-to-ink target - 7.5px body-sm first-ink top inset = 4.5px. */
-.bodySmCardTop { margin-top: calc(12px - var(--body-sm-card-top-ink-inset, 7.5px)); }
-/* 12px ink gap - 1px body-sm summary bottom inset - 7.5px chip top inset = 3.5px. */
-.bodySmAfterCardSummary { margin-top: 3.5px; }
+/* 16px thumbnail-to-ink target - variable body-sm first-ink top inset. */
+.bodySmCardTop { margin-top: calc(16px - var(--body-sm-card-top-ink-inset, 7.5px)); }
+/* 12px ink gap - 2px body-sm summary bottom inset - 7.5px chip top inset = 2.5px. */
+.bodySmAfterCardSummary { margin-top: 2.5px; }

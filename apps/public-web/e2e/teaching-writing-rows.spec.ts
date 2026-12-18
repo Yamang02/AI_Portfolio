@@ -22,7 +22,7 @@ test('writing rows share the teaching type sizes and align publication-date ink 
   expect(await title.getAttribute('title')).toBe(await title.getAttribute('aria-label'));
   expect(await caption.evaluate((element) => getComputedStyle(element).fontSize)).toBe('12px');
   expect(await title.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('24px');
-  expect(await summary.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('20px');
+  expect(await summary.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('22px');
   if (testInfo.project.name === 'narrow') {
     expect(thumbnailBox!.width).toBeCloseTo(100, 0);
     expect(thumbnailBox!.height).toBeCloseTo(56, 0);
@@ -92,8 +92,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   expect(await metadata.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('20px');
   expect(Math.abs(titleBox!.y - (rowBox!.y + 12))).toBeLessThanOrEqual(1);
   expect(Math.abs(titleBox!.y - contentBox!.y)).toBeLessThanOrEqual(1);
-  expect(Math.abs(metadataBox!.y - titleBox!.y - titleBox!.height)).toBeLessThanOrEqual(1);
-  expect(Math.abs(typeInk.top - titleInk.bottom - 8)).toBeLessThanOrEqual(1);
+  expect(Math.abs(metadataBox!.y - titleBox!.y - titleBox!.height - 1.5)).toBeLessThanOrEqual(1);
+  expect(Math.abs(typeInk.top - titleInk.bottom - 10)).toBeLessThanOrEqual(1);
   expect(Math.abs(skillInk.top - typeInk.bottom - 8)).toBeLessThanOrEqual(1);
   await expect(workshopRow.locator('[class*="skills"] > [class*="chip"]')).toHaveCount(1);
   await expect(workshopRow).not.toContainText(/2024|\d+회|\d+시간/);
@@ -238,7 +238,7 @@ test('teaching rows reveal metadata in both views and preserve view query state'
         expect(yearBox!.y - (headerBox!.y + headerBox!.height)).toBeCloseTo(24, 0);
         const yearInk = await yearGroups.first().locator('h2').evaluate((element) =>
           (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));
-        expect(Math.abs(rowBox!.top - yearInk.bottom - 12)).toBeLessThanOrEqual(1);
+        expect(Math.abs(rowBox!.top - yearInk.bottom - 20)).toBeLessThanOrEqual(1);
         await row.locator('svg[class*="chevron"]').evaluate((icon) => Promise.all(icon.getAnimations().map((animation) => animation.finished)));
         const [tableRowBox, tableTitleBox, chevronBox] = await Promise.all([
           tableRow.boundingBox(), tableRow.getByRole('cell').first().boundingBox(), row.locator('svg[class*="chevron"]').boundingBox(),

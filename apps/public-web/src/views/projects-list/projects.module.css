@@ -22,8 +22,8 @@
   background: transparent;
   color: var(--ds-color-text-primary);
 }
-/* The title row's measured first ink is 9px below the text stack at wide widths. */
-.text { composes: bodySmCardTop from '../../shared/ui/text-stack.module.css'; display: flex; flex-direction: column; --body-sm-card-top-ink-inset: 9px; }
+/* The period's first ink is 11px below the text stack at wide widths; the shared target is 16px. */
+.text { composes: bodySmCardTop from '../../shared/ui/text-stack.module.css'; display: flex; flex-direction: column; --body-sm-card-top-ink-inset: 11px; }
 .titleRow { display: flex; flex-direction: column; }
 .cardTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; min-width: 0; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
 .titleText { display: block; }

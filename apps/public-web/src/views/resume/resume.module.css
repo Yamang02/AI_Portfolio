@@ -62,6 +62,10 @@
 .event .row { border-bottom: 0; }
 /* First row title ink top is 22.5px; last-row text or icon ink is 14.5px above the group boundary. */
 .year { --year-row-ink-top-inset: 22.5px; --year-row-ink-bottom-inset: 14.5px; }
+/* An event surface starts at its box edge; set its top inset to zero to keep it below the year heading. */
+.year.yearStartingEvent { --year-row-ink-top-inset: 0px; }
+/* When an event is last, its background surface is the final visible edge of the year group. */
+.year.yearEndingEvent { --year-row-ink-bottom-inset: 0px; }
 .year .group:last-child > .row:last-child { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .developerCards { grid-template-columns: 1fr; gap: var(--ds-spacing-16); }
@@ -76,7 +80,7 @@
 .cardPeriod { composes: bodySmLine bodySmCardTop from '../../shared/ui/text-stack.module.css'; --body-sm-card-top-ink-inset: 7.5px; }
 .projectPeriod { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; margin: 0; }
 .projectTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
-.projectSummary { composes: bodySmLine bodySmAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
+.projectSummary { composes: bodySmSummaryLine bodySmSummaryAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
 .cardChips { composes: bodySmAfterCardSummary from '../../shared/ui/text-stack.module.css'; }
 .card .projectText h3 a { text-decoration: none; }
 .card:hover .projectText h3 a, .card:focus-within .projectText h3 a { color: var(--ds-color-action-primary-default); text-decoration: none; }
@@ -98,8 +102,6 @@
 @media (max-width: 639px) {
   /* Narrow first-row period ink top is 29.5px; a standard last-row text/icon ends 14.5px above the boundary. */
   .year { --year-row-ink-top-inset: 29.5px; --year-row-ink-bottom-inset: 14.5px; }
-  /* A narrow event row keeps 26.5px below its last visible icon/text before the group boundary. */
-  .yearEndingEvent { --year-row-ink-bottom-inset: 26.5px; }
   .header { margin-top: -4px; }
   .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
   .navigationLine { flex-direction: column; align-items: stretch; }
@@ -131,4 +133,9 @@
   .avatar { width: 180px; height: 180px; grid-column: 1; grid-row: 1 / span 2; }
   .identity { grid-column: 2; grid-row: 1; }
   .summary { grid-column: 2; grid-row: 2; align-self: start; }
+}
+
+@media (min-width: 640px) {
+  /* Inheriting the row's 1.75 leading (24.5px at body-sm) leaves period/meta ink 1.25px above the title's center; the 1px offset leaves 0.25px. */
+  .row .period, .row .meta { position: relative; top: 1px; line-height: inherit; }
 }

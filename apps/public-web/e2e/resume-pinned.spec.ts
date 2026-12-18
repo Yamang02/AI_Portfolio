@@ -24,8 +24,8 @@ test('timeline pins work and recent projects above the full history', async ({ p
   const measure = (element: import('@playwright/test').Locator) => element.evaluate((node) =>
     (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(node));
   const [periodInk, titleInk, summaryInk] = await Promise.all([measure(cardPeriod), measure(cardTitle), measure(cardSummary)]);
-  expectGap(periodInk, titleInk, 6);
-  expectGap(titleInk, summaryInk, 8);
+  expectGap(periodInk, titleInk, 8);
+  expectGap(titleInk, summaryInk, 10);
   expect(Number.parseFloat(await cardTitle.evaluate((element) => getComputedStyle(element).fontSize)))
     .toBeGreaterThan(Number.parseFloat(await cardSummary.evaluate((element) => getComputedStyle(element).fontSize)));
   await expect(cardTitle.getByRole('link')).toHaveCSS('text-decoration-line', 'none');

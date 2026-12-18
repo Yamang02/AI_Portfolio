@@ -228,8 +228,8 @@ test('P29: entrepreneur row thumbnails and text follow the approved geometry', a
     return { thumbnail: { width: box.width, height: box.height }, period: measure(period), title: measure(title), summary: measure(summary) };
   });
   expect(Math.abs(geometry.thumbnail.width / geometry.thumbnail.height - 16 / 9)).toBeLessThan(0.02);
-  expectGap(geometry.period, geometry.title, 6);
-  expectGap(geometry.title, geometry.summary, 8);
+  expectGap(geometry.period, geometry.title, 8);
+  expectGap(geometry.title, geometry.summary, 10);
 });
 
 test('P29: pagination current marker follows the page number glyph', async ({ page }) => {

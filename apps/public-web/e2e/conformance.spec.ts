@@ -238,6 +238,18 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   const activityIcon = page.locator('main [title="활동"] svg').first();
   expect(await eventIcon.innerHTML()).not.toBe(await activityIcon.innerHTML());
 
+  const eventFirstYearGap = await page.evaluate(() => {
+    const history = document.querySelector('main [class*="resumeSections"] > section:has(> div > section[class*="yearGroup"])')!;
+    const group = history.querySelector('section[class*="yearGroup"]')!;
+    const year = group.querySelector(':scope > h2')!;
+    const surface = [...group.querySelectorAll('[class*="event"]')]
+      .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')!;
+    const measure = (element: Element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element);
+    return surface.getBoundingClientRect().top - measure(year).bottom;
+  });
+  console.log(`conformance resume event-first surface gap: ${eventFirstYearGap}px`);
+  expect.soft(Math.abs(eventFirstYearGap - 20)).toBeLessThanOrEqual(1);
+
   if (info.project.name === 'wide') {
     const spacing = await page.evaluate(() => {
       const header = document.querySelector('main section:last-of-type [class*="columnHeader"]')!;
@@ -251,13 +263,29 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
       // Measure the title text element: the wrapper mixes icon, hidden label and link font metrics.
       const titleText = (wrapper: Element) => [...wrapper.children].find((element) => !element.className.toString().includes('mobileLabel')
         && !element.className.toString().includes('kind')) ?? wrapper;
-      const lastRow = titleText(rows[rows.length - 1] ?? firstRow);
+      const lastTitleWrapper = rows[rows.length - 1] ?? firstRow;
+      const lastTitle = titleText(lastTitleWrapper);
+      const lastRow = lastTitle.parentElement!;
       const measure = (element: Element, line: 'first' | 'last' = 'first') =>
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
+      const lastEventSurface = [...firstYearGroup.querySelectorAll('[class*="event"]')]
+        .find((surface) => surface.contains(lastRow) && getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
+      const visibleBottoms = [measure(lastTitle, 'last').bottom,
+        ...[...lastTitleWrapper.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom),
+        ...(lastRow.querySelector('[class*="meta"]') ? [measure(lastRow.querySelector('[class*="meta"]')!, 'last').bottom] : []),
+        ...(lastEventSurface ? [lastEventSurface.getBoundingClientRect().bottom] : [])];
+      const alignmentRow = [...document.querySelectorAll('main [class*="yearGroup"] [class*="row"]')].find((row) => row.querySelector('[class*="period"]')
+        && row.querySelector('[class*="rowTitle"]') && row.querySelector('[class*="meta"]'))!;
+      const alignmentWrapper = alignmentRow.querySelector('[class*="rowTitle"]')!;
+      const alignmentTitle = titleText(alignmentWrapper);
+      const center = (element: Element) => { const bounds = measure(element); return (bounds.top + bounds.bottom) / 2; };
       return {
         headerToYear: firstYear.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
-        yearToRow: measure(firstRow).top - measure(firstYear).bottom,
-        rowToYear: measure(nextYear).top - measure(lastRow, 'last').bottom,
+        yearToRow: [...firstYearGroup.querySelectorAll('[class*="event"]')]
+          .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')!.getBoundingClientRect().top - measure(firstYear).bottom,
+        rowToYear: measure(nextYear).top - Math.max(...visibleBottoms),
+        periodTitleCenter: center(alignmentRow.querySelector('[class*="period"]')!) - center(alignmentTitle),
+        metaTitleCenter: center(alignmentRow.querySelector('[class*="meta"]')!) - center(alignmentTitle),
         rowPadding: getComputedStyle(firstRowContainer).paddingTop,
         yearBorder: getComputedStyle(firstYear).borderTopWidth,
         headerHeight: getComputedStyle(header).height,
@@ -265,8 +293,11 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
       };
     });
     expect(Math.abs(spacing.headerToYear - 24)).toBeLessThanOrEqual(2);
-    expect(Math.abs(spacing.yearToRow - 12)).toBeLessThanOrEqual(2);
-    expect(Math.abs(spacing.rowToYear - 40)).toBeLessThanOrEqual(2);
+    console.log(`conformance resume wide: year/event ${spacing.yearToRow}px; year break ${spacing.rowToYear}px; period/title center ${spacing.periodTitleCenter}px; meta/title center ${spacing.metaTitleCenter}px`);
+    expect.soft(Math.abs(spacing.yearToRow - 20)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(spacing.rowToYear - 40)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(spacing.periodTitleCenter)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(spacing.metaTitleCenter)).toBeLessThanOrEqual(1);
     expect(spacing.rowPadding).toBe('12px');
     expect(spacing.yearBorder).toBe('0px');
     expect(spacing.headerHeight).toBe('32px');

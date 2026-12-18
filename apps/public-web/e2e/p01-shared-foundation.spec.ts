@@ -101,7 +101,7 @@ async function expectTabGap(locator: Locator) {
     const top = rect.bottom - Number.parseFloat(style.bottom) - height;
     return { top, bottom: top + height, left: rect.left, right: rect.right };
   });
-  expectGap(ink, line, 4);
+  expect(Math.abs(line.top - ink.bottom - 4)).toBeLessThanOrEqual(1);
   expect(line.bottom - line.top).toBe(2);
 }
 

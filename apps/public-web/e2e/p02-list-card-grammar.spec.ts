@@ -28,9 +28,19 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const thumbnail = writing.locator('[class*="thumbnail"]').first();
     const captionInk = await ink(caption);
     const titleInk = await ink(title);
-    expect(Math.abs(titleInk.top - captionInk.bottom - 6)).toBeLessThanOrEqual(1);
+    const captionToTitle = titleInk.top - captionInk.bottom;
+    expect.soft(Math.abs(captionToTitle - 8)).toBeLessThanOrEqual(1);
     const summaryInk = await ink(summary);
-    expect(Math.abs(summaryInk.top - titleInk.bottom - 8)).toBeLessThanOrEqual(1);
+    const titleToSummary = summaryInk.top - titleInk.bottom;
+    expect.soft(Math.abs(titleToSummary - 10)).toBeLessThanOrEqual(1);
+    const writingSummaries = page.locator('main article [class*="writingSummary"]');
+    const wrappedWritingIndex = await firstWrappedSummaryIndex(writingSummaries);
+    expect(wrappedWritingIndex).toBeGreaterThanOrEqual(0);
+    if (wrappedWritingIndex >= 0) {
+      const wrappedSummary = writingSummaries.nth(wrappedWritingIndex);
+      const summaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
+      expect.soft(Math.abs(summaryPitch - 22)).toBeLessThanOrEqual(1);
+    }
     expect(Math.abs((await ink(date)).bottom - (await boxInk(thumbnail)).bottom)).toBeLessThanOrEqual(1);
 
     await page.goto('/writing?series=notes');
@@ -43,7 +53,8 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const teachingGroups = page.locator('main [role="rowgroup"]');
     const firstTeachingGroup = teachingGroups.first();
     const listRows = firstTeachingGroup.locator('button[aria-controls^="teaching-details-"] h2');
-    expectGap(await ink(firstTeachingGroup.locator(':scope > h2')), await ink(listRows.first()), 12);
+    const listYearToFirst = (await ink(listRows.first())).top - (await ink(firstTeachingGroup.locator(':scope > h2'))).bottom;
+    expect.soft(Math.abs(listYearToFirst - 20)).toBeLessThanOrEqual(1);
     const listYearBreaks = await teachingGroups.evaluateAll((groups) => {
       const measure = (element: Element, line: 'first' | 'last' = 'first') =>
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
@@ -62,7 +73,7 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
         return measure(nextYear).top - lastBottom;
       });
     });
-    for (const gap of listYearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+    for (const gap of listYearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
 
     const rowWithSkills = page.locator('main button[aria-controls^="teaching-details-"]')
       .filter({ has: page.locator('[class*="skills"] > *') }).first();
@@ -70,7 +81,7 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const metadata = rowWithSkills.locator('[class*="rowMetadata"]');
     const typeLabel = metadata.locator('[class*="pair"]').first().locator(':scope > span').nth(1);
     const firstSkill = rowWithSkills.locator('[class*="skills"] > *').first();
-    expectGap(await ink(teachingTitle), await ink(typeLabel), 8);
+    expectGap(await ink(teachingTitle), await ink(typeLabel), 10);
     expectGap(await ink(typeLabel), await ink(firstSkill), 8);
     expect(await metadata.locator('[class*="pair"]').first().evaluate((element) => getComputedStyle(element).gap)).toBe('6px');
 
@@ -81,7 +92,8 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const firstCell = tableFirst.locator('[role="row"] [role="cell"]').first();
       const tableYearInk = await ink(tableFirst.locator(':scope > h2'));
       const tableFirstRowInk = await ink(firstCell);
-      expectGap(tableYearInk, tableFirstRowInk, 12);
+      const tableYearToFirst = tableFirstRowInk.top - tableYearInk.bottom;
+      expect.soft(Math.abs(tableYearToFirst - 20)).toBeLessThanOrEqual(1);
       const tableYearBreaks = await tableGroups.evaluateAll((groups) => {
         const measure = (element: Element, line: 'first' | 'last' = 'first') =>
           (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
@@ -98,7 +110,7 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
           return measure(nextYear).top - lastBottom;
         });
       });
-      for (const gap of tableYearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+      for (const gap of tableYearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
       const tableGroupWithTwoItems = tableGroups.filter({ has: page.locator('article:nth-of-type(2)') }).first();
       const firstItem = tableGroupWithTwoItems.locator('article').first();
       const secondItem = tableGroupWithTwoItems.locator('article').nth(1);
@@ -114,9 +126,20 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const projectPeriod = project.locator('[class*="period"]');
     const projectTitle = project.getByRole('heading');
     const projectSummary = project.locator('p');
-    expectGap(projectImageInk, await ink(projectPeriod), 12);
-    if (width < 640) expectGap(await ink(projectPeriod), await ink(projectTitle), 6);
-    expectGap(await ink(projectTitle), await ink(projectSummary), 8);
+    const projectThumbToPeriod = (await ink(projectPeriod)).top - projectImageInk.bottom;
+    const projectPeriodToTitle = (await ink(projectTitle)).top - (await ink(projectPeriod)).bottom;
+    const projectTitleToSummary = (await ink(projectSummary)).top - (await ink(projectTitle)).bottom;
+    expect.soft(Math.abs(projectThumbToPeriod - 16)).toBeLessThanOrEqual(1);
+    if (width < 640) expect.soft(Math.abs(projectPeriodToTitle - 8)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(projectTitleToSummary - 10)).toBeLessThanOrEqual(1);
+    const projectSummaries = page.locator('main article p');
+    const wrappedProjectIndex = await firstWrappedSummaryIndex(projectSummaries);
+    if (wrappedProjectIndex >= 0) {
+      const wrappedSummary = projectSummaries.nth(wrappedProjectIndex);
+      const projectSummaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
+      // The body-md project summary keeps its 24px line box; only body-sm summaries use 22px.
+      expect.soft(Math.abs(projectSummaryPitch - 24)).toBeLessThanOrEqual(1);
+    }
     expect(await projectTitle.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('24px');
 
     await page.goto('/resume');
@@ -126,11 +149,20 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const pinnedTitle = pinnedCard.locator('h3');
     const pinnedSummary = pinnedCard.locator('p');
     const pinnedChip = pinnedCard.locator('[class*="chips"] > *').first();
-    expectGap(await boxInk(pinnedImage), await ink(pinnedPeriod), 12);
-    expectGap(await ink(pinnedPeriod), await ink(pinnedTitle), 6);
-    expectGap(await ink(pinnedTitle), await ink(pinnedSummary), 8);
+    const pinnedThumbToPeriod = (await ink(pinnedPeriod)).top - (await boxInk(pinnedImage)).bottom;
+    const pinnedPeriodToTitle = (await ink(pinnedTitle)).top - (await ink(pinnedPeriod)).bottom;
+    const pinnedTitleToSummary = (await ink(pinnedSummary)).top - (await ink(pinnedTitle)).bottom;
+    expect.soft(Math.abs(pinnedThumbToPeriod - 16)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(pinnedPeriodToTitle - 8)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(pinnedTitleToSummary - 10)).toBeLessThanOrEqual(1);
     expectGap(await ink(pinnedSummary), await ink(pinnedChip), 12);
     expect(await pinnedTitle.evaluate((element) => getComputedStyle(element).fontWeight)).toBe('600');
+    const wrappedResumeIndex = await firstWrappedSummaryIndex(page.locator('main article p'));
+    if (wrappedResumeIndex >= 0) {
+      const wrappedSummary = page.locator('main article p').nth(wrappedResumeIndex);
+      const summaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
+      expect.soft(Math.abs(summaryPitch - 22)).toBeLessThanOrEqual(1);
+    }
 
     await page.goto('/resume/developer');
     const developerCard = page.locator('main [class*="developerCards"] article').first();
@@ -139,15 +171,29 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const developerTitle = developerCard.locator('h3');
     const developerSummary = developerCard.locator('p');
     const developerChip = developerCard.locator('[class*="chips"] > *').first();
-    if (width < 1024) expectGap(await boxInk(developerImage), await ink(developerPeriod), 12);
-    expectGap(await ink(developerPeriod), await ink(developerTitle), 6);
-    expectGap(await ink(developerTitle), await ink(developerSummary), 8);
+    if (width < 1024) {
+      const developerThumbToPeriod = (await ink(developerPeriod)).top - (await boxInk(developerImage)).bottom;
+      expect.soft(Math.abs(developerThumbToPeriod - 16)).toBeLessThanOrEqual(1);
+    }
+    const developerPeriodToTitle = (await ink(developerTitle)).top - (await ink(developerPeriod)).bottom;
+    const developerTitleToSummary = (await ink(developerSummary)).top - (await ink(developerTitle)).bottom;
+    expect.soft(Math.abs(developerPeriodToTitle - 8)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(developerTitleToSummary - 10)).toBeLessThanOrEqual(1);
     expectGap(await ink(developerSummary), await ink(developerChip), 12);
+    const wrappedDeveloperIndex = await firstWrappedSummaryIndex(page.locator('main article p'));
+    if (wrappedDeveloperIndex >= 0) {
+      const wrappedSummary = page.locator('main article p').nth(wrappedDeveloperIndex);
+      const summaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
+      expect.soft(Math.abs(summaryPitch - 22)).toBeLessThanOrEqual(1);
+    }
 
     await page.goto('/resume/entrepreneur');
     const projectRow = page.locator('main article').first();
-    expectGap(await ink(projectRow.locator('[class*="projectPeriod"]')), await ink(projectRow.locator('h3')), 6);
-    expectGap(await ink(projectRow.locator('h3')), await ink(projectRow.locator('p')), 8);
+    const projectRowPeriod = await ink(projectRow.locator('[class*="projectPeriod"]'));
+    const projectRowTitle = await ink(projectRow.locator('h3'));
+    const projectRowSummary = await ink(projectRow.locator('p'));
+    expect.soft(Math.abs(projectRowTitle.top - projectRowPeriod.bottom - 8)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(projectRowSummary.top - projectRowTitle.bottom - 10)).toBeLessThanOrEqual(1);
 
     await page.goto('/resume');
     const resumeYearGaps = await page.evaluate(() => {
@@ -157,9 +203,6 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       const firstGroup = groups[0]!;
       const firstYear = firstGroup.querySelector('h2')!;
-      const firstRowTitle = firstGroup.querySelector('[class*="rowTitle"]')!;
-      const firstRow = firstRowTitle.parentElement!;
-      const firstText = window.innerWidth < 640 ? firstRow.querySelector('[class*="period"]')! : firstRowTitle;
       const yearBreaks = Array.from(groups).slice(0, -1).map((group, index) => {
         const titles = group.querySelectorAll('[class*="rowTitle"]');
         const lastRow = titles[titles.length - 1]!.parentElement!;
@@ -170,17 +213,35 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
           ...[...rowTitle.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom)];
         const meta = lastRow.querySelector('[class*="meta"]');
         if (meta) visibleBottoms.push(measure(meta, 'last').bottom);
+        const eventSurface = [...group.querySelectorAll('[class*="event"]')]
+          .find((surface) => surface.contains(lastRow) && getComputedStyle(surface).backgroundColor !== 'rgba(0, 0, 0, 0)');
+        if (eventSurface) visibleBottoms.push(eventSurface.getBoundingClientRect().bottom);
         const nextYear = groups[index + 1]!.querySelector('h2')!;
         const lastBottom = Math.max(...visibleBottoms);
         return measure(nextYear).top - lastBottom;
       });
-      return {
-        yearToRow: measure(firstText).top - measure(firstYear).bottom,
-        yearBreaks,
-      };
+      const firstEventSurface = [...firstGroup.querySelectorAll('[class*="event"]')]
+        .find((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)')!;
+      return { yearToEventSurface: firstEventSurface.getBoundingClientRect().top - measure(firstYear).bottom, yearBreaks };
     });
-    expect(Math.abs(resumeYearGaps.yearToRow - 12)).toBeLessThanOrEqual(1);
-    for (const gap of resumeYearGaps.yearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(resumeYearGaps.yearToEventSurface - 20)).toBeLessThanOrEqual(1);
+    for (const gap of resumeYearGaps.yearBreaks) expect.soft(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
+
+    if (width === 1440) {
+      const resumeAlignment = await page.evaluate(() => {
+        const row = [...document.querySelectorAll('main [class*="yearGroup"] [class*="row"]')]
+          .find((candidate) => candidate.querySelector('[class*="period"]')
+            && candidate.querySelector('[class*="rowTitle"]') && candidate.querySelector('[class*="meta"]'))!;
+        const titleWrapper = row.querySelector('[class*="rowTitle"]')!;
+        const title = [...titleWrapper.children].find((element) => !element.className.toString().includes('mobileLabel')
+          && !element.className.toString().includes('kind'))!;
+        const measure = (element: Element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element);
+        const center = (element: Element) => { const bounds = measure(element); return (bounds.top + bounds.bottom) / 2; };
+        return { period: center(row.querySelector('[class*="period"]')!), title: center(title), meta: center(row.querySelector('[class*="meta"]')!) };
+      });
+      expect.soft(Math.abs(resumeAlignment.period - resumeAlignment.title)).toBeLessThanOrEqual(1);
+      expect.soft(Math.abs(resumeAlignment.meta - resumeAlignment.title)).toBeLessThanOrEqual(1);
+    }
 
     const legendPair = page.locator('main ul[class*="legend"] li').first().locator('[class*="pair"]');
     expect(await legendPair.evaluate((element) => getComputedStyle(element).gap)).toBe('4px');
@@ -189,3 +250,11 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     expectGap(await ink(legendIcon), await ink(legendLabel), 4);
   }
 });
+
+async function firstWrappedSummaryIndex(locator: Locator): Promise<number> {
+  return locator.evaluateAll((elements) => elements.findIndex((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getClientRects().length >= 2;
+  }));
+}

@@ -123,7 +123,7 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     expect(Math.abs(metrics.center)).toBeLessThanOrEqual(1);
     expect(metrics.align.every((v) => Math.abs(v) <= 1)).toBeTruthy();
     expect(Math.abs(metrics.first - 24)).toBeLessThanOrEqual(2);
-    expect(Math.abs(metrics.row - 12)).toBeLessThanOrEqual(2);
+    expect(Math.abs(metrics.row - 20)).toBeLessThanOrEqual(1);
     expect(Math.abs(metrics.between - 40)).toBeLessThanOrEqual(2);
     expect(metrics.borders.every((v) => v === '0px')).toBeTruthy();
     const title = table.locator('[role="rowgroup"] [role="row"] [class*="tableTitle"]').first();
