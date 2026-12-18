@@ -26,11 +26,11 @@ Run commands from the repository root:
 
 | Purpose | Profile (`apps/profile`) | Public Web (`apps/public-web`) |
 |---|---|---|
-| Development | `npm run dev:profile` | `npm run dev:public-web` |
-| Type/check | `npm run typecheck:profile` | `npm run check:public-web` |
-| Unit tests | `npm run test:profile` | `npm run test:public-web` |
-| Production build | `npm run build:profile` | `npm run build:public-web` |
-| Browser flows | — | `npm run test:e2e:public-web` |
+| Development | `npm run dev:profile` | `npm run dev:frontend` |
+| Type/check | `npm run typecheck:profile` | `npm run check:frontend` |
+| Unit tests | `npm run test:profile` | `npm run test:frontend` |
+| Production build | `npm run build:profile` | `npm run build:frontend` |
+| Browser flows | — | `npm run test:e2e:frontend` |
 
 The Public Web E2E command uses Playwright and Chromium. One-time browser setup: `pnpm --filter public-web exec playwright install chromium`. Profile typecheck, tests, and build require Node.js >=24.0.0. Profile tests use Node's built-in test runner and TypeScript stripping; the public-web E2E flows build and start the production server on port 3110, then use Chromium at wide and narrow viewports.
 

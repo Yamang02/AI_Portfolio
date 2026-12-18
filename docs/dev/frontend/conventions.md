@@ -39,7 +39,7 @@
 ## 검증
 
 - Profile: `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
-- Public Web: `npm run check:public-web`, `npm run test:public-web`, `npm run build:public-web`; E2E: `npm run test:e2e:public-web`.
+- Public Web: `npm run check:frontend`, `npm run test:frontend`, `npm run build:frontend`; E2E: `npm run test:e2e:frontend`.
 - 동작·UI 변경은 해당 실제 경로 및 소비자를 검사하고 필요한 경우 브라우저 검증을 별도 수행한다.
 - 세부 기술 판단은 과거 문서의 예제보다 현재 코드와 명시적으로 채택된 계약을 우선한다.
 

@@ -32,7 +32,7 @@
 ## Verified repository commands
 - Install: `pnpm install` at the repository root (pnpm workspace `apps/*`; pnpm 12.17.0, Node >=24).
 - Profile (`apps/profile`): `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
-- Public Web (`apps/public-web`): `npm run check:public-web`, `npm run build:public-web`, `npm run test:public-web`, `npm run test:e2e:public-web` (Playwright; run `pnpm --filter public-web exec playwright install chromium` once).
+- Public Web (`apps/public-web`): `npm run check:frontend`, `npm run build:frontend`, `npm run test:frontend`, `npm run test:e2e:frontend` (Playwright; run `pnpm --filter public-web exec playwright install chromium` once).
 - A passing build alone does not establish UI behavior or test coverage.
 
 ## Repository split ownership

@@ -82,6 +82,7 @@ pnpm-lock.yaml
 - D9 디스크: P01 설치·빌드 전 C: 여유 3 GB 이상(권장 10 GB)을 확인하고 미달이면 중단한다. 2026-12-18 PM이 재생성 가능한 `public-web/.next`(1.9 GB)를 삭제해 약 3.1 GB를 확보했다.
 - D10 Public Web 호스팅(Railway/AWS 등) 선택은 E24 비목표이며 후속 Infrastructure Epic에서 정한다.
 - D11 P03 통합 검증 전 C: 여유 3 GB 이상을 다시 확보한다(P01 빌드 중 2.1 GB까지 하회). Root lockfile의 전이 의존성 해석 차이(`resolve-uri` 3.1.2→3.1.3)와 pnpm 재기록 시 형식 변경은 P03 T03에서 검증한다.
+- D12 (2026-12-18) Root 스크립트 이름을 Portfolio_Admin과 같은 `<동작>:<역할>` 형식으로 맞춘다. Public Web은 `dev|check|test|build|test:e2e:frontend`, Profile은 `*:profile`을 유지한다. P00–P03 기록의 `*:public-web`은 당시 명령으로 보존한다.
 
 ## Acceptance
 

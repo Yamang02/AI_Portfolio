@@ -17,11 +17,11 @@ npm run typecheck:profile
 npm run test:profile
 npm run build:profile
 
-npm run dev:public-web
-npm run check:public-web
-npm run test:public-web
-npm run build:public-web
-npm run test:e2e:public-web
+npm run dev:frontend
+npm run check:frontend
+npm run test:frontend
+npm run build:frontend
+npm run test:e2e:frontend
 ```
 
 Public Web E2E 첫 실행 전 Chromium을 설치합니다: `pnpm --filter public-web exec playwright install chromium`.
