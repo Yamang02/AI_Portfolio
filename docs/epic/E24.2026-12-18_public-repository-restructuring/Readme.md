@@ -1,0 +1,88 @@
+# E24 — Public Repository Restructuring & Legacy Retirement
+
+> Status: draft (로컬 검토 전, 구현 미승인)
+> Date: 2026-12-18
+> Repository: Yamang02/AI_Portfolio
+> 조사 기준: redesign/portfolio-v2 @ ab27ac3f9dd5767208eb49db7ab567939d172c58
+> 이 번호와 기준 HEAD는 착수 시 재확인한다.
+
+## 실행 표
+
+| Phase | Blocked by | Mode | Owned files / scope | Continuation candidate |
+|---|---|---|---|---|
+| [P00 — 조사·기준선 확정](./P00.inventory-and-baseline.md) | 없음 | sequential, read-only 조사 | P00 문서의 인벤토리·근거·검토 결과 | |
+| [P01 — Workspace 전환](./P01.workspace-migration.md) | P00 및 사용자 구현 승인 | sequential | apps/profile, apps/public-web, 기존 두 앱 경로, Root manifest/lockfile/Workspace, 공통 ignore 및 빌드 설정 | P00: 경로·도구 버전 검토 연속성 |
+| [P02 — Legacy 제거](./P02.legacy-retirement.md) | P01 | sequential | backend, frontend, knowledge-base, 구 Docker/CI/CD, scripts/tools, 필요한 IaC 소스 정리 | P01: 경로·빌드 변경 연속성 |
+| [P03 — SSOT 정비·통합 검증](./P03.documentation-and-integration.md) | P02 | sequential | README, AGENTS, 활성 docs, backlog 및 최종 통합 증거 | P02: 삭제·유지 근거 연속성 |
+
+- 위험 선행 조사: 추적되지 않은 자산·폰트·환경값, 기존 배포 경로, Legacy에만 존재하는 데이터 및 URL 계약, E22와의 경로 충돌.
+- 배타적 소유: Root manifest·lockfile·Workspace는 P01, CI/workflow와 IaC 소스는 P02, 공통 Dev SSOT는 P03. 소유하지 않은 파일의 수정 요청은 해당 Phase의 Handoff record에 남긴다.
+- 통합 지점: P03에서 전체 diff, 깨끗한 설치, 앱별 검증, 현재 문서 참조와 보존 대상의 정합성을 대조한다.
+- 실행 순서가 공유 파일·디렉터리 이동에 의존하므로 구현 Phase를 병렬화하지 않는다.
+
+## 목표
+
+Public Repository에서 완료된 신규 앱을 유지하면서 구 통합 Spring/Vite/Chatbot 구현을 정리하고 Admin Repository와 동일한 pnpm Workspace 기반의 독립 Application 구조를 확보한다.
+
+현재 루트에는 legacy backend/frontend/knowledge-base와 독립 profile/public-web 패키지가 함께 있다. npm·pnpm lockfile과 앱별 pnpm Workspace 설정이 혼재한다. Public Web E23은 아카이브되었고 실제 API 연동은 Backlog #15로 남아 있다. E22는 활성 상태다.
+
+## Authority
+
+- [Product](../../product/README.md), [Target Architecture](../../dev/target-architecture.md), [Development](../../dev/development.md), [Backlog](../../backlog.md).
+- [Repository Agent Rules](../../../AGENTS.md), [Epic 운영 규칙](../README.md).
+- Public은 공개 소비 계약만 소유한다. Portfolio_Admin은 전체 Schema/Migration/Mutation 및 관리 기능의 소유자다.
+
+## 비목표
+
+- Public API 신규 구현·실데이터 연동, 공개 읽기 모델 변경, URL redirect/SEO의 신규 정책 확정.
+- Profile/Public Web 제품 행동·시각 디자인 변경, E22/E23 잔여 UI 수정, YamangDesign 도입.
+- Cloudinary 변경, DB 마이그레이션·운영 데이터 삭제, Admin Repository 변경.
+- 신규 호스팅 선정, Production Dockerfile 신규 작성, 환경 및 CI/CD의 전면 재설계, 배포 실행.
+- AWS/GCP/Cloudflare 리소스·DNS·Terraform state 수정, 자격증명 삭제, Git history rewrite.
+- 브랜치 생성·전환·커밋·푸시·병합은 별도 명시 승인 전 금지.
+
+## Epic 전체 결정과 계약
+
+목표 구조:
+
+```text
+apps/
+  profile/
+  public-web/
+  public-api/      # 후속 Epic의 소유, 여기서는 생성/구현하지 않음
+infrastructure/
+scripts/
+docs/
+.agents/
+.github/workflows/
+AGENTS.md
+package.json
+pnpm-workspace.yaml
+pnpm-lock.yaml
+```
+
+- Profile 및 Public Web을 이동한다. 루트 pnpm Workspace 및 단일 lockfile을 사용한다. 애플리케이션 간 버전 강제 일치, 신규 모노레포 오케스트레이터, 선제 공통 package 생성은 하지 않는다.
+- Node/pnpm의 구체 버전은 로컬 기준선 검증과 의존성 요구 사항을 근거로 P00에서 제안·확정한다. 기존 앱 manifest의 실제 의존성을 유지한다. P01에서는 이동에 필요한 설정만 바꾼다.
+- 두 앱은 독립적으로 빌드와 테스트가 가능해야 한다. Profile의 정적 prerender·다국어 경로 및 자산, Public Web의 Next 서버 실행·fixture 데이터·라우팅·개발 전용 경로 정책을 보존한다.
+- 제거 대상에 유효 자산·운영 계약이 남아 있으면 보존 위치와 근거를 먼저 확정한다. 불확실한 파일은 삭제하지 않는다. Git 추적 이력은 보존하되 별도 legacy 복제 디렉터리는 만들지 않는다.
+- 기존 운영 리소스와 State는 건드리지 않는다. 운영 재현 또는 복구에 아직 필요한 IaC 및 배포 설정은 인프라 전환 Epic까지 보존한다. 유지한 workflow는 새 경로에 맞추되 실제 배포는 하지 않는다.
+- Public API 연동·기존 URL 전환·운영 공개 관련 Backlog #14–#16은 별도 후속이다. 삭제로 그 항목을 완료 처리하지 않는다.
+- 자산·환경값을 출력하거나 공개 저장소에 커밋하지 않는다. 비추적 파일을 강제로 이동·삭제하지 않는다.
+
+## Acceptance
+
+- [ ] P00 검토 결과 및 삭제/유지 목록 승인.
+- [ ] 기존 두 앱이 새 경로에서 독립 검증 가능하며 Root lockfile 하나로 설치된다.
+- [ ] 승인된 legacy 코드 및 의존성·실행 설정 제거, 유효 자산 보존.
+- [ ] Profile 및 Public Web의 기존 제품 동작과 공개 경계 보존.
+- [ ] 현행 Dev SSOT, Agent 명령, 활성 문서와 소스 참조가 새 구조와 일치.
+- [ ] 배포 미실행, 원격 자원 및 데이터 미변경 확인.
+- [ ] 통합 diff 및 실제 실행 결과로 증거 기록. 미검증 항목을 완료 처리하지 않음.
+
+## 후속
+
+Public API 설계·연동 → Runtime/Production 배포 계약 및 Provider 선택 → Staging/Production 전환. 실제 운영 리소스 폐기 및 URL 호환성은 별도 검증 Gate로 관리한다.
+
+## 로컬 검토 요청
+
+현재 문서는 구현용 확정 계획이 아니다. 로컬 에이전트는 P00을 기준으로 최신 HEAD/작업 트리/저장소 규칙·활성 Epic·실제 의존성과 운영 자산을 확인하고 P01–P03의 경계 및 명령을 정정하라. 구현 착수 전에 검토 결과와 blocker를 사용자에게 보고한다. 코드·설정·운영 자원은 변경하지 않는다.
