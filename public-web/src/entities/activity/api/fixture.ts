@@ -27,6 +27,7 @@ export const activities: readonly Activity[] = [
     ],
     roles: ["운영"],
     performance: {},
+    coverUrl: "/fixtures/archive-cover.svg",
     sessions: [],
     resources: [],
     events: [

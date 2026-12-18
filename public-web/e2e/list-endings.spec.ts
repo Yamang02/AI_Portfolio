@@ -24,7 +24,7 @@ test('projects shows all results and strips page from URLs', async ({ page }) =>
 
 test('teaching loads 24 at a time and restores its range after detail', async ({ page }) => {
   await page.goto('/teaching');
-  const rows = page.locator('[role="table"] [role="row"]:not([class*="tableHeader"])');
+  const rows = page.locator('main button[aria-controls^="teaching-details-"]');
   await expect(rows).toHaveCount(24);
   const more = page.getByRole('button', { name: '더 보기' });
   const before = await more.boundingBox();
@@ -34,8 +34,8 @@ test('teaching loads 24 at a time and restores its range after detail', async ({
   await expect(rows).toHaveCount(30);
   const yearTitles = await page.locator('[role="rowgroup"] h2').allTextContents();
   expect(new Set(yearTitles).size).toBe(yearTitles.length);
-  const titleLink = page.locator('[role="rowgroup"] a').first();
-  await titleLink.click();
+  await rows.first().click();
+  await page.getByRole('link', { name: '상세 보기' }).click();
   await page.getByRole('link', { name: '교육 목록으로 돌아가기' }).click();
   await expect(page).toHaveURL(/\/teaching\?page=2$/);
   await expect(rows).toHaveCount(30);

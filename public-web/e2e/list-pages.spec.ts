@@ -13,12 +13,12 @@ for (const item of cases) {
     await page.goto(item.path);
     await expect(page.getByRole('heading', { name: item.heading, level: 1 })).toBeVisible();
     const count = await page.locator('main strong').filter({ hasText: /건$/ }).first().innerText();
-    const first = await page.locator('main a[href^="/' + (item.heading === '프로젝트' ? 'projects' :
-      item.heading === '교육' ? 'teaching' : 'writing') + '/"]').first().innerText();
+    const firstSelector = item.heading === '교육' ? 'main button[aria-controls^="teaching-details-"]' :
+      'main a[href^="/' + (item.heading === '프로젝트' ? 'projects' : 'writing') + '/"]';
+    const first = await page.locator(firstSelector).first().innerText();
     await page.reload();
     await expect(page.locator('main strong').filter({ hasText: /건$/ }).first()).toHaveText(count);
-    await expect.poll(() => page.locator('main a[href^="/' + (item.heading === '프로젝트' ? 'projects' :
-      item.heading === '교육' ? 'teaching' : 'writing') + '/"]').first().innerText()).toBe(first);
+    await expect.poll(() => page.locator(firstSelector).first().innerText()).toBe(first);
   });
 }
 
@@ -44,8 +44,11 @@ for (const item of [
       ? page.locator('[class*="narrowPages"] a[aria-label="다음 페이지"]')
       : page.getByRole('link', { name: '2', exact: true })).click();
     await expect(page).toHaveURL(item.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
+    const teaching = item.path === 'teaching';
     const links = page.locator(`main a[href^="/${item.path}/"]`);
-    await expect(links).toHaveCount(item.count);
+    const rows = page.locator('main button[aria-controls^="teaching-details-"]');
+    if (teaching) await expect(rows).toHaveCount(item.count);
+    else await expect(links).toHaveCount(item.count);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(100);
@@ -53,7 +56,8 @@ for (const item of [
     await expect(page).toHaveURL(new RegExp(`/${item.otherPath}$`));
     await page.goBack();
     await expect(page).toHaveURL(item.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
-    await expect(links).toHaveCount(item.count);
+    if (teaching) await expect(rows).toHaveCount(item.count);
+    else await expect(links).toHaveCount(item.count);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
   });
 }

@@ -4,7 +4,7 @@ import { listWriting } from '@/entities/writing/api';
 import type { WritingType } from '@/entities/writing';
 import { getSeries } from '@/entities/series/api';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { DefaultThumbnail, ListLayout } from '@/shared/ui';
+import { DefaultThumbnail, ListLayout, ListRow } from '@/shared/ui';
 import styles from './writing.module.css';
 
 const labels: Record<WritingType, string> = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
@@ -42,15 +42,20 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
       <div>{result.items.map((item) => <article key={item.publicId} className={styles.row}>
         <ListDetailLink href={`/writing/${encodeURIComponent(item.publicId)}${query.series ?
           `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>
-          <div className={styles.thumbnail}>{item.coverUrl ?
-            <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
-            <DefaultThumbnail icon={<FileText />} />}</div>
-          <div><h2>{item.title || item.body.slice(0, 100)}</h2>
-            {item.title && <p>{item.summary || item.body.slice(0, 150)}</p>}
-            <div className={styles.meta}>{item.publishedAt.replaceAll('-', '.')} · {labels[item.type]}
-              {item.series.map((membership) => ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}
-            </div>
-          </div>
+          <ListRow thumbnail={item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }}
+            role="img" aria-label={`${item.title ?? '메모'} 대표 이미지`} /> :
+            <DefaultThumbnail icon={<FileText />} />}
+            caption={<>{labels[item.type]}{item.series.map((membership) =>
+              ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}</>}
+            title={item.title ?? ''}
+            footer={item.title && <div className={styles.writingFooter}>
+              <p className={styles.writingSummary}>{item.summary || item.body}</p>
+              <time className={styles.publishedAt} dateTime={item.publishedAt}>{item.publishedAt.replaceAll('-', '.')}</time>
+            </div>}
+            untitledBody={!item.title ? item.body : undefined}
+            untitledMeta={!item.title && <time className={styles.publishedAt} dateTime={item.publishedAt}>
+              {item.publishedAt.replaceAll('-', '.')}
+            </time>} />
         </ListDetailLink>
       </article>)}</div>
     </ListControls>

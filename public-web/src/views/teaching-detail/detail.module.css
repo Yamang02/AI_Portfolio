@@ -1,6 +1,7 @@
 .header { display: flex; flex-direction: column; gap: 4px; }
 .header h1, .header p { margin: 0; }
 .metadata { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
+.coverHeader { display: block; }
 .summary { max-width: 720px; margin-top: var(--ds-spacing-6); color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-lg-size); line-height: var(--ds-text-body-lg-leading); }
 .summary > :first-child { margin-top: 0; }
 .summary + section, .performanceBand + section, .detailsections > section:first-child { margin-top: 48px; }

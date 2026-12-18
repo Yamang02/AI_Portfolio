@@ -175,7 +175,7 @@ test('P29: title links have no underline while Markdown sentence links keep it',
   for (const [path, selector] of [
     ['/projects', 'main article h2'],
     ['/writing', 'main article h2'],
-    ['/teaching', 'main [class*="title"] a'],
+    ['/teaching', 'main button[aria-controls^="teaching-details-"] h2'],
     ['/resume', 'main [class*="rowTitle"] a'],
   ] as const) {
     await page.goto(path);

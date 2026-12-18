@@ -5,6 +5,7 @@ export type ListQuery = Readonly<{
   search?: string;
   sort?: string;
   page?: number;
+  view?: 'table';
   series?: string;
   selections: Readonly<Record<string, readonly string[]>>;
 }>;
@@ -32,10 +33,12 @@ export function parseListQuery(raw: RawSearchParams, config: QueryConfig): ListQ
   const pageValue = first('page');
   const page = pageValue && /^[1-9]\d*$/.test(pageValue) ? Number(pageValue) : 1;
   const sort = first('sort');
+  const view = first('view') === 'table' ? 'table' : undefined;
   return {
     search: first('search')?.trim() || undefined,
     sort: sort && Object.hasOwn(config.sorts, sort) ? sort : undefined,
     page: config.ignorePage ? undefined : Number.isSafeInteger(page) ? page : 1,
+    view,
     series,
     selections,
   };
@@ -48,6 +51,7 @@ export function serializeListQuery(query: ListQuery, includePage = true): string
     for (const value of values) params.append(key, value);
   }
   if (query.sort) params.set('sort', query.sort);
+  if (query.view) params.set('view', query.view);
   if (includePage && query.page && query.page > 1) params.set('page', String(query.page));
   const result = params.toString();
   return result ? `?${result}` : '';

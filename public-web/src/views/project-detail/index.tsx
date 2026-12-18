@@ -4,7 +4,7 @@ import type { Project } from '@/entities/project';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TimelineList } from '@/shared/ui';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './detail.module.css';
 
@@ -31,7 +31,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
       <DetailTitle back={back}><h1>{project.title}</h1></DetailTitle>
       <p className={styles.metadata}>{formatPeriod(project.period)}</p>
     </header>}>
-      {project.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${project.coverUrl})` }} role="img" aria-label={`${project.title} 대표 이미지`} />}
+      {project.coverUrl && <CoverImage url={project.coverUrl} title={project.title} />}
       {project.summary && <p className={styles.summary}>{project.summary}</p>}
       {project.overview && <div className={styles.body}><Markdown headingPrefix="overview-">{project.overview}</Markdown></div>}
         {project.contributions

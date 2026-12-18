@@ -9,10 +9,12 @@ for (const width of [1440, 375]) {
         const main = document.querySelector('main')!;
         const content = main.querySelector('[class*="detailsections"]')!;
         const intro = main.querySelector('[class*="detailintro"]')!;
-        const marker = content.querySelector('[class*="summary"]')
+        const activityInfo = window.innerWidth < 1024 && location.pathname.startsWith('/activities/')
+          ? main.querySelector('[class*="detailInfo"]') : null;
+        const marker = activityInfo ?? content.querySelector('[class*="summary"]')
           ?? content.querySelector('[class*="cover"]')
           ?? (window.innerWidth < 1024 ? main.querySelector('[class*="detailInfo"]') : intro.querySelector('p'))!;
-        const next = marker.matches('[class*="summary"]')
+        const next = location.pathname.startsWith('/activities/') ? content.querySelector('section') : marker.matches('[class*="summary"]')
           ? content.querySelector('[class*="body"]') ?? content.querySelector('section')
           : content.querySelector('[class*="body"]') ?? content.querySelector('section');
         return { gap: next!.getBoundingClientRect().top - marker.getBoundingClientRect().bottom };

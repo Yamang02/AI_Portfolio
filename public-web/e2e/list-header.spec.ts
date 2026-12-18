@@ -88,23 +88,28 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
 });
 
 test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
-  await page.goto('/teaching');
+  await page.goto('/teaching?view=table');
   const table = page.getByRole('table', { name: '교육 목록' });
   const header = table.locator('[role="row"]').first();
-  if (testInfo.project.name === 'narrow') await expect(header).toBeHidden();
+  if (testInfo.project.name === 'narrow') {
+    await expect(table).toHaveCount(0);
+    await expect(page.getByRole('radiogroup', { name: '보기' })).toBeHidden();
+  }
   else {
-    await expect(header.getByRole('columnheader')).toHaveText(['기간', '기관', '과정', '역할', '회차', '시간']);
+    await expect(header.getByRole('columnheader')).toHaveText(['과정', '분야', '기관', '역할', '']);
     const metrics = await table.evaluate((t) => {
       const header = t.querySelector('[role="row"]')!;
-      const cells = t.querySelector('[role="rowgroup"] [role="row"]')!.children;
-      const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+      const row = t.querySelector('[role="rowgroup"] [role="row"]')!;
+      const cells = row.children;
+      const text = (e: Element) => { const r = document.createRange(); const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        r.selectNode(walker.nextNode()!); return r.getBoundingClientRect(); };
       const heads = [...header.children];
       const years = [...t.querySelectorAll('h2')];
       const rows = [...t.querySelectorAll('[role="rowgroup"] [role="row"]')];
       const hr = header.getBoundingClientRect();
       return { height: hr.height, center: text(heads[0]!).top + text(heads[0]!).height / 2 - (hr.top + (hr.height - 1) / 2),
-        align: heads.map((h, i) => i < 4 ? h.getBoundingClientRect().left - cells[i]!.getBoundingClientRect().left : h.getBoundingClientRect().right - cells[i]!.getBoundingClientRect().right),
-        first: text(years[0]!).top - hr.bottom, row: text(cells[0]!).top - text(years[0]!).bottom,
+        align: heads.slice(0, 4).map((h, i) => h.getBoundingClientRect().left - cells[i]!.getBoundingClientRect().left),
+        first: text(years[0]!).top - hr.bottom, row: cells[0]!.getBoundingClientRect().top - years[0]!.getBoundingClientRect().bottom,
         between: text(years[1]!).top - text(rows[0]!.children[0]!).bottom,
         borders: years.map((e) => getComputedStyle(e).borderTopWidth) };
     });
@@ -115,10 +120,11 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     expect(Math.abs(metrics.row - 12)).toBeLessThanOrEqual(2);
     expect(Math.abs(metrics.between - 40)).toBeLessThanOrEqual(2);
     expect(metrics.borders.every((v) => v === '0px')).toBeTruthy();
-    const link = table.getByRole('link').first();
-    const color = await link.evaluate((e) => getComputedStyle(e).color);
-    await link.hover();
-    expect(await link.evaluate((e) => getComputedStyle(e).color)).not.toBe(color);
+    const title = table.locator('[role="rowgroup"] [role="row"] [class*="tableTitle"]').first();
+    const disclosure = table.locator('[role="rowgroup"] [role="row"] button[aria-expanded]').first();
+    const color = await title.evaluate((e) => getComputedStyle(e).color);
+    await disclosure.hover();
+    expect(await title.evaluate((e) => getComputedStyle(e).color)).not.toBe(color);
   }
   if (testInfo.project.name === 'narrow') await page.getByRole('button', { name: '분류' }).click();
   const panel = testInfo.project.name === 'narrow' ? page.getByRole('dialog', { name: '분류' }) : page.getByRole('complementary', { name: '분류 패널' });
@@ -143,7 +149,7 @@ test('분류 선택 여부와 무관하게 좁은 화면 패널 버튼에 점을
     await page.goto(path);
     const panel = page.getByRole('button', { name: /^분류/ });
     const sort = page.getByRole('button', { name: /^정렬:/ });
-    const filter = page.locator('main button[aria-controls]');
+    const filter = page.getByRole('button', { name: '필터', exact: true });
     await expect(panel).toHaveAccessibleName('분류');
     await expect(panel.locator('[class*="conditionDot"]')).toHaveCount(0);
     await expect(panel).not.toContainText('1');

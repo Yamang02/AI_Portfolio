@@ -7,6 +7,7 @@ export type Teaching = {
   readonly organizations: readonly Named[];
   readonly roles: readonly string[];
   readonly performance: Performance;
+  readonly coverUrl?: string;
   readonly description?: string;
   readonly sessions: readonly Session[];
   readonly resources: readonly Link[];

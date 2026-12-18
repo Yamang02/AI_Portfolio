@@ -1,0 +1,51 @@
+.list, .table { min-width: 0; }
+.item { border-top: 1px solid var(--ds-color-border-default); min-width: 0; }
+.table .item:last-child { padding-bottom: 3px; }
+.listTrigger { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.listTrigger:hover :global([class*="title"]), .listTrigger:focus-visible :global([class*="title"]) { color: var(--ds-color-action-primary-default); }
+.coverThumb { background-size: cover; background-position: center; }
+.skills, .panelChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skills { flex: 1 1 auto; min-width: 0; }
+.listTrigger :global([class*="thumbnail"]) svg { width: 24px; height: 24px; color: var(--ds-color-action-primary-default); }
+.captionPair, .bodyPair { display: inline-flex; align-items: center; flex: none; }
+.captionPair { gap: 4px; }
+.bodyPair { gap: 6px; }
+.captionPair svg, .bodyPair svg { flex: none; }
+.captionDivider { white-space: pre; }
+.chevron { flex: none; color: var(--ds-color-text-muted); transition: transform 160ms ease; }
+.item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
+.footer { display: flex; min-height: 24px; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.footer > .chevron { margin: 4px 0 0 auto; }
+.organizationMeta { display: flex; max-width: 45%; min-width: 0; margin-left: auto; padding-left: 12px; align-items: center; justify-content: flex-end; color: var(--ds-color-text-secondary); white-space: nowrap; }
+.organizationMeta > .captionPair { min-width: 0; max-width: 100%; overflow: hidden; }
+.organizationMeta > .captionPair > :last-child { overflow: hidden; text-overflow: ellipsis; }
+.narrowOnly { display: none; }
+.panel, .tablePanel { margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
+.panel { margin-left: 184px; }
+.panelCover { width: 240px; aspect-ratio: 16 / 9; margin: 0 0 16px; background-position: center; background-size: cover; }
+.description { display: -webkit-box; max-width: 720px; overflow: hidden; margin: 0 0 16px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.metadata { display: grid; gap: 8px; margin: 0; }
+.metadataRow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.metadataRow dt { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: 20px; font-weight: 400; }
+.metadataRow dd { min-width: 0; margin: 0; color: var(--ds-color-text-primary); }
+.panelChips { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.detail { display: flex; width: fit-content; min-height: 32px; align-items: center; justify-content: flex-end; gap: 4px; margin: 16px 0 0 auto; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
+.tableHeader, .tableRow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .8fr) 24px; gap: 8px; align-items: center; }
+.tableHeader { margin-bottom: 24px; }
+.tableHeader > :nth-child(2), .tableHeader > :nth-child(3), .tableHeader > :nth-child(4) { text-align: left; }
+.tableRow { position: relative; min-height: 44px; padding: 12px 0; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.tableRow:hover .tableTitle, .tableRow:focus-within .tableTitle { color: var(--ds-color-action-primary-default); }
+.tableTitle { display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableTitle svg { flex: none; }
+.tableRow .skills { margin: 0; }
+.tableHit { position: absolute; inset: 0 -4px; z-index: 1; display: flex; width: calc(100% + 8px); height: 100%; align-items: center; justify-content: flex-end; padding: 0 4px; border: 0; color: inherit; background: transparent; cursor: pointer; }
+.tableHit:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: -2px; }
+.tableOrganization { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+@media (max-width: 639px) {
+  .panel { margin-left: 112px; }
+  .wideOnly { display: none; }
+  .narrowOnly { display: flex; max-width: 100%; margin: 4px 0 0; padding: 0; justify-content: flex-start; font-size: var(--ds-text-caption-size); line-height: 16px; }
+  .panelCover { width: min(240px, 100%); }
+}

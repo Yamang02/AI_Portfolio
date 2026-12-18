@@ -4,7 +4,7 @@ import { EventLink } from '@/features/event';
 import { ListBackLink } from '@/features/list-query';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TeachingPerformanceBand, TimelineList } from '@/shared/ui';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TeachingPerformanceBand, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import { Sessions } from './Sessions';
 import { teachingSections } from './toc';
@@ -27,9 +27,9 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
     { label: '기술·역량', content: <div className={styles.infoChips}>{[...teaching.skills, ...teaching.technologies].map((item) => <span key={item} title={item}><Chip>{item}</Chip></span>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<header className={styles.header}><DetailTitle back={back}><h1>{teaching.title}</h1></DetailTitle>
+    header={<><header className={styles.header}><DetailTitle back={back}><h1>{teaching.title}</h1></DetailTitle>
       <p className={styles.metadata}>{teaching.type.name} · {formatPeriod(teaching.period)}</p>
-    </header>}>
+    </header>{teaching.coverUrl && <div className={styles.coverHeader}><CoverImage url={teaching.coverUrl} title={teaching.title} /></div>}</>}>
       {teaching.description && <div className={styles.summary}><Markdown headingPrefix="overview-">{teaching.description}</Markdown></div>}
       {(teaching.performance.count != null || teaching.performance.hours != null || teaching.organizations.length >= 2)
         && <TeachingPerformanceBand count={teaching.performance.count} hours={teaching.performance.hours}

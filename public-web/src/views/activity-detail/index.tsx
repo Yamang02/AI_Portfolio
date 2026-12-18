@@ -3,7 +3,7 @@ import type { Activity } from '@/entities/activity';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TimelineList } from '@/shared/ui';
+import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, SiteIconLink, TimelineList } from '@/shared/ui';
 import { Sessions } from './Sessions';
 import { activitySections } from './toc';
 import { ActivityBack, ActivityLink } from './ActivityNavigation';
@@ -27,9 +27,10 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
     { label: '자료', content: <div className={styles.linkButtons}>{activity.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<header className={styles.header}><DetailTitle back={back}><h1>{activity.title}</h1></DetailTitle>
+    header={<><header className={styles.header}><DetailTitle back={back}><h1>{activity.title}</h1></DetailTitle>
       <p className={styles.metadata}>{activity.type.name} · {formatPeriod(activity.period)}</p>
-    </header>}>
+    </header>{activity.coverUrl && <div className={styles.coverHeader}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}</>}>
+      {activity.coverUrl && <div className={styles.mediaBody}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}
       {activity.description && <div className={styles.summary}><Markdown headingPrefix="overview-">{activity.description}</Markdown></div>}
       {activity.sessions.length > 0 && <Sessions sessions={activity.sessions} />}
       {activity.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={activity.related.map((item) => ({

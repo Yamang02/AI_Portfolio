@@ -86,9 +86,11 @@ export const writings: readonly Writing[] = [
   ...Array.from({ length: 24 }, (_, index): Writing => ({
     publicId: `writing-example-${index + 1}`,
     type: index % 2 === 0 ? "dev_log" : "essay",
-    title: `가상 글 ${index + 1}`,
+    title: index === 0 ? "긴 제목을 가진 가상 개발 일지에서 한 줄 말줄임 동작을 확인하기 위한 긴 제목입니다. 화면 너비보다 긴 문장으로 제목 전체 접근성 이름을 확인합니다." : `가상 글 ${index + 1}`,
+    summary: index === 0 ? "요약이 두 줄을 넘을 때 목록 행에서는 두 줄까지만 보이도록 확인하는 예시 문장입니다. 여러 문장을 이어 요약이 길어지는 경우를 만들고, 자세한 내용은 상세 화면에서 읽도록 합니다. 행의 제목과 요약이 길어도 다른 열의 정렬은 유지됩니다." : undefined,
     body: "가상의 본문입니다.",
-    publishedAt: `${2010 + index}-08-01`,
+    publishedAt: index === 0 ? '2025-08-01' : `${2010 + index}-08-01`,
+    coverUrl: index === 0 ? '/fixtures/archive-cover.svg' : undefined,
     technologies: index % 2 === 0 ? ["React"] : [],
     tags: index % 2 === 0 ? ["개발"] : [],
     series: [],

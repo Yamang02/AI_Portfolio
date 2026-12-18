@@ -110,6 +110,7 @@ export const teachings: readonly Teaching[] = [
     roles: ["강사"],
     performance: { count: 12, hours: 24 },
     description: "회차별 실습과 기록으로 구성한 워크숍입니다.",
+    coverUrl: "/fixtures/archive-cover.svg",
     sessions: Array.from({ length: 12 }, (_, index) => ({
       date: { value: `2023-${String(Math.floor(index / 4) + 3).padStart(2, "0")}-${String((index % 4) * 7 + 3).padStart(2, "0")}`, precision: "day" as const },
       topic: `워크숍 주제 ${index + 1}`,
@@ -149,7 +150,7 @@ export const teachings: readonly Teaching[] = [
     performance: {},
     sessions: [],
     resources: [],
-    skills: [],
+    skills: index % 4 === 0 ? ["설계", "기록", "진행", "협업"] : index % 3 === 0 ? ["진행"] : [],
     technologies: [],
     events: [],
     related: [],

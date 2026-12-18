@@ -315,6 +315,20 @@ test('T04 related content uses timeline rows and R3 media and summary order', as
   }
 });
 
+test('P31 teaching and activity covers follow the project cover geometry', async ({ page }) => {
+  for (const [path, title] of [['/teaching/teaching-many-sessions', '열두 회차 워크숍'], ['/activities/community', '기록 모임']] as const) {
+    await page.goto(path);
+    const cover = page.getByRole('img', { name: `${title} 대표 이미지` });
+    const box = await cover.boundingBox();
+    const detailHeader = await page.locator('main header').last().boundingBox();
+    expect(box).not.toBeNull();
+    expect(Math.abs(box!.width / box!.height - 16 / 9)).toBeLessThan(0.01);
+    expect(Math.abs(box!.y - detailHeader!.y - detailHeader!.height - 32)).toBeLessThanOrEqual(1);
+  }
+  await page.goto('/teaching/workshop');
+  await expect(page.getByRole('img', { name: '기록 워크숍 대표 이미지' })).toHaveCount(0);
+});
+
 test('detail chips open the corresponding filtered lists', async ({ page }) => {
   await page.goto('/projects/archive');
   await page.getByRole('link', { name: 'TypeScript' }).click();
@@ -414,20 +428,34 @@ for (const section of [
       ? page.locator('[class*="narrowPages"] a[aria-label="다음 페이지"]')
       : page.getByRole('link', { name: '2', exact: true })).click();
     await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
+    const teaching = section.path === 'teaching';
     const links = page.locator(`main a[href^="/${section.path}/"]`);
-    await expect(links).toHaveCount(section.count);
-    await links.last().scrollIntoViewIfNeeded();
+    const teachingRows = page.locator('main button[aria-controls^="teaching-details-"]');
+    if (teaching) await expect(teachingRows).toHaveCount(section.count);
+    else await expect(links).toHaveCount(section.count);
+    await (teaching ? teachingRows.last() : links.last()).scrollIntoViewIfNeeded();
+    if (teaching) {
+      await teachingRows.last().click();
+      await page.getByRole('link', { name: '상세 보기' }).last().scrollIntoViewIfNeeded();
+    }
     const before = await page.evaluate(() => window.scrollY);
-    await links.last().click();
+    if (teaching) await page.getByRole('link', { name: '상세 보기' }).last().click();
+    else await links.last().click();
     await page.getByRole('link', { name: /목록으로 돌아가기/ }).click();
     await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
-    await expect(links).toHaveCount(section.count);
+    if (teaching) await expect(teachingRows).toHaveCount(section.count);
+    else await expect(links).toHaveCount(section.count);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
-    await links.last().click();
+    if (teaching) {
+      await teachingRows.last().scrollIntoViewIfNeeded();
+      await teachingRows.last().click();
+      await page.getByRole('link', { name: '상세 보기' }).last().click();
+    } else await links.last().click();
     await expect(page).toHaveURL(new RegExp(`/${section.path}/[^?]+`));
     await page.goBack();
     await expect(page).toHaveURL(section.mode === 'all' ? /\/projects\?sort=recent$/ : /page=2/);
-    await expect(links).toHaveCount(section.count);
+    if (teaching) await expect(teachingRows).toHaveCount(section.count);
+    else await expect(links).toHaveCount(section.count);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 20);
   });
 }

@@ -23,6 +23,7 @@ type Props = Readonly<{
   overall: number;
   area: string;
   ending: Ending;
+  viewControl?: ReactNode;
   children: ReactNode;
 }>;
 
@@ -34,6 +35,7 @@ export function ListControls({ query: serverQuery,
   overall,
   area,
   ending,
+  viewControl,
   children }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -124,7 +126,7 @@ export function ListControls({ query: serverQuery,
   }
   function reset() {
     setSearch('');
-    navigate({ selections: {}, page: 1 });
+    navigate({ selections: {}, page: 1, view: query.view });
   }
   function rememberPageNavigation(href: string) {
     sessionStorage.setItem('list-scroll-header', href);
@@ -149,9 +151,9 @@ export function ListControls({ query: serverQuery,
           navigate({ ...query, sort: key });
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
-        <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
-          onRemove={remove} onReset={reset} legend={area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
-            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined} /></div>
+      <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
+          onRemove={remove} onReset={reset} legend={viewControl ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
+            <li><Users size={16} />팀</li><li><User size={16} />개인</li></ul> : undefined)} /></div>
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
             '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? clearSearch : reset}>

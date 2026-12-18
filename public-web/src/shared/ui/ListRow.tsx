@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react';
+import styles from './list-row.module.css';
+
+type Props = Readonly<{
+  thumbnail: ReactNode;
+  caption: ReactNode;
+  title: string;
+  summary?: ReactNode;
+  footer?: ReactNode;
+  trailing?: ReactNode;
+  untitledBody?: string;
+  untitledMeta?: ReactNode;
+  children?: ReactNode;
+}>;
+
+export function ListRow({ thumbnail, caption, title, summary, footer, trailing, untitledBody, untitledMeta, children }: Props) {
+  return <div className={trailing ? `${styles.row} ${styles.withTrailing}` : styles.row}>
+    <div className={styles.thumbnail}>{thumbnail}</div>
+    <div className={styles.content}>
+      <div className={styles.caption}>{caption}</div>
+        {untitledBody ? <div className={styles.untitledRow}><p className={styles.untitled}>{untitledBody}</p>{untitledMeta}</div> : <>
+          <h2 className={styles.title} title={title} aria-label={title}>{title}</h2>
+          {summary && <p className={styles.summary}>{summary}</p>}
+          {children}
+        </>}
+        {footer}
+    </div>
+    {trailing && <div className={styles.trailing}>{trailing}</div>}
+  </div>;
+}
