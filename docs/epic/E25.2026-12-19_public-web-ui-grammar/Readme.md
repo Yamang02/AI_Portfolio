@@ -1,6 +1,6 @@
 # E25 — Public Web UI 공통 문법 정비
 
-> Status: draft (2026-12-19 사용자 착수 승인, Phase 미착수)
+> Status: 구현 완료(사용자 검증 대기, 2026-12-19 P01–P04 PM ACCEPT)
 > Date: 2026-12-19
 
 ## 실행 표
@@ -48,10 +48,10 @@
 
 ## Acceptance
 
-- [ ] 정의되지 않은 `--ds-*` 참조 0건(스크립트 결과 기록).
-- [ ] §6 공통 문법의 각 항목이 공용 컴포넌트·CSS 하나에 있고, 화면별 CSS에 중복 정의가 없다.
-- [ ] 1440·1200·390 폭에서 문법 값이 ±1px 안이다(P04 측정 표).
-- [ ] `check:frontend`, `test:frontend`, `build:frontend`, `test:e2e:frontend` 통과, 바뀐 값은 E2E가 획 기준으로 지킨다.
+- [x] 정의되지 않은 `--ds-*` 참조 0건(스크립트 결과 기록).
+- [x] §6 공통 문법의 각 항목이 공용 컴포넌트·CSS 하나에 있고, 화면별 CSS에 중복 정의가 없다.
+- [x] 1440·1200·390 폭에서 문법 값이 ±1px 안이다(P04 측정 표).
+- [x] `check:frontend`, `test:frontend`, `build:frontend`, `test:e2e:frontend` 통과, 바뀐 값은 E2E가 획 기준으로 지킨다.
 - [ ] 사용자 화면 확인.
 
 ## 후속

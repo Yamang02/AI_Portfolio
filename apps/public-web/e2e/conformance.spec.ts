@@ -248,7 +248,10 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
       const firstRowContainer = firstRow.parentElement!;
       const nextYear = historySection.querySelectorAll('section[class*="yearGroup"] h2')[1]!;
       const rows = firstYearGroup.querySelectorAll('[class*="rowTitle"]');
-      const lastRow = rows[rows.length - 1] ?? firstRow;
+      // Measure the title text element: the wrapper mixes icon, hidden label and link font metrics.
+      const titleText = (wrapper: Element) => [...wrapper.children].find((element) => !element.className.toString().includes('mobileLabel')
+        && !element.className.toString().includes('kind')) ?? wrapper;
+      const lastRow = titleText(rows[rows.length - 1] ?? firstRow);
       const measure = (element: Element, line: 'first' | 'last' = 'first') =>
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       return {

@@ -44,9 +44,25 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const firstTeachingGroup = teachingGroups.first();
     const listRows = firstTeachingGroup.locator('button[aria-controls^="teaching-details-"] h2');
     expectGap(await ink(firstTeachingGroup.locator(':scope > h2')), await ink(listRows.first()), 12);
-    const previousLast = await ink(listRows.last(), 'last');
-    const nextYear = await ink(teachingGroups.nth(1).locator(':scope > h2'));
-    expectGap(previousLast, nextYear, 40);
+    const listYearBreaks = await teachingGroups.evaluateAll((groups) => {
+      const measure = (element: Element, line: 'first' | 'last' = 'first') =>
+        (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
+      return groups.slice(0, -1).map((group, index) => {
+        const row = group.querySelector(':scope > article:last-child button[aria-controls^="teaching-details-"]')!;
+        const textBottoms = [...row.querySelectorAll('h2, [class*="rowMetadata"]')]
+          .map((element) => measure(element, 'last').bottom);
+        const iconBottoms = [...row.querySelectorAll('[class*="rowMetadata"] svg')]
+          .map((icon) => icon.getBoundingClientRect().bottom);
+        const skills = [...row.querySelectorAll('[class*="skills"] > *')];
+        const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
+          ? measure(skill, 'last').bottom
+          : skill.getBoundingClientRect().bottom);
+        const nextYear = groups[index + 1]!.querySelector(':scope > h2')!;
+        const lastBottom = Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
+        return measure(nextYear).top - lastBottom;
+      });
+    });
+    for (const gap of listYearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
 
     const rowWithSkills = page.locator('main button[aria-controls^="teaching-details-"]')
       .filter({ has: page.locator('[class*="skills"] > *') }).first();
@@ -66,10 +82,23 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const tableYearInk = await ink(tableFirst.locator(':scope > h2'));
       const tableFirstRowInk = await ink(firstCell);
       expectGap(tableYearInk, tableFirstRowInk, 12);
-      const previousRow = tableGroups.first().locator('[role="row"]').last().locator('[role="cell"]').first();
-      const previousRowInk = await ink(previousRow, 'last');
-      const nextTableYearInk = await ink(tableGroups.nth(1).locator(':scope > h2'));
-      expectGap(previousRowInk, nextTableYearInk, 40);
+      const tableYearBreaks = await tableGroups.evaluateAll((groups) => {
+        const measure = (element: Element, line: 'first' | 'last' = 'first') =>
+          (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
+        return groups.slice(0, -1).map((group, index) => {
+          const row = group.querySelector(':scope > article:last-child [role="row"]')!;
+          const textBottoms = [...row.querySelectorAll('[role="cell"]')].map((cell) => measure(cell, 'last').bottom);
+          const iconBottoms = [...row.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom);
+          const skills = [...row.querySelectorAll('[class*="skills"] > *')];
+          const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
+            ? measure(skill, 'last').bottom
+            : skill.getBoundingClientRect().bottom);
+          const nextYear = groups[index + 1]!.querySelector(':scope > h2')!;
+          const lastBottom = Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
+          return measure(nextYear).top - lastBottom;
+        });
+      });
+      for (const gap of tableYearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
       const tableGroupWithTwoItems = tableGroups.filter({ has: page.locator('article:nth-of-type(2)') }).first();
       const firstItem = tableGroupWithTwoItems.locator('article').first();
       const secondItem = tableGroupWithTwoItems.locator('article').nth(1);
@@ -127,23 +156,31 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const measure = (element: Element, line: 'first' | 'last' = 'first') =>
         (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, line);
       const firstGroup = groups[0]!;
-      const nextGroup = groups[1]!;
       const firstYear = firstGroup.querySelector('h2')!;
       const firstRowTitle = firstGroup.querySelector('[class*="rowTitle"]')!;
       const firstRow = firstRowTitle.parentElement!;
       const firstText = window.innerWidth < 640 ? firstRow.querySelector('[class*="period"]')! : firstRowTitle;
-      const lastRows = firstGroup.querySelectorAll('[class*="rowTitle"]');
-      const lastRowTitle = lastRows[lastRows.length - 1]!;
-      const lastRow = lastRowTitle.parentElement!;
-      const lastText = window.innerWidth < 640 ? lastRow.querySelector('[class*="meta"]') ?? lastRowTitle : lastRowTitle;
-      const nextYear = nextGroup.querySelector('h2')!;
+      const yearBreaks = Array.from(groups).slice(0, -1).map((group, index) => {
+        const titles = group.querySelectorAll('[class*="rowTitle"]');
+        const lastRow = titles[titles.length - 1]!.parentElement!;
+        const rowTitle = lastRow.querySelector('[class*="rowTitle"]')!;
+        const title = [...rowTitle.children].find((element) => !element.className.toString().includes('mobileLabel')
+          && !element.className.toString().includes('kind'))!;
+        const visibleBottoms = [measure(title, 'last').bottom,
+          ...[...rowTitle.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom)];
+        const meta = lastRow.querySelector('[class*="meta"]');
+        if (meta) visibleBottoms.push(measure(meta, 'last').bottom);
+        const nextYear = groups[index + 1]!.querySelector('h2')!;
+        const lastBottom = Math.max(...visibleBottoms);
+        return measure(nextYear).top - lastBottom;
+      });
       return {
         yearToRow: measure(firstText).top - measure(firstYear).bottom,
-        rowToYear: measure(nextYear).top - measure(lastText, 'last').bottom,
+        yearBreaks,
       };
     });
     expect(Math.abs(resumeYearGaps.yearToRow - 12)).toBeLessThanOrEqual(1);
-    expect(Math.abs(resumeYearGaps.rowToYear - 40)).toBeLessThanOrEqual(1);
+    for (const gap of resumeYearGaps.yearBreaks) expect(Math.abs(gap - 40)).toBeLessThanOrEqual(1);
 
     const legendPair = page.locator('main ul[class*="legend"] li').first().locator('[class*="pair"]');
     expect(await legendPair.evaluate((element) => getComputedStyle(element).gap)).toBe('4px');

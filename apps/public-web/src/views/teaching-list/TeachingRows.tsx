@@ -112,9 +112,13 @@ export function TeachingRows({ items, view }: Readonly<{ items: readonly Teachin
       {['과정', '주제', '기관', '역할', ''].map((label, index) =>
         <span role="columnheader" key={label || index}>{label}</span>)}
     </div>}
-    {years.map((year) => <YearGroup key={year} year={year} role="rowgroup">
-      {items.filter((item) => item.period.start.value.startsWith(year)).map((item) =>
-        <TeachingItem key={item.publicId} teaching={item} view={view} />)}
-    </YearGroup>)}
+    {years.map((year) => {
+      const yearItems = items.filter((item) => item.period.start.value.startsWith(year));
+      const lastRowHasSkills = !!yearItems.at(-1)?.skills.length;
+      return <YearGroup key={year} year={year} role="rowgroup"
+        className={lastRowHasSkills ? styles.yearWithSkills : styles.yearWithoutSkills}>
+        {yearItems.map((item) => <TeachingItem key={item.publicId} teaching={item} view={view} />)}
+      </YearGroup>;
+    })}
   </div>;
 }

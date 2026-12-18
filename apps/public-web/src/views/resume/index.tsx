@@ -174,7 +174,8 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <YearGroup year={section.title} className={styles.year} key={section.id}>
+        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <YearGroup year={section.title}
+          className={[styles.year, section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}
         </YearGroup>)}</Section>
       </>}

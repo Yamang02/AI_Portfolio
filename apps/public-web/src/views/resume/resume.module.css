@@ -60,8 +60,8 @@
 }
 .eventRows .rowTitle { margin-left: 16px; }
 .event .row { border-bottom: 0; }
-/* First group row top inset is 22.5px; final row ink bottom is 6.5px from the group boundary. */
-.year { --year-row-ink-top-inset: 22.5px; --year-row-ink-bottom-inset: 6.5px; }
+/* First row title ink top is 22.5px; last-row text or icon ink is 14.5px above the group boundary. */
+.year { --year-row-ink-top-inset: 22.5px; --year-row-ink-bottom-inset: 14.5px; }
 .year .group:last-child > .row:last-child { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .developerCards { grid-template-columns: 1fr; gap: var(--ds-spacing-16); }
@@ -96,8 +96,10 @@
 .projectLink:hover h3, .projectLink:focus-visible h3 { color: var(--ds-color-action-primary-default); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); }
 @media (max-width: 639px) {
-  /* Narrow rows use a 29.5px first-ink top inset and 13px final-ink bottom inset. */
-  .year { --year-row-ink-top-inset: 29.5px; --year-row-ink-bottom-inset: 13px; }
+  /* Narrow first-row period ink top is 29.5px; a standard last-row text/icon ends 14.5px above the boundary. */
+  .year { --year-row-ink-top-inset: 29.5px; --year-row-ink-bottom-inset: 14.5px; }
+  /* A narrow event row keeps 26.5px below its last visible icon/text before the group boundary. */
+  .yearEndingEvent { --year-row-ink-bottom-inset: 26.5px; }
   .header { margin-top: -4px; }
   .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
   .navigationLine { flex-direction: column; align-items: stretch; }

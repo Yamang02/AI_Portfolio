@@ -112,9 +112,20 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
       const isTableRendered = grammar === 'teaching-table' && width >= 640;
       const firstRow = isTableRendered ? groups.first().locator('[role="row"] [role="cell"]').first() : groups.first().locator('button[aria-controls^="teaching-details-"] h2').first();
       const nextYear = groups.nth(1).locator(':scope > h2');
-      const lastRow = isTableRendered ? groups.first().locator('[role="row"]').last().locator('[role="cell"]').first() : groups.first().locator('button[aria-controls^="teaching-details-"] h2').last();
+      const lastRow = isTableRendered ? groups.first().locator('[role="row"]').last() : groups.first().locator('button[aria-controls^="teaching-details-"]').last();
       const yearGap = gapBetween(await ink(firstYear), await ink(firstRow));
-      const yearBreak = gapBetween(await ink(lastRow, 'last'), await ink(nextYear));
+      const lastVisibleInkBottom = await lastRow.evaluate((row) => {
+        const measure = (element: Element, line: 'first' | 'last' = 'first') => window.__measureInk(element, line);
+        const textElements = row.querySelectorAll('[role="cell"], h2, [class*="rowMetadata"]');
+        const textBottoms = [...textElements].map((element) => measure(element, 'last').bottom);
+        const iconBottoms = [...row.querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect().bottom);
+        const skills = [...row.querySelectorAll('[class*="skills"] > *')];
+        const skillBottoms = skills.map((skill) => skill.className.toString().includes('moreSkills')
+          ? measure(skill, 'last').bottom
+          : skill.getBoundingClientRect().bottom);
+        return Math.max(...textBottoms, ...iconBottoms, ...skillBottoms);
+      });
+      const yearBreak = (await ink(nextYear)).top - lastVisibleInkBottom;
       expect(Math.abs(yearGap - 12)).toBeLessThanOrEqual(1);
       expect(Math.abs(yearBreak - 40)).toBeLessThanOrEqual(1);
       result['year group'] = `${yearGap}/${yearBreak}px`;
@@ -132,7 +143,11 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
       const firstText = innerWidth < 640 ? firstTitle.parentElement!.querySelector('[class*="period"]')! : firstTitle;
       const lastTitle = first.querySelectorAll('[class*="rowTitle"]');
       const lastRow = lastTitle[lastTitle.length - 1]!.parentElement!;
-      const lastText = innerWidth < 640 ? lastRow.querySelector('[class*="meta"]') ?? lastTitle[lastTitle.length - 1]! : lastTitle[lastTitle.length - 1]!;
+      // Measure the title text element: the wrapper mixes icon, hidden label and link font metrics.
+      const titleWrapper = lastTitle[lastTitle.length - 1]!;
+      const titleText = [...titleWrapper.children].find((element) => !element.className.toString().includes('mobileLabel')
+        && !element.className.toString().includes('kind')) ?? titleWrapper;
+      const lastText = innerWidth < 640 ? lastRow.querySelector('[class*="meta"]') ?? titleText : titleText;
       return { first: measure(firstText).top - measure(firstYear).bottom, next: measure(second.querySelector('h2')!).top - measure(lastText, 'last').bottom };
     });
     if (yearGaps) {
