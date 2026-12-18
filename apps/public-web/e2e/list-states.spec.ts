@@ -17,11 +17,12 @@ test('정렬 메뉴 위치, 레일과 올림 상태', async ({ page }) => {
     const range = document.createRange();
     range.selectNodeContents(element);
     const rail = getComputedStyle(element, '::before');
-    return { x: range.getBoundingClientRect().left, width: rail.width, color: rail.backgroundColor,
+    return { x: range.getBoundingClientRect().left, width: rail.width, height: rail.height, color: rail.backgroundColor,
       green: getComputedStyle(element).getPropertyValue('--ds-color-action-primary-default').trim() };
   })));
   expect(Math.abs(states[0]!.x - states[1]!.x)).toBeLessThanOrEqual(1);
   expect(states[0]!.width).toBe('2px');
+  expect(states[0]!.height).toBe('20px');
   expect(states[0]!.color).toBe(await active.evaluate((element) => getComputedStyle(element).color));
   const before = await other.evaluate((element) => getComputedStyle(element).color);
   await other.hover();

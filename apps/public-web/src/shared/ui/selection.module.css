@@ -1,4 +1,6 @@
+/* The selected marker spans the option label's 20px body-sm line box, centered, instead of the whole hit area. */
 .railOption {
+  --rail-marker-height: 20px;
   position: relative;
   background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
 }
@@ -6,8 +8,10 @@
 .railOption[aria-pressed='true']::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  top: calc(50% - var(--rail-marker-height) / 2);
+  left: 0;
   width: var(--ds-border-width-medium);
+  height: var(--rail-marker-height);
   background: var(--ds-color-action-primary-default);
 }
 .underlineTab { position: relative; line-height: 1; }
