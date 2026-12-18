@@ -1,15 +1,17 @@
 # Frontend conventions
 
 > Status: maintained
-> Scope: `frontend/`, `profile/`
+> Scope: current app-agnostic React/TypeScript guidance for `apps/profile/` and `apps/public-web/`; legacy integrated frontend rules are historical.
+
+통합 Main/Admin Vite frontend는 E24(2026-12-18)에 제거했다. 아래 `frontend/` 경로별 구현 규칙은 역사 참고로만 유지하며 현재 실행 경로를 뜻하지 않는다.
 
 이 문서는 UI·React·TypeScript 관련 코딩 관례를 소유한다. 공통 관례는 [../conventions.md](../conventions.md), 검증 명령은 [../development.md](../development.md)를 따른다.
 
 ## 구조와 의존성
 
-- `frontend/src/main/`과 `frontend/src/admin/`는 별도 진입점과 책임을 갖는다. 실제 공개 API 및 공유 계층을 확인한 후 공통화한다.
-- `frontend/`의 FSD 계층·슬라이스 간 의존성은 기존 코드와 [프론트엔드 아키텍처 가이드](../../technical/architecture/frontend-architecture.md)를 대조한다. 하위가 상위 책임을 직접 의존하거나 기능 간 내부 구현을 우회 참조하지 않도록 한다.
-- `profile/`은 별도의 React 애플리케이션이다. 같은 스택을 사용한다는 이유만으로 FSD나 main/admin 내부 경로를 강제하지 않는다.
+- Legacy `frontend/src/main/` and `frontend/src/admin/` entry points were removed in E24; their separation rules are historical.
+- Legacy `frontend/` FSD guidance is historical; the current Public Web architecture is described in [Target Frontend Architecture](./target-architecture.md).
+- `apps/profile/` is a separate React application. Do not impose Public Web FSD or legacy main/Admin paths on it.
 - 공유 컴포넌트·훅·어댑터를 새로 만들기 전에 기존 owner, 공개 export, 중복 구현 여부와 실제 재사용 수요를 확인한다.
 
 ## 상태와 데이터
@@ -28,16 +30,16 @@
 
 ## 스타일과 디자인 시스템
 
-- `frontend/src/design-system/`의 실제 토큰·컴포넌트를 확인하고 기존 의미 토큰을 우선한다.
+- Public Web and `apps/profile/` each use their current implementation's design tokens and components; do not refer to the removed `frontend/src/design-system/` as current.
 - Redesign Public Web의 토큰·글자 단계·선·간격·상태는 [디자인 시스템](./design-system.md)을 따른다.
 - CSS Modules/변수와 Tailwind의 사용 범위는 사이트별 실제 구현을 따른다. 모든 스타일에 한 종류의 도구 사용을 강제하지 않는다.
-- 재사용 가능한 UI는 기존 토큰, 반응형·테마 정책과 일관되게 구현한다. `profile/`의 독립된 시각 체계도 존중한다.
+- 재사용 가능한 UI는 기존 토큰, 반응형·테마 정책과 일관되게 구현한다. `apps/profile/`의 독립된 시각 체계도 존중한다.
 - jsdom 검사와 빌드 성공은 실제 브라우저 레이아웃·시각적 동작을 증명하지 않는다.
 
 ## 검증
 
-- Main/Admin: `npm run build:frontend`, 관련 `npm run test:frontend`.
-- Profile: `npm run build:profile`. 루트 package.json에 profile 테스트 스크립트는 아직 없다.
+- Profile: `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
+- Public Web: `npm run check:public-web`, `npm run test:public-web`, `npm run build:public-web`; E2E: `npm run test:e2e:public-web`.
 - 동작·UI 변경은 해당 실제 경로 및 소비자를 검사하고 필요한 경우 브라우저 검증을 별도 수행한다.
 - 세부 기술 판단은 과거 문서의 예제보다 현재 코드와 명시적으로 채택된 계약을 우선한다.
 

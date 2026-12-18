@@ -75,10 +75,8 @@ jspm_packages/
 
 # Gatsby files
 .cache/
-# Exclude all public folders except frontend/public and apps/profile/public
+# Exclude all public folders except apps/profile/public and apps/public-web/public
 public/
-!frontend/public/
-frontend/public/*
 !apps/profile/public/
 apps/profile/public/*
 !apps/profile/public/img/
@@ -103,29 +101,6 @@ apps/public-web/public/*
 !apps/profile/public/renewal/
 !apps/profile/public/renewal/**
 !apps/profile/public/robots.txt
-!frontend/public/sitemap.xml
-!frontend/public/robots.txt
-!frontend/public/favicons/
-!frontend/public/favicons/**
-!frontend/public/favicons/*.ico
-!frontend/public/favicons/*.png
-!frontend/public/favicons/*.json
-!frontend/public/favicons/*.xml
-!frontend/public/easter-eggs/
-!frontend/public/easter-eggs/**
-!frontend/public/landing/
-!frontend/public/landing/**
-!frontend/public/placeholder/
-!frontend/public/placeholder/**
-!frontend/public/images/
-!frontend/public/images/projects/
-!frontend/public/images/projects/**
-
-# frontend/public 폰트 파일 (브랜드 폰트 등)
-!frontend/public/*.ttf
-!frontend/public/*.woff
-!frontend/public/*.woff2
-!frontend/public/*.otf
 
 # Storybook build outputs
 .out
@@ -212,15 +187,6 @@ buildNumber.properties
 .mvn/timing.properties
 .vite/
 
-# 환경설정 파일 무시
-backend/src/main/resources/application.properties
-
-# 테스트파일 모두 무시
-backend/src/test/*
-
-# 빌드 결과물 모두 무시
-backend/target/*
-
 # Claude Code
 .claude/
 
@@ -304,7 +270,6 @@ ai-service/run_dev.py
 
 
 .env.*
-!backend/.env.example
 
 # IDE and Editor files
 .cursor/

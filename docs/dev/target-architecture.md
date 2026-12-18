@@ -1,6 +1,6 @@
 # Target Architecture
 
-상태: 2026-11-29 사용자 합의 기반의 목표 아키텍처. 구현 완료를 의미하지 않는다. 이 문서는 확정된 기술 결정의 정본이며 세부 설계 및 검증 항목을 구분한다. 기존 Spring Boot/React Vite 구현과 과거 감사 문서는 As-Is 근거로 유지한다.
+상태: 2026-11-29 사용자 합의 기반의 목표 아키텍처. 구현 완료를 의미하지 않는다. 이 문서는 확정된 기술 결정의 정본이며 세부 설계 및 검증 항목을 구분한다. 통합 Spring Boot backend와 Vite frontend는 E24(2026-12-18)에 제거했으며, 관련 기록은 역사 참고로만 유지한다. Public API는 아직 구현되지 않았다.
 
 ## 1. 결정 근거와 변경 이력
 
@@ -46,8 +46,8 @@ Admin Session의 내부 구현은 Admin 소유이고 Public의 영속 콘텐츠 
 
 | Application | 확정 기술 및 역할 |
 |---|---|
-| Profile | React + TypeScript + Vite; 기존 정적/사전 렌더링 경험 유지 |
-| Public Web | Next.js + TypeScript; SSR 중심, SEO·Metadata·공개 경험 |
+| Profile (`apps/profile`) | React + TypeScript + Vite; 기존 정적/사전 렌더링 경험 유지 |
+| Public Web (`apps/public-web`) | Next.js + TypeScript; SSR 중심, SEO·Metadata·공개 경험 |
 | Public API | Node.js + NestJS + TypeScript; 공개 Query |
 | Persistence | PostgreSQL + Drizzle ORM, node-postgres, Drizzle Kit |
 | Design System | YamangDesign 배포 Package 소비 |
@@ -140,4 +140,4 @@ Cloudinary Folder Mode/지원 형식·비공개 전달, GA4 본인 방문 제외
 
 ## 10. 문서 전환
 
-기존 Dev 문서 및 실행 명령은 As-Is를 설명한다. Target 구현 전 이를 임의로 NestJS/Next.js 명령으로 교체하지 않는다. Portfolio_Admin 저장소로 문서 소유권을 이관했다. 이는 실제 코드/DB/배포 전환 승인이 아니다. 인증 정보, 개인 운영 데이터, Admin 전체 Schema 등 비공개 정보는 Public Repository에 저장하지 않는다.
+통합 Spring/Vite 구현과 실행 명령은 E24(2026-12-18)에 제거했다. 관련 Dev 문서는 역사적 참고이며 현행 코드 경로로 취급하지 않는다. Public API는 구현되지 않았다. Portfolio_Admin 저장소로 문서 소유권을 이관한 것은 실제 코드/DB/배포 전환 승인이 아니다. 인증 정보, 개인 운영 데이터, Admin 전체 Schema 등 비공개 정보는 Public Repository에 저장하지 않는다.

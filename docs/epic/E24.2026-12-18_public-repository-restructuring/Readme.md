@@ -1,6 +1,6 @@
 # E24 — Public Repository Restructuring & Legacy Retirement
 
-> Status: 진행 중 (P00·P01 완료, P02 착수 — 2026-12-18)
+> Status: 진행 중 (P00–P03 완료, 사용자 검증 대기 — 2026-12-18)
 > Date: 2026-12-18
 > Repository: Yamang02/AI_Portfolio
 > 조사 기준: redesign/portfolio-v2 @ ab27ac3f9dd5767208eb49db7ab567939d172c58
@@ -87,11 +87,11 @@ pnpm-lock.yaml
 
 - [x] P00 검토 결과 및 삭제/유지 목록 승인. (2026-12-18, D1–D10)
 - [x] 기존 두 앱이 새 경로에서 독립 검증 가능하며 Root lockfile 하나로 설치된다. (P01 `38158b85`; P03 통합 검증에서 재확인)
-- [ ] 승인된 legacy 코드 및 의존성·실행 설정 제거, 유효 자산 보존.
-- [ ] Profile 및 Public Web의 기존 제품 동작과 공개 경계 보존.
-- [ ] 현행 Dev SSOT, Agent 명령, 활성 문서와 소스 참조가 새 구조와 일치.
-- [ ] 배포 미실행, 원격 자원 및 데이터 미변경 확인.
-- [ ] 통합 diff 및 실제 실행 결과로 증거 기록. 미검증 항목을 완료 처리하지 않음.
+- [x] 승인된 legacy 코드 및 의존성·실행 설정 제거, 유효 자산 보존. (P02 `ae80eb71`, 921개 삭제 = D5 목록; REATIC·Profile 자산 유지)
+- [ ] Profile 및 Public Web의 기존 제품 동작과 공개 경계 보존. (자동 검증 통과: P03 PM 재실행 44/44, 66/66, E2E 204/2 skipped. 사용자 로컬 확인 대기)
+- [x] 현행 Dev SSOT, Agent 명령, 활성 문서와 소스 참조가 새 구조와 일치. (P03; `.agents/skills`·`docs/technical`은 후속)
+- [ ] 배포 미실행, 원격 자원 및 데이터 미변경 확인. (PM·워커는 배포·원격 명령을 실행하지 않음. 사용자 Push 후 GitHub Actions 실행 여부는 사용자 확인 필요)
+- [x] 통합 diff 및 실제 실행 결과로 증거 기록. 미검증 항목을 완료 처리하지 않음. (P00–P03 Handoff record·PM review)
 
 ## 후속
 

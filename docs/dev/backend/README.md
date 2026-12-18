@@ -1,8 +1,8 @@
 # Backend development
 
-Backend technical authority for `backend/` (Java 17, Spring Boot, Maven).
+Historical technical authority for the removed `backend/` (Java 17, Spring Boot, Maven). The integrated backend was removed in E24 (2026-12-18); this document remains a historical reference only. Public API is not implemented.
 
-Redesign의 목표 정책은 [Target Backend Architecture](./target-architecture.md)가 소유한다. 아래 기존 규칙은 As-Is 구현에 적용한다.
+Redesign의 목표 Public API 정책은 [Target Backend Architecture](./target-architecture.md)가 소유한다. 아래 Java/Spring 규칙은 제거된 통합 backend의 역사 참고다.
 
 ## Reading route
 1. [Common conventions](../conventions.md)

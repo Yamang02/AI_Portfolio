@@ -30,14 +30,13 @@
 - `docs/technical/` remains a reference library, not an automatic migration target; `docs/basis/quality/` preserves SonarQube guidance. Legacy issues and backlog archives are historical, not default work context.
 
 ## Verified repository commands
-- Frontend: `npm run build:frontend`, `npm run test:frontend`.
-- Profile: `npm run build:profile`.
-- Public Web: `npm run check:public-web`, `npm run build:public-web`, `npm run test:public-web`, `npm run test:e2e:public-web` (Playwright; run `pnpm --dir public-web exec playwright install chromium` once).
-- Backend: the tracked Maven/Docker policy in the existing repo applies; see backend configuration before executing. Do not assume pnpm/Cargo commands.
+- Install: `pnpm install` at the repository root (pnpm workspace `apps/*`; pnpm 12.17.0, Node >=24).
+- Profile (`apps/profile`): `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
+- Public Web (`apps/public-web`): `npm run check:public-web`, `npm run build:public-web`, `npm run test:public-web`, `npm run test:e2e:public-web` (Playwright; run `pnpm --filter public-web exec playwright install chromium` once).
 - A passing build alone does not establish UI behavior or test coverage.
 
 ## Repository split ownership
 - Public owns Profile, Public Web/API, public meaning/IA/Flow/Surface/URL/SEO/Renderer and read-only query/Drizzle contracts.
 - Portfolio_Admin owns source Domain/mutations, private operations, full physical Schema/Migration and Role/GRANT/View creation. Public uses local docs/contracts without requiring Private internal access.
-- Existing integrated Admin/Java code remains As-Is until a separately authorized implementation; do not infer that code extraction or stack migration is complete.
+- The legacy integrated Spring backend, Vite frontend and knowledge base were removed from this repository in E24 (2026-12-18); recover them only from Git history. Do not infer that Admin extraction, Public API implementation or infrastructure migration is complete.
 - docs/workflow/repository-split contains transfer evidence. Historical records never override current Product/Dev scope.

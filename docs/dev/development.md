@@ -1,60 +1,49 @@
 # AI_Portfolio development and verification
 
-> Status: maintained (migration baseline)
+> Status: maintained (E24 repository structure, 2026-12-18)
 
 ## Repository areas
-- `frontend/`: main website and admin, React/TypeScript/Vite.
-- `profile/`: separate profile site, React/TypeScript/Vite.
-- `public-web/`: target Public Web (E23), Next.js App Router/TypeScript strict/CSS Modules. Independent pnpm package with its own `pnpm-lock.yaml`; Node 22.12 or later.
-- `backend/`: Java 17, Spring Boot, Maven; PostgreSQL/Flyway among persistence dependencies.
-- `infrastructure/`: deployment/infrastructure configuration.
+
+- `apps/profile/`: React, TypeScript, and Vite profile application; static and prerendered output.
+- `apps/public-web/`: Next.js App Router public portfolio application.
+- `apps/*`: pnpm workspace members managed by the root `pnpm-workspace.yaml` and single `pnpm-lock.yaml`.
+- `infrastructure/`: retained deployment and infrastructure references. Hosting and migration decisions remain follow-up work.
+- `docs/`: Product, technical, and active workflow documentation.
+
+The legacy integrated Spring backend, Vite frontend, and knowledge base were removed in E24 (2026-12-18). Recover their source only from Git history. Public API is not implemented and belongs to follow-up work.
 
 ## Local runtime boundaries
 
-- `frontend/.env.local` is loaded by Vite and contains browser-safe `VITE_*` values such as `VITE_API_BASE_URL`.
-- `backend/.env` is loaded by Docker Compose and contains local backend, PostgreSQL, Redis, and optional integration values.
-- `backend/docker-compose.yml` owns the local PostgreSQL, Redis, backend, pgAdmin, and backend Sonar services.
-- The frontend is intentionally not a Compose service; run it with `cd frontend && pnpm run dev`.
-- Root `.env.local` and `.env.staging` are not consumed by this local split; keep frontend values in `frontend/.env.local` and Compose values in `backend/.env`.
+- Use Node.js >=24.0.0 and pnpm 12.17.0, pinned by the root package manifest.
+- Install all workspace dependencies from the repository root with `pnpm install`.
+- Start Profile and Public Web independently with the root scripts. App-specific local environment files, when needed, belong to the relevant app and remain untracked.
+- Public Web development uses port 3100. E2E verification builds and serves on port 3110; `apps/public-web/e2e/` contains its Playwright flows.
+- There is no local backend or Compose startup path in this repository. Public API integration is a follow-up.
 
-Typical local startup:
+## Tracked commands
 
-```bash
-cd backend
-docker compose up -d postgres redis backend
+Run commands from the repository root:
 
-# In another terminal:
-cd frontend
-pnpm run dev
-```
+| Purpose | Profile (`apps/profile`) | Public Web (`apps/public-web`) |
+|---|---|---|
+| Development | `npm run dev:profile` | `npm run dev:public-web` |
+| Type/check | `npm run typecheck:profile` | `npm run check:public-web` |
+| Unit tests | `npm run test:profile` | `npm run test:public-web` |
+| Production build | `npm run build:profile` | `npm run build:public-web` |
+| Browser flows | — | `npm run test:e2e:public-web` |
 
-## Tracked commands (root package.json)
-- `npm run build:frontend`
-- `npm run build:profile`
-- `npm run test:frontend`
-- `npm run test:backend`
-- `npm run build:backend`
+The Public Web E2E command uses Playwright and Chromium. One-time browser setup: `pnpm --filter public-web exec playwright install chromium`. Profile typecheck, tests, and build require Node.js >=24.0.0. Profile tests use Node's built-in test runner and TypeScript stripping; the public-web E2E flows build and start the production server on port 3110, then use Chromium at wide and narrow viewports.
 
-Public Web (`public-web/`, pnpm):
-- `npm run dev:public-web` — dev server on port 3100 (`frontend/` uses 3000/3001).
-- `npm run check:public-web` — `next typegen`, `tsc --noEmit`, `eslint . --max-warnings 0`.
-- `npm run build:public-web` — `next build`.
-- `npm run test:public-web` — Vitest unit tests (`src/**/*.test.ts(x)`).
-- `npm run test:e2e:public-web` — Playwright flow tests (`public-web/e2e/`). Builds and starts the production server on port 3110, then runs Chromium at 1280px (`wide`) and 375px (`narrow`). One-time setup: `pnpm --dir public-web exec playwright install chromium`.
-- Install: `pnpm --dir public-web install` (also part of `install:all`).
-
-Playwright flow tests cover behavior (URL state, Back/Esc, focus, restoration, layout switching, reduced motion). Visual match with the design canvas remains user verification.
-
-These are declared scripts, not evidence that they passed. Root backend scripts invoke `mvnd`; the existing `AGENTS.md` previously mandated Maven within Docker. Confirm runtime availability and Docker compose behavior before execution. Do not silently drop that restriction based solely on npm scripts.
-
-`profile/package.json` also declares `npm --prefix profile run typecheck` and `npm --prefix profile test`. The latter uses Node's built-in test runner and TypeScript stripping for image preparation, cancellation, deadlines, independent title loading, and history layout calculations. Vite SSR checks cover prerendered history content and anchors; jsdom checks cover reduced-motion hydration, history position restoration, intersection thresholds, and opening/reopening the deferred contact form. Profile development and tests require Node 22.13 or later. Both profile deployment workflows run typecheck and tests before building and uploading. These checks do not verify browser rendering or animation performance.
+These are declared commands, not evidence that they passed. A passing build does not establish browser rendering, visual match, or animation performance. Playwright flow tests cover behavior such as URL state, Back/Esc, focus, restoration, layout switching, and reduced motion.
 
 ## Verification policy
+
 - Prefer targeted checks for changed files, then affected module build/test, then broader integration checks as appropriate.
 - A task may claim only the checks actually executed. Never treat tests as equivalent to actual browser and deployed behavior.
 - The policy inherited from ClipTagger to author all tests only at merge-hardening is **not adopted** for AI_Portfolio. Add regression tests during implementation where behavior risk warrants it; do not impose universal TDD.
 - A change affecting frontend or profile presentation may require browser-level user-facing validation; record it separately from static/build evidence.
-- Store secrets outside tracked files and confirm CI/deployment contracts before infrastructure changes. The Cloud Run and AWS workflows do not depend on the local Compose files; they use the root `Dockerfile.prod` and GitHub Variables/Secrets.
+- Store secrets outside tracked files and confirm CI/deployment contracts before infrastructure changes.
 
 ## Agent rules
+
 See [AGENTS.md](../../AGENTS.md) and the task-specific `.agents/skills/` files. If an imported skill conflicts with this repository contract, this document governs repository-specific commands and verification policy while the skill is corrected.

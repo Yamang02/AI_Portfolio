@@ -13,7 +13,7 @@
 ## 근거 및 경계
 - 관련 Product/Dev authority: [IA](../../product/experience/ia.md), [Flow](../../product/experience/flow.md), [공개 Surface](../../product/experience/public-surfaces.md), [Experience](../../product/experience/README.md), [Domain](../../product/domain.md)
 - 참조: Portfolio_Admin `design/admin-web-ui`의 Product Domain 및 `apps/admin-api/src/database/schema/`(공개 Resume View 포함). Public은 계약만 소비한다.
-- 현재 구현 근거: `frontend/src/main/app/MainAppRoutes.tsx`, `frontend/src/design-system/`(세이지 그린 `--color-primary`)
+- 리디자인 시작 기준선의 구현 근거(legacy 경로는 E24에서 제거되어 역사 참고): `frontend/src/main/app/MainAppRoutes.tsx`, `frontend/src/design-system/`(세이지 그린 `--color-primary`)
 - 사이트 역할 분담: Profile은 첫인상·연결(강한 연출), Portfolio는 상세 기록·근거([E22](../../epic/E22.2026-11-01_profile-redesign/Readme.md)).
 - 11-29 합의 IA·Surface는 이번 리디자인에서 재검토해 개정한다(2026-12-13 결정). 아래 승인 사항 중 Product 문서와 다른 것은 "Product 문서 개정 대상"에 모으고, [IA](../../product/experience/ia.md)·[Flow](../../product/experience/flow.md)·[공개 Surface](../../product/experience/public-surfaces.md)를 고친다(2026-12-15 반영).
 - 미해결 결정:
@@ -238,7 +238,7 @@
   - 선: 먹색 2px = border-medium + strong, 먹색 1px = border-thin + strong, 회색 1px = border-thin + default. 간격은 spacing-2(8)·3(12)·6(24)·8(32)·10(40)·16(64)과 누름 영역 11(44)이다.
   - 불러오는 중: 처음 들어올 때는 목록 행 모양의 bg-muted 막대(움직임 없음). 조건을 바꿀 때는 기존 목록을 50%로 흐리고 건수 자리에 "… 불러오는 중"을 둔다. 스피너는 쓰지 않는다.
   - 야망디자인 차이 목록(초안): 선 위계, 레이아웃 문법, 다크 "시스템" 모드, 한글 긴 글 행간 1.75, 숫자용 Mono 글자 스타일, 글꼴을 테마 값으로, `--ds-font-point`(리틱체, 파일은 패키지 밖), bg-overlay, 상태 단계(불투명도 층과 고정 색 중 하나로 정리), 글꼴별 크기 보정(size-adjust), 반응형 글자(display 스타일의 좁은 화면 값), 모서리(변경 없음, Portfolio 테마 값 0).
-- 리틱체 배포 경로(2026-12-17 결정): 로컬은 git 제외 `public-web/public/fonts/reatic/`, 운영은 AWS S3(CloudFront) + Next rewrite. 기술 기준은 [디자인 시스템](../../dev/frontend/design-system.md) §4.
+- 리틱체 배포 경로(2026-12-17 결정): 로컬은 git 제외 `apps/public-web/public/fonts/reatic/`, 운영은 AWS S3(CloudFront) + Next rewrite. 기술 기준은 [디자인 시스템](../../dev/frontend/design-system.md) §4.
 
 ### 기각한 대안
 - 방문자 유형별로 사이트 분리: 관리 부담이 크고 Profile·Portfolio 역할 분담과 겹친다.

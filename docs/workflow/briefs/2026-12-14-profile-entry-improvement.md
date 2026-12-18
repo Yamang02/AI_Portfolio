@@ -21,10 +21,10 @@
   - [Profile 다국어 Brief](./2026-11-05-profile-i18n.md)(언어는 URL로만 결정, `KO | EN` 토글)
   - [IA](../../product/experience/ia.md)("Profile은 목적별 콘텐츠에 직접 연결하며 Portfolio Home을 강제 경유하지 않는다")
 - 현재 구현 근거:
-  - `profile/src/App.tsx`: Nav → Opening → Intro → History → Connect → Footer
-  - `profile/src/components/Nav.tsx`: 고정(fixed) Nav, 섹션 링크, 언어 전환, 연락 버튼
-  - `profile/src/components/opening/OpeningScene.tsx`: 화면 높이 Hero, 다시 보기 버튼, ScrollHint
-  - `profile/src/components/ConnectSection.tsx`와 `content.*.json`의 `site.connect`: 외부 링크 데이터
+  - `apps/profile/src/App.tsx`: Nav → Opening → Intro → History → Connect → Footer
+  - `apps/profile/src/components/Nav.tsx`: 고정(fixed) Nav, 섹션 링크, 언어 전환, 연락 버튼
+  - `apps/profile/src/components/opening/OpeningScene.tsx`: 화면 높이 Hero, 다시 보기 버튼, ScrollHint
+  - `apps/profile/src/components/ConnectSection.tsx`와 `content.*.json`의 `site.connect`: 외부 링크 데이터
   - `content.*.json`의 `intro.roles`(artist·educator·developer·entrepreneur, 링크 없음), `history`의 카드(`href` 선택)
 - 영향을 받는 소유자/계약: `ProfileContent` 타입(`intro.roles`에 선택 링크 추가), 로케일별 콘텐츠 JSON, 프리렌더 출력. Portfolio의 URL(`/resume/<role>`, 상세 공개 ID)은 Portfolio가 소유하고 Profile은 소비한다.
 - 미해결 결정:

@@ -1,6 +1,6 @@
 # Target Public Backend Architecture
 
-상태: 기존 합의의 Public API 소유 범위. 목표 NestJS 구현은 아직 없다. 현재 Spring Boot 계약은 기존 conventions/development와 코드에서 확인한다.
+상태: 기존 합의의 Public API 소유 범위. 목표 NestJS 구현은 아직 없다. 통합 Spring backend는 E24(2026-12-18)에 제거했으며, 관련 conventions 및 실행 기록은 역사 참고로 유지한다. Public API는 아직 구현되지 않았다.
 
 ## 1. Architecture 및 Framework 활용
 

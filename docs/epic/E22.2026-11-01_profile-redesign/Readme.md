@@ -11,6 +11,8 @@
 
 ### 현재 상태
 
+아래 As-Is 조사는 E22 착수 전 상태 기록이다. 이후 `profile/`은 E24(2026-12-18)에 `apps/profile/`로 이동했고 통합 Legacy는 제거했다.
+
 - `profile/index.html` 단일 파일(약 750줄)에 마크업, 인라인 스크립트 4개, Tailwind Play CDN 설정이 모두 들어 있다. 카드·모달은 템플릿 문자열 + `innerHTML`로 렌더링한다.
 - `package.json`에 React 19 / Vite 6이 선언되어 있으나 `src/`가 없어 사용되지 않는다(E15 P01에서 연결되지 않은 `profile/src/`를 dead code로 제거).
 - `public/content.json`은 E13에서 실제 콘텐츠로 채웠지만 어디에서도 읽지 않으며, 루트 `.gitignore`의 `profile/public/*` 규칙 때문에 git에 추적되지 않는다. 콘텐츠는 HTML과 JS 배열에 하드코딩되어 있다.
@@ -46,7 +48,7 @@
 - **〈타락천사〉는 야망솔루션의 메인 테마 비주얼**이다. hero.jpg와 구도(팔·휴대폰 너머로 노려보는 눈)가 닮은 점을 오프닝의 눈 전환에 쓴다. yamangsolution.com을 만들 때도 같은 그림과 처리를 써서 profile에서 넘어갈 때 이어지게 한다. 카바넬(1889년 사망) 작품이라 퍼블릭 도메인이다.
 - **띠 분할**은 hero.jpg의 가로 띠 3개 + 흰 틈 구성이며 오프닝의 시각 문법이다. 띠로 자르기 전 원본이 없으므로 hero.jpg에서 띠를 잘라 쓴다(띠 개수 3개 고정).
 - **제거 대상**: 현재 관심사 섹션, 정체성 카드 4개(② 소개가 대신함), 주요 활동 벤토 그리드와 활동 모달 3종(③ 이력과 바깥 링크가 대신함), 명화 장면(오프닝의 〈타락천사〉만 남김), 직접 그린 작품.
-- **원본 자산은 루트 `asset/`**(gitignore 처리)에 둔다. `asset/opening/`은 오프닝, `asset/intro/`는 역할 사진, `asset/history/`는 이력 가지 썸네일·영상, `asset/connect/`는 연결 구간 배경 영상, `asset/archive/`는 쓰지 않는 원본이다. git에는 스크립트로 변환한 웹용 결과물만 `profile/src/assets/`에 커밋한다(파일명 해시로 S3 장기 캐시 문제 회피). 연결 배경 결과물은 `profile`의 `assets:connect` 명령으로 생성한다.
+- **원본 자산은 저장소 루트 `asset/`**(gitignore 처리)에 둔다. `asset/opening/`은 오프닝, `asset/intro/`는 역할 사진, `asset/history/`는 이력 가지 썸네일·영상, `asset/connect/`는 연결 구간 배경 영상, `asset/archive/`는 쓰지 않는 원본이다. 현재 이 원본 폴더는 저장소에 없다. git에는 스크립트로 변환한 웹용 결과물만 `apps/profile/src/assets/`에 커밋한다(파일명 해시로 장기 캐시 문제 회피). 각 생성기는 `apps/profile/scripts/`에 있고, 연결 배경 결과물은 Root에서 `npm run assets:connect`로 생성한다.
 
 ## Phase 목록
 
