@@ -8,8 +8,8 @@
 | Phase | Blocked by | Mode | Owned files / scope | Continuation candidate |
 |---|---|---|---|---|
 | [P01 — 공용 기반](./P01.shared-foundation.md) | 없음 | sequential | 토큰, 공용 짝 컴포넌트, 세그먼트, 하나 고르기 컨트롤, 분류 패널, E2E 획 측정 도구 | |
-| [P02 — 목록·카드 문법](./P02.list-and-card-grammar.md) | P01 | parallel(P03과) | 글·교육 목록 행, 연도 묶음, 프로젝트 카드, 이력 카드·행·범례 | P01 |
-| [P03 — 상세 문법](./P03.detail-grammar.md) | P01 | parallel(P02와) | 상세 머리·쉐브론, 상세 공통 CSS, 단순 행, 회차, 행사, 정보 열·사이트 아이콘 | P01 |
+| [P02 — 목록·카드 문법](./P02.list-and-card-grammar.md) | P01 | sequential(P03 앞) | 글·교육 목록 행, 연도 묶음, 프로젝트 카드, 이력 카드·행·범례 | P01 |
+| [P03 — 상세 문법](./P03.detail-grammar.md) | P01, P02(실행 순서) | sequential(P02 뒤) | 상세 머리·쉐브론, 상세 공통 CSS, 단순 행, 회차, 행사, 정보 열·사이트 아이콘 | P01 |
 | [P04 — 통합 검증](./P04.integration-verification.md) | P02, P03 | sequential | 전 화면 3개 폭 측정, E2E, 문서 정합 | |
 
 - 먼저 시작할 위험 조사·사용자 결정: 없음(2026-12-19 결정 완료, 아래 D1–D6).
