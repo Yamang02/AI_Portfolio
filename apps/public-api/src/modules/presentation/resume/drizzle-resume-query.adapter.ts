@@ -312,7 +312,8 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         publicId: workExperience.publicId,
         title: workExperience.title,
         position: workExperience.position,
-        description: workExperience.description,
+        responsibilities: workExperience.responsibilities,
+        achievements: workExperience.achievements,
         organizationId: workExperience.organizationId,
         organizationName: organization.name,
         startDate: workExperience.startDate,
@@ -412,9 +413,10 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         ...this.row('work', row.title ?? row.position ?? '', row.publicId, row.publishedAt,
         { startDate: row.startDate, startDatePrecision: row.startDatePrecision,
           endDate: row.endDate, endDatePrecision: row.endDatePrecision,
-          isEndDateUndetermined: row.ongoing }, row.organizationName ?? undefined,
-        row.description ?? undefined),
+          isEndDateUndetermined: row.ongoing }, row.organizationName ?? undefined),
         ...(row.position ? { roles: [row.position] } : {}),
+        // The company description and long text stay in Admin; the public row carries short highlights only.
+        ...careerHighlights(row.achievements, row.responsibilities),
       } })),
       ...educationRows.map((row) => ({ sourceKind: 'education', sourceId: row.id,
         row: this.row(
@@ -697,4 +699,12 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
   private timelineSortKey(row: ResumeRow): string {
     return row.period?.start?.value ?? row.period?.end?.value ?? '0000';
   }
+}
+
+function careerHighlights(
+  achievements: readonly string[] | null,
+  responsibilities: readonly string[] | null,
+): { highlights?: string[] } {
+  const highlights = [...(achievements ?? []), ...(responsibilities ?? [])];
+  return highlights.length ? { highlights } : {};
 }

@@ -76,6 +76,8 @@ export const workExperience = pgTable('work_experience', {
   position: text('position'),
   organizationId: integer('organization_id'),
   description: text('description'),
+  responsibilities: text('responsibilities').array(),
+  achievements: text('achievements').array(),
   startDate: date('start_date', { mode: 'string' }),
   startDatePrecision: datePrecision('start_date_precision'),
   endDate: date('end_date', { mode: 'string' }),

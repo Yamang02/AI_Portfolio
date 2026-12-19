@@ -15,6 +15,7 @@ export interface ResumeRow {
   readonly publicId?: string;
   readonly reference?: NamedReference;
   readonly summary?: string;
+  readonly highlights?: readonly string[];
   readonly coverUrl?: string;
   readonly technologies?: readonly NamedReference[];
   readonly publishedAt?: string;

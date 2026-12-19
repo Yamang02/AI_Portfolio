@@ -486,6 +486,8 @@ export interface components {
         };
         ResumeRowDto: {
             coverUrl?: string;
+            /** @description Career rows only: achievements first, then responsibilities, in Admin order. */
+            highlights?: string[];
             kind: string;
             organization?: string;
             organizations?: components["schemas"]["ResumeNamedReferenceDto"][];

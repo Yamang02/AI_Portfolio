@@ -840,6 +840,13 @@
           "coverUrl": {
             "type": "string"
           },
+          "highlights": {
+            "description": "Career rows only: achievements first, then responsibilities, in Admin order.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "kind": {
             "type": "string"
           },

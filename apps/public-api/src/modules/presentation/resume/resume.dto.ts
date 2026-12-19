@@ -93,6 +93,12 @@ export class ResumeRowDto {
   @ApiPropertyOptional()
   summary?: string;
 
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Career rows only: achievements first, then responsibilities, in Admin order.',
+  })
+  highlights?: string[];
+
   @ApiPropertyOptional()
   coverUrl?: string;
 
