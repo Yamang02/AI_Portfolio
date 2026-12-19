@@ -21,8 +21,6 @@
 }
 .detailPage {
   width: 100%;
-}
-:global(:root) {
   --detail-backbar-top: var(--ds-spacing-11);
   --detail-backbar-height: var(--ds-spacing-11);
   --detail-toc-top: calc(var(--detail-backbar-top) + var(--detail-backbar-height) + var(--ds-spacing-2) * 2);
@@ -175,7 +173,7 @@
   .titleBack :global(svg) { transform: translateY(-4px); }
   /* Mobile h1 adds 6px to its line box and moves ink 3px; compensate to retain the 24px list gap. */
   .list > div:first-child h1 { margin-bottom: -3px; }
-  :global(:root) {
+  .detailPage {
     --detail-backbar-top: calc(var(--ds-spacing-11) * 2);
     --detail-toc-top: calc(var(--detail-backbar-top) + var(--detail-backbar-height) + var(--ds-spacing-2) * 2);
   }

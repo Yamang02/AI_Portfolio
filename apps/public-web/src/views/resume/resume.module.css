@@ -1,5 +1,6 @@
 .header { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ds-spacing-3); margin-top: -8px; }
-:global(:root) { --resume-grid-template: 190px minmax(0, 1fr) minmax(0, 1fr); }
+/* The header and the record sections share one column template. */
+.header, .resumeSections { --resume-grid-template: 190px minmax(0, 1fr) minmax(0, 1fr); }
 .profile { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ds-spacing-8); row-gap: var(--ds-spacing-3); min-width: 0; }
 .avatar { width: 80px; height: 80px; background-position: center; background-size: cover; }
 .cover { background-position: center; background-size: cover; }
