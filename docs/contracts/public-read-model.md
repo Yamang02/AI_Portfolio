@@ -1,6 +1,6 @@
 # Public Read Model / HTTP Contract
 
-상태: 2026-12-19 사용자 합의 기반 E26 목표 계약. 구현 및 Admin 공급 검증 전. 기존 화면 의미는 [공개 Surface](../product/experience/public-surfaces.md)가 소유한다. [Repository 계약](./README.md)의 공개 차단 규칙이 우선한다. 기술 공통 규칙은 [Public API conventions](../dev/backend/public-api-conventions.md). 실제 API 응답·OpenAPI와 차이가 나면 E26에서 검증한다.
+상태: E26(2026-12-19)에서 구현하고 Admin contract DB(`portfolio_public_contract`)로 검증한 현재 계약. 응답의 정확한 shape는 checked-in OpenAPI(`apps/public-api/openapi/public-api.openapi.json`)가 원본이다. 기존 화면 의미는 [공개 Surface](../product/experience/public-surfaces.md)가 소유한다. [Repository 계약](./README.md)의 공개 차단 규칙이 우선한다. 기술 공통 규칙은 [Public API conventions](../dev/backend/public-api-conventions.md).
 
 기준 소비 코드: `apps/public-web/src/entities/*/model/index.ts`, `entities/*/api/fixture.ts`, `features/list-query/query.ts`, `app/`, `src/views/`. Fixture는 기존 화면 회귀 기준이며 실데이터 계약 그 자체는 아니다.
 
@@ -24,7 +24,7 @@
 | CategoryCount | id, name, count. enum/연도/free-text 역할은 해당 값의 문자열이 id, 관리형 분류는 NamedReference.id, Series는 publicId. |
 | ListResult<T> | items: T[], total, offset, limit, categoryCounts: Record<string, CategoryCount[]> (해당 목록에 정의된 facet) |
 
-이미지 coverUrl/imageUrl은 기존 공개 전달 계약을 충족한 URL만 반환한다. 원본 비공개/삭제 상태 및 참조 공개 flag 확인; Web은 기존 Placeholder를 유지한다. 목록의 excerpt는 텍스트이며 원문 Markdown 상세에는 기존 renderer 계약 유지. 목록의 소개/본문 앞부분이 필요한 경우 안전한 plain-text 요약을 사용한다(최대 280 Unicode code point는 E26 검토 기본값; UI 두 줄 clamp와 독립, 제목 없는 Note도 목록에서는 앞부분만). 렌더링/레이아웃을 새 설계하지 않는다.
+이미지 coverUrl/imageUrl은 기존 공개 전달 계약을 충족한 URL만 반환한다. 원본 비공개/삭제 상태 및 참조 공개 flag 확인; Web은 기존 Placeholder를 유지한다. 목록의 excerpt는 텍스트이며 원문 Markdown 상세에는 기존 renderer 계약 유지. 목록의 소개/본문 앞부분이 필요한 경우 안전한 plain-text 요약을 사용한다(최대 280 Unicode code point; UI 두 줄 clamp와 독립, 제목 없는 Note도 목록에서는 앞부분만). 렌더링/레이아웃을 새 설계하지 않는다.
 
 Markdown 상세 및 excerpt의 관리형 자산 URL은 [Public API conventions](../dev/backend/public-api-conventions.md)의 owner별 공개 참조 allowlist를 거친 결과만 반환한다. Web renderer에만 차단을 맡기지 않는다.
 
@@ -87,11 +87,11 @@ Detail: Summary 공통 fields + body (Markdown), related: RelatedContent[]; 기�
 - name, headline, summary, imageUrl?(Character only), links: Link[](공개 허용 링크만), roleIntros: {developer?,educator?,entrepreneur?}.
 - sections: 순서 있는 공개 구성. id(내부 View 연결용 문자열), key(string | null, 역할별 Web 구성 식별자), type, title?, groups: {id?, title?, event?: {publicId,title,period}, rows: ResumeRow[]}[]; 기존 groupBy/layout 및 항목별 표시 설정을 소비한다. key는 필수 응답 필드이며 값이 없으면 null이다. 조직 섹션은 공개 자격 충족한 NamedReference 항목과 그 순서를 제공한다. 공개되지 않은 원본 ID/설정/행을 전달하지 않는다.
 - timeline: 공개된 WorkExperience, Teaching, Activity, Project, Education(academic/course), Certification 원본 전체를 표시용 관계/기간과 함께 조회. 고정 경력·학력·자격 및 주요 프로젝트를 기존 Surface에 맞게 Web이 선택/조합할 수 있도록 별도 적절한 공개 Projection을 제공한다. Home Featured가 아니라 지정 Resume 섹션을 사용한다. Event 그룹은 허용된 event_activity 관계와 공개 Event에서 파생한다. groupBy=event에서 공개 Event가 정확히 하나인 행만 그 Event로 묶으며 첫 해당 행의 위치에 그룹을 놓고 내부 순서를 보존한다. 0개 또는 복수 공개 Event는 개별 행이다. 전체 연표는 연도 단위로 같은 규칙을 적용한다. 명시적 저장 그룹 순서와 행 순서는 유지하고 미분류 행은 그룹 뒤에 저장 순서대로 표시한다. 비공개 Event를 그룹 키로 사용하지 않는다. 별도 Admin 파생 그룹 View는 요구하지 않는다.
-- ResumeRow: title, kind(work/teaching/activity/project/course/certification/education), period, organization?: string/organizations?: NamedReference[] (기존 UI 조합 및 실제 연결), role?/roles?, publicId?(독립 상세가 있는 콘텐츠만), summary?, coverUrl?, technologies?: NamedReference[], publishedAt?, performance?: Performance(항목 설정과 원본 공개 flag 모두 확인). Skill/Technology 독립 섹션 행은 이 Projection에서 제외하며 콘텐츠 분류로는 유지한다. Web adapter가 공개 상세 URL을 생성한다. Certification credential_number는 E26 응답에 포함하지 않는다. 임의 경로/실제 사진/연락처/개별 Session 금지.
+- ResumeRow: title, kind(work/teaching/activity/project/course/certification/education), period, organization?: string/organizations?: NamedReference[] (기존 UI 조합 및 실제 연결), role?/roles?, publicId?(독립 상세가 있는 콘텐츠만), summary?, coverUrl?, technologies?: NamedReference[], publishedAt?, performance?: Performance(항목 설정과 원본 공개 flag 모두 확인). Skill/Technology 독립 섹션 행은 이 Projection에서 제외하며 콘텐츠 분류로는 유지한다. Web adapter가 공개 상세 URL을 생성한다. Certification credential_number는 응답에 포함하지 않는다. 임의 경로/실제 사진/연락처/개별 Session 금지.
 - Web이 역할별 section key 연결 표, 직함, 회사 표시(기존 제품 결정), 타임라인 고정 영역 및 역할 페이지를 조합한다. key가 없는 섹션과 응답에 없는 설정 key는 선택하지 않으며 제목 매칭/fixture ID 추정은 금지한다. ResumePage.email 필드와 실제 개인정보 전달 경로 제거.
 
-## 4. 구현 검토 Gate
+## 4. 공급과 검증 경계
 
-- 위 field split은 목표 계약이며 상세 TypeScript/OpenAPI exact shape·nullable legacy source·excerpt 기본 길이는 reviewer와 P00에서 대조한다. 모호한 필드가 있으면 명세를 조정한 뒤 병렬 Phase를 시작한다. 기존 Product 행동을 변경할 결정을 구현 에이전트가 임의로 내려서는 안 된다.
-- Admin 공급 Gate는 모듈별로 판정한다. Project/Writing(cover 제외)/Series의 실제 허용 열이 확인되면 P03 착수 가능하다. Writing cover는 공급 전 생략하며 P06 전 공급 및 재검증한다. P04는 기관 순서·Teaching/Activity cover·Performance View, P05는 공개 Resume roleIntros/links/Organization/settings 및 해당 원본 계약이 필요하다. 없는 Column/View는 Admin으로 돌려보내고 Public에서 admin schema/Resume 구성 원본 접근·데이터 추정·권한 확대 금지.
-- 실제 schema/grant/물리 타입/Enum/legacy public ID의 검증, OpenAPI 원본·생성 Client, 200/400/404/429/500/503 및 공개 중단·삭제·참조 조건, facet/count/페이지, 실제 UI 흐름/SEO는 E26에서 검증한다.
+- 새 Column/View/GRANT는 Admin이 공급한다. Public은 `portfolio_public_api` 역할로만 읽고 admin schema·Resume 구성 원본 접근, 데이터 추정, 권한 확대를 하지 않는다. 공급이 없으면 Admin에 요청하고 Public에서 대체값을 만들지 않는다.
+- 기존 Product 행동을 바꾸는 결정은 구현 중에 임의로 내리지 않는다.
+- 아직 검증하지 않은 범위(2026-12-19): 공개 전환·삭제 직후 응답, Project overview Markdown, 비공개 asset locator·다른 owner Markdown 참조의 실제 데이터, Production·Cloudinary 직접 접근, 사용자 시각 확인. 이 범위는 [Backlog](../backlog.md) #15에서 추적한다.

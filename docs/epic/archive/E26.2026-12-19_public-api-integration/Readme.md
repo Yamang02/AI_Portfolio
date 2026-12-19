@@ -1,6 +1,6 @@
 # E26 — Public API 및 Public Web 실데이터 연동
 
-> Status: 실행 완료(2026-12-19) — P00–P10 ACCEPT, P11 부분 완료(T02 데이터·운영 lane 잔여: Admin 상태 전이·fixture, Production·Cloudinary, 사용자 시각 확인)
+> Status: 아카이브(2026-12-19 `/co`). P00–P10 완료, P11 T01·T03·T04 완료, T02의 데이터·운영 검증은 미완(아래 종료 기록)
 > Date: 2026-12-19
 > Baseline: redesign/portfolio-v2 @ d0302b20 (원격 리뷰 기준; Public/ Admin 로컬 HEAD·worktree 각각 재확인)
 
@@ -33,8 +33,8 @@
 
 ## Authority
 
-- Product: [공개 Surface](../../product/experience/public-surfaces.md) 및 [Product Domain](../../product/domain.md), [Behavior](../../product/behavior.md), [Constraints](../../product/constraints.md).
-- Dev: [Backend Architecture](../../dev/backend/target-architecture.md), [Public API conventions](../../dev/backend/public-api-conventions.md), [DB Query Contract](../../dev/database-schema-contract.md), [Read Model / HTTP Contract](../../contracts/public-read-model.md), [Repository 계약](../../contracts/README.md), [Frontend Architecture](../../dev/frontend/target-architecture.md), [Identity 호환성](../../dev/database-migration-mapping.md), [Development](../../dev/development.md).
+- Product: [공개 Surface](../../../product/experience/public-surfaces.md) 및 [Product Domain](../../../product/domain.md), [Behavior](../../../product/behavior.md), [Constraints](../../../product/constraints.md).
+- Dev: [Backend Architecture](../../../dev/backend/target-architecture.md), [Public API conventions](../../../dev/backend/public-api-conventions.md), [DB Query Contract](../../../dev/database-schema-contract.md), [Read Model / HTTP Contract](../../../contracts/public-read-model.md), [Repository 계약](../../../contracts/README.md), [Frontend Architecture](../../../dev/frontend/target-architecture.md), [Identity 호환성](../../../dev/database-migration-mapping.md), [Development](../../../dev/development.md).
 - 코드: apps/public-web의 실제 entities/views/app/fixture/tests, apps/profile은 회귀 보호. Admin DB 공급은 Admin 소유이며 Public 빌드가 Private 저장소 접근을 요구하지 않는다.
 
 ## 비목표
@@ -52,12 +52,21 @@
 ## Acceptance
 
 - [ ] 실제 공개 Role로 모든 승인 Endpoint/조회 모델·권한 및 공개 전환/참조 차단 검증.
-- [ ] API/DB 통합·OpenAPI/생성 Client 및 웹 어댑터 테스트, 페이지/검색/Facet/정렬 및 legacy URL·SEO 확인.
-- [ ] Public Web API mode는 fixture 자동 fallback 없이 정상 동작; 명시적 fixture 모드의 기존 테스트 유지; E24/E25/Profile 회귀 보존.
-- [ ] API/Frontend/Profile 해당 명령 결과 및 실제 공급/운영 미검증 범위를 구분. 사용자 시각 관찰은 별도 lane.
-- [ ] SSOT·Backlog (#15/#16) 정합성 및 통합 결과 확인; 원격 배포/DB Mutation은 수행하지 않음.
+- [x] API/DB 통합·OpenAPI/생성 Client 및 웹 어댑터 테스트, 페이지/검색/Facet/정렬 및 legacy URL·SEO 확인.
+- [x] Public Web API mode는 fixture 자동 fallback 없이 정상 동작; 명시적 fixture 모드의 기존 테스트 유지; E24/E25/Profile 회귀 보존.
+- [x] API/Frontend/Profile 해당 명령 결과 및 실제 공급/운영 미검증 범위를 구분. 사용자 시각 관찰은 별도 lane.
+- [x] SSOT·Backlog (#15/#16) 정합성 및 통합 결과 확인; 원격 배포/DB Mutation은 수행하지 않음.
 
 ## 후속
 
 - Admin 공급 변경 요청 및 실제 적용 증거는 P00/P02 Handoff로 관리. 호스팅/운영 DNS·배포·복구·Cloudinary URL 철회/실제 접근 테스트는 별도 승인 및 인프라 작업.
 - UI 리뷰는 사용자 lane. 새로운 Product 정책은 Epic 범위를 확장하지 말고 PM에게 결정 요청.
+
+## 종료 기록 (2026-12-19)
+
+- 결과: `apps/public-api`(NestJS + Drizzle, `portfolio_public_api` 역할만 사용)가 GET 14개(프로젝트·글·시리즈·교육·통계·활동·행사·Resume·health)를 제공한다. OpenAPI는 DB 없이 결정적으로 생성되고 Web 생성 타입과 일치한다. Public Web은 기본 `api` 모드로 서버 전용 client를 쓰며 404만 notFound, 그 외 오류는 그대로 드러난다(fixture·빈 결과 fallback 없음). 목록 요청 상한, canonical·robots·sitemap, Resume 역할 섹션과 교육 대표 기관은 Admin 섹션 안정 키(`section_key`, Admin P12 `9d78dd1`)로 고른다.
+- 검증: Admin contract DB(`portfolio_public_contract`, manifest 81)에서 API 단위·HTTP·integration, Web 단위, fixture E2E, 실제 API 모드 E2E, API 중지 E2E, Profile 명령까지 PM이 직접 재실행해 모두 통과(P11 PM review).
+- 사용자 결정: Admin 섹션 안정 키 요청, `features/contact` 소유 범위 추가와 Resume email 제거, 페이지마다 readiness를 호출하는 `proxy.ts` 제거(API 장애는 서버 오류 화면).
+- 미완(통과로 보지 않음): Acceptance 1(공개 전환·참조 차단의 실제 상태 전이 검증)과 P11 T02의 데이터·운영 lane — Admin 상태 전이, Project overview·비공개 asset·다른 owner Markdown fixture, Production·Cloudinary 직접 접근, 사용자 시각 확인. Overview legacy redirect는 정확한 ID 쌍이 없어 만들지 않았다.
+- Backlog: #16은 읽기 모델이 구현·검증되어 삭제. #15는 위 미완 범위로 다시 썼다. 배포 순서(Admin migration 0008–0026 선행), throttle·trust proxy, Web 환경 변수는 #19에 더했다.
+- 외부 상태: Admin `9d78dd1`은 `feat/teaching-activity-cover` 브랜치에 있고 main 머지 전이다. 로컬 dev DB에는 공개 Resume이 없어 운영 키는 Admin 표준값을 Composer에서 입력해야 한다.

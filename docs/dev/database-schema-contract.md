@@ -33,7 +33,7 @@
 
 Performance: 횟수/시간별 source, 선택 manual 값 및 각각의 공개 여부를 Teaching/Activity에 둔다. From Sessions는 전체 실제 Session에서 산출하고 누락 시간이 있으면 전체 합계로 단정하지 않는다. 공개 여부로 개별 Session의 비공개 내용을 노출하지 않는다. Manual 값은 Session 변경으로 덮어쓰지 않는다.
 
-Public에는 Home 페이지가 없으므로 home/home_featured는 E26 소비 대상이 아니다.
+Public에는 Home 페이지가 없으므로 home/home_featured는 Public API 소비 대상이 아니다.
 
 ## 2. 공개 관계의 소비
 
