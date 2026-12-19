@@ -17,6 +17,13 @@
     "test:frontend": "pnpm --filter public-web test",
     "build:frontend": "pnpm --filter public-web build",
     "test:e2e:frontend": "pnpm --filter public-web test:e2e",
+    "dev:api": "pnpm --filter public-api dev",
+    "check:api": "pnpm --filter public-api typecheck && pnpm --filter public-api lint",
+    "test:api": "pnpm --filter public-api test",
+    "test:api:integration": "pnpm --filter public-api test:integration",
+    "build:api": "pnpm --filter public-api build",
+    "openapi:api": "pnpm --filter public-api openapi:generate",
+    "generate:api:frontend": "pnpm --filter public-web generate:api",
     "codesight:ensure": "node scripts/ensure-codesight.mjs",
     "codesight": "node scripts/run-codesight.mjs"
   },

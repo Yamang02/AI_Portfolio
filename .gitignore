@@ -4,6 +4,7 @@ node_modules/
 
 # Build outputs
 dist/
+.test-dist/
 */dist/
 build/
 */build/
@@ -192,6 +193,7 @@ buildNumber.properties
 
 # Database files
 database/
+!apps/public-api/src/database/
 
 # Railway environment (actual config)
 .env.railway
@@ -270,6 +272,7 @@ ai-service/run_dev.py
 
 
 .env.*
+!apps/*/.env.example
 
 # IDE and Editor files
 .cursor/

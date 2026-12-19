@@ -14,7 +14,8 @@
     "lint": "eslint . --max-warnings 0",
     "check": "pnpm run typecheck && pnpm run lint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "generate:api": "openapi-typescript ../public-api/openapi/public-api.openapi.json -o src/shared/api/generated/public-api.d.ts"
   },
   "dependencies": {
     "@fontsource-variable/pretendard": "^5.2.2",
@@ -22,6 +23,7 @@
     "focus-trap": "^8.2.6",
     "lucide-react": "^1.92.0",
     "mermaid": "^12.4.1",
+    "openapi-fetch": "0.17.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -41,6 +43,7 @@
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.2",
     "jsdom": "^31.3.0",
+    "openapi-typescript": "7.13.0",
     "postcss": "^8.5.35",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"

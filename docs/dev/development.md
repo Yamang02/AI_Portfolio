@@ -10,27 +10,37 @@
 - `infrastructure/`: retained deployment and infrastructure references. Hosting and migration decisions remain follow-up work.
 - `docs/`: Product, technical, and active workflow documentation.
 
-The legacy integrated Spring backend, Vite frontend, and knowledge base were removed in E24 (2026-12-18). Recover their source only from Git history. Public API is not implemented and belongs to follow-up work.
+The legacy integrated Spring backend, Vite frontend, and knowledge base were removed in E24 (2026-12-18). Recover their source only from Git history. The Public API runtime foundation is in `apps/public-api`; database query modules and web integration remain follow-up work.
 
 ## Local runtime boundaries
 
 - Use Node.js >=24.0.0 and pnpm 12.17.0, pinned by the root package manifest.
 - Install all workspace dependencies from the repository root with `pnpm install`.
-- Start Profile and Public Web independently with the root scripts. App-specific local environment files, when needed, belong to the relevant app and remain untracked.
+- Start Profile, Public Web, and Public API independently with the root scripts. App-specific local environment files, when needed, belong to the relevant app and remain untracked.
 - Public Web development uses port 3100. E2E verification builds and serves on port 3110; `apps/public-web/e2e/` contains its Playwright flows.
-- There is no local backend or Compose startup path in this repository. Public API integration is a follow-up.
+- Public API development uses port 3200. P01 has no database pool or query modules; readiness returns 503 until P02 binds a real readiness check. There is no Compose startup path.
 
 ## Tracked commands
 
 Run commands from the repository root:
 
-| Purpose | Profile (`apps/profile`) | Public Web (`apps/public-web`) |
-|---|---|---|
-| Development | `npm run dev:profile` | `npm run dev:frontend` |
-| Type/check | `npm run typecheck:profile` | `npm run check:frontend` |
-| Unit tests | `npm run test:profile` | `npm run test:frontend` |
-| Production build | `npm run build:profile` | `npm run build:frontend` |
-| Browser flows | — | `npm run test:e2e:frontend` |
+| Purpose | Profile (`apps/profile`) | Public Web (`apps/public-web`) | Public API (`apps/public-api`) |
+|---|---|---|---|
+| Development | `npm run dev:profile` | `npm run dev:frontend` | `npm run dev:api` (port 3200) |
+| Type/check | `npm run typecheck:profile` | `npm run check:frontend` | `npm run check:api` |
+| Unit / HTTP tests | `npm run test:profile` | `npm run test:frontend` | `npm run test:api` (DB-free) |
+| DB integration tests | — | — | `npm run test:api:integration` |
+| Production build | `npm run build:profile` | `npm run build:frontend` | `npm run build:api` |
+| OpenAPI / generated client types | — | `npm run generate:api:frontend` | `npm run openapi:api` |
+| Browser flows | — | `npm run test:e2e:frontend` | — |
+
+Public API resolves its listen port from platform-injected `PORT` first, then `PUBLIC_API_PORT`, then the default 3200. It reads `apps/public-api/.env` when present. Runtime environment keys are `PUBLIC_API_DATABASE_URL` (required, Public-role connection only), `PUBLIC_API_DB_POOL_MAX` (default 5; 1–20), `PUBLIC_API_DB_CONNECTION_TIMEOUT_MS` (default 2000; 100–30000), `PUBLIC_API_DB_IDLE_TIMEOUT_MS` (default 10000; 1000–60000), `PUBLIC_API_DB_STATEMENT_TIMEOUT_MS` (default 5000; 100–60000), `PUBLIC_API_ASSET_MANAGED_CLOUD_NAME` (required in production; optional elsewhere and used to identify managed Cloudinary URLs), `PUBLIC_API_PORT`, `PUBLIC_API_CORS_ORIGINS`, `PUBLIC_API_THROTTLE_TTL_MS`, `PUBLIC_API_THROTTLE_LIMIT`, and `PUBLIC_API_TRUST_PROXY`; see the app's `.env.example` for local placeholders. The connection URL is validated without logging its value. An origin allowlist is required in production. Forwarded client headers are ignored unless `PUBLIC_API_TRUST_PROXY=true`. Throttling uses in-memory per-instance state. SSR aggregation, trusted ingress configuration, and production rate limits remain unverified.
+
+`dev:api` builds once at startup and restarts the process when `dist` changes. To recompile on source changes, run `pnpm --filter public-api exec tsc -p tsconfig.build.json --watch` in a second terminal.
+
+`test:api:integration` requires the separate `PUBLIC_API_TEST_DATABASE_URL` for a local disposable database. The integration runner emits BLOCKED and exits 2 when the key is absent (or when the integration project is empty); the root Pnpm filter currently reports exit 1 for that child status. Runtime code reads only `PUBLIC_API_DATABASE_URL`; it does not use the test key. Never point the integration lane at a production database.
+
+`npm run openapi:api` builds the Public API and writes the deterministic, checked-in `apps/public-api/openapi/public-api.openapi.json`. It initializes the Nest application for document creation without opening a database connection or listening on a port; it needs no database or secret. `npm run generate:api:frontend` creates `apps/public-web/src/shared/api/generated/public-api.d.ts` from that artifact. Do not hand-edit generated types; regenerate them after API contract changes. `openapi-fetch` is available to the Web adapter, whose server-only base URL and envelope/error mapping are specified in the E26 P06 handoff.
 
 The Public Web E2E command uses Playwright and Chromium. One-time browser setup: `pnpm --filter public-web exec playwright install chromium`. Profile typecheck, tests, and build require Node.js >=24.0.0. Profile tests use Node's built-in test runner and TypeScript stripping; the public-web E2E flows build and start the production server on port 3110, then use Chromium at wide and narrow viewports.
 

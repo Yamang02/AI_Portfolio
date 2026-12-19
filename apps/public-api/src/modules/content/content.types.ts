@@ -1,0 +1,24 @@
+export interface ListQuery {
+  readonly search?: string;
+  readonly offset: number;
+  readonly limit: number;
+}
+
+export interface ContentList<TItem, TFacets extends string> {
+  readonly items: readonly TItem[];
+  readonly total: number;
+  readonly offset: number;
+  readonly limit: number;
+  readonly categoryCounts: Readonly<Record<TFacets, readonly { id: string; name: string; count: number }[]>>;
+}
+
+export function toExcerpt(markdown: string, maximum = 280): string {
+  const plain = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/[*_~`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return Array.from(plain).slice(0, maximum).join('');
+}

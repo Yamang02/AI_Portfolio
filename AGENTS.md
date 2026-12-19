@@ -33,6 +33,8 @@
 - Install: `pnpm install` at the repository root (pnpm workspace `apps/*`; pnpm 12.17.0, Node >=24).
 - Profile (`apps/profile`): `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
 - Public Web (`apps/public-web`): `npm run check:frontend`, `npm run build:frontend`, `npm run test:frontend`, `npm run test:e2e:frontend` (Playwright; run `pnpm --filter public-web exec playwright install chromium` once).
+- Public API (`apps/public-api`): `npm run check:api`, `npm run test:api`, `npm run test:api:integration`, `npm run build:api`, `npm run openapi:api`.
+- Public Web API types (`apps/public-web`): `npm run generate:api:frontend`; generated types are not hand-edited.
 - A passing build alone does not establish UI behavior or test coverage.
 
 ## Repository split ownership

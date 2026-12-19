@@ -1,0 +1,146 @@
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
+} from 'class-validator';
+import {
+  CategoryCountDto,
+  ListPageDto,
+  NamedReferenceDto,
+  RelatedContentDto,
+  SeriesMembershipDto,
+} from '../content.dto';
+
+export class WritingListQueryDto {
+  @ApiPropertyOptional({ maxLength: 200 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  search?: string;
+
+  @ApiPropertyOptional({ enum: ['article', 'dev_log', 'essay', 'note'], isArray: true })
+  @IsOptional()
+  @IsIn(['article', 'dev_log', 'essay', 'note'], { each: true })
+  types?: ('article' | 'dev_log' | 'essay' | 'note')[];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  seriesId?: string;
+
+  @ApiPropertyOptional({ type: [String], pattern: '^\\d{4}$' })
+  @IsOptional()
+  @IsString({ each: true })
+  @Matches(/^\d{4}$/, { each: true })
+  years?: string[];
+
+  @ApiPropertyOptional({ type: [String], pattern: '^\\d+$' })
+  @IsOptional()
+  @IsString({ each: true })
+  @Matches(/^\d+$/, { each: true })
+  technologyIds?: string[];
+
+  @ApiPropertyOptional({ type: [String], pattern: '^\\d+$' })
+  @IsOptional()
+  @IsString({ each: true })
+  @Matches(/^\d+$/, { each: true })
+  tagIds?: string[];
+
+  @ApiPropertyOptional({ default: 0, minimum: 0 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  offset = 0;
+
+  @ApiPropertyOptional({ default: 20, minimum: 1, maximum: 100 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit = 20;
+
+  @ApiPropertyOptional({ enum: ['publishedAt'], default: 'publishedAt' })
+  @IsOptional()
+  @IsIn(['publishedAt'])
+  sortBy = 'publishedAt' as const;
+
+  @ApiPropertyOptional({ enum: ['asc', 'desc'], default: 'desc' })
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  sortOrder: 'asc' | 'desc' = 'desc';
+}
+
+export class WritingFacetsDto {
+  @ApiProperty({ type: [CategoryCountDto] })
+  type!: CategoryCountDto[];
+
+  @ApiProperty({ type: [CategoryCountDto] })
+  series!: CategoryCountDto[];
+
+  @ApiProperty({ type: [CategoryCountDto] })
+  year!: CategoryCountDto[];
+
+  @ApiProperty({ type: [CategoryCountDto] })
+  technology!: CategoryCountDto[];
+
+  @ApiProperty({ type: [CategoryCountDto] })
+  tag!: CategoryCountDto[];
+}
+
+export class WritingSummaryDto {
+  @ApiProperty()
+  publicId!: string;
+
+  @ApiProperty({ enum: ['article', 'dev_log', 'essay', 'note'] })
+  type!: 'article' | 'dev_log' | 'essay' | 'note';
+
+  @ApiPropertyOptional()
+  title?: string;
+
+  @ApiPropertyOptional()
+  summary?: string;
+
+  @ApiPropertyOptional()
+  excerpt?: string;
+
+  @ApiPropertyOptional()
+  coverUrl?: string;
+
+  @ApiProperty({ format: 'date-time' })
+  publishedAt!: string;
+
+  @ApiProperty({ type: [NamedReferenceDto] })
+  technologies!: NamedReferenceDto[];
+
+  @ApiProperty({ type: [NamedReferenceDto] })
+  tags!: NamedReferenceDto[];
+
+  @ApiProperty({ type: [SeriesMembershipDto] })
+  series!: SeriesMembershipDto[];
+}
+
+export class WritingListResponseDto extends ListPageDto {
+  @ApiProperty({ type: [WritingSummaryDto] })
+  items!: WritingSummaryDto[];
+
+  @ApiProperty({ type: WritingFacetsDto })
+  categoryCounts!: WritingFacetsDto;
+}
+
+export class WritingDetailDto extends WritingSummaryDto {
+  @ApiPropertyOptional({ description: 'Markdown text.' })
+  body?: string;
+
+  @ApiProperty({ type: [RelatedContentDto] })
+  related!: RelatedContentDto[];
+}
