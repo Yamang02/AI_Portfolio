@@ -14,6 +14,8 @@ Project Overview, Writing 등 Markdown 콘텐츠는 공통 원문 Editor와 Rend
 
 ## Publication 소비 조건
 
+기존 공개 콘텐츠의 최초 발행일 근거가 없는 경우에도 Published 콘텐츠는 목록과 상세에서 볼 수 있다. 발행일은 추정하지 않고 화면에서 생략한다. 발행일 정렬의 미기록 항목은 마지막에 표시하고, 발행 연도 필터와 Recent 집계에서는 제외한다.
+
 발행 상태를 갖는 콘텐츠는 Draft(최초 발행 전), Published(공개), Unpublished(발행 후 공개 중단)로 구분한다. 모든 도메인에 발행 상태를 강제하지 않는다. 상태 전이와 발행 검증은 Admin 소유다. Public은 Published와 개별 공개 조건을 적용한다. Unpublished에서 Draft로 돌아가지 않으며 최초 발행일은 재발행 후에도 유지된다. 저장된 Published 변경은 다음 조회에 반영한다. 참조된 대상도 독립적인 공개 조건을 충족해야 한다.
 
 ## Resume

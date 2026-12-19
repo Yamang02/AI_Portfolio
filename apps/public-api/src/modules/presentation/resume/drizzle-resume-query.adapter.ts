@@ -28,6 +28,7 @@ import {
   mapNamedReference,
   mapPeriod,
   mapPerformance,
+  mapPublication,
   publishedPredicate,
 } from '../../../shared/application/query';
 import type { ResumeReadModel, ResumeRow, ResumeSection } from './resume.read-model';
@@ -689,7 +690,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
       ...(organizationName ? { organization: organizationName } : {}),
       publicId,
       ...(summary ? { summary } : {}),
-      ...(publishedAt ? { publishedAt: publishedAt.toISOString() } : {}),
+      ...mapPublication(publishedAt),
     };
   }
 

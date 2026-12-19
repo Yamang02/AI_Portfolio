@@ -28,7 +28,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
     header={<header className={detailStyles.header}>
       {(series ? [series] : writing.series).length > 0 && <div className={styles.seriesHeader}>{(series ? [series] : writing.series).map((item) => <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link>)}{series && index >= 0 && <span>{index + 1}/{series.writingCount}</span>}</div>}
       <DetailTitle back={back}><h1>{writing.title || '메모'}</h1></DetailTitle>
-      <p className={detailStyles.metadata}>{labels[writing.type]} · {writing.publishedAt.replaceAll('-', '.')}</p>
+      <p className={detailStyles.metadata}>{labels[writing.type]}{writing.publishedAt && ` · ${writing.publishedAt.replaceAll('-', '.')}`}</p>
     </header>}>
       {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} role="img" aria-label="글 대표 이미지" />}
       {writing.summary && <p className={detailStyles.summary}>{writing.summary}</p>}
@@ -37,7 +37,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
         <TimelineList items={neighbors.flatMap((item, neighborIndex) => item ? [{
           href: `/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`,
           title: item.title || '메모',
-          kind: 'writing', date: item.publishedAt.replaceAll('-', '.'), direction: neighborIndex === 0 ? '이전' as const : '다음' as const,
+          kind: 'writing', date: item.publishedAt?.replaceAll('-', '.'), direction: neighborIndex === 0 ? '이전' as const : '다음' as const,
         }] : [])} />
       </Section> : null}
       {writing.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={writing.related.map((item) => ({

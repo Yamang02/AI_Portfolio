@@ -43,7 +43,7 @@ function mapProject(dto: ProjectSummaryDto | ProjectDetailDto): Project {
     technologyIds: dto.technologies.map((technology) => technology.id),
     links: detail ? dto.links.map(mapApiLink) : [],
     related: detail ? dto.related.map(mapApiRelatedContent) : [],
-    publishedAt: dto.publishedAt,
+    ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
     order: dto.order,
   };
 }

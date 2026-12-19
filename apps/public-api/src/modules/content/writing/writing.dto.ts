@@ -131,8 +131,8 @@ export class WritingSummaryDto {
   @ApiPropertyOptional()
   coverUrl?: string;
 
-  @ApiProperty({ format: 'date-time' })
-  publishedAt!: string;
+  @ApiPropertyOptional({ format: 'date-time', description: 'First publication time, omitted when unknown for legacy content.' })
+  publishedAt?: string;
 
   @ApiProperty({ type: [NamedReferenceDto] })
   technologies!: NamedReferenceDto[];

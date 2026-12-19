@@ -27,6 +27,7 @@ import {
 import {
   mapNamedReference,
   mapPeriod,
+  mapPublication,
   publicAssetPredicate,
   publishedPredicate,
 } from '../../../shared/application/query';
@@ -61,6 +62,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
   async list(input: ProjectListQuery) {
     const where = and(...this.filters(input));
     const sortOrder = input.sortOrder ?? (input.sortBy === 'order' ? 'asc' : 'desc');
+    const sortDate = input.sortBy === 'publishedAt' ? project.publishedAt : project.startDate;
     const order = input.sortBy === 'order'
       ? sortOrder === 'desc' ? desc(project.sortOrder) : asc(project.sortOrder)
       : input.sortBy === 'startDate'
@@ -94,7 +96,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
           ),
         )
         .where(where)
-        .orderBy(sql`${project.startDate} IS NULL`, order, asc(project.id))
+        .orderBy(sql`${sortDate} IS NULL`, order, asc(project.id))
         .limit(input.limit)
         .offset(input.offset),
       this.db
@@ -155,7 +157,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       ...(period !== undefined ? { period } : {}),
       roles: row.roles ?? [],
       technologies,
-      publishedAt: publishedAt(row.publishedAt),
+      ...mapPublication(row.publishedAt),
       order: row.order,
     };
   }
@@ -291,7 +293,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       technologies: techs
         .map((item) => mapNamedReference(item.id, item.name))
         .filter((item): item is NamedReference => item !== undefined),
-      publishedAt: publishedAt(row.publishedAt),
+      ...mapPublication(row.publishedAt),
       order: row.order,
     };
   }
@@ -394,13 +396,6 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
-}
-
-function publishedAt(value: Date | null): string {
-  if (value === null) {
-    throw new Error('Published content is missing its publication timestamp.');
-  }
-  return value.toISOString();
 }
 
 function dedupe<T>(rows: readonly T[], key: (row: T) => number): T[] {

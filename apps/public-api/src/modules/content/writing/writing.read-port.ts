@@ -28,7 +28,7 @@ export interface WritingSummaryReadModel {
   readonly summary?: string;
   readonly excerpt?: string;
   readonly coverUrl?: string;
-  readonly publishedAt: string;
+  readonly publishedAt?: string;
   readonly technologies: readonly NamedReference[];
   readonly tags: readonly NamedReference[];
   readonly series: readonly WritingSeriesMembership[];

@@ -159,7 +159,11 @@ export function listProjectsFixture(q: ProjectQuery = {}): ProjectList {
       if (!bStart) return -1;
       return bStart.localeCompare(aStart) || a.publicId.localeCompare(b.publicId);
     }
-    if (q.sort === "published") return b.publishedAt.localeCompare(a.publishedAt);
+    if (q.sort === "published") {
+      if (!a.publishedAt) return b.publishedAt ? 1 : a.publicId.localeCompare(b.publicId);
+      if (!b.publishedAt) return -1;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    }
     return a.order - b.order;
   });
   return {
