@@ -12,7 +12,7 @@
 | Renderer | Public: 공개 표현·제품별 Renderer | Admin: Editor 및 인증된 Preview 통합 | CommonMark/GFM/Mermaid/Callout/Collapsible, 임의 HTML/CSS 금지, Light/Dark·반응형·목차·코드복사·이미지확대 일치; 미저장 Preview는 저장·발행을 변경하지 않음 |
 | Asset | Admin: 등록·참조·삭제 보호; 외부 Library: 파일/Metadata 원본 | Public: 허용 자산 전달·표현 | 업로드/참조/삭제 독립, 비공개 Asset 접근 차단, 소유권 미확인 URL 임의 변경 금지, 유형·용량·전달 상세 미검증 |
 | Resume | Admin: 공개 구성·Preset/PDF 관리 | Public: 저장된 공개 구성 조회·표현 | Home/Resume Summary 독립, 공개 Resume 최대 하나, Character만 공개, 실제 사진·연락처 및 Preset 차단, 개별 Session·운영 정보 제외 |
-| Compatibility | Admin: Schema 변경 시 Consumer 호환성 보장; Public: 소비 요구·검증 | 양쪽 독립 Schema 및 DTO/Renderer 계약 대조 | CI DB Contract Test 방향 합의. 실행 위치·계약 공급 방식·Package 배포·버전 동기화·배포 순서는 미확정 |
+| Compatibility | Admin: Schema 변경 시 Consumer 호환성 보장; Public: 소비 요구·검증 | 양쪽 독립 Schema 및 DTO/Renderer 계약 대조 | 기본 CI는 DB 없이 실행. 실제 DB Contract Test는 Admin 담당자가 준비하는 로컬 disposable DB에서 제한 Public Role로 수행. 계약 공급 방식·Package 배포·버전 동기화·배포 순서는 미확정 |
 
 ## 독립성 및 변경 경계
 

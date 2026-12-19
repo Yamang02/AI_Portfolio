@@ -54,8 +54,12 @@ Series-Writing 복수 소속·Series별 순서, Event-Teaching/Activity와 Event
 
 - 공개 Resume View의 역할별 소개 문구, 공개 주요 링크, Organization 항목, section groupBy/layout/groups 및 item groupId/showPeriod/showCount/showDuration을 소비한다. 원본 JSONB 전체·Preset은 접근하지 않는다. 기관 선택은 실제 연결된 Teaching/Activity/Event/WorkExperience/Education/Certification 중 Published 원본이 하나 이상일 때만 공개한다. 마지막 공개 연결이 사라져도 Admin 저장 선택은 보존한다.
 - Teaching/Activity의 공개 실적 View는 공개 상위 원본의 count/durationMinutes(미기록·비공개·미산출 null, 실제 0 유지)를 공급한다. From Sessions는 비공개 Session을 포함한 Admin 산출 결과다. Public은 이를 재산출하지 않고 Teaching 누적 공개 값만 합산한다. 분 단위 합계 이후 시간으로 변환한다. 별도 MV, 저장형 Projection, Redis는 도입하지 않는다.
-- Writing cover_asset_id 및 Teaching/Activity 대표 이미지의 실제 존재·GRANT, organization_relation의 활동별 연결 순서와 해당 공개 Column을 P00에서 확인한다. 확장 계약이 없으면 Admin 공급을 기다리며 임의 Column, 직접 admin Table 조회, 가짜 실적/이력으로 대체하지 않는다.
+- Writing cover_asset_id 및 Teaching/Activity 대표 이미지의 실제 존재·GRANT, organization_relation의 활동별 연결 순서와 해당 공개 Column을 P00에서 확인한다. Writing cover만 미공급이면 P03에서 생략하고 P06 전에 공급·재검증한다. 다른 확장 계약이 없으면 해당 모듈만 Admin 공급을 기다리며 임의 Column, 직접 admin Table 조회, 가짜 실적/이력으로 대체하지 않는다.
 - 관리형 분류 및 기관의 기존 ID는 API에서 문자열로 직렬화한다. 독립 콘텐츠 PK·관계 PK는 외부에 보내지 않는다. 이벤트/연재/콘텐츠는 공개 publicId를 사용한다.
+
+- Teaching/Activity 자료는 직접 소유 structured asset_reference, Session 자료는 공개 Session external_links 및 직접 structured 참조의 공개 조건을 적용한다. Markdown은 소유자별 공개 markdown 참조 allowlist를 사용한다. 기존 Asset 서비스 변경 없음.
+- Resume Event 그룹은 허용 event_activity와 공개 Event에서 Public이 파생한다. 공개 Event 하나일 때만 묶고 0개/복수는 개별 행으로 유지한다. Admin은 공개 groupBy 및 설정만 공급한다. TeachingStatistics에는 Resume View가 필요하지 않다.
+- 실제 공급 매트릭스는 P00에서 Phase별 열·View·role/grant·검증 증거·Admin task·상태로 기록한다. P02가 중앙 schema의 단일 소유자로 단계별 확인된 계약만 추가한다. 로컬 실제 통합 검증은 Admin 담당자가 disposable DB에 synthetic fixture를 준비하고 Public Role로 읽는다.
 
 ## 5. Public 검증 Gate
 
@@ -65,4 +69,4 @@ Series-Writing 복수 소속·Series별 순서, Event-Teaching/Activity와 Event
 - 기존 ID/URL·Overview redirect 및 원문/관계 소비 보존, 최초 발행일 미확인 값 추정 금지.
 - 공개/비공개 전환·삭제 다음 조회 정합성과 브라우저/공유 캐시의 오래된 응답 차단.
 
-실제 Allowlist, 물리 버전, 성능·EXPLAIN, CI 실행 위치와 안전한 계약 공급 방식은 후속 설계/검증이다. 애플리케이션 시작 시 Schema를 변경하지 않는다.
+실제 Allowlist, 물리 버전, 성능·EXPLAIN은 로컬 검증한다. CI 기본 테스트는 DB 없이 실행하고 실제 DB integration은 명시적인 로컬 disposable DB에서 수행한다. 실제 물리 계약과 증거 공급 방식은 검증한다. 애플리케이션 시작 시 Schema를 변경하지 않는다.

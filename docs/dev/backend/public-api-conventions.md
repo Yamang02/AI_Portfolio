@@ -14,9 +14,19 @@
 
 - 명명: <domain>.queries.ts, <domain>.read-port.ts, <domain>.read-model.ts, drizzle-<domain>-query.adapter.ts, <domain>.controller.ts 및 request/response DTO; 의미 있는 예외 허용. DI Token은 명시적으로 정의하며 Port에 ORM 타입을 노출하지 않는다.
 - Query Adapter는 Projection/Join/Batch/검색/정렬/Pagination/집계를 소유한다. Application은 조회 흐름과 계약, HTTP Adapter는 입력/응답 변환을 소유한다. 필요 시 Domain 정책을 호출한다. 전체 Domain Aggregate 복원, BaseRepository, generic CRUD/Scope/Specification/Query Builder, QueryBus/CommandBus/Domain Event를 선제 도입하지 않는다.
-- Drizzle 기본 조건/Join/집계 API와 실제 재사용되는 명시적 SQL Predicate를 이용한다. Published/개별 공개/참조 공개 조건을 각 쿼리와 facet/count에 포함한다. SELECT * 금지. Relation을 읽을 때 양쪽 공개 조건 검증, Asset은 공개 전달 및 active/참조 공개 조건을 적용한다. 누락/비공개 필드는 허용 Projection에서 제거한다. Markdown 원문의 자산 URL은 기존 공개 자산 계약과 대조하고 비공개 식별자/URL이 응답에 남지 않도록 실패 시 안전한 결과를 택한다. Asset 관리 서비스를 변경하지 않는다.
+- Drizzle 기본 조건/Join/집계 API와 실제 재사용되는 명시적 SQL Predicate를 이용한다. Published/개별 공개/참조 공개 조건을 각 쿼리와 facet/count에 포함한다. SELECT * 금지. Relation을 읽을 때 양쪽 공개 조건 검증, Asset은 공개 전달 및 active/참조 공개 조건을 적용한다. 누락/비공개 필드는 허용 Projection에서 제거한다. Markdown 원문은 아래 관리형 자산 URL projection을 적용한다. Asset 관리 서비스를 변경하지 않는다.
 - 목록/상세 목적별 Projection. 다대다 관계로 인한 row 증폭과 잘못된 total을 방지한다. Join/Batch로 N+1 방지. SQL에서 논리적 root 집합을 계산하고 보조 고유 ID 정렬을 사용한다. facet 자신의 선택만 제외하고 나머지 필터를 적용한다. 전체 count와 목록은 동일 필터 집합 기준; 동시 변경 순간의 snapshot 차이는 API 계약에서 허용하되 공개 조건을 누락하지 않는다. 여러 SQL 사이 비공개 전환이 있더라도 이후 요청의 신선성을 보장하고 세부 노출 회귀를 검증한다.
 - DTO는 명시 whitelist mapping. 객체 spread로 무선별 노출 금지. 단순 변환은 Adapter에서, 독립 역할이 있을 때 pure Mapper 분리. Domain/Persistence Model을 그대로 반환하지 않는다. null/0/선택 필드/부분 날짜의 의미를 보존한다.
+
+### Markdown 관리형 자산 URL
+
+- 기존 Asset 서비스는 변경하지 않는다. 현재 전달 host/cloud 경로(비밀값 아님)와 실제 등록된 외부 Asset의 URL 식별 규칙을 P00/P02에서 Admin 증거로 확인한다. 다른 Cloudinary tenant를 임의로 같은 관리 범위로 판단하지 않는다.
+- 해당 공개 콘텐츠/Session 소유의 markdown asset_reference 중 is_public, active 및 공개 전달 가능한 Asset의 확인된 URL만 allowlist에 넣는다. private Asset은 delivery locator가 없을 수 있으므로 private URL 목록과의 대조만으로 허용하지 않는다. 다른 소유자의 참조, 미등록 관리형 URL, 비공개/삭제/비활성 참조 및 검증되지 않은 URL 변형은 차단한다. 정확히 확인된 identity 규칙 외 변환/쿼리/fragment 동등성을 가정하지 않는다.
+- 기존 Markdown 문법을 파싱하여 link/image, reference definition, autolink, media directive, plain URL 등 실제 renderer가 소비하거나 응답에 남기는 관리형 URL을 검사한다. 허용되지 않은 URL 자체가 API 본문에 남지 않게 제거하며 안전하게 판별할 수 없는 부분 또는 본문은 실패 시 안전하게 제외한다. excerpt도 차단된 URL이 남지 않는 안전한 원문 projection에서 생성한다. 일반 외부 링크는 기존 URL 정책을 유지한다. URL을 새로 조작하거나 다운로드하지 않는다. direct/definition/media/plain/private/cross-owner/변형 URL 및 일반 외부 링크 회귀 테스트를 작성한다. 이미 전달된 CDN URL의 외부 회수는 범위 밖이다.
+
+### 검증 lane
+
+- 기본 `test:api`는 DB·Private 저장소 없이 실행한다. `test:api:integration`은 명시적인 로컬 disposable DB 설정에서만 실행한다. Admin 담당자가 Admin 역할로 synthetic fixtures를 준비·상태 전이하고 Public runtime은 실제 Public Role로 조회만 한다. DB 미제공/skip은 실제 검증 BLOCKED이며 CI의 기본 통과와 구분한다.
 
 ## HTTP convention
 
