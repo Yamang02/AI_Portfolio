@@ -9,6 +9,8 @@
 .bodySmToHeading3 { margin-top: 1px; }
 /* 10px ink gap - 2.5px heading3 bottom inset - 6px body-sm top inset = 1.5px. */
 .bodySmAfterHeading3 { margin-top: 1.5px; }
+/* A body-sm line led by a 16px icon: its top ink is the icon, centered in the 20px line box. */
+.iconLineAfterHeading3 { --icon-line-ink-top-inset: 3px; margin-top: calc(10px - 2.5px - var(--icon-line-ink-top-inset)); }
 /* 10px ink gap - 2.5px heading3 bottom inset - 7px body-sm summary top inset = 0.5px. */
 .bodySmSummaryAfterHeading3 { margin-top: 0.5px; }
 /* 10px ink gap - 2.5px heading3 bottom inset - 6.5px body-md top inset = 1px. */

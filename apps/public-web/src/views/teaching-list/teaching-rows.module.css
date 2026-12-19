@@ -11,7 +11,7 @@
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
 .metadataPair { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; }
-.rowMetadata { composes: bodySmLine bodySmAfterHeading3 from '../../shared/ui/text-stack.module.css'; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); white-space: nowrap; }
+.rowMetadata { composes: bodySmLine iconLineAfterHeading3 from '../../shared/ui/text-stack.module.css'; display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); white-space: nowrap; }
 .metadataItem { display: inline-flex; align-items: center; flex: none; min-width: 0; }
 .metadataItem > svg { flex: none; }
 .metadataDivider { flex: none; margin: 0 6px; }

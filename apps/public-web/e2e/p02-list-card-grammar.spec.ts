@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
-import { expectGap, measureInk, type InkBounds, type InkLine } from './support/ink';
+import { expectGap, measureIconInk, measureInk, type InkBounds, type InkLine } from './support/ink';
 
 async function ink(locator: Locator, line: InkLine = 'first'): Promise<InkBounds> {
   return locator.evaluate((element, selectedLine) =>
@@ -61,9 +61,10 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       .filter({ has: page.locator('[class*="skills"] > *') }).first();
     const teachingTitle = rowWithSkills.getByRole('heading');
     const metadata = rowWithSkills.locator('[class*="rowMetadata"]');
-    const typeLabel = metadata.locator('[class*="pair"]').first().locator(':scope > span').nth(1);
+    // The metadata line's top visible ink is its leading type icon, not the label glyphs.
+    const typeIcon = metadata.locator('svg').first();
     const firstSkill = rowWithSkills.locator('[class*="skills"] > *').first();
-    expectGap(await ink(teachingTitle), await ink(typeLabel), 10);
+    expectGap(await ink(teachingTitle), await typeIcon.evaluate(measureIconInk), 10);
     const firstSkillBox = await firstSkill.boundingBox();
     const metadataInk = await ink(metadata, 'last');
     expect.soft(Math.abs(firstSkillBox!.y - metadataInk.bottom - 12)).toBeLessThanOrEqual(1);

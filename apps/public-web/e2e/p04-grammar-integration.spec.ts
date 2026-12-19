@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { measureInk, type InkBounds, type InkLine } from './support/ink';
+import { measureIconInk, measureInk, type InkBounds, type InkLine } from './support/ink';
 
 const widths = [1440, 1200, 390] as const;
 const screens = [
@@ -305,8 +305,9 @@ async function measureTextStack(page: Page, grammar: string) {
     const row = page.locator('main button[aria-controls^="teaching-details-"]').filter({ has: page.locator('[class*="skills"] > *') }).first();
     const title = row.getByRole('heading');
     const metadata = row.locator('[class*="rowMetadata"]');
-    const typeLabel = metadata.locator('[class*="pair"]').first().locator(':scope > span').nth(1);
-    gaps.push(await gapBetween(await ink(title), await ink(typeLabel)));
+    // The metadata line's top visible ink is its leading type icon, not the label glyphs.
+    const typeIcon = metadata.locator('svg').first();
+    gaps.push(await gapBetween(await ink(title), await typeIcon.evaluate(measureIconInk)));
     // The 12px metadata-ink-to-chip-box rule is measured independently below.
   } else if (grammar === 'projects') {
     const card = page.locator('main article').filter({ has: page.locator('p') }).first();

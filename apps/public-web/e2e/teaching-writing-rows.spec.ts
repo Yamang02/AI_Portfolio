@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { measureInk } from './support/ink';
+import { measureIconInk, measureInk } from './support/ink';
 
 test('writing rows share the teaching type sizes and align publication-date ink to the thumbnail bottom', async ({ page }, testInfo) => {
   await page.addInitScript({ content: `window.__measureInk = ${measureInk.toString()};` });
@@ -75,14 +75,13 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   const metadata = workshopRow.locator('div[class*="rowMetadata"]');
   const metadataItems = metadata.locator('[class*="metadataItem"]');
   await expect(caption).toHaveCount(0);
-  const [titleBox, metadataBox, rowBox, contentBox] = await Promise.all([
-    title.boundingBox(), metadata.boundingBox(),
+  const [titleBox, rowBox, contentBox] = await Promise.all([
+    title.boundingBox(),
     workshopRow.boundingBox(), workshopRow.locator('[class*="content"]').first().boundingBox(),
   ]);
   const [titleInk, typeInk, skillBox, metadataInk] = await Promise.all([
     title.evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element)),
-    metadataItems.first().locator('[class*="pair"] > span').last().evaluate((element) =>
-      (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element)),
+    metadataItems.first().locator('svg').first().evaluate(measureIconInk),
     skills.locator('[class*="chip"]').first().boundingBox(),
     metadata.evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element, 'last')),
   ]);
@@ -92,7 +91,6 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   expect(await metadata.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('20px');
   expect(Math.abs(titleBox!.y - (rowBox!.y + 12))).toBeLessThanOrEqual(1);
   expect(Math.abs(titleBox!.y - contentBox!.y)).toBeLessThanOrEqual(1);
-  expect(Math.abs(metadataBox!.y - titleBox!.y - titleBox!.height - 1.5)).toBeLessThanOrEqual(1);
   expect(Math.abs(typeInk.top - titleInk.bottom - 10)).toBeLessThanOrEqual(1);
   expect(Math.abs(skillBox!.y - metadataInk.bottom - 12)).toBeLessThanOrEqual(1);
   await expect(workshopRow.locator('[class*="skills"] > [class*="chip"]')).not.toHaveCount(0);
