@@ -86,7 +86,7 @@ export default function ComponentsPage() {
           </div>
         </div>
       </DetailLayout>
-      <ResumeLayout header={<h1>Resume 틀</h1>} navigation={<nav>활동 이력 · 개발 · 교육 · 창업</nav>}>
+      <ResumeLayout header={<h1>Resume 틀</h1>} navigation={<nav>활동 이력 · 개발 · 교육 · 사업</nav>}>
         <SectionHeader>이력</SectionHeader>
       </ResumeLayout>
       <Modal open={modal} onClose={() => setModal(false)} label="행사" title="견본 행사" meta={<p>2026.12 · 기관</p>}>

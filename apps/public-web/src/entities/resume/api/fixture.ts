@@ -265,10 +265,10 @@ export const resumePages: readonly ResumePage[] = [
   {
     ...base,
     page: "entrepreneur",
-    headline: "창업가",
+    headline: "사업가",
     sections: [
       {
-        id: "ventures",
+        id: "entrepreneur-projects",
         title: "프로젝트",
         groups: [
           { rows: [row, garden, map] }

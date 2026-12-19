@@ -326,7 +326,7 @@ staging 브랜치 작업 → staging 자동 배포 → 확인 → main 머지 �
 
 ```html
 <!-- SEO -->
-<meta name="description" content="야망솔루션 대표 이정준의 소개 페이지입니다. 교육자, 개발자, 아티스트, 창업가로서의 이야기를 담았습니다." />
+<meta name="description" content="야망솔루션 대표 이정준의 소개 페이지입니다. 교육자, 개발자, 아티스트, 사업가로서의 이야기를 담았습니다." />
 <meta name="author" content="이정준 (Yamang02)" />
 <link rel="canonical" href="https://www.yamang02.com" />
 

@@ -6,12 +6,12 @@ describe("Resume composition helpers", () => {
     const keysByRole = {
       developer: ["projects", "learning", "work"],
       educator: ["teaching"],
-      entrepreneur: ["ventures"],
+      entrepreneur: ["entrepreneur-projects"],
     } as const;
     const sections = [
       { id: "section-work", key: "work", title: "Work" },
       { id: "section-projects", key: "projects", title: "Projects" },
-      { id: "section-ventures", key: "ventures", title: "Ventures" },
+      { id: "section-entrepreneur-projects", key: "entrepreneur-projects", title: "Entrepreneur projects" },
       { id: "section-no-key", key: null, title: "No key" },
     ];
     expect(selectResumeRoleSections(sections, "developer", keysByRole))

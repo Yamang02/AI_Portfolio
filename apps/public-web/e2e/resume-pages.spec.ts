@@ -70,7 +70,7 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   const nav = page.getByRole('navigation', { name: '이력 페이지' });
   for (const [label, path] of [
     ['개발', '/resume/developer'], ['교육', '/resume/educator'],
-    ['창업', '/resume/entrepreneur'], ['활동 이력', '/resume'],
+    ['사업', '/resume/entrepreneur'], ['활동 이력', '/resume'],
   ]) {
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));

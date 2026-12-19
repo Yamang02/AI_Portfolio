@@ -22,15 +22,15 @@ const pages = [
   { page: 'timeline', href: '/resume', label: '활동 이력' },
   { page: 'developer', href: '/resume/developer', label: '개발' },
   { page: 'educator', href: '/resume/educator', label: '교육' },
-  { page: 'entrepreneur', href: '/resume/entrepreneur', label: '창업' },
+  { page: 'entrepreneur', href: '/resume/entrepreneur', label: '사업' },
 ] as const;
 
 const fixtureSectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonly string[]> = {
   developer: ['work', 'projects', 'learning', 'certifications'],
   educator: ['teaching', 'teaching-career', 'education', 'certifications'],
-  entrepreneur: ['ventures'],
+  entrepreneur: ['entrepreneur-projects'],
 };
-const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur: '창업가' } as const;
+const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur: '사업가' } as const;
 
 const kinds = {
   work: { label: '경력', Icon: BriefcaseBusiness },
@@ -203,7 +203,7 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
       </YearGroup>)}</Section>}
       {visibleSections.map((section) => {
         if (data.page === 'timeline' || data.showTimelineFallback) return null;
-        const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'ventures';
+        const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'entrepreneur-projects';
         const isProjects = data.page === 'developer' && isProjectSection;
         const isVentures = data.page === 'entrepreneur' && isProjectSection;
         const actionHref = data.page === 'educator' && (data.source === 'api' ? section.type === 'teaching' : section.id === 'teaching') ? '/teaching' : null;
