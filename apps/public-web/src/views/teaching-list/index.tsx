@@ -17,9 +17,15 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
     { key: 'role', label: '역할', options: result.categoryCounts.role ?? [] },
   ];
   const summary = result.summary;
+  const shownOrganizations = summary.organizations.slice(0, 3);
+  const otherOrganizations = Math.max(0, (summary.organizationCount ?? 0) - shownOrganizations.length);
   return <ListLayout title={<MotionTitle title="교육" />} band={all.total > 0 && <TeachingPerformanceBand
     organizations={summary.organizationCount} courses={all.total} count={summary.count} hours={summary.hours}
-    note={summary.types.map((item) => item.name).join(' · ')} asOf={summary.calculatedAt.replaceAll('-', '.')} />}>
+    note={<>
+      {shownOrganizations.length > 0 && <span>{shownOrganizations.map((item) => item.name).join(' · ')}
+        {otherOrganizations > 0 && ` 외 ${otherOrganizations}곳`}</span>}
+      <span>{summary.types.map((item) => item.name).join(' · ')}</span>
+    </>} asOf={summary.calculatedAt.replaceAll('-', '.')} />}>
     <ListControls query={query} config={config} categories={categories} filters={filters}
       total={result.total} overall={all.total} area="교육이" ending={{ kind: 'more', size: 24 }}
       viewControl={<TeachingViewControl query={query} />}>

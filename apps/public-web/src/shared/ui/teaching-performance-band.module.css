@@ -1,4 +1,6 @@
 .band {
+  /* Space between a large figure and the words around it; a plain space alone reads cramped beside display-md. */
+  --band-figure-gap: 4px;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -14,6 +16,7 @@
   font-variant-numeric: tabular-nums;
 }
 .band strong {
+  margin-inline: var(--band-figure-gap);
   font-family: var(--ds-font-sans);
   font-variant-numeric: tabular-nums;
   font-size: var(--ds-text-display-md-size);
@@ -21,6 +24,7 @@
   font-weight: var(--ds-text-display-md-weight);
   color: var(--ds-color-action-primary-default);
 }
+.figures > span:first-child > strong:first-child { margin-inline-start: 0; }
 .band small {
   margin-left: auto;
   color: var(--ds-color-text-secondary);
@@ -29,6 +33,9 @@
   font-weight: var(--ds-text-caption-weight);
 }
 .note {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ds-spacing-6);
   flex-basis: 100%;
   margin: 0;
   color: var(--ds-color-text-secondary);

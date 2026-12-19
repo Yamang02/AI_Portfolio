@@ -89,13 +89,13 @@ test('P30 T03: teaching detail shares the summary band metrics and hides absent 
   await expect(page.getByRole('heading', { name: '기술' })).toHaveCount(0);
 });
 
-test('P30 T03: teaching list band reads as one sentence with types only on the second line', async ({ page }) => {
+test('P30 T03: teaching list band reads as one sentence with organizations and types on the second line', async ({ page }) => {
   await page.goto('/teaching');
   const band = page.locator('main [class*="band"]').first();
   // The unfiltered list count is the course count.
   const total = Number.parseInt(await page.getByLabel(/^\d+건$/).first().getAttribute('aria-label') ?? '', 10);
   await expect(band.locator('p').first()).toHaveText(`2개 기관에서 ${total}개 과정 · 총 3회 6시간`);
-  await expect(band.locator('p').nth(1)).not.toContainText('가상 도서관');
+  await expect(band.locator('p').nth(1).locator('span')).toHaveText(['가상 도서관 외 1곳', /^[^·]+( · [^·]+)*$/]);
   await expect(band.locator('small')).toHaveText(/기준$/);
 });
 
