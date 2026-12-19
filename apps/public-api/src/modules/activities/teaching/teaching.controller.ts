@@ -9,6 +9,7 @@ import {
 import { Transform } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsIn, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { repeated } from '../../../shared/application/query';
 import {
   TeachingDetailResponseDto,
   TeachingListResponseDto,
@@ -16,11 +17,6 @@ import {
 } from '../shared/activity-response.dto';
 import { validatePublicId } from '../shared/public-id';
 import { TeachingQueries, TeachingQueryInputError } from './teaching.queries';
-
-function repeated(value: unknown): unknown[] | undefined {
-  if (value === undefined) return undefined;
-  return Array.isArray(value) ? value : [value];
-}
 
 export class TeachingListRequest {
   @IsOptional() @IsString() @MaxLength(200) search?: string;

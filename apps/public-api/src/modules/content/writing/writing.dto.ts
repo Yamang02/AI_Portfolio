@@ -1,6 +1,8 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsIn,
   IsInt,
   IsOptional,
@@ -10,6 +12,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { repeated } from '../../../shared/application/query';
 import {
   CategoryCountDto,
   ListPageDto,
@@ -27,6 +30,9 @@ export class WritingListQueryDto {
 
   @ApiPropertyOptional({ enum: ['article', 'dev_log', 'essay', 'note'], isArray: true })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsIn(['article', 'dev_log', 'essay', 'note'], { each: true })
   types?: ('article' | 'dev_log' | 'essay' | 'note')[];
 
@@ -38,18 +44,27 @@ export class WritingListQueryDto {
 
   @ApiPropertyOptional({ type: [String], pattern: '^\\d{4}$' })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsString({ each: true })
   @Matches(/^\d{4}$/, { each: true })
   years?: string[];
 
   @ApiPropertyOptional({ type: [String], pattern: '^\\d+$' })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsString({ each: true })
   @Matches(/^\d+$/, { each: true })
   technologyIds?: string[];
 
   @ApiPropertyOptional({ type: [String], pattern: '^\\d+$' })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsString({ each: true })
   @Matches(/^\d+$/, { each: true })
   tagIds?: string[];

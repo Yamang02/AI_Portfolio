@@ -4,6 +4,8 @@ import {
   ApiPropertyOptional,
 } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsIn,
   IsInt,
   IsOptional,
@@ -13,6 +15,8 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { repeated } from '../../../shared/application/query';
 import {
   CategoryCountDto,
   LinkDto,
@@ -56,16 +60,25 @@ export class ProjectListQueryDto {
 
   @ApiPropertyOptional({ enum: ['individual', 'team'], isArray: true })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsIn(['individual', 'team'], { each: true })
   participations?: ('individual' | 'team')[];
 
   @ApiPropertyOptional({ enum: ['in_progress', 'completed', 'on_hold'], isArray: true })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsIn(['in_progress', 'completed', 'on_hold'], { each: true })
   statuses?: ('in_progress' | 'completed' | 'on_hold')[];
 
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
   @IsString({ each: true })
   @Matches(/^\d+$/, { each: true })
   technologyIds?: string[];

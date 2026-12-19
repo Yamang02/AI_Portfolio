@@ -1,4 +1,5 @@
 export { createFacetPredicatePlan } from './facets';
+export { repeated } from './repeated';
 export {
   mapContentReference,
   mapNamedReference,
