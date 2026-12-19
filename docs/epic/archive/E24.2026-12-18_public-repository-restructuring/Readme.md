@@ -1,6 +1,6 @@
 # E24 — Public Repository Restructuring & Legacy Retirement
 
-> Status: 진행 중 (P00–P03 완료, 사용자 검증 대기 — 2026-12-18)
+> Status: 아카이브(2026-12-19 `/co`). 구현 P00–P03 완료, 사용자 검증 미완(아래 종료 기록)
 > Date: 2026-12-18
 > Repository: Yamang02/AI_Portfolio
 > 조사 기준: redesign/portfolio-v2 @ ab27ac3f9dd5767208eb49db7ab567939d172c58
@@ -28,8 +28,8 @@ Public Repository에서 완료된 신규 앱을 유지하면서 구 통합 Sprin
 
 ## Authority
 
-- [Product](../../product/README.md), [Target Architecture](../../dev/target-architecture.md), [Development](../../dev/development.md), [Backlog](../../backlog.md).
-- [Repository Agent Rules](../../../AGENTS.md), [Epic 운영 규칙](../README.md).
+- [Product](../../../product/README.md), [Target Architecture](../../../dev/target-architecture.md), [Development](../../../dev/development.md), [Backlog](../../../backlog.md).
+- [Repository Agent Rules](../../../../AGENTS.md), [Epic 운영 규칙](../../README.md).
 - Public은 공개 소비 계약만 소유한다. Portfolio_Admin은 전체 Schema/Migration/Mutation 및 관리 기능의 소유자다.
 
 ## 비목표
@@ -92,12 +92,18 @@ pnpm-lock.yaml
 - [x] 승인된 legacy 코드 및 의존성·실행 설정 제거, 유효 자산 보존. (P02 `ae80eb71`, 921개 삭제 = D5 목록; REATIC·Profile 자산 유지)
 - [ ] Profile 및 Public Web의 기존 제품 동작과 공개 경계 보존. (자동 검증 통과: P03 PM 재실행 44/44, 66/66, E2E 204/2 skipped. 사용자 로컬 확인 대기)
 - [x] 현행 Dev SSOT, Agent 명령, 활성 문서와 소스 참조가 새 구조와 일치. (P03; `.agents/skills`·`docs/technical`은 후속)
-- [ ] 배포 미실행, 원격 자원 및 데이터 미변경 확인. (PM·워커는 배포·원격 명령을 실행하지 않음. 사용자 Push 후 GitHub Actions 실행 여부는 사용자 확인 필요)
+- [ ] 배포 미실행, 원격 자원 및 데이터 미변경 확인. (PM·워커는 배포·원격 명령을 실행하지 않음. 2026-12-19 정적 확인: 남은 workflow는 `profile-staging-aws.yml`(push `staging` 브랜치만)과 `profile-production-aws.yml`(`workflow_dispatch`만)이며, push는 `redesign/portfolio-v2`에만 했다. 실제 Actions 실행 이력은 조회하지 못해 사용자 확인으로 남김)
 - [x] 통합 diff 및 실제 실행 결과로 증거 기록. 미검증 항목을 완료 처리하지 않음. (P00–P03 Handoff record·PM review)
 
 ## 후속
 
 Public API 설계·연동 → Runtime/Production 배포 계약 및 Provider 선택 → Staging/Production 전환. 실제 운영 리소스 폐기 및 URL 호환성은 별도 검증 Gate로 관리한다.
+
+## 종료 기록 (2026-12-19)
+
+- 결과: 두 앱(`apps/profile`, `apps/public-web`)이 Root pnpm Workspace·단일 lockfile로 독립 검증되고, D5 legacy(backend·frontend·knowledge-base·구 Docker/CI)는 제거됐다. Dev SSOT·AGENTS·README는 새 구조와 맞다. 이후 E25 작업 중 Public Web 전체 검증(check·test·build·E2E)이 이 구조에서 반복 통과했다.
+- 미완(사용자 소유, 비차단): P01·P02·P03 `## 사용자 검증` 항목(Profile 진입·다국어, Public Web 주요 목록·상세, 유지/제거 목록, Actions 실행 여부). 완료로 바꾸지 않았다.
+- 후속 위치: Public API → E26(활성). 실데이터 연결·운영 전환·REATIC 배포 → Backlog #14·#15. Terraform state·DNS → Backlog #10·#11. `scripts/`·Terraform 디버그 도구의 legacy 언급은 Infrastructure 후속(#10·#14) 범위다. `docs/technical`은 AGENTS 규칙상 참조 서고라 이관하지 않는다.
 
 ## 로컬 검토 요청
 
