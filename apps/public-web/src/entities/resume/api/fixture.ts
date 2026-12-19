@@ -60,7 +60,8 @@ const base = {
   ]
 };
 const workRows: ResumeRow[] = [
-  { title: "수석 개발자", kind: "work", period: { start: { value: "2022-03", precision: "month" }, ongoing: true }, organization: "가상 연구소", role: "개발" },
+  { title: "수석 개발자", kind: "work", period: { start: { value: "2022-03", precision: "month" }, ongoing: true }, organization: "가상 연구소", role: "개발",
+    highlights: ["사내 데이터 파이프라인 재설계", "배포 시간 단축", "신규 서비스 백엔드 개발", "운영 지표 대시보드 구축"] },
   { title: "소프트웨어 개발자", kind: "work", period: { start: { value: "2018-01", precision: "month" }, end: { value: "2022-02", precision: "month" } }, organization: "가상 회사", role: "개발" },
 ];
 const educationRow: ResumeRow = {

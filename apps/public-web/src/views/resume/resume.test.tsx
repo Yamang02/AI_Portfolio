@@ -4,6 +4,25 @@ import type { ResumePage } from '@/entities/resume';
 import { Resume } from './index';
 
 describe('Resume rows', () => {
+  it('shows career rows as company, at most three highlights and position, and one-line timeline rows', () => {
+    const work = {
+      title: '회사 소개 문장', kind: 'work' as const, organization: '회사', role: '개발자',
+      period: { start: { value: '2024', precision: 'year' as const } },
+      summary: '긴 설명', highlights: ['성과 1', '성과 2', '맡은 일 1', '맡은 일 2'],
+    };
+    const data: ResumePage = {
+      page: 'timeline', name: '이름', headline: '기록', summary: '소개', links: [],
+      sections: [{ id: '2024', title: '2024', groups: [{ rows: [work] }] }],
+    };
+    const html = renderToStaticMarkup(<Resume data={data} featuredProjects={[]} />);
+    expect(html).toContain('<span>회사</span><span>직무</span>');
+    expect(html).toContain('<li>성과 1</li><li>성과 2</li><li>맡은 일 1</li>');
+    expect(html).not.toContain('맡은 일 2');
+    expect(html).not.toContain('긴 설명');
+    expect(html).not.toContain('회사 소개 문장');
+    expect(html).not.toContain('<span>기록</span><span>기관·역할</span>');
+  });
+
   it('links only rows with a detail and hides sections without rows', () => {
     const data: ResumePage = {
       page: 'developer', name: '이름', headline: '개발자', summary: '소개', links: [],

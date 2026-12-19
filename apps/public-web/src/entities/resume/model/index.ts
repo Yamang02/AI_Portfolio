@@ -10,6 +10,8 @@ export type ResumeRow = {
   readonly role?: string;
   readonly href?: string;
   readonly summary?: string;
+  /** Career rows: achievements first, then responsibilities. */
+  readonly highlights?: readonly string[];
   readonly coverUrl?: string;
   readonly technologies?: readonly string[];
   readonly publishedAt?: string;

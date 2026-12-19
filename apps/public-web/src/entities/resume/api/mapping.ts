@@ -42,6 +42,7 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
     ...(role ? { role } : {}),
     ...(href ? { href } : {}),
     ...(dto.summary !== undefined ? { summary: dto.summary } : {}),
+    ...(dto.highlights?.length ? { highlights: dto.highlights } : {}),
     ...(dto.coverUrl !== undefined ? { coverUrl: dto.coverUrl } : {}),
     ...(dto.technologies?.length ? { technologies: dto.technologies.map(({ name }) => name) } : {}),
     ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
