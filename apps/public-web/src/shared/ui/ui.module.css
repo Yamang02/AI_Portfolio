@@ -17,6 +17,7 @@
   color: var(--ds-color-action-primary-default);
 }
 .iconButton > svg { width: 18px; height: 18px; }
+.iconButton[data-size='small'] > svg { width: 16px; height: 16px; }
 .iconButton[data-active='true'] {
   color: var(--ds-color-action-primary-default);
 }

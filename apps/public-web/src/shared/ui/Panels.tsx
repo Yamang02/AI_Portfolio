@@ -66,7 +66,7 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
       </label>
       <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
         disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
-        <IconText size="body-sm" icon={<ArrowUpDown size={18} />} className={styles.controlPair}>{sortLabel}</IconText></button>
+          <IconText size="body-sm" icon={<ArrowUpDown aria-hidden="true" />} className={styles.controlPair}>{sortLabel}</IconText></button>
       <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
         {sortOptions.map((option) => (
           <button
@@ -90,7 +90,7 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
           if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
           else setFilterOpen(!filterOpen);
         }}>
-        <IconText size="body-sm" icon={<span className={styles.conditionIcon}><ListFilter size={18} aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span>} className={styles.controlPair}>필터</IconText>
+        <IconText size="body-sm" icon={<span className={styles.conditionIcon}><ListFilter aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span>} className={styles.controlPair}>필터</IconText>
       </button>
     </div>
     {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
@@ -129,7 +129,7 @@ export function ListHeader({ count, loading, keepCountWhileLoading = false, cond
           data-loading={loading && keepCountWhileLoading ? true : undefined}>
           {loading && !keepCountWhileLoading ? '… 불러오는 중' : `${count}건`}
         </strong>
-        {conditions.length > 0 && <IconButton label="조건 모두 해제" onClick={onReset}><RotateCcw size={14} strokeWidth={2} aria-hidden="true" /></IconButton>}
+        {conditions.length > 0 && <IconButton label="조건 모두 해제" size="small" onClick={onReset}><RotateCcw aria-hidden="true" /></IconButton>}
         {conditions.length > 0 && <div className={styles.conditionChips}>
           {chips.map(({ id, label, ariaLabel, removeId }) => <RemovableChip key={id} label={label} ariaLabel={ariaLabel} onRemove={() => onRemove(removeId)} />)}
         </div>}
@@ -169,7 +169,7 @@ export function CategoryPanel({ children, storageKey = 'category-panel' }: Reado
           {!collapsed && <strong>분류</strong>}
           <IconButton label="분류" onClick={toggle}><PanelLeft aria-hidden="true" /></IconButton>
         </div>
-        {!collapsed && children}
+        {!collapsed && <div className={styles.categoryOptions}>{children}</div>}
       </aside>
       <div className={styles.mobilePanelButton}>
         <IconButton label="분류" onClick={() => setOpen(true)}><PanelLeft aria-hidden="true" /></IconButton>
@@ -179,7 +179,7 @@ export function CategoryPanel({ children, storageKey = 'category-panel' }: Reado
           <strong>분류</strong>
           <IconButton label="분류 닫기" onClick={() => setOpen(false)}><X /></IconButton>
         </div>
-        {children}
+        <div className={styles.categoryOptions}>{children}</div>
       </Dialog>
     </>
   );

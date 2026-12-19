@@ -65,8 +65,8 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   await expect(chip).toHaveText('팀 ×');
   const reset = page.getByRole('button', { name: '조건 모두 해제' });
   await expect(reset).toHaveAttribute('title', '조건 모두 해제');
-  await expect(reset.locator('svg')).toHaveAttribute('width', '14');
-  await expect(reset.locator('svg')).toHaveAttribute('stroke-width', '2');
+  expect((await reset.locator('svg').boundingBox())!.width).toBe(16);
+  expect((await reset.locator('svg').boundingBox())!.height).toBe(16);
   await expect(reset.locator('svg')).toHaveCSS('color', 'rgb(88, 96, 100)');
   const countIndex = await count.evaluate((node) => [...node.parentElement!.children].indexOf(node));
   expect(await reset.evaluate((node) => [...node.parentElement!.children].indexOf(node))).toBe(countIndex + 1);

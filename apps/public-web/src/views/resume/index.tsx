@@ -46,7 +46,7 @@ const kinds = {
 function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
   const { label, Icon } = kinds[kind];
   return <span className={styles.kind} title={label}><IconText size="body-sm"
-    icon={<Icon size={16} aria-hidden="true" />}><span className={styles.srOnly}>{label}</span></IconText></span>;
+    icon={<Icon aria-hidden="true" />}><span className={styles.srOnly}>{label}</span></IconText></span>;
 }
 
 function ColumnHeader() {
@@ -164,7 +164,7 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         </nav><ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
           .filter((kind) => presentKinds.has(kind)).map((kind) => {
             const { label, Icon } = kinds[kind];
-            return <li key={kind}><IconText size="caption" icon={<Icon size={14} aria-hidden="true" />}>{label}</IconText></li>;
+            return <li key={kind}><IconText size="caption" icon={<Icon aria-hidden="true" />}>{label}</IconText></li>;
           })}</ul></div>
       }
     >

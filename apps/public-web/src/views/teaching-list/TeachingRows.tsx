@@ -14,7 +14,7 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
   course: BookOpen, lecture: Presentation, workshop: Wrench, mentoring: Users, tutoring: GraduationCap,
 };
 
-function TypeIcon({ teaching, size = 14 }: Readonly<{ teaching: Teaching; size?: number }>) {
+function TypeIcon({ teaching, size }: Readonly<{ teaching: Teaching; size?: number }>) {
   const Icon = TYPE_ICONS[teaching.type.id];
   return Icon ? <Icon size={size} aria-hidden="true" /> : null;
 }
@@ -61,7 +61,7 @@ function DisclosurePanel({ teaching }: Readonly<{
         </div>)}
       </dl>
       <ListDetailLink className={styles.detail} href={`/teaching/${encodeURIComponent(teaching.publicId)}`}>
-        상세 보기 <ChevronRight size={16} aria-hidden="true" />
+        상세 보기 <ChevronRight aria-hidden="true" />
       </ListDetailLink>
     </div>
   </div>;
@@ -76,14 +76,14 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: '
   const row = <ListRow title={teaching.title}>
     <div className={styles.rowMetadata}>
       <span className={styles.metadataItem}><IconText size="body-sm" className={styles.metadataPair}
-        icon={<TypeIcon teaching={teaching} size={16} />}>{teaching.type.name}</IconText></span>
+        icon={<TypeIcon teaching={teaching} />}>{teaching.type.name}</IconText></span>
       {roles && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
         <span className={styles.metadataItem}><IconText size="body-sm" className={styles.metadataPair}
-          icon={<IdCard size={16} aria-hidden="true" />}>{roles}</IconText></span></>}
+          icon={<IdCard aria-hidden="true" />}>{roles}</IconText></span></>}
       {!!organizationLabel && <><span className={styles.metadataDivider} aria-hidden="true">·</span>
         <span className={`${styles.metadataItem} ${styles.organization}`}><IconText size="body-sm"
           className={`${styles.organizationPair} ${styles.metadataPair}`}
-          icon={<Building2 size={16} aria-hidden="true" />}><span className={styles.pairText}>{organizationLabel}</span></IconText></span></>}
+          icon={<Building2 aria-hidden="true" />}><span className={styles.pairText}>{organizationLabel}</span></IconText></span></>}
     </div>
     <div className={styles.subjects}><Skills teaching={teaching} limit={3} expanded={expanded} /></div>
     <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />

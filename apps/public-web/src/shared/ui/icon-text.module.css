@@ -2,8 +2,7 @@
 .icon { display: inline-flex; flex: none; align-items: center; justify-content: center; }
 .icon > svg { flex: none; }
 .caption { gap: 4px; font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); }
-.caption .icon > svg { width: 14px; height: 14px; }
 .body-sm { gap: 6px; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.body-sm .icon > svg { width: 16px; height: 16px; }
 .body-md { gap: 8px; font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); }
-.body-md .icon > svg { width: 16px; height: 16px; }
+.icon-small .icon > svg { width: 14px; height: 14px; }
+.icon-default .icon > svg { width: 16px; height: 16px; }

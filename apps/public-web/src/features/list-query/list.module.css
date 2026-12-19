@@ -3,6 +3,9 @@
 .main > :nth-child(3) { margin-top: calc(-1 * var(--ds-spacing-3)); }
 .group { min-width: 0; border: 0; margin: 0; padding: 0; }
 .group:not(.filterGroup) + .group:not(.filterGroup) { margin-top: 31px; }
+/* 7px under the 44px panel bar puts the first group title 24px below the bar (option-groups.spec). */
+.group:not(.filterGroup):first-child { margin-top: 7px; }
+.filterGroup:first-child { margin-top: var(--filter-group-first-margin, 0); }
 .filterGroup { position: relative; align-self: stretch; font-size: var(--ds-text-body-sm-size); }
 @media (min-width: 640px) {
   :global(div[class*='filterArea']) > .filterGroup + .filterGroup { margin-left: 16px; }

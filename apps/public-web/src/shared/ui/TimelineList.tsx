@@ -14,7 +14,7 @@ export function TimelineList({ items }: Readonly<{ items: readonly TimelineItem[
   return <div className={styles.list}>{items.map((item, index) => {
     const Icon = item.kind ? ICONS[item.kind] : BookOpen;
     return <div className={styles.row} key={`${item.href}-${index}`}>
-      <IconText className={styles.title} icon={item.icon ?? (Icon && <Icon size={16} aria-hidden="true" />)} size="body-md">
+      <IconText className={styles.title} icon={item.icon ?? (Icon && <Icon aria-hidden="true" />)} size="body-md">
         {item.content ?? <Link href={item.href}>{item.title}</Link>}
       </IconText>
       {(item.date || item.direction) && <span className={styles.date}>

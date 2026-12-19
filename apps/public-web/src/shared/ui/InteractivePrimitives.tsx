@@ -7,9 +7,10 @@ type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label
   label: string;
   children: ReactNode;
   active?: boolean;
+  size?: 'small' | 'default';
 }>;
 
-export function IconButton({ label, children, active, ...props }: IconButtonProps) {
+export function IconButton({ label, children, active, size = 'default', ...props }: IconButtonProps) {
   return (
     <button
       type="button"
@@ -17,6 +18,7 @@ export function IconButton({ label, children, active, ...props }: IconButtonProp
       title={label}
       aria-label={label}
       data-active={active}
+      data-size={size}
       className={styles.iconButton}
     >
       {children}
