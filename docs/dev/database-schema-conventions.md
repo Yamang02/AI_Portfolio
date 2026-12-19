@@ -12,6 +12,7 @@
 
 - 절대 시점은 timestamptz(3), DB Session Timezone 및 Backend UTC, API ISO 8601 UTC, Frontend 사용자 로컬 시간대 표시 및 절대 시점 입력의 UTC 변환. date/time은 달력 날짜/현지 시각을 의미하며 타임존 변환 대상이 아니다.
 - 최초 발행 시점 published_at은 재발행에서도 유지한다. created_at/updated_at과 의미가 다르며 Public은 발급·갱신하지 않는다.
+- 기존 공개 콘텐츠는 최초 발행일 근거가 없어 `published_at=NULL`일 수 있다. 공개 Query는 `publication_status=published`로 판단하고 날짜만 생략한다. 발행 연도·Recent 집계에서는 날짜 없는 항목을 제외한다. HTTP Projection은 [Public Read Model](../contracts/public-read-model.md)을 따른다.
 - 필수 정보 NOT NULL, 미입력·미확인 값 NULL, 실제 0과 미확인 수치를 구분한다. 관계 부재는 관계 행 없음. 빈 문자열을 미입력 대체값으로 쓰지 않는다. 의미가 확정된 기본값은 DB-level default 우선.
 - 부분 날짜는 date와 date_precision(year/month/day) 쌍으로 표현한다. year는 해당 연도 1월 1일, month는 해당 월 1일을 저장하는 정규 표현이며 실제 일자로 표시하지 않는다. 두 Column은 함께 NULL 또는 함께 존재한다.
 - 연속적인 기간이 의미 있는 모델에서 시작/종료의 정밀도를 독립적으로 저장하고 is_end_date_undetermined 기본 false로 종료일 미정과 정보 부재를 구분한다. true이면 종료일은 NULL이어야 한다. 정밀도가 서로 다른 기간의 순서 검증 및 검색 의미는 상세 설계에서 검증한다.

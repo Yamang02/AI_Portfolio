@@ -6,6 +6,7 @@ export {
   mapPartialDate,
   mapPerformance,
   mapPeriod,
+  mapPublication,
 } from './mappers';
 export { validatePagination, validateSort } from './pagination';
 export {

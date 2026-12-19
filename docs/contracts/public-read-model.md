@@ -7,6 +7,7 @@
 ## 1. 공통 규칙
 
 - 공개된 원본, 하위 항목 및 참조 대상만 반환한다. 비공개 값은 누락/빈 배열, 미존재와 비공개 단건은 같은 404. 필수 데이터가 없는 경우 임의 값·날짜·실적·ID를 생성하지 않는다. Optional 필드는 값이 없으면 생략, 없는 배열은 []. 실제 0 보존.
+- 공개 여부는 `publication_status=published`로 판단한다. 기존 공개 콘텐츠의 최초 발행일 근거가 없어 `published_at=NULL`인 경우에도 목록·상세·공개 관계에 포함하고 `publishedAt`은 생략한다. 날짜를 생성·수정일로 대체하지 않는다. 발행일 정렬은 미기록 항목을 마지막에 두며, 발행 연도 facet/filter와 Recent 집계에는 미기록 항목을 포함하지 않는다. Series 내부 순서는 기존 `sort_order`를 유지한다.
 - 콘텐츠 식별자 publicId, 관리형 분류/기관은 기존 Admin ID를 문자열로 직렬화한 id, Resume section의 안정적인 `key`는 역할별 Web 구성 연결에 사용한다. key는 소문자 영문으로 시작하고 소문자 영문·숫자·하이픈 최대 64자이며 Resume 내에서 고유하다. NULL은 연결 키가 없다는 뜻이며 제목/type/id로 대체하거나 파생하지 않고 역할 선택에서 제외한다. 독립 콘텐츠/관계 내부 PK는 외부 반환 금지.
 - API 경로는 /api/v1 아래 REST. Web URL(/teaching, /writing 등)은 독립 유지. OpenAPI 생성 Client에서 계약을 소비한다.
 - Envelope: 성공 {code:"SUCCESS",data:T,message?}; 실패 {code,message,data:null|안전한 상세}. HTTP status는 [conventions](../dev/backend/public-api-conventions.md)에 따름.
@@ -56,7 +57,7 @@ Markdown 상세 및 excerpt의 관리형 자산 URL은 [Public API conventions](
 공개 facet 후보는 각 조회 모듈이 조합한다. 독립 Classification Module/Endpoint는 실제 소비자가 생길 때까지 보류한다. Series는 API 조회 자원이며 Web 독립 Series 목록/탭은 만들지 않는다. Activity 독립 목록 없음. /teachings/statistics는 고정 경로이며 publicId 상세와 충돌 금지.
 
 ### Project
-Summary: publicId, title, summary?, coverUrl?, participation? (individual/team), status? (in_progress/completed/on_hold), period, roles: string[], technologies: NamedReference[], publishedAt, order.
+Summary: publicId, title, summary?, coverUrl?, participation? (individual/team), status? (in_progress/completed/on_hold), period, roles: string[], technologies: NamedReference[], publishedAt?, order.
 Detail = 위 + overview?, contributions? (Markdown), links: Link[], related: RelatedContent[]. publishedAt = 최초 발행 시각; 없는 값 추정 금지.
 - search: title, summary. filter: participations, statuses, technologyIds; facets: participation/status/technology. sortBy order(asc 기본), startDate(desc), publishedAt(desc); Web manual/recent/published 대응.
 
@@ -77,7 +78,7 @@ ActivityDetail = TeachingDetail의 공통 활동 정보 + Activity Type, skills/
 EventDetail: publicId, title, period, organizations: NamedReference[], description?, activities: {kind: teaching|activity, publicId, title, period, organizations, roles}[], relatedEvents: ContentReference[]. 관계와 양쪽 공개 조건 적용. 행사 자체 실적 없음. 기존 공유 모달/직접 URL 유지.
 
 ### Writing
-Summary: publicId, type (article/dev_log/essay/note), title?, summary?, excerpt? (제목 없는 Note 또는 summary 없는 경우 본문 앞부분), coverUrl?, publishedAt, technologies/tags: NamedReference[], series: {publicId,title,order}[].
+Summary: publicId, type (article/dev_log/essay/note), title?, summary?, excerpt? (제목 없는 Note 또는 summary 없는 경우 본문 앞부분), coverUrl?, publishedAt?, technologies/tags: NamedReference[], series: {publicId,title,order}[].
 Detail: Summary 공통 fields + body (Markdown), related: RelatedContent[]; 기존 renderer 호환·허용 자산만; excerpt 중복 강제 없음.
 - search: title, body. filters: types, seriesId(단일 publicId), years(발행 연도), technologyIds, tagIds; facets: type/series/year/technology/tag. sortBy publishedAt(desc 기본/asc); seriesId가 있으면 연결 sort_order asc, 공개 글만. 제목 없는 Note의 제목을 DB에 임의 생성하지 않음.
 - SeriesSummary: publicId, title, summary?, coverUrl?, writingCount(공개 글 수). SeriesDetail = 위 + writingIds: string[] (공개 글 순서); Web의 이전/다음 탐색 유지. 공개 글 없는 Published Series 상세의 공개 여부는 [Surface](../product/experience/public-surfaces.md)에 따라 노출 없음; 존재 여부는 별도 공개하지 않는다.

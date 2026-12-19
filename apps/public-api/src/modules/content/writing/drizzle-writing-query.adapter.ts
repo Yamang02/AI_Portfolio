@@ -30,7 +30,7 @@ import {
 } from '../../../database/schema';
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
-import { mapNamedReference, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
+import { mapNamedReference, mapPublication, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
 import type {
@@ -79,7 +79,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         ...(safe !== undefined && row.summary !== null ? { summary: safe } : {}),
         ...(excerpt ? { excerpt } : {}),
         ...(coverUrl !== undefined ? { coverUrl } : {}),
-        publishedAt: publishedAt(row.publishedAt),
+        ...mapPublication(row.publishedAt),
         technologies: (techById.get(row.id) ?? [])
           .map((item) => mapNamedReference(item.id, item.name))
           .filter((item): item is NamedReference => item !== undefined),
@@ -187,7 +187,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         ? { excerpt: toExcerpt(safeContent) }
         : {}),
       ...(cover ? { coverUrl: cover } : {}),
-      publishedAt: publishedAt(root.publishedAt),
+      ...mapPublication(root.publishedAt),
       technologies: technologies
         .map((item) => mapNamedReference(item.id, item.name))
         .filter((item): item is NamedReference => item !== undefined),
@@ -235,7 +235,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       : desc(writing.publishedAt);
     return this.selectRootRows()
       .where(and(...this.filters(input)))
-      .orderBy(publicationOrder, desc(writing.id))
+      .orderBy(sql`${writing.publishedAt} IS NULL`, publicationOrder, desc(writing.id))
       .limit(input.limit)
       .offset(input.offset);
   }
@@ -569,13 +569,6 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
-}
-
-function publishedAt(value: Date | null): string {
-  if (value === null) {
-    throw new Error('Published content is missing its publication timestamp.');
-  }
-  return value.toISOString();
 }
 
 function group<T extends { readonly writingId: number | null }>(

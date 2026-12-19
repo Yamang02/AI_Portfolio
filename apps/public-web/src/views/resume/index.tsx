@@ -169,7 +169,8 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
   const workRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'work'));
   const educationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'education'));
   const certificationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'certification'));
-  const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
+  const recentProjects = pinnedProjects.filter((row) => row.publishedAt)
+    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
   const sections = data.page === 'timeline'
     ? timelineSections
     : data.source === 'api'

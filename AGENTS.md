@@ -36,6 +36,8 @@
 
 ## Verified repository commands
 - Install: `pnpm install` at the repository root (pnpm workspace `apps/*`; pnpm 12.17.0, Node >=24).
+- Local Public Web: `pnpm dev:frontend` defaults to API mode on `127.0.0.1:43100`, using `PUBLIC_API_BASE_URL` (development default `http://127.0.0.1:43101`). `pnpm dev:mock` explicitly selects fixtures on the same Web port; run one mode at a time.
+- Local Public API: `pnpm dev:api` (default 43101); `apps/public-api/.env` connects as `portfolio_public_api` to Admin PostgreSQL at `127.0.0.1:55432/portfolio`. Keep passwords and `.env` untracked. See `docs/dev/development.md` for setup and readiness.
 - Profile (`apps/profile`): `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`.
 - Public Web (`apps/public-web`): `npm run check:frontend`, `npm run build:frontend`, `npm run test:frontend`, `npm run test:e2e:frontend` (Playwright; run `pnpm --filter public-web exec playwright install chromium` once).
 - Public API (`apps/public-api`): `npm run check:api`, `npm run test:api`, `npm run test:api:integration`, `npm run build:api`, `npm run openapi:api`.

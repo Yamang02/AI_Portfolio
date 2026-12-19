@@ -392,6 +392,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -433,7 +434,6 @@
           "title",
           "roles",
           "technologies",
-          "publishedAt",
           "order",
           "links",
           "related"
@@ -598,6 +598,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -633,7 +634,6 @@
           "title",
           "roles",
           "technologies",
-          "publishedAt",
           "order"
         ],
         "type": "object"
@@ -1377,6 +1377,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -1423,7 +1424,6 @@
         "required": [
           "publicId",
           "type",
-          "publishedAt",
           "technologies",
           "tags",
           "series",
@@ -1586,6 +1586,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -1626,7 +1627,6 @@
         "required": [
           "publicId",
           "type",
-          "publishedAt",
           "technologies",
           "tags",
           "series"

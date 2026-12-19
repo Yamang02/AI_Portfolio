@@ -35,6 +35,14 @@ afterEach(() => {
 });
 
 describe("Project API adapter", () => {
+  it("keeps legacy published content without inventing a publication date", async () => {
+    const legacy = Object.fromEntries(Object.entries(project).filter(([key]) => key !== "publishedAt"));
+    useApiFetch(() => success({ ...legacy, links: [], related: [] }));
+    const result = await getProject(project.publicId);
+    expect(result?.publicId).toBe(project.publicId);
+    expect(result).not.toHaveProperty("publishedAt");
+  });
+
   it("maps all project pages, ID facets, optional periods and query parameters", async () => {
     const requests: URL[] = [];
     useApiFetch((request) => {

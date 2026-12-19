@@ -14,7 +14,7 @@ export type Project = {
   readonly technologyIds: readonly string[];
   readonly links: readonly Link[];
   readonly related: readonly RelatedContent[];
-  readonly publishedAt: string;
+  readonly publishedAt?: string;
   readonly order: number
 };
 export type ProjectQuery = {

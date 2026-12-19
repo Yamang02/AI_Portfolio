@@ -52,10 +52,10 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
             title={item.title ?? ''}
             footer={item.title && <div className={styles.writingFooter}>
               <p className={styles.writingSummary}>{item.summary || item.excerpt || item.body || ''}</p>
-              <time className={styles.publishedAt} dateTime={item.publishedAt}>{item.publishedAt.replaceAll('-', '.')}</time>
+              {item.publishedAt && <time className={styles.publishedAt} dateTime={item.publishedAt}>{item.publishedAt.replaceAll('-', '.')}</time>}
             </div>}
             untitledBody={!item.title ? item.excerpt || item.body || '' : undefined}
-            untitledMeta={!item.title && <time className={styles.publishedAt} dateTime={item.publishedAt}>
+            untitledMeta={!item.title && item.publishedAt && <time className={styles.publishedAt} dateTime={item.publishedAt}>
               {item.publishedAt.replaceAll('-', '.')}
             </time>} />
         </ListDetailLink>

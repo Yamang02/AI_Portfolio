@@ -123,8 +123,8 @@ export class ProjectSummaryDto {
   @ApiProperty({ type: [NamedReferenceDto] })
   technologies!: NamedReferenceDto[];
 
-  @ApiProperty({ format: 'date-time' })
-  publishedAt!: string;
+  @ApiPropertyOptional({ format: 'date-time', description: 'First publication time, omitted when unknown for legacy content.' })
+  publishedAt?: string;
 
   @ApiProperty()
   order!: number;

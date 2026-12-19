@@ -9,6 +9,10 @@ import type {
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+export function mapPublication(value: Date | null): { readonly publishedAt?: string } {
+  return value === null ? {} : { publishedAt: value.toISOString() };
+}
+
 export function mapPartialDate(
   value: string | null,
   precision: string | null,

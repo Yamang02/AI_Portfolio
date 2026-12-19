@@ -33,7 +33,7 @@ function mapWriting(dto: WritingSummaryDto | WritingDetailDto): Writing {
     ...(body !== undefined ? { body } : {}),
     ...(excerpt !== undefined ? { excerpt } : {}),
     ...(dto.coverUrl !== undefined ? { coverUrl: dto.coverUrl } : {}),
-    publishedAt: dto.publishedAt.slice(0, 10),
+    ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt.slice(0, 10) } : {}),
     technologies: dto.technologies.map((technology) => technology.name),
     technologyIds: dto.technologies.map((technology) => technology.id),
     tags: dto.tags.map((tag) => tag.name),

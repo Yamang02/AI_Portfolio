@@ -23,7 +23,7 @@ export interface ProjectSummaryReadModel {
   readonly period?: Period;
   readonly roles: readonly string[];
   readonly technologies: readonly NamedReference[];
-  readonly publishedAt: string;
+  readonly publishedAt?: string;
   readonly order: number;
 }
 

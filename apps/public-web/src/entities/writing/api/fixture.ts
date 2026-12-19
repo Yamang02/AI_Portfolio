@@ -178,7 +178,7 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
   const values = {
     type: (w: Writing) => [w.type],
     series: (w: Writing) => w.series.map(s => s.publicId),
-    year: (w: Writing) => [w.publishedAt.slice(0, 4)],
+    year: (w: Writing) => w.publishedAt ? [w.publishedAt.slice(0, 4)] : [],
     technology: (w: Writing) => w.technologies,
     tag: (w: Writing) => w.tags
   };
@@ -194,6 +194,8 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
       return (a.series.find((s) => s.publicId === q.series)?.order ?? 0) -
         (b.series.find((s) => s.publicId === q.series)?.order ?? 0);
     }
+    if (!a.publishedAt) return b.publishedAt ? 1 : a.publicId.localeCompare(b.publicId);
+    if (!b.publishedAt) return -1;
     return q.sort === "oldest"
       ? a.publishedAt.localeCompare(b.publishedAt)
       : b.publishedAt.localeCompare(a.publishedAt);

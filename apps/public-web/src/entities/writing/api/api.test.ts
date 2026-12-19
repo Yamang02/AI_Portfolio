@@ -32,6 +32,17 @@ afterEach(() => {
 });
 
 describe("Writing API adapter", () => {
+  it("maps legacy list and detail content without inventing a publication date", async () => {
+    const legacy = Object.fromEntries(Object.entries(writing).filter(([key]) => key !== "publishedAt"));
+    useApiFetch((request) => new URL(request.url).pathname.endsWith("/writings")
+      ? success({ items: [legacy], total: 1, offset: 0, limit: 12, categoryCounts: {} })
+      : success({ ...legacy, body: "Legacy body", related: [] }));
+    const result = await listWriting();
+    expect(result.items[0]?.publicId).toBe(writing.publicId);
+    expect(result.items[0]).not.toHaveProperty("publishedAt");
+    expect(await getWriting(writing.publicId)).not.toHaveProperty("publishedAt");
+  });
+
   it("maps a clamped page, ID filters, excerpts and facet counts", async () => {
     const requests: URL[] = [];
     useApiFetch((request) => {

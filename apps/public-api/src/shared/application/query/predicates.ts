@@ -2,7 +2,6 @@ import { sql, type SQL, type SQLWrapper } from 'drizzle-orm';
 
 export interface PublicationColumns {
   readonly publicationStatus: SQLWrapper;
-  readonly publishedAt: SQLWrapper;
 }
 
 export interface AssetReferenceColumns {
@@ -19,7 +18,7 @@ export interface SessionVisibilityColumns {
 }
 
 export function publishedPredicate(columns: PublicationColumns): SQL {
-  return sql`${columns.publicationStatus} = ${'published'} AND ${columns.publishedAt} IS NOT NULL`;
+  return sql`${columns.publicationStatus} = ${'published'}`;
 }
 
 export function publicAssetPredicate(

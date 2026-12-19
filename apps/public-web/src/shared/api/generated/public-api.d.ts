@@ -364,8 +364,11 @@ export interface components {
             participation?: "individual" | "team";
             period?: components["schemas"]["PeriodDto"];
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             related: components["schemas"]["RelatedContentDto"][];
             roles: string[];
             /** @enum {string} */
@@ -414,8 +417,11 @@ export interface components {
             participation?: "individual" | "team";
             period?: components["schemas"]["PeriodDto"];
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             roles: string[];
             /** @enum {string} */
             status?: "in_progress" | "completed" | "on_hold";
@@ -614,8 +620,11 @@ export interface components {
             coverUrl?: string;
             excerpt?: string;
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             related: components["schemas"]["RelatedContentDto"][];
             series: components["schemas"]["SeriesMembershipDto"][];
             summary?: string;
@@ -665,8 +674,11 @@ export interface components {
             coverUrl?: string;
             excerpt?: string;
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             series: components["schemas"]["SeriesMembershipDto"][];
             summary?: string;
             tags: components["schemas"]["NamedReferenceDto"][];

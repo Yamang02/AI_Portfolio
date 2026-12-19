@@ -18,8 +18,8 @@ export function validatePublicApiConfig(
   env: NodeJS.ProcessEnv,
 ): PublicApiConfig {
   const port = env.PORT !== undefined && env.PORT.trim() !== ''
-    ? parseInteger(env.PORT, 3200, 'PORT', 1, 65535)
-    : parseInteger(env.PUBLIC_API_PORT, 3200, 'PUBLIC_API_PORT', 1, 65535);
+    ? parseInteger(env.PORT, 43101, 'PORT', 1, 65535)
+    : parseInteger(env.PUBLIC_API_PORT, 43101, 'PUBLIC_API_PORT', 1, 65535);
   const corsOrigins = (env.PUBLIC_API_CORS_ORIGINS ?? '')
     .split(',')
     .map((origin) => origin.trim())

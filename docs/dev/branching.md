@@ -28,6 +28,17 @@ The repository owner sets these in GitHub settings. A repository ruleset covers 
 - Default squash message: pull request title and description.
 - Automatically delete head branches: on.
 
+## Tags and versions
+
+User decision of 2026-12-19. Portfolio_Admin follows the same rules; each repository keeps its own version.
+
+- A tag marks what is deployed to production. At each production deploy, tag the deployed `main` commit `vX.Y.Z`. Commits that have not gone to production get no tag.
+- MAJOR: a change that breaks a contract the other repository relies on. For AI_Portfolio, a full site overhaul; for Portfolio_Admin, a change to the public View structure.
+- MINOR: a new feature or section, or a migration that keeps existing contracts.
+- PATCH: a bug fix, or a copy or content fix.
+- Starting versions: AI_Portfolio gets `v2.0.0` on the first commit whose deploy is stable. Portfolio_Admin gets `v0.1.0` at its first production deploy and `v1.0.0` once its deploy is stable. As of 2026-12-19 neither repository has a tag.
+- Tags are added by hand for now. Automation such as release-please may be considered once deploys are stable.
+
 ## Adoption state
 
 As of 2026-12-19, `redesign/portfolio-v2` has been squash-merged into `main` (#78), and `dev` and `staging` are fully contained in `main` but behind it. This policy PR is also squash-merged into `main` once. After it, `main` is merged into `dev` and `staging` through PRs with a merge commit to realign them, and later work targets `dev`. `redesign/portfolio-v2` is retired: after the squash its commits are not in `main`, so new work starts from `dev`. Commits pushed directly to `main` before this policy stay in history and are not rewritten.
