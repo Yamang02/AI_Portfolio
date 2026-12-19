@@ -30,4 +30,4 @@ The repository owner sets these in GitHub settings. A repository ruleset covers 
 
 ## Adoption state
 
-As of 2026-12-19, `dev` and `staging` are fully contained in `main` but behind it, and `redesign/portfolio-v2` is the active work base. Only the first PR that adds this policy is squash-merged into `main`. After it, `main` is merged into `dev` and `staging` through PRs with a merge commit to realign them, and later work targets `dev`. Commits pushed directly to `main` before this policy stay in history and are not rewritten.
+As of 2026-12-19, `redesign/portfolio-v2` has been squash-merged into `main` (#78), and `dev` and `staging` are fully contained in `main` but behind it. This policy PR is also squash-merged into `main` once. After it, `main` is merged into `dev` and `staging` through PRs with a merge commit to realign them, and later work targets `dev`. `redesign/portfolio-v2` is retired: after the squash its commits are not in `main`, so new work starts from `dev`. Commits pushed directly to `main` before this policy stay in history and are not rewritten.
