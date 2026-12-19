@@ -11,6 +11,7 @@ import {
   teachingType,
 } from './activities.schema';
 import {
+  homeFeatured,
   project,
   projectLink,
   series,
@@ -44,6 +45,7 @@ import {
 
 export const publicReadTables = {
   project,
+  homeFeatured,
   projectLink,
   writing,
   series,
@@ -137,6 +139,7 @@ export {
   asset,
   assetReference,
   event,
+  homeFeatured,
   eventActivity,
   eventRelation,
   organization,

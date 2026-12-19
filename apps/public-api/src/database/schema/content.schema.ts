@@ -35,6 +35,16 @@ export const project = pgTable('project', {
   sortOrder: integer('sort_order').notNull(),
 });
 
+// Home featured selections; only project rows are read. Admin owns the order per content type.
+export const homeFeatured = pgTable('home_featured', {
+  id: integer('id').notNull(),
+  homeId: integer('home_id').notNull(),
+  projectId: integer('project_id'),
+  teachingId: integer('teaching_id'),
+  writingId: integer('writing_id'),
+  sortOrder: integer('sort_order').notNull(),
+});
+
 export const projectLink = pgTable('project_link', {
   id: integer('id').notNull(),
   projectId: integer('project_id').notNull(),

@@ -7,6 +7,7 @@ const EXPECTED_GET_PATHS = [
   '/api/v1/health/live',
   '/api/v1/health/ready',
   '/api/v1/projects',
+  '/api/v1/projects/featured',
   '/api/v1/projects/{publicId}',
   '/api/v1/resume',
   '/api/v1/series',
@@ -31,5 +32,7 @@ describe('composed Public API routes', () => {
     const routePaths = routes.map((route) => route.path);
     expect(routePaths.indexOf('/api/v1/teachings/statistics'))
       .toBeLessThan(routePaths.indexOf('/api/v1/teachings/{publicId}'));
+    expect(routePaths.indexOf('/api/v1/projects/featured'))
+      .toBeLessThan(routePaths.indexOf('/api/v1/projects/{publicId}'));
   });
 });

@@ -40,6 +40,7 @@ async function run(): Promise<void> {
         related: [],
       };
     },
+    featured: async () => ({ items: [{ publicId: 'p-featured', title: 'Featured', order: 2 }] }),
   };
   const fakeWriting = {
     list: async (query: unknown) => {
@@ -136,6 +137,13 @@ async function run(): Promise<void> {
     assert(
       invalid.status === 400 && invalid.body.code === 'VALIDATION_ERROR',
       'request validation failed',
+    );
+    const featuredResponse = await request(base).get('/api/v1/projects/featured');
+    assert(
+      featuredResponse.status === 200 &&
+      featuredResponse.body.data.items.length === 1 &&
+      featuredResponse.body.data.items[0].publicId === 'p-featured',
+      'featured project response failed',
     );
     const missing = await request(base).get('/api/v1/projects/missing');
     assert(

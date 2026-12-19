@@ -86,6 +86,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProjectController_featured"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{publicId}": {
         parameters: {
             query?: never;
@@ -362,6 +378,10 @@ export interface components {
             participation: components["schemas"]["CategoryCountDto"][];
             status: components["schemas"]["CategoryCountDto"][];
             technology: components["schemas"]["CategoryCountDto"][];
+        };
+        ProjectFeaturedResponseDto: {
+            /** @description Published featured projects in Home featured order. */
+            items: components["schemas"]["ProjectSummaryDto"][];
         };
         ProjectListQueryDto: {
             /** @default 20 */
@@ -1116,6 +1136,111 @@ export interface operations {
                         /** @enum {string} */
                         code: "SUCCESS";
                         data: components["schemas"]["ProjectListResponseDto"];
+                        message?: string;
+                    };
+                };
+            };
+            /** @description Invalid request input. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Resource not found or not public. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Request rate limit exceeded. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "TOO_MANY_REQUESTS";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Unexpected server error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "INTERNAL_ERROR";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Required service unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "SERVICE_UNAVAILABLE";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    ProjectController_featured: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response envelope. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "SUCCESS";
+                        data: components["schemas"]["ProjectFeaturedResponseDto"];
                         message?: string;
                     };
                 };

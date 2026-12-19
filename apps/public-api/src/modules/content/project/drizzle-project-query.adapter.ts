@@ -16,6 +16,7 @@ import { DATABASE } from '../../../database/database.tokens';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   asset,
+  homeFeatured,
   project,
   projectLink,
   relatedContent,
@@ -53,6 +54,23 @@ interface ProjectSummaryRow {
   readonly publishedAt: Date | null;
   readonly order: number;
 }
+
+const summaryColumns = {
+  id: project.id,
+  publicId: project.publicId,
+  title: project.title,
+  summary: project.summary,
+  status: project.status,
+  participation: project.participation,
+  roles: project.roles,
+  startDate: project.startDate,
+  startDatePrecision: project.startDatePrecision,
+  endDate: project.endDate,
+  endDatePrecision: project.endDatePrecision,
+  isEndDateUndetermined: project.isEndDateUndetermined,
+  publishedAt: project.publishedAt,
+  order: project.sortOrder,
+};
 
 @Injectable()
 export class DrizzleProjectQueryAdapter implements ProjectReadPort {
@@ -103,6 +121,40 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         .where(where),
     ]);
     const rootRows = dedupe(rows, (row) => row.id);
+    const items = await this.summaries(rootRows);
+    return {
+      items,
+      total: Number(totalRows[0]?.count ?? 0),
+      offset: input.offset,
+      limit: input.limit,
+      categoryCounts: await this.facets(input),
+    };
+  }
+
+  async featured() {
+    const rows = await this.db
+      .select({
+        ...summaryColumns,
+        cover: asset.deliveryLocator,
+        featuredOrder: homeFeatured.sortOrder,
+      })
+      .from(homeFeatured)
+      .innerJoin(project, and(eq(project.id, homeFeatured.projectId), publishedPredicate(project)))
+      .leftJoin(
+        asset,
+        and(
+          eq(asset.id, project.coverAssetId),
+          publicAssetPredicate({ isPublic: sql`true` }, asset),
+        ),
+      )
+      .where(isNotNull(homeFeatured.projectId))
+      .orderBy(asc(homeFeatured.sortOrder), asc(homeFeatured.id));
+    return this.summaries(dedupe(rows, (row) => row.id));
+  }
+
+  private async summaries(
+    rootRows: readonly (ProjectSummaryRow & { readonly cover: string | null })[],
+  ) {
     const ids = rootRows.map((row) => row.id);
     const techRows = ids.length > 0
       ? await this.db
@@ -124,14 +176,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         .orderBy(asc(technology.name), asc(technology.id))
       : [];
     const techByProject = group(techRows, (row) => row.projectId);
-    const items = rootRows.map((row) => this.toSummary(row, techByProject));
-    return {
-      items,
-      total: Number(totalRows[0]?.count ?? 0),
-      offset: input.offset,
-      limit: input.limit,
-      categoryCounts: await this.facets(input),
-    };
+    return rootRows.map((row) => this.toSummary(row, techByProject));
   }
 
   private toSummary(

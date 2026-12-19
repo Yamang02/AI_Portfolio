@@ -57,4 +57,5 @@ export interface ProjectListReadModel {
 export interface ProjectReadPort {
   list(query: ProjectListQuery): Promise<ProjectListReadModel>;
   detail(publicId: string): Promise<ProjectDetailReadModel>;
+  featured(): Promise<readonly ProjectSummaryReadModel[]>;
 }

@@ -138,6 +138,11 @@ export class ProjectListResponseDto extends ListPageDto {
   categoryCounts!: ProjectFacetsDto;
 }
 
+export class ProjectFeaturedResponseDto {
+  @ApiProperty({ type: [ProjectSummaryDto], description: 'Published featured projects in Home featured order.' })
+  items!: ProjectSummaryDto[];
+}
+
 export class ProjectDetailDto extends ProjectSummaryDto {
   @ApiPropertyOptional()
   overview?: string;
