@@ -1,8 +1,8 @@
 # E26 — Public API 및 Public Web 실데이터 연동
 
-> Status: draft — 설계 합의 반영, 독립 리뷰·착수 Gate 대기
+> Status: draft — 착수 전 리뷰 계약 보정 반영, 실제 공급·착수 Gate 대기
 > Date: 2026-12-19
-> Baseline: redesign/portfolio-v2 @ fd0813b6 (작성 시 조회; 로컬 착수 HEAD 재확인)
+> Baseline: redesign/portfolio-v2 @ d0302b20 (원격 리뷰 기준; Public/ Admin 로컬 HEAD·worktree 각각 재확인)
 
 ## 실행 표
 
@@ -10,18 +10,18 @@
 |---|---|---|---|---|
 | [P00](./P00.inventory-and-contract-gate.md) — 현행·공급 계약 Gate | 없음 | sequential | 읽기 전용 조사·P00 기록·승인된 소비 계약 수정 제안 |  |
 | [P01](./P01.runtime-foundation.md) — Public API Runtime Foundation | P00 기준선/호환성 조사 | conditional; Admin 공급과 독립 | apps/public-api runtime, root manifest/lock/install, runtime 문서 | P00 |
-| [P02](./P02.database-query-foundation.md) — DB 및 Query 기반 | P01 + P00 실제 공급 Gate | sequential | database, shared Query/HTTP/types, DB contract test harness | P01 |
-| [P03](./P03.content-query-modules.md) — Project·Writing·Series Query | P02 | parallel | modules/content/{project,writing,series}, 해당 tests |  |
-| [P04](./P04.activity-query-modules.md) — Teaching·Activity·Event Query | P02 | parallel | modules/activities/{teaching,activity,event}, 해당 tests |  |
-| [P05](./P05.resume-classification-query.md) — Resume·Classification Query | P02 | parallel | modules/presentation/resume, modules/resources/classification, 해당 tests |  |
-| [P06](./P06.api-integration-openapi.md) — API 통합·OpenAPI 계약 | P03–P05 | sequential join | app.module, 전체 API test/OpenAPI, generated artifact, Web generator manifest/lock | P01/P02 |
-| [P07](./P07.web-client-foundation.md) — Public Web Client 기반 | P06 + E25 변경 종료 확인 | sequential | Web shared api/config, entities/common, features/list-query 공통 기반 | P06 |
+| [P02](./P02.database-query-foundation.md) — DB 및 Query 기반 | P01 + P00 모듈별 공급 Gate | sequential | database, shared Query/HTTP/types, DB contract test harness | P01 |
+| [P03](./P03.content-query-modules.md) — Project·Writing·Series Query | P02 content base (cover 별도) | parallel | modules/content/{project,writing,series}, 해당 tests |  |
+| [P04](./P04.activity-query-modules.md) — Teaching·Activity·Event Query | P02 activities 공급 | parallel | modules/activities/{teaching,activity,event}, 해당 tests |  |
+| [P05](./P05.resume-classification-query.md) — Resume Query | P02 resume 공급 | parallel | modules/presentation/resume, 해당 tests |  |
+| [P06](./P06.api-integration-openapi.md) — API 통합·OpenAPI 계약 | P03–P05 + Writing cover 공급/재검증 | sequential join | app.module, 전체 API test/OpenAPI, generated artifact, Web generator manifest/lock | P01/P02 |
+| [P07](./P07.web-client-foundation.md) — Public Web Client 기반 | P06 + E25 변경 종료 확인 | sequential | Web shared api/config/lib, entities/common, features/{list-query,event,markdown}, related helper 및 Frontend Dev SSOT | P06 |
 | [P08](./P08.web-content-integration.md) — 프로젝트·글 Web 연동 | P07 | parallel | Web Project/Writing/Series entities/views/routes 전용 |  |
 | [P09](./P09.web-activity-integration.md) — 교육·활동·행사 Web 연동 | P07 | parallel | Web Teaching/Activity/Event entities/views/routes 전용 |  |
 | [P10](./P10.web-resume-integration.md) — Resume Web 연동 | P07 | parallel | Web Resume entities/views/routes 전용 |  |
 | [P11](./P11.integration-verification.md) — 통합·회귀 검증 | P08–P10 | sequential join | adapter mode, 통합 E2E, SEO/legacy URL, SSOT·검증·상태 | P07 |
 
-- 먼저 시작할 위험 조사: P00에서 Admin 공급 계약(공개 Resume/실적 View, cover, 기관 순서 등), 실제 Public Role, Runtime 버전/테스트 호환성 및 E24/E25 local HEAD를 확인한다. 공급 미완료는 명시 BLOCKED이며 P01 Runtime은 공급 없이 진행 가능하다. P02 이후 DB 기반 구현은 필요한 공급 계약의 실측 통과 후 착수한다. P07 이후 웹 변경은 E25의 로컬 변경 종료 및 통합을 확인한다.
+- 먼저 시작할 위험 조사: P00에서 Admin 공급 계약(공개 Resume/실적 View, cover, 기관 순서 등), 실제 Public Role, Runtime 버전/테스트 호환성 및 E24/E25 local HEAD를 확인한다. 공급 미완료는 명시 BLOCKED이며 P01 Runtime은 공급 없이 진행 가능하다. P02는 모듈별 공급을 판정한다. P03 base는 Writing cover 없이 착수 가능하며 P04/P05는 각 공급을 기다린다. 중앙 schema의 후속 보완은 P02 소유로 PM이 순차 조정한다. P07 이후 웹 변경은 E25의 로컬 변경 종료 및 통합을 확인한다.
 - 독점 자원: P01만 backend manifest, root workspace/lock/install, runtime shell·명령; P02만 중앙 database definitions/shared/harness; P06만 API 조립, OpenAPI artifact 및 Web client 생성 의존성과 lock; P07만 Web shared/common/query 기반; P11만 최종 모드 전환·SEO 공통 파일·최종 문서. 병렬 Phase는 해당 자원의 수정 요청을 Handoff에 기록한다. 생성 산출물/빌드/설치 경합을 피하기 위해 PM이 승인된 격리 환경 또는 순차 실행을 선택하며 브랜치/Worktree를 자동 생성하지 않는다.
 - 통합 지점: P06 첫 Task에서 P03–P05 diff를 합쳐 검증하고, P11 첫 Task에서 P08–P10 combined diff 통합·검증. 공유 코드 충돌이나 공급 계약 변경은 PM이 조율하며 에이전트가 임의 추측하지 않는다. Phase별 Handoff 기록은 코드·증거를 직접 확인한 뒤 작성한다.
 
@@ -45,7 +45,7 @@
 ## Epic 전체 결정과 계약
 
 - 이미 승인된 결정은 위 SSOT를 따른다. 초기 공개 API의 직접 외부 Runtime 의존성은 PostgreSQL. Cloudinary는 기존 공개 URL 소비 및 Web CDN 로드만. Query 조건, Facet, Summary/Detail/Statistics, API Envelope와 Endpoint는 Read Model/Conventions에 정의한다.
-- 목표 의존성: P00/P01 → P02 → P03/P04/P05 병렬 → P06 → P07 → P08/P09/P10 병렬 → P11. P00의 공급 미검증은 미완료로 기록한다. 공급 없이 실데이터 구현/완료를 주장하지 않는다.
+- 목표 의존성: P00/P01 → P02 모듈별 Gate → 공급된 P03/P04/P05 병렬 → P06 → P07 → P08/P09/P10 병렬 → P11. P00의 공급 미검증은 미완료로 기록한다. 공급 없이 실데이터 구현/완료를 주장하지 않는다.
 - Review 대상 가정: Admin과 같은 NestJS CJS/Node 24 계열 및 Jest, openapi-typescript/openapi-fetch 후보의 실제 호환 버전, provider가 공급할 View의 실제 명칭·열/타입·공개 ID와 Resume 섹션 ID, 목록 excerpt 길이/legacy 미기록 날짜, 공개 글 0건인 Series detail 처리, 기존 URL 대응, Rate Limit/SSR ingress 수치. P00/01에서 근거와 결정/차이를 Handoff에 남기고 사용자 판단이 필요한 변경은 PM에게 올린다.
 - Agent handoff: 작업 범위 외 리팩터링 금지. Phase를 한 구현 에이전트의 작업 단위로 사용하고 선행 결과를 확인한다. 간결한 결과 기록: 변경 경로, 계약/증거, 명령·exit code, BLOCKED/후속 요청. 검증 없는 완료 및 사용자 관찰을 자동 체크하지 않는다.
 

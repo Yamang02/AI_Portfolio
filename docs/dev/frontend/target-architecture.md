@@ -88,4 +88,11 @@ YamangDesign은 범용 Design System의 SSOT 및 배포 자산 공급자다. 아
 
 각 Web은 대응 API의 OpenAPI 기반 TypeScript Client를 사용한다. 생성 Client를 수정하거나 모든 호출을 일률적인 자체 Wrapper로 감싸지 않는다. 필요한 도메인 변환, 오류 처리, 인증 및 실행 경계만 명시적으로 구성한다. 서버 전용 설정은 Client 번들에 노출하지 않는다.
 
+### Public API / Fixture 경계
+
+- `shared/api`는 생성 OpenAPI 타입/Client와 server-only 실행·오류 경계를 소유한다. `shared/config`에서 API 또는 fixture 모드를 명시하며 API 오류를 fixture/빈 결과로 대체하지 않는다. 동적 fetch는 no-store. 404만 notFound로 처리한다. 생성 파일은 수동 편집하지 않는다.
+- 각 entity adapter는 API DTO를 기존 UI view model에 변환한다. UI에는 생성 타입을 직접 전파하지 않는다. NamedReference는 표시 이름과 필터 ID를 분리하고 ContentReference.publicId로 기존 route를 생성한다. Link label·Period start 누락은 실제 정보만 보이게 변환하고 날짜/ID를 생성하지 않는다. 공용 formatter 및 fixture 호환을 유지한다.
+- 목록 query는 문법 검증 후 API에 전달한다. 첫 응답과 facet을 재사용하며 legacy 이름 링크는 공개 선택지에서 유일하게 일치할 때만 변환한다. 전체 메타가 필요한 경우 limit=1을 최대 한 번 사용한다. 목록 요청 상한/페이지 제한은 [Read Model](../../contracts/public-read-model.md)을 따른다.
+- 역할별 Resume 섹션 ID 및 대표 Teaching 기관 섹션 ID는 Web 설정 한 곳에서 관리한다. TeachingStatistics의 전체 공개 기관과 지정 Resume 섹션을 교집합하여 저장 순서로 표시한다. API는 Web 섹션 지정의 소유자가 아니다.
+
 검증된 Framework/Library와 CSS 표준을 우선한다. 실제 요구에 필요한 추상화만 도입한다. 세부 라우트·Slice 목록, 패키지 버전, Breakpoint, 생성 Client 도구, Preview 패키지 및 테스트 구성은 후속 설계와 호환성 검증에서 결정한다.

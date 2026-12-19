@@ -44,7 +44,7 @@ Domain은 NestJS/Drizzle/HTTP 구현에 의존하지 않는다. Application은 �
 
 ## 2. Public Module 경계
 
-Public Module은 물리 Group `presentation/resume`, `content/project|writing|series`, `activities/teaching|activity|event`, `resources/classification`으로 구성한다. Group 자체 Nest Module은 만들지 않는다. Organization/Career/Session/Asset은 독립 공개 모듈을 만들지 않는다. 공개 계약이 실제 필요할 때만 Module의 `public/` 계약과 `index.ts` 선별 export를 사용한다. Classification은 공개 필터 후보를 조회하는 내부 책임이며 초기 독립 HTTP Endpoint를 강제하지 않는다. Admin의 전체 도메인 및 Persistence 구조를 복제하지 않는다. Career/Organization 등 공개 조회에 필요한 원본 정보는 허용된 Table/Column 및 조회 계약 내에서 조합한다. Public에 관리자 인증, 비공개 운영 정책, 콘텐츠 Mutation을 포함하지 않는다.
+Public Module은 물리 Group `presentation/resume`, `content/project|writing|series`, `activities/teaching|activity|event`으로 구성한다. Group 자체 Nest Module은 만들지 않는다. Organization/Career/Session/Asset은 독립 공개 모듈을 만들지 않는다. 공개 계약이 실제 필요할 때만 Module의 `public/` 계약과 `index.ts` 선별 export를 사용한다. 공개 facet은 해당 모듈이 소유한다. `resources/classification`은 실제 독립 소비자가 생길 때까지 보류한다. Admin의 전체 도메인 및 Persistence 구조를 복제하지 않는다. Career/Organization 등 공개 조회에 필요한 원본 정보는 허용된 Table/Column 및 조회 계약 내에서 조합한다. Public에 관리자 인증, 비공개 운영 정책, 콘텐츠 Mutation을 포함하지 않는다.
 
 순환 Module 의존 및 다른 Module Repository 직접 호출을 금지한다. 공개 Application Interface로 협력하고 공통 모델을 무분별하게 Shared로 이동하지 않는다. 실제 Query/Port 구성은 복잡도에 맞춰 단순화한다.
 
@@ -56,7 +56,7 @@ Product 표시 용어 Session과 코드상의 PerformedSession을 구분한다. 
 
 ## 4. 읽기 모델 및 외부 경계
 
-Public Classification은 공개 필터 옵션을 조회한다. Writing Type/Education Type은 고정 유형이며 관리형 분류가 아니다. 공개 Query 모델은 전체 Admin 모델을 복제하지 않는다. Asset 등록·삭제, 분류 병합, 인증, GA4 운영 통계와 비용 수집은 Admin 소유이며 Public에 포함하지 않는다.
+각 공개 조회 모듈은 자체 공개 필터 옵션을 조회한다. Writing Type/Education Type은 고정 유형이며 관리형 분류가 아니다. 공개 Query 모델은 전체 Admin 모델을 복제하지 않는다. Asset 등록·삭제, 분류 병합, 인증, GA4 운영 통계와 비용 수집은 Admin 소유이며 Public에 포함하지 않는다.
 
 ## 5. Cache / 공개 일관성
 
