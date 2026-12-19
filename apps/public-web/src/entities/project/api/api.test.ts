@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { getProject, listProjectMetadata, listProjects } from "./index";
+import { getProject, listFeaturedProjects, listFeaturedProjectsOrEmpty, listProjectMetadata, listProjects } from "./index";
 
 const success = (data: unknown) => new Response(JSON.stringify({ code: "SUCCESS", data }), {
   status: 200,
@@ -32,6 +32,29 @@ function useApiFetch(handler: (request: Request) => Response | Promise<Response>
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+});
+
+describe("Featured projects", () => {
+  it("maps featured projects in API order and keeps at most three", async () => {
+    const items = ["a", "b", "c", "d"].map((publicId, order) => ({ ...project, publicId, order }));
+    useApiFetch((request) => {
+      expect(new URL(request.url).pathname).toBe("/api/v1/projects/featured");
+      return success({ items });
+    });
+    expect((await listFeaturedProjects()).map((item) => item.publicId)).toEqual(["a", "b", "c"]);
+  });
+
+  it("hides the section instead of failing the page when the API errors", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    useApiFetch(() => new Response(JSON.stringify({ code: "NOT_FOUND", message: "Resource not found.", data: null }), {
+      status: 404,
+      headers: { "content-type": "application/json" },
+    }));
+    await expect(listFeaturedProjects()).rejects.toThrow();
+    expect(await listFeaturedProjectsOrEmpty()).toEqual([]);
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+  });
 });
 
 describe("Project API adapter", () => {

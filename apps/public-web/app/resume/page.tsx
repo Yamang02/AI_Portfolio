@@ -4,14 +4,14 @@ export const metadata = {
 };
 
 import { notFound } from 'next/navigation';
-import { listFeaturedProjects } from '@/entities/project/api';
+import { listFeaturedProjectsOrEmpty } from '@/entities/project/api';
 import { getResumePage } from '@/entities/resume/api';
 import { Resume } from '@/views/resume';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ResumePage() {
-  const [data, featuredProjects] = await Promise.all([getResumePage('timeline'), listFeaturedProjects()]);
+  const [data, featuredProjects] = await Promise.all([getResumePage('timeline'), listFeaturedProjectsOrEmpty()]);
   if (!data) notFound();
   return <Resume data={data} featuredProjects={featuredProjects} />;
 }

@@ -150,6 +150,22 @@ export async function listFeaturedProjects(): Promise<readonly Project[]> {
   return data.items.map(mapProject).slice(0, FEATURED_PROJECT_LIMIT);
 }
 
+/**
+ * Featured projects for an optional page section. Any failure (an API that predates the route, a transport
+ * error, bad configuration) is logged on the server and yields no section, so the page itself still renders.
+ */
+export async function listFeaturedProjectsOrEmpty(): Promise<readonly Project[]> {
+  try {
+    return await listFeaturedProjects();
+  } catch (error) {
+    const detail = error instanceof Error
+      ? { name: error.name, kind: (error as { kind?: unknown }).kind, status: (error as { status?: unknown }).status }
+      : { name: typeof error };
+    console.error("Featured projects unavailable; hiding the section.", detail);
+    return [];
+  }
+}
+
 export async function getProject(publicId: string): Promise<Project | null> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();

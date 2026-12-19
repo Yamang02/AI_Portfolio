@@ -1,4 +1,4 @@
-import { listFeaturedProjects, listProjectMetadata, listProjects } from '@/entities/project/api';
+import { listFeaturedProjectsOrEmpty, listProjectMetadata, listProjects } from '@/entities/project/api';
 import { projectOptionLabel } from '@/entities/project/labels';
 import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
@@ -30,7 +30,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
     }));
   const [initial, featured] = await Promise.all([
     hasConditions ? undefined : listProjects({ sort: initialSort }),
-    listFeaturedProjects(),
+    listFeaturedProjectsOrEmpty(),
   ]);
   const all = initial ?? await listProjectMetadata();
   const config = { groups: all.categoryCounts, sorts, ignorePage: true, legacyNameGroups: ['technology'] };
