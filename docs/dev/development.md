@@ -17,7 +17,7 @@ The legacy integrated Spring backend, Vite frontend, and knowledge base were rem
 - Use Node.js >=24.0.0 and pnpm 12.17.0, pinned by the root package manifest.
 - Install all workspace dependencies from the repository root with `pnpm install`.
 - Start Profile, Public Web, and Public API independently with the root scripts. App-specific local environment files, when needed, belong to the relevant app and remain untracked.
-- Public Web development uses port 3100. E2E verification builds and serves on port 3110; `apps/public-web/e2e/` contains its Playwright flows.
+- Public Web's `dev:frontend` command explicitly selects fixture mode and uses port 3100. The fixture E2E lane builds and serves on port 3110; `apps/public-web/e2e/` contains those Playwright flows. The separate API-mode E2E lane uses a built API on port 3201 and built Web on port 3120; it requires the disposable Public contract database and is not part of default CI.
 - Public API development uses port 3200. P01 has no database pool or query modules; readiness returns 503 until P02 binds a real readiness check. There is no Compose startup path.
 
 ## Tracked commands
@@ -33,6 +33,7 @@ Run commands from the repository root:
 | Production build | `npm run build:profile` | `npm run build:frontend` | `npm run build:api` |
 | OpenAPI / generated client types | — | `npm run generate:api:frontend` | `npm run openapi:api` |
 | Browser flows | — | `npm run test:e2e:frontend` | — |
+| API-mode browser flows | — | `npm run test:e2e:frontend:api` (contract API on 3201, Web on 3120) | — |
 
 Public API resolves its listen port from platform-injected `PORT` first, then `PUBLIC_API_PORT`, then the default 3200. It reads `apps/public-api/.env` when present. Runtime environment keys are `PUBLIC_API_DATABASE_URL` (required, Public-role connection only), `PUBLIC_API_DB_POOL_MAX` (default 5; 1–20), `PUBLIC_API_DB_CONNECTION_TIMEOUT_MS` (default 2000; 100–30000), `PUBLIC_API_DB_IDLE_TIMEOUT_MS` (default 10000; 1000–60000), `PUBLIC_API_DB_STATEMENT_TIMEOUT_MS` (default 5000; 100–60000), `PUBLIC_API_ASSET_MANAGED_CLOUD_NAME` (required in production; optional elsewhere and used to identify managed Cloudinary URLs), `PUBLIC_API_PORT`, `PUBLIC_API_CORS_ORIGINS`, `PUBLIC_API_THROTTLE_TTL_MS`, `PUBLIC_API_THROTTLE_LIMIT`, and `PUBLIC_API_TRUST_PROXY`; see the app's `.env.example` for local placeholders. The connection URL is validated without logging its value. An origin allowlist is required in production. Forwarded client headers are ignored unless `PUBLIC_API_TRUST_PROXY=true`. Throttling uses in-memory per-instance state. SSR aggregation, trusted ingress configuration, and production rate limits remain unverified.
 
@@ -42,7 +43,7 @@ Public API resolves its listen port from platform-injected `PORT` first, then `P
 
 `npm run openapi:api` builds the Public API and writes the deterministic, checked-in `apps/public-api/openapi/public-api.openapi.json`. It initializes the Nest application for document creation without opening a database connection or listening on a port; it needs no database or secret. `npm run generate:api:frontend` creates `apps/public-web/src/shared/api/generated/public-api.d.ts` from that artifact. Do not hand-edit generated types; regenerate them after API contract changes. `openapi-fetch` is available to the Web adapter, whose server-only base URL and envelope/error mapping are specified in the E26 P06 handoff.
 
-The Public Web E2E command uses Playwright and Chromium. One-time browser setup: `pnpm --filter public-web exec playwright install chromium`. Profile typecheck, tests, and build require Node.js >=24.0.0. Profile tests use Node's built-in test runner and TypeScript stripping; the public-web E2E flows build and start the production server on port 3110, then use Chromium at wide and narrow viewports.
+The Public Web E2E commands use Playwright and Chromium. Unit tests and the regular E2E lane explicitly select fixture mode. API mode is the runtime default; it requires `PUBLIC_API_BASE_URL`, and missing or invalid configuration is surfaced as a server error without falling back to fixtures. `next build` does not require API, database, or secret environment values. One-time browser setup: `pnpm --filter public-web exec playwright install chromium`. Profile typecheck, tests, and build require Node.js >=24.0.0. Profile tests use Node's built-in test runner and TypeScript stripping; the fixture E2E flow builds and starts the production server on port 3110, then uses Chromium at wide and narrow viewports. The API-mode flow requires separately started contract services and runs against port 3120.
 
 These are declared commands, not evidence that they passed. A passing build does not establish browser rendering, visual match, or animation performance. Playwright flow tests cover behavior such as URL state, Back/Esc, focus, restoration, layout switching, and reduced motion.
 

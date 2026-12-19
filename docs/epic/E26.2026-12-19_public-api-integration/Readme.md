@@ -1,6 +1,6 @@
 # E26 — Public API 및 Public Web 실데이터 연동
 
-> Status: draft — 착수 전 리뷰 계약 보정 반영, 실제 공급·착수 Gate 대기
+> Status: 실행 완료(2026-12-19) — P00–P10 ACCEPT, P11 부분 완료(T02 데이터·운영 lane 잔여: Admin 상태 전이·fixture, Production·Cloudinary, 사용자 시각 확인)
 > Date: 2026-12-19
 > Baseline: redesign/portfolio-v2 @ d0302b20 (원격 리뷰 기준; Public/ Admin 로컬 HEAD·worktree 각각 재확인)
 
