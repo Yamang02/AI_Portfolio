@@ -10,6 +10,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Frontend / Main / Admin / Profile | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
 | Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
 | Commands, verification, runtime setup | [development.md](./development.md) |
+| Branches, PRs, merge methods | [branching.md](./branching.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
 | Local SonarQube policy | [quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) |
 
