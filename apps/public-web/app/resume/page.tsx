@@ -4,13 +4,14 @@ export const metadata = {
 };
 
 import { notFound } from 'next/navigation';
+import { listFeaturedProjects } from '@/entities/project/api';
 import { getResumePage } from '@/entities/resume/api';
 import { Resume } from '@/views/resume';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ResumePage() {
-  const data = await getResumePage('timeline');
+  const [data, featuredProjects] = await Promise.all([getResumePage('timeline'), listFeaturedProjects()]);
   if (!data) notFound();
-  return <Resume data={data} />;
+  return <Resume data={data} featuredProjects={featuredProjects} />;
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import styles from './projects.module.css';
+import styles from './project-card.module.css';
 
 type CardTitleProps = Readonly<{ title: string }>;
 

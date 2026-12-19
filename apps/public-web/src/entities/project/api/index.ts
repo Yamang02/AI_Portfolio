@@ -18,6 +18,7 @@ import { listProjectsFixture, projects } from "./fixture";
 type ProjectSummaryDto = components["schemas"]["ProjectSummaryDto"];
 type ProjectDetailDto = components["schemas"]["ProjectDetailDto"];
 type ProjectListDto = components["schemas"]["ProjectListResponseDto"];
+type ProjectFeaturedDto = components["schemas"]["ProjectFeaturedResponseDto"];
 type ProjectCategoryCounts = Readonly<Record<string, readonly { readonly id: string; readonly name: string; readonly count: number }[]>>;
 
 const SORTS = {
@@ -134,6 +135,19 @@ export async function listProjects(query: ProjectQuery = {}): Promise<ProjectLis
   if (getDataMode() === "api") return listProjectsApi(query);
   assertFixtureAdapter();
   return listProjectsFixture(query);
+}
+
+const FEATURED_PROJECT_LIMIT = 3;
+
+/** Published Home featured projects in Admin order, at most three. */
+export async function listFeaturedProjects(): Promise<readonly Project[]> {
+  if (getDataMode() !== "api") {
+    assertFixtureAdapter();
+    return [...projects].sort((left, right) => left.order - right.order).slice(0, FEATURED_PROJECT_LIMIT);
+  }
+  const client = createPublicApiClient();
+  const data = await requestPublicApi<ProjectFeaturedDto>(() => client.GET("/api/v1/projects/featured", {}));
+  return data.items.map(mapProject).slice(0, FEATURED_PROJECT_LIMIT);
 }
 
 export async function getProject(publicId: string): Promise<Project | null> {

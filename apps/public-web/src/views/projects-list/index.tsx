@@ -1,11 +1,22 @@
-import { FolderKanban, User, Users } from 'lucide-react';
-import { listProjectMetadata, listProjects } from '@/entities/project/api';
+import { listFeaturedProjects, listProjectMetadata, listProjects } from '@/entities/project/api';
+import { projectOptionLabel } from '@/entities/project/labels';
+import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
-import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { formatPeriod } from '@/shared/lib/format';
-import { DefaultThumbnail, ListLayout } from '@/shared/ui';
-import { CardTitle } from './CardTitle';
+import { ListControls, parseListQuery, type RawSearchParams } from '@/features/list-query';
+import { ListLayout, Section } from '@/shared/ui';
+import { FeaturedProjects, ProjectCard } from '@/widgets/project-card';
 import styles from './projects.module.css';
+
+/** Technology options visible before the "더 보기" toggle. */
+const TECHNOLOGY_VISIBLE = 8;
+
+function labelled(group: string, options: readonly CategoryCount[]): CategoryCount[] {
+  return options.map((option) => ({ ...option, name: projectOptionLabel(group, option.id, option.name) }));
+}
+
+function byUsage(options: readonly CategoryCount[]): CategoryCount[] {
+  return [...options].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
+}
 
 export async function ProjectsList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
   const sorts = { manual: '관리자 지정', recent: '최근 수행', published: '최근 발행' };
@@ -17,39 +28,31 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
       const value = searchParams[key];
       return Array.isArray(value) ? value.some(Boolean) : Boolean(value);
     }));
-  const initial = hasConditions ? undefined : await listProjects({ sort: initialSort });
+  const [initial, featured] = await Promise.all([
+    hasConditions ? undefined : listProjects({ sort: initialSort }),
+    listFeaturedProjects(),
+  ]);
   const all = initial ?? await listProjectMetadata();
   const config = { groups: all.categoryCounts, sorts, ignorePage: true, legacyNameGroups: ['technology'] };
   const query = parseListQuery(searchParams, config);
   const sort = query.sort === 'recent' || query.sort === 'published' ? query.sort : 'manual';
   const result = initial ?? await listProjects({ search: query.search, sort, page: query.page, ...query.selections });
   const filters = [
-    { key: 'participation', label: '참여 형태', options: result.categoryCounts.participation ?? [] },
-    { key: 'status', label: '진행 상태', options: result.categoryCounts.status ?? [] },
-    { key: 'technology', label: 'Technology', options: result.categoryCounts.technology ?? [] },
+    { key: 'participation', label: '참여 형태', options: labelled('participation', result.categoryCounts.participation ?? []) },
+    { key: 'status', label: '진행 상태', options: labelled('status', result.categoryCounts.status ?? []) },
+    { key: 'technology', label: 'Technology', options: byUsage(result.categoryCounts.technology ?? []),
+      visibleCount: TECHNOLOGY_VISIBLE },
   ];
-  return <ListLayout title={<MotionTitle title="프로젝트" />}>
+  const featuredIds = new Set(featured.map((project) => project.publicId));
+  return <ListLayout title={<MotionTitle title="프로젝트" />}
+    band={!hasConditions && featured.length > 0 && <div className={styles.featured}>
+      <Section title="주요 프로젝트"><FeaturedProjects projects={featured} /></Section>
+    </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
       overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
       <div className={styles.grid}>
-        {result.items.map((item) => <article key={item.publicId} className={styles.card}>
-          <ListDetailLink href={`/projects/${encodeURIComponent(item.publicId)}`} className={styles.link}>
-            <div className={styles.thumbnail}>
-              {item.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${item.coverUrl})` }} /> :
-                <DefaultThumbnail icon={<FolderKanban />} />}
-              {item.participation && <span className={styles.participationBadge}
-                data-placeholder={item.coverUrl ? undefined : ''} role="img"
-                aria-label={item.participation === 'team' ? '팀' : '개인'}>
-                {item.participation === 'team' ? <Users size={16} aria-hidden="true" /> : <User size={16} aria-hidden="true" />}
-              </span>}
-            </div>
-            <div className={styles.text}><div className={styles.titleRow}>
-              <CardTitle title={item.title} />
-              <span className={styles.period}>{formatPeriod(item.period)}</span>
-            </div>
-            {item.summary && <p className={styles.summary}>{item.summary}</p>}</div>
-          </ListDetailLink>
-        </article>)}
+        {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
+          featured={featuredIds.has(item.publicId)} restoreList />)}
       </div>
     </ListControls>
   </ListLayout>;

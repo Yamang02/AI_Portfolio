@@ -8,6 +8,7 @@ import { ArrowUpRight,
   Award,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
+import type { Project } from '@/entities/project';
 import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { ResumeContact } from '@/features/contact';
@@ -15,6 +16,7 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, IconText, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -70,16 +72,36 @@ function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
   return <Link href={row.href}>{row.title}</Link>;
 }
 
+type RowDisplay = Readonly<{ title: ResumeRow; subtitle?: string; description?: string; meta?: string }>;
+
+/** Per-kind display rules. Career rows lead with the organization; its own title and description sit below it. */
+function rowDisplay(row: ResumeRow): RowDisplay {
+  if (row.kind === 'work' && row.organization) {
+    return {
+      title: { ...row, title: row.organization },
+      ...(row.title && row.title !== row.organization ? { subtitle: row.title } : {}),
+      ...(row.summary ? { description: row.summary } : {}),
+      ...(row.role ? { meta: row.role } : {}),
+    };
+  }
+  const meta = [row.organization, row.role].filter(Boolean).join(' · ');
+  return { title: row, ...(meta ? { meta } : {}) };
+}
+
 function Row({ row }: Readonly<{ row: ResumeRow }>) {
+  const display = rowDisplay(row);
   return (
     <div className={styles.row}>
       <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
-      <div className={styles.rowTitle}>
-        <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
-        <RowTitle row={row} />
+      <div className={styles.rowBody}>
+        <div className={styles.rowTitle}>
+          <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
+          <RowTitle row={display.title} />
+        </div>
+        {display.subtitle && <span className={styles.rowSubtitle}>{display.subtitle}</span>}
+        {display.description && <p className={styles.rowDescription}>{display.description}</p>}
       </div>
-      {(row.organization || row.role) && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{[row.organization,
-        row.role].filter(Boolean).join(' · ')}</span>}
+      {display.meta && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{display.meta}</span>}
     </div>
   );
 }
@@ -119,7 +141,9 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
             {cards && row.technologies
               && <div
-              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}</div>}
+              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.slice(0, CARD_TECHNOLOGY_LIMIT).map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}
+              {row.technologies.length > CARD_TECHNOLOGY_LIMIT && <span title={row.technologies.slice(CARD_TECHNOLOGY_LIMIT).join(', ')}>
+                <Chip variant="badge" kind="technology">{`+${row.technologies.length - CARD_TECHNOLOGY_LIMIT}`}</Chip></span>}</div>}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
@@ -130,7 +154,12 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
   );
 }
 
-export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePage; animateTitle?: boolean }>) {
+export function Resume({ data, animateTitle = true, featuredProjects }: Readonly<{
+  data: ResumePage;
+  animateTitle?: boolean;
+  /** Home featured projects; when given, the timeline shows them instead of the fixture's pinned rows. */
+  featuredProjects?: readonly Project[];
+}>) {
   const timelineSections = data.timelineSections
     ?? (data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : []);
   const pinnedProjects = data.page === 'timeline' && data.source !== 'api'
@@ -177,11 +206,12 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
               {page.label}
             </Link>
           ))}</div>
-        </nav><ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
+        </nav><div className={styles.legendBox}><span className={styles.legendLabel} aria-hidden="true">범례</span>
+        <ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
           .filter((kind) => presentKinds.has(kind)).map((kind) => {
             const { label, Icon } = kinds[kind];
             return <li key={kind}><IconText size="caption" icon={<Icon aria-hidden="true" />}>{label}</IconText></li>;
-          })}</ul></div>
+          })}</ul></div></div>
       }
     >
       <div className={styles.resumeSections}>
@@ -189,7 +219,9 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         <Section title="경력"><ColumnHeader />{workRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>
         {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
-        {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
+        {featuredProjects
+          ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
+          : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
         <Section title="전체 이력"><ColumnHeader />{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
           className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
             section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
