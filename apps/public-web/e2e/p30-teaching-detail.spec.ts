@@ -73,10 +73,9 @@ test('P30 T03: teaching detail shares the summary band metrics and hides absent 
   await expect(page.getByRole('heading', { name: '기술' })).toBeVisible();
   await expect(page.getByRole('heading', { name: '기술·역량' })).toHaveCount(0);
   const band = page.locator('main [class*="performanceBand"]');
-  await expect(band.locator('strong')).toHaveText(['3', '6', '2']);
-  await expect(band).toContainText('3 회차');
-  await expect(band).toContainText('6 시간');
-  await expect(band).toContainText('2 기관');
+  await expect(band.locator('strong')).toHaveText(['3', '6']);
+  await expect(band.locator('p').first()).toHaveText('3회 6시간');
+  await expect(band).not.toContainText('기관');
   await expect(page.getByText('실적', { exact: true })).toHaveCount(0);
 
   await page.goto('/teaching/teaching-many-sessions');
@@ -88,6 +87,16 @@ test('P30 T03: teaching detail shares the summary band metrics and hides absent 
   await expect(page.locator('main [class*="performanceBand"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '주제' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '기술' })).toHaveCount(0);
+});
+
+test('P30 T03: teaching list band reads as one sentence with types only on the second line', async ({ page }) => {
+  await page.goto('/teaching');
+  const band = page.locator('main [class*="band"]').first();
+  // The unfiltered list count is the course count.
+  const total = Number.parseInt(await page.getByLabel(/^\d+건$/).first().getAttribute('aria-label') ?? '', 10);
+  await expect(band.locator('p').first()).toHaveText(`2개 기관에서 ${total}개 과정 · 총 3회 6시간`);
+  await expect(band.locator('p').nth(1)).not.toContainText('가상 도서관');
+  await expect(band.locator('small')).toHaveText(/기준$/);
 });
 
 test('P30 T04: session rows disclose only available details and support keyboard and bulk actions', async ({ page }, testInfo) => {

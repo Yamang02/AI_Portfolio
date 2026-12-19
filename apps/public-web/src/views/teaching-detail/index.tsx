@@ -33,9 +33,8 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
       <p className={detailStyles.metadata}>{teaching.type.name} · {formatPeriod(teaching.period)}</p>
     </header>{teaching.coverUrl && <div className={styles.coverHeader}><CoverImage url={teaching.coverUrl} title={teaching.title} /></div>}</>}>
       {teaching.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{teaching.description}</Markdown></div>}
-      {(teaching.performance.count != null || teaching.performance.hours != null || teaching.organizations.length >= 2)
-        && <TeachingPerformanceBand count={teaching.performance.count} hours={teaching.performance.hours}
-          organizations={teaching.organizations.length >= 2 ? teaching.organizations.length : undefined}
+      {(teaching.performance.count != null || teaching.performance.hours != null)
+        && <TeachingPerformanceBand count={teaching.performance.count} hours={teaching.performance.hours} size="small"
           className={styles.performanceBand} />}
       {teaching.sessions.length > 0 && <Sessions sessions={teaching.sessions} />}
       {teaching.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={teaching.related.map((item) => ({
