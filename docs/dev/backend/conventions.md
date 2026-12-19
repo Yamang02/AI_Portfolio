@@ -40,7 +40,6 @@
 - 단위: 도메인/유스케이스 계약, 어댑터 경계에 필요한 격리 테스트.
 - 통합: 실제 DB/트랜잭션/HTTP 계약이나 마이그레이션에 적절한 테스트.
 - 저장소에는 `npm run test:backend`, `npm run build:backend` 스크립트가 있지만 Maven을 Docker에서 실행한다는 기존 정책과 명령이 충돌한다. 실제 실행 환경을 확인하고 해결하기 전까지 로컬 직접 Maven 실행을 승인하지 않는다.
-- SonarQube 정책은 [기존 품질 문서](../../basis/quality/SQ-01-local-sonarqube-workflow.md)에서 유지한다.
 
 ## Legacy reference
 

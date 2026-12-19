@@ -17,7 +17,6 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Commands, verification, runtime setup | [development.md](./development.md) |
 | Branches, PRs, merge methods | [branching.md](./branching.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
-| Local SonarQube policy | [quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) |
 
 ## Reading and authority
 
@@ -34,4 +33,4 @@ Product owns user-visible meaning, Dev owns durable technical rules, Workflow ow
 
 `docs/technical/` is a retained reference library, not a migration queue. Keep its technical explanations, past proposals, snapshots, and operations notes in place. [Technical README](../technical/README.md) classifies the material. Current conventions live in `docs/dev/`; verify implemented behavior and subsystem contracts against code rather than inferring them from historic examples.
 
-`docs/basis/quality/` retains SonarQube policy. No new template-writing or convention-enforcement skill is required solely because these directories exist.
+No new template-writing or convention-enforcement skill is required solely because `docs/technical/` exists.
