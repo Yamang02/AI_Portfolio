@@ -18,7 +18,7 @@ Review the actual diff, its callers, consumers, configuration, and relevant curr
    - CI/CD identity boundaries, environment separation, cloud permissions and exposed artifacts
    - dependency necessity, provenance, pinned manifests and severe known vulnerabilities
 3. Trace security requirements to code and verification evidence.
-4. Run only available applicable checks or report why they were not available. A SonarQube policy exists in `docs/basis/quality/`, but do not claim its server or scanner is running without evidence.
+4. Run only available applicable checks or report why they were not available.
 5. Classify findings with precise affected paths and actionable remediation.
 
 ## Report

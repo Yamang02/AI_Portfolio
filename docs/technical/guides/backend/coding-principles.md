@@ -414,5 +414,5 @@ void 스팸_패턴_입력시_거부된다() {
 
 ### 의존성
 
-- [ ] SonarQube 또는 OWASP Dependency-Check로 취약점 스캔이 가능한가?
+- [ ] OWASP Dependency-Check 등으로 취약점 스캔이 가능한가?
 - [ ] 사용하지 않는 의존성이 `pom.xml`에 남아있지 않는가?

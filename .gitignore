@@ -287,12 +287,6 @@ ai-service/demo/tests/e2e/reports/
 *storybook.log
 storybook-static
 
-# SonarQube / SonarScanner
-.scannerwork/
-**/.scannerwork/
-.sonar/
-**/.sonar/
-
 # Infrastructure as Code - Sensitive Files
 # Terraform state files (contains sensitive data)
 *.tfstate

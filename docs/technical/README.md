@@ -48,7 +48,7 @@
 - [Backend](./guides/backend/): 헥사고날 아키텍처, CRUD, 인증, 성능, 코딩 예제, 문제 해결
 - [Frontend](./guides/frontend/): FSD, CRUD, Storybook, 반응형, 스타일, 성능, 문제 해결
 - [식별자 사용 가이드](./guides/identifier-usage-guide.md)
-- [SonarQube 이슈 학습](./guides/sonarqube-fixes-study-guide.md) — 운영 정책은 [SonarQube quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) 참고
+- [SonarQube 이슈 학습](./guides/sonarqube-fixes-study-guide.md)
 
 ### Design and operations
 
