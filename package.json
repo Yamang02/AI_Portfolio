@@ -17,6 +17,7 @@
     "test:frontend": "pnpm --filter public-web test",
     "build:frontend": "pnpm --filter public-web build",
     "test:e2e:frontend": "pnpm --filter public-web test:e2e",
+    "test:e2e:frontend:api": "pnpm --filter public-web test:e2e:api",
     "dev:api": "pnpm --filter public-api dev",
     "check:api": "pnpm --filter public-api typecheck && pnpm --filter public-api lint",
     "test:api": "pnpm --filter public-api test",

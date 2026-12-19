@@ -26,7 +26,11 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm run build && pnpm run start --port ${port}`,
-    env: { ...process.env, PUBLIC_WEB_DEV_ROUTES: '1' },
+    env: {
+      ...process.env,
+      PUBLIC_WEB_DATA_ADAPTER: 'fixture',
+      PUBLIC_WEB_DEV_ROUTES: '1',
+    },
     url: baseURL,
     reuseExistingServer: false,
     timeout: 240_000,

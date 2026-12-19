@@ -8,7 +8,7 @@ export class PublicApiConfigurationError extends Error {
 }
 
 export function getDataMode(value = process.env.PUBLIC_WEB_DATA_ADAPTER): PublicDataMode {
-  const mode = value?.trim() || "fixture";
+  const mode = value?.trim() || "api";
   if (mode === "fixture" || mode === "api") return mode;
   throw new PublicApiConfigurationError(
     "PUBLIC_WEB_DATA_ADAPTER must be either 'fixture' or 'api'.",

@@ -7,7 +7,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "next dev --port 3100",
+    "dev": "node scripts/dev-fixture.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
@@ -15,6 +15,7 @@
     "check": "pnpm run typecheck && pnpm run lint",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:api": "playwright test --config=playwright.api.config.ts",
     "generate:api": "openapi-typescript ../public-api/openapi/public-api.openapi.json -o src/shared/api/generated/public-api.d.ts"
   },
   "dependencies": {

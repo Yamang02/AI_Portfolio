@@ -8,6 +8,7 @@ import { Header, Footer } from '@/widgets/shell';
 import styles from '@/widgets/shell/shell.module.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://portfolio.yamang02.com'),
   title: { default: 'YamangLog', template: '%s | YamangLog' },
 };
 
