@@ -13,6 +13,7 @@
     "test:profile": "pnpm --filter ai-portfolio-profile test",
     "build:profile": "pnpm --filter ai-portfolio-profile build",
     "dev:frontend": "pnpm --filter public-web dev",
+    "dev:mock": "pnpm --filter public-web dev:mock",
     "check:frontend": "pnpm --filter public-web check",
     "test:frontend": "pnpm --filter public-web test",
     "build:frontend": "pnpm --filter public-web build",

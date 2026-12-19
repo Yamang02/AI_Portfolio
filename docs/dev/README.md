@@ -20,7 +20,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 
 ## Reading and authority
 
-Target Architecture owns approved future-state Public decisions. Full physical Schema/Migration and Admin internals belong to Portfolio_Admin; local [contracts](../contracts/README.md) preserve independent consumer requirements. The integrated Spring backend and Vite frontend were removed in E24 (2026-12-18); their stack-specific notes are historical references. Public API is not implemented. Resolve conflicts by distinguishing current code from target policy.
+Target Architecture owns approved future-state Public decisions. Full physical Schema/Migration and Admin internals belong to Portfolio_Admin; local [contracts](../contracts/README.md) preserve independent consumer requirements. The integrated Spring backend and Vite frontend were removed in E24 (2026-12-18); their stack-specific notes are historical references. The read-only Public API is implemented in `apps/public-api`; current local setup belongs to [development.md](./development.md). Resolve conflicts by distinguishing current code from target policy.
 
 1. Relevant [Product](../product/README.md) meaning or approved workflow design.
 2. This router → relevant Frontend/Backend subject authority.
