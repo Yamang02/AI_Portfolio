@@ -90,9 +90,10 @@ YamangDesign은 범용 Design System의 SSOT 및 배포 자산 공급자다. 아
 
 ### Public API / Fixture 경계
 
-- `shared/api`는 생성 OpenAPI 타입/Client와 server-only 실행·오류 경계를 소유한다. `shared/config`에서 API 또는 fixture 모드를 명시하며 API 오류를 fixture/빈 결과로 대체하지 않는다. 동적 fetch는 no-store. 404만 notFound로 처리한다. 생성 파일은 수동 편집하지 않는다.
+- `shared/api`는 생성 OpenAPI 타입/`openapi-fetch` Client와 server-only 실행·오류 경계를 소유한다. `shared/config`의 `PUBLIC_WEB_DATA_ADAPTER`는 `fixture | api`를 명시하고 기본값은 `fixture`다. API mode는 server-only `PUBLIC_API_BASE_URL`의 origin/root URL을 사용하며 `/api/v1`은 요청 경로에 포함한다. `NEXT_PUBLIC_*`로 설정을 공개하지 않고, 생성 파일은 수동 편집하지 않는다.
+- 성공 응답은 `code === "SUCCESS"`인 envelope의 `data`만 소비한다. API 오류는 HTTP 상태와 오류 코드를 함께 검증하며, validation/404/rate limit/service unavailable/internal/network/timeout/malformed-envelope를 실제 오류로 전달한다. 404 `NOT_FOUND`만 notFound 경계로 변환한다. API 오류·네트워크 실패를 fixture나 빈 결과로 대체하지 않는다. 서버 fetch는 `cache: "no-store"`를 사용한다.
 - 각 entity adapter는 API DTO를 기존 UI view model에 변환한다. UI에는 생성 타입을 직접 전파하지 않는다. NamedReference는 표시 이름과 필터 ID를 분리하고 ContentReference.publicId로 기존 route를 생성한다. Link label·Period start 누락은 실제 정보만 보이게 변환하고 날짜/ID를 생성하지 않는다. 공용 formatter 및 fixture 호환을 유지한다.
-- 목록 query는 문법 검증 후 API에 전달한다. 첫 응답과 facet을 재사용하며 legacy 이름 링크는 공개 선택지에서 유일하게 일치할 때만 변환한다. 전체 메타가 필요한 경우 limit=1을 최대 한 번 사용한다. 목록 요청 상한/페이지 제한은 [Read Model](../../contracts/public-read-model.md)을 따른다.
-- 역할별 Resume 섹션 ID 및 대표 Teaching 기관 섹션 ID는 Web 설정 한 곳에서 관리한다. TeachingStatistics의 전체 공개 기관과 지정 Resume 섹션을 교집합하여 저장 순서로 표시한다. API는 Web 섹션 지정의 소유자가 아니다.
+- 목록 query는 문법 검증 후 API에 전달한다. 같은 facet 값은 반복 Query Parameter로 보내고 같은 facet 안은 OR, 서로 다른 facet은 AND로 유지한다. 첫 응답의 total로 화면 page를 clamp하며 요청 하나당 데이터 조회는 최대 10회/1000행, 전체 metadata는 필요 시 `limit=1`로 최대 한 번이다. 테스트에서 이 예산을 확인할 request counter를 노출한다. 필터 없는 metadata는 첫 응답을 재사용한다. cap 초과, partial page, 조회 중 total 변경은 정상 완료처럼 축약하지 않고 제어된 오류로 처리한다. legacy 이름 링크는 공개 선택지에서 유일하게 일치할 때만 ID로 변환한다. 상한/페이지 제한은 [Read Model](../../contracts/public-read-model.md)을 따른다.
+- 역할별 Resume section key 및 대표 Teaching 기관 section key는 Web 설정 한 곳에서 관리한다. TeachingStatistics의 전체 공개 기관과 지정 Resume section을 교집합하여 Resume 저장 순서로 표시한다. 응답에 지정 key가 없으면 대표 기관을 표시하지 않는다. API는 Web 섹션 지정의 소유자가 아니다.
 
 검증된 Framework/Library와 CSS 표준을 우선한다. 실제 요구에 필요한 추상화만 도입한다. 세부 라우트·Slice 목록, 패키지 버전, Breakpoint, 생성 Client 도구, Preview 패키지 및 테스트 구성은 후속 설계와 호환성 검증에서 결정한다.

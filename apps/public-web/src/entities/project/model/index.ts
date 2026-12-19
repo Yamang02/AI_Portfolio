@@ -1,4 +1,4 @@
-import type { Link, ListResult, Period, RelatedContent } from "@/entities/common";
+import type { Link, ListResult, PeriodProjection, RelatedContent } from "@/entities/common";
 export type Project = {
   readonly publicId: string;
   readonly title: string;
@@ -8,9 +8,10 @@ export type Project = {
   readonly coverUrl?: string;
   readonly participation?: "individual" | "team";
   readonly status?: "in_progress" | "completed" | "on_hold";
-  readonly period: Period;
+  readonly period: PeriodProjection;
   readonly roles: readonly string[];
   readonly technologies: readonly string[];
+  readonly technologyIds: readonly string[];
   readonly links: readonly Link[];
   readonly related: readonly RelatedContent[];
   readonly publishedAt: string;

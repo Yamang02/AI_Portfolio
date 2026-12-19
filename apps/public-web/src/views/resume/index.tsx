@@ -25,7 +25,7 @@ const pages = [
   { page: 'entrepreneur', href: '/resume/entrepreneur', label: '창업' },
 ] as const;
 
-const sectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonly string[]> = {
+const fixtureSectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonly string[]> = {
   developer: ['work', 'projects', 'learning', 'certifications'],
   educator: ['teaching', 'teaching-career', 'education', 'certifications'],
   entrepreneur: ['ventures'],
@@ -53,6 +53,14 @@ function ColumnHeader() {
   return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
 }
 
+function sortByStartDate(rows: readonly ResumeRow[]): ResumeRow[] {
+  return [...rows].sort((left, right) => {
+    const leftDate = left.period.start?.value ?? left.period.end?.value ?? '';
+    const rightDate = right.period.start?.value ?? right.period.end?.value ?? '';
+    return rightDate.localeCompare(leftDate);
+  });
+}
+
 function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
   if (!row.href) return <span>{row.title}</span>;
   if (row.kind === 'activity' && row.href.startsWith('/activities/')) {
@@ -65,7 +73,7 @@ function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
 function Row({ row }: Readonly<{ row: ResumeRow }>) {
   return (
     <div className={styles.row}>
-      <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</span>
+      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
       <div className={styles.rowTitle}>
         <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
         <RowTitle row={row} />
@@ -106,7 +114,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
           {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
             <DefaultThumbnail icon={<FolderKanban />} />}
           <div className={styles.projectText}>
-            <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>
+            {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
             <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
             {cards && row.technologies
@@ -123,18 +131,26 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
 }
 
 export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePage; animateTitle?: boolean }>) {
-  const timelineSections = data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : [];
-  const pinnedProjects = data.page === 'timeline' ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? [] : [];
+  const timelineSections = data.timelineSections
+    ?? (data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : []);
+  const pinnedProjects = data.page === 'timeline' && data.source !== 'api'
+    ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? []
+    : [];
   const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
-  const workRows = timelineRows.filter((row) => row.kind === 'work').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value) || (b.period.end?.value ?? '').localeCompare(a.period.end?.value ?? ''));
-  const educationRows = timelineRows.filter((row) => row.kind === 'education').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
-  const certificationRows = timelineRows.filter((row) => row.kind === 'certification').sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
+  const workRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'work'));
+  const educationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'education'));
+  const certificationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'certification'));
   const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
   const sections = data.page === 'timeline'
     ? timelineSections
-    : sectionIds[data.page].flatMap((id) => data.sections.filter((section) => section.id === id));
-  const visibleSections = sections.filter((section) => section.groups.some((group) => group.rows.length > 0));
-  const presentKinds = new Set(visibleSections.flatMap((section) => section.groups.flatMap((group) => [
+    : data.source === 'api'
+      ? data.sections
+      : fixtureSectionIds[data.page].flatMap((id) => data.sections.filter((section) => section.id === id));
+  const visibleSections = sections.filter((section) => section.title && section.groups.some((group) => group.rows.length > 0));
+  const showTimeline = data.page === 'timeline' || data.showTimelineFallback === true;
+  const visibleTimelineSections = timelineSections.filter((section) => section.groups.some((group) => group.rows.length > 0));
+  const displayedSections = showTimeline ? visibleTimelineSections : visibleSections;
+  const presentKinds = new Set(displayedSections.flatMap((section) => section.groups.flatMap((group) => [
     ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.map((row) => row.kind),
   ])));
   return (
@@ -174,17 +190,23 @@ export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePag
         {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
         {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력"><ColumnHeader />{visibleSections.map((section) => <YearGroup year={section.title}
+        <Section title="전체 이력"><ColumnHeader />{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
           className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
             section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}
         </YearGroup>)}</Section>
       </>}
+      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력"><ColumnHeader />{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+        className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
+          section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
+        {section.groups.map((group, i) => <Group key={i} group={group} />)}
+      </YearGroup>)}</Section>}
       {visibleSections.map((section) => {
-        if (data.page === 'timeline') return null;
-        const isProjects = data.page === 'developer' && section.id === 'projects';
-        const isVentures = data.page === 'entrepreneur' && section.id === 'ventures';
-        const actionHref = data.page === 'educator' && section.id === 'teaching' ? '/teaching' : null;
+        if (data.page === 'timeline' || data.showTimelineFallback) return null;
+        const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'ventures';
+        const isProjects = data.page === 'developer' && isProjectSection;
+        const isVentures = data.page === 'entrepreneur' && isProjectSection;
+        const actionHref = data.page === 'educator' && (data.source === 'api' ? section.type === 'teaching' : section.id === 'teaching') ? '/teaching' : null;
         return (
           <Section key={section.id} title={section.title} action={actionHref && (
             <Link className={styles.allLink} href={actionHref} aria-label={`${section.title} 전체 보기`} title="전체 보기">

@@ -11,13 +11,9 @@ export type ContactMessage = Readonly<{ name: string; replyEmail: string; subjec
 export type ContactSend = (message: ContactMessage) => Promise<void>;
 const defaultSend: ContactSend = async () => { throw new Error('아직 메일을 보낼 수 없습니다. 위 주소로 직접 보내 주세요.'); };
 
-export function ResumeContact({ links }: Readonly<{ links: readonly Link[] }>) {
-  const [email, setEmail] = useState('');
+export function ResumeContact({ links, email }: Readonly<{ links: readonly Link[]; email?: string }>) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    void import('@/entities/resume/api/fixture').then(({ resumePages }) => setEmail(resumePages[0]?.email ?? ''));
-  }, []);
   const close = () => { setOpen(false); window.setTimeout(() => buttonRef.current?.focus(), 0); };
   return <>
     <div className={styles.links}>
@@ -25,8 +21,8 @@ export function ResumeContact({ links }: Readonly<{ links: readonly Link[] }>) {
       {links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="text" />)}
       {email && <button ref={buttonRef} className={styles.textLink} type="button" onClick={() => setOpen(true)}><Mail aria-hidden="true" />메일 보내기</button>}
     </div>
-    <span className={styles.printEmail} aria-hidden="true">{email}</span>
-    <ContactDialog open={open} onClose={close} email={email} send={defaultSend} />
+    {email && <span className={styles.printEmail} aria-hidden="true">{email}</span>}
+    <ContactDialog open={open} onClose={close} email={email ?? ''} send={defaultSend} />
   </>;
 }
 

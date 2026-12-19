@@ -12,13 +12,15 @@ function isWritingType(value: string): value is WritingType { return Object.hasO
 
 export async function WritingList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
   const all = await listWriting();
-  const config = { groups: all.categoryCounts, sorts: { recent: '최근 발행', oldest: '오래된 발행' } };
+  const config = { groups: all.categoryCounts, sorts: { recent: '최근 발행', oldest: '오래된 발행' }, legacyNameGroups: ['technology', 'tag'] };
   const query = parseListQuery(searchParams, config);
-  const result = await listWriting({ ...query.selections, type: query.selections.type?.filter(isWritingType),
+  const hasListConditions = Boolean(query.search || query.series || query.page !== 1 || query.sort === 'oldest' ||
+    Object.values(query.selections).some((values) => values.length > 0));
+  const result = hasListConditions ? await listWriting({ ...query.selections, type: query.selections.type?.filter(isWritingType),
     series: query.series,
       search: query.search,
       page: query.page,
-      sort: query.sort === 'oldest' ? 'oldest' : 'recent' });
+      sort: query.sort === 'oldest' ? 'oldest' : 'recent' }) : all;
   const series = query.series ? await getSeries(query.series) : null;
   const categories = [
     { key: 'series', label: '연재', options: (result.categoryCounts.series ?? []).filter((item) =>
@@ -35,7 +37,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     {series.coverUrl ? <div className={styles.seriesImage} style={{ backgroundImage: `url(${series.coverUrl})` }} /> :
       <DefaultThumbnail icon={<FileText />} />}
     <div><h2>{series.title}</h2>{series.summary
-      && <p>{series.summary}</p>}<span>{series.writingIds.length}편</span></div>
+      && <p>{series.summary}</p>}<span>{series.writingCount}편</span></div>
   </div>}>
     <ListControls query={{ ...query, page: result.page }} config={config} categories={categories} filters={filters}
       total={result.total} overall={all.total} area="글이" ending={{ kind: 'pages', size: 12, pageCount: result.pageCount }}>
@@ -49,10 +51,10 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
               ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}</>}
             title={item.title ?? ''}
             footer={item.title && <div className={styles.writingFooter}>
-              <p className={styles.writingSummary}>{item.summary || item.body}</p>
+              <p className={styles.writingSummary}>{item.summary || item.excerpt || item.body || ''}</p>
               <time className={styles.publishedAt} dateTime={item.publishedAt}>{item.publishedAt.replaceAll('-', '.')}</time>
             </div>}
-            untitledBody={!item.title ? item.body : undefined}
+            untitledBody={!item.title ? item.excerpt || item.body || '' : undefined}
             untitledMeta={!item.title && <time className={styles.publishedAt} dateTime={item.publishedAt}>
               {item.publishedAt.replaceAll('-', '.')}
             </time>} />

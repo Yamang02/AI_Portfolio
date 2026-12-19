@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { BookOpen, Building2, ChevronDown, ChevronRight, GraduationCap, IdCard, Presentation, Users, Wrench, type LucideIcon } from 'lucide-react';
-import type { Teaching } from '@/entities/teaching';
+import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
@@ -14,12 +14,12 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
   course: BookOpen, lecture: Presentation, workshop: Wrench, mentoring: Users, tutoring: GraduationCap,
 };
 
-function TypeIcon({ teaching, size }: Readonly<{ teaching: Teaching; size?: number }>) {
+function TypeIcon({ teaching, size }: Readonly<{ teaching: TeachingListItem; size?: number }>) {
   const Icon = TYPE_ICONS[teaching.type.id];
   return Icon ? <Icon size={size} aria-hidden="true" /> : null;
 }
 
-function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: Teaching; limit: number; expanded?: boolean }>) {
+function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: TeachingListItem; limit: number; expanded?: boolean }>) {
   const chips = [...teaching.technologies.map((label) => ({ label, kind: 'technology' as const })),
     ...teaching.skills.map((label) => ({ label, kind: 'topic' as const }))];
   if (!chips.length) return null;
@@ -32,7 +32,7 @@ function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: Teac
 }
 
 function DisclosurePanel({ teaching }: Readonly<{
-  teaching: Teaching;
+  teaching: TeachingListItem;
 }>) {
   const technologies = [...new Set(teaching.technologies)];
   const performance = [teaching.performance.count == null ? '' : `${teaching.performance.count}회`,
@@ -67,7 +67,7 @@ function DisclosurePanel({ teaching }: Readonly<{
   </div>;
 }
 
-function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: 'list' | 'table' }>) {
+function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem; view: 'list' | 'table' }>) {
   const [expanded, setExpanded] = useState(false);
   const detailId = `teaching-details-${teaching.publicId}`;
   const organization = teaching.organizations[0]?.name;
@@ -107,8 +107,9 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: Teaching; view: '
   </article>;
 }
 
-export function TeachingRows({ items, view }: Readonly<{ items: readonly Teaching[]; view: 'list' | 'table' }>) {
-  const years = [...new Set(items.map((item) => item.period.start.value.slice(0, 4)))];
+export function TeachingRows({ items, view }: Readonly<{ items: readonly TeachingListItem[]; view: 'list' | 'table' }>) {
+  const years = [...new Set(items.map((item) => item.period.start?.value.slice(0, 4) ?? ''))]
+    .sort((left, right) => left === '' ? 1 : right === '' ? -1 : right.localeCompare(left));
   return <div role={view === 'table' ? 'table' : undefined} aria-label={view === 'table' ? '교육 목록' : undefined}
     className={view === 'table' ? styles.table : styles.list}>
     {view === 'table' && <div role="row" className={`${styles.tableHeader} ${yearTable.header}`}>
@@ -116,8 +117,8 @@ export function TeachingRows({ items, view }: Readonly<{ items: readonly Teachin
         <span role="columnheader" key={label || index}>{label}</span>)}
     </div>}
     {years.map((year) => {
-      const yearItems = items.filter((item) => item.period.start.value.startsWith(year));
-      return <YearGroup key={year} year={year} role="rowgroup">
+      const yearItems = items.filter((item) => (item.period.start?.value.slice(0, 4) ?? '') === year);
+      return <YearGroup key={year || 'unrecorded'} year={year || '미기록'} role="rowgroup">
         {yearItems.map((item) => <TeachingItem key={item.publicId} teaching={item} view={view} />)}
       </YearGroup>;
     })}

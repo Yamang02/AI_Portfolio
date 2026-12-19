@@ -13,26 +13,26 @@ const labels = { article: '글', dev_log: '개발 일지', essay: '수필', note
 
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;
-  const headings = [...extractHeadings(writing.body),
+  const headings = [...extractHeadings(writing.body ?? ''),
     ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : []),
     ...(writing.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
   const ids = index >= 0 && series ? [series.writingIds[index - 1], series.writingIds[index + 1]] : [];
   const neighbors = await Promise.all(ids.map((id) => id ? getWriting(id) : null));
   const back = <div className={styles.back}><ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} /></div>;
   const infoGroups = [{ label: '기술·태그', content: <div className={detailStyles.infoChips}>
-    {writing.technologies.map((item) => <Chip key={`technology-${item}`} title={item} variant="link" kind="technology" href={`/writing?technology=${encodeURIComponent(item)}`}>{item}</Chip>)}
-    {writing.tags.map((item) => <Chip key={`tag-${item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(item)}`}>{item}</Chip>)}
+    {writing.technologies.map((item, index) => <Chip key={`technology-${writing.technologyIds[index] ?? item}`} title={item} variant="link" kind="technology" href={`/writing?technology=${encodeURIComponent(writing.technologyIds[index] ?? item)}`}>{item}</Chip>)}
+    {writing.tags.map((item, index) => <Chip key={`tag-${writing.tagIds[index] ?? item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(writing.tagIds[index] ?? item)}`}>{item}</Chip>)}
   </div> }];
   const tocItems = headings.map(({ id, label }) => ({ id, label }));
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={tocItems} />}
     header={<header className={detailStyles.header}>
-      {(series ? [series] : writing.series).length > 0 && <div className={styles.seriesHeader}>{(series ? [series] : writing.series).map((item) => <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link>)}{series && index >= 0 && <span>{index + 1}/{series.writingIds.length}</span>}</div>}
+      {(series ? [series] : writing.series).length > 0 && <div className={styles.seriesHeader}>{(series ? [series] : writing.series).map((item) => <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`}>{item.title}</Link>)}{series && index >= 0 && <span>{index + 1}/{series.writingCount}</span>}</div>}
       <DetailTitle back={back}><h1>{writing.title || '메모'}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{labels[writing.type]} · {writing.publishedAt.replaceAll('-', '.')}</p>
     </header>}>
       {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} role="img" aria-label="글 대표 이미지" />}
       {writing.summary && <p className={detailStyles.summary}>{writing.summary}</p>}
-      <div className={styles.body}><Markdown>{writing.body}</Markdown></div>
+      {writing.body && <div className={styles.body}><Markdown>{writing.body}</Markdown></div>}
       {series && index >= 0 ? <Section id="series" title="연재">
         <TimelineList items={neighbors.flatMap((item, neighborIndex) => item ? [{
           href: `/writing/${encodeURIComponent(item.publicId)}?series=${encodeURIComponent(series.publicId)}`,

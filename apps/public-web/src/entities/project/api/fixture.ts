@@ -25,6 +25,7 @@ export const projects: readonly Project[] = [
     },
     roles: ["개발"],
     technologies: ["TypeScript", "React"],
+    technologyIds: ["TypeScript", "React"],
     coverUrl: "/fixtures/archive-cover.svg",
     links: [{ label: "Repository", url: "https://github.com/example/archive" }],
     related: [
@@ -62,6 +63,7 @@ export const projects: readonly Project[] = [
     status: "in_progress",
     roles: [],
     technologies: ["TypeScript"],
+    technologyIds: ["TypeScript"],
     links: [],
     related: [],
     publishedAt: "2023-01-01",
@@ -79,6 +81,7 @@ export const projects: readonly Project[] = [
     status: "completed",
     roles: ["개발"],
     technologies: ["React"],
+    technologyIds: ["React"],
     links: [],
     related: [],
     publishedAt: "2021-01-01",
@@ -96,6 +99,7 @@ export const projects: readonly Project[] = [
     status: index % 3 === 0 ? "on_hold" : "completed",
     roles: ["개발"],
     technologies: [index % 2 === 0 ? "React" : "TypeScript"],
+    technologyIds: [index % 2 === 0 ? "React" : "TypeScript"],
     links: [],
     related: [],
     publishedAt: `${2010 + index}-07-01`,
@@ -147,7 +151,14 @@ export function listProjectsFixture(q: ProjectQuery = {}): ProjectList {
     (omit === "technology" || matches(q.technology, project.technologies))
   );
   const items = [...filter()].sort((a, b) => {
-    if (q.sort === "recent") return b.period.start.value.localeCompare(a.period.start.value);
+    if (q.sort === "recent") {
+      const aStart = a.period.start?.value;
+      const bStart = b.period.start?.value;
+      if (!aStart && !bStart) return a.publicId.localeCompare(b.publicId);
+      if (!aStart) return 1;
+      if (!bStart) return -1;
+      return bStart.localeCompare(aStart) || a.publicId.localeCompare(b.publicId);
+    }
     if (q.sort === "published") return b.publishedAt.localeCompare(a.publishedAt);
     return a.order - b.order;
   });

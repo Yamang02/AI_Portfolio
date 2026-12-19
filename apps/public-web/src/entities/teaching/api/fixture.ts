@@ -249,7 +249,7 @@ const options = {
 export function listTeachingFixture(q: TeachingQuery = {}): TeachingList {
   const values = {
     type: (t: Teaching) => [t.type.id],
-    year: (t: Teaching) => [t.period.start.value.slice(0, 4)],
+    year: (t: Teaching) => t.period.start ? [t.period.start.value.slice(0, 4)] : [],
     organization: (t: Teaching) => t.organizations.map(o => o.id),
     role: (t: Teaching) => t.roles
   };
@@ -258,9 +258,12 @@ export function listTeachingFixture(q: TeachingQuery = {}): TeachingList {
     (Object.keys(options) as (keyof typeof options)[])
       .every((key) => key === omit || matches(q[key], values[key](teaching)))
   );
-  const items = [...filter()].sort((a, b) => q.sort === "oldest"
-    ? a.period.start.value.localeCompare(b.period.start.value)
-    : b.period.start.value.localeCompare(a.period.start.value));
+  const items = [...filter()].sort((a, b) => {
+    const left = a.period.start?.value;
+    const right = b.period.start?.value;
+    if (!left || !right) return left ? -1 : right ? 1 : 0;
+    return q.sort === "oldest" ? left.localeCompare(right) : right.localeCompare(left);
+  });
   return {
     items: paginateCumulative(items, q.page, LIST_ENDINGS.teaching.size),
     total: items.length,

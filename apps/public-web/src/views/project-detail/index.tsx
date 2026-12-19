@@ -24,7 +24,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoInline}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
-    { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item) => <Chip key={item} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(item)}`}>{item}</Chip>)}</div> },
+    { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
     header={<header className={detailStyles.header}>

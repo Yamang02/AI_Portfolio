@@ -53,7 +53,6 @@ const base = {
   name: "가상의 이름",
   headline: "기록을 만드는 사람",
   summary: "가상의 소개 문장입니다.",
-  email: "hello@example.com",
   imageUrl: "/fixtures/character.svg",
   links: [
     { label: "GitHub", url: "https://github.com/example" },
@@ -106,7 +105,7 @@ const exampleTimeline = Array.from({ length: 13 }, (_, offset) => {
       href: "/activities/reading"
     });
   }
-  rows.sort((a, b) => b.period.start.value.localeCompare(a.period.start.value));
+  rows.sort((a, b) => (b.period.start?.value ?? b.period.end?.value ?? '').localeCompare(a.period.start?.value ?? a.period.end?.value ?? ''));
   return { id: `timeline-${year}`, title: String(year), groups: [{ rows }] };
 });
 

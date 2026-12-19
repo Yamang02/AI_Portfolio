@@ -12,7 +12,9 @@ export const writings: readonly Writing[] = [
     body: "## 시작\n기록을 연결합니다.",
     publishedAt: "2024-05-01",
     technologies: ["TypeScript"],
+    technologyIds: ["TypeScript"],
     tags: ["기록"],
+    tagIds: ["기록"],
     series: [
       {
         publicId: "building",
@@ -50,7 +52,9 @@ export const writings: readonly Writing[] = [
     body: "제목 없이 남기는 짧은 기록입니다.",
     publishedAt: "2023-02-01",
     technologies: [],
+    technologyIds: [],
     tags: ["기록"],
+    tagIds: ["기록"],
     series: [
       {
         publicId: "building",
@@ -73,7 +77,9 @@ export const writings: readonly Writing[] = [
     body: "소박한 관찰을 적습니다.",
     publishedAt: "2022-01-01",
     technologies: [],
+    technologyIds: [],
     tags: [],
+    tagIds: [],
     series: [
       {
         publicId: "building",
@@ -92,7 +98,9 @@ export const writings: readonly Writing[] = [
     publishedAt: index === 0 ? '2025-08-01' : `${2010 + index}-08-01`,
     coverUrl: index === 0 ? '/fixtures/archive-cover.svg' : undefined,
     technologies: index % 2 === 0 ? ["React"] : [],
+    technologyIds: index % 2 === 0 ? ["React"] : [],
     tags: index % 2 === 0 ? ["개발"] : [],
+    tagIds: index % 2 === 0 ? ["개발"] : [],
     series: [],
     related: [],
   })),

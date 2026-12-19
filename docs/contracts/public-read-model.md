@@ -7,7 +7,7 @@
 ## 1. 공통 규칙
 
 - 공개된 원본, 하위 항목 및 참조 대상만 반환한다. 비공개 값은 누락/빈 배열, 미존재와 비공개 단건은 같은 404. 필수 데이터가 없는 경우 임의 값·날짜·실적·ID를 생성하지 않는다. Optional 필드는 값이 없으면 생략, 없는 배열은 []. 실제 0 보존.
-- 콘텐츠 식별자 publicId, 관리형 분류/기관은 기존 Admin ID를 문자열로 직렬화한 id, 역할별 섹션 연결에 필요한 공개 Resume section ID는 문자열 구성 식별자로 사용. 독립 콘텐츠/관계 내부 PK는 외부 반환 금지.
+- 콘텐츠 식별자 publicId, 관리형 분류/기관은 기존 Admin ID를 문자열로 직렬화한 id, Resume section의 안정적인 `key`는 역할별 Web 구성 연결에 사용한다. key는 소문자 영문으로 시작하고 소문자 영문·숫자·하이픈 최대 64자이며 Resume 내에서 고유하다. NULL은 연결 키가 없다는 뜻이며 제목/type/id로 대체하거나 파생하지 않고 역할 선택에서 제외한다. 독립 콘텐츠/관계 내부 PK는 외부 반환 금지.
 - API 경로는 /api/v1 아래 REST. Web URL(/teaching, /writing 등)은 독립 유지. OpenAPI 생성 Client에서 계약을 소비한다.
 - Envelope: 성공 {code:"SUCCESS",data:T,message?}; 실패 {code,message,data:null|안전한 상세}. HTTP status는 [conventions](../dev/backend/public-api-conventions.md)에 따름.
 
@@ -70,7 +70,7 @@ Detail: Summary의 공통 메타 + description? (원문 Markdown), sessions: Ses
 ### TeachingStatistics
 별도 GET /teachings/statistics, 검색/필터/페이지 조건을 받지 않는다.
 count?, hours?: 공개된 Teaching의 공개 실적만 합산; Activity 제외, 사용 가능한 값 없으면 생략.
-organizationCount?: 공개 Teaching에 연결된 서로 다른 기관 수; organizations: NamedReference[]는 공개 Teaching에 실제 연결된 전체 기관의 distinct ID/이름을 안정 순서(name/id)로 반환한다. API는 Resume 섹션을 읽지 않는다. Web은 지정 공개 Resume Organization 섹션의 저장 순서대로 교집합을 계산하고 전체 기관 수에서 표시 기관 수를 뺀다. 섹션 ID 매핑은 Web 단일 설정을 사용한다. 미지정이면 대표 기관을 추정하지 않는다. types: 공개 Teaching에 사용된 Teaching Type 목록. calculatedAt 실제 집계 완료 UTC ISO 시각. 서버 요청 시각으로 옛 집계를 덮어쓰지 않는다.
+organizationCount?: 공개 Teaching에 연결된 서로 다른 기관 수; organizations: NamedReference[]는 공개 Teaching에 실제 연결된 전체 기관의 distinct ID/이름을 안정 순서(name/id)로 반환한다. API는 Resume 섹션을 읽지 않는다. Web은 지정 공개 Resume Organization section key의 저장 순서대로 교집합을 계산하고 전체 기관 수에서 표시 기관 수를 뺀다. 섹션 key 매핑은 Web 단일 설정을 사용한다. 지정 key가 응답에 없으면 대표 기관을 표시하지 않으며 추정하지 않는다. types: 공개 Teaching에 사용된 Teaching Type 목록. calculatedAt 실제 집계 완료 UTC ISO 시각. 서버 요청 시각으로 옛 집계를 덮어쓰지 않는다.
 
 ### Activity / Event
 ActivityDetail = TeachingDetail의 공통 활동 정보 + Activity Type, skills/technologies 제외. Teaching과 배타적. 성격에 따라 허용된 자산/자료만 제공. 독립 목록 없음.
@@ -85,10 +85,10 @@ Detail: Summary 공통 fields + body (Markdown), related: RelatedContent[]; 기�
 ### Resume
 한 개 GET /resume. Admin public 구성의 공통 정보 + 선택된 섹션 및 공개 원본 연표를 제공한다. 역할별 Endpoint/DB 설정 추가하지 않는다.
 - name, headline, summary, imageUrl?(Character only), links: Link[](공개 허용 링크만), roleIntros: {developer?,educator?,entrepreneur?}.
-- sections: 순서 있는 공개 구성. id(섹션 연결용 문자열), type, title?, groups: {id?, title?, event?: {publicId,title,period}, rows: ResumeRow[]}[]; 기존 groupBy/layout 및 항목별 표시 설정을 소비한다. 조직 섹션은 공개 자격 충족한 NamedReference 항목과 그 순서를 제공한다. 공개되지 않은 원본 ID/설정/행을 전달하지 않는다.
+- sections: 순서 있는 공개 구성. id(내부 View 연결용 문자열), key(string | null, 역할별 Web 구성 식별자), type, title?, groups: {id?, title?, event?: {publicId,title,period}, rows: ResumeRow[]}[]; 기존 groupBy/layout 및 항목별 표시 설정을 소비한다. key는 필수 응답 필드이며 값이 없으면 null이다. 조직 섹션은 공개 자격 충족한 NamedReference 항목과 그 순서를 제공한다. 공개되지 않은 원본 ID/설정/행을 전달하지 않는다.
 - timeline: 공개된 WorkExperience, Teaching, Activity, Project, Education(academic/course), Certification 원본 전체를 표시용 관계/기간과 함께 조회. 고정 경력·학력·자격 및 주요 프로젝트를 기존 Surface에 맞게 Web이 선택/조합할 수 있도록 별도 적절한 공개 Projection을 제공한다. Home Featured가 아니라 지정 Resume 섹션을 사용한다. Event 그룹은 허용된 event_activity 관계와 공개 Event에서 파생한다. groupBy=event에서 공개 Event가 정확히 하나인 행만 그 Event로 묶으며 첫 해당 행의 위치에 그룹을 놓고 내부 순서를 보존한다. 0개 또는 복수 공개 Event는 개별 행이다. 전체 연표는 연도 단위로 같은 규칙을 적용한다. 명시적 저장 그룹 순서와 행 순서는 유지하고 미분류 행은 그룹 뒤에 저장 순서대로 표시한다. 비공개 Event를 그룹 키로 사용하지 않는다. 별도 Admin 파생 그룹 View는 요구하지 않는다.
 - ResumeRow: title, kind(work/teaching/activity/project/course/certification/education), period, organization?: string/organizations?: NamedReference[] (기존 UI 조합 및 실제 연결), role?/roles?, publicId?(독립 상세가 있는 콘텐츠만), summary?, coverUrl?, technologies?: NamedReference[], publishedAt?, performance?: Performance(항목 설정과 원본 공개 flag 모두 확인). Skill/Technology 독립 섹션 행은 이 Projection에서 제외하며 콘텐츠 분류로는 유지한다. Web adapter가 공개 상세 URL을 생성한다. Certification credential_number는 E26 응답에 포함하지 않는다. 임의 경로/실제 사진/연락처/개별 Session 금지.
-- Web이 역할별 섹션 ID 연결 표, 직함, 회사 표시(기존 제품 결정), 타임라인 고정 영역 및 역할 페이지를 조합한다. 섹션 ID·기관 섹션의 실제 공급값은 로컬 연동에서 확인, 제목 매칭/fixture ID 추정 금지. ResumePage.email 필드와 실제 개인정보 전달 경로 제거.
+- Web이 역할별 section key 연결 표, 직함, 회사 표시(기존 제품 결정), 타임라인 고정 영역 및 역할 페이지를 조합한다. key가 없는 섹션과 응답에 없는 설정 key는 선택하지 않으며 제목 매칭/fixture ID 추정은 금지한다. ResumePage.email 필드와 실제 개인정보 전달 경로 제거.
 
 ## 4. 구현 검토 Gate
 

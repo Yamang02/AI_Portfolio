@@ -1,7 +1,9 @@
-export type Series = {
+export type SeriesSummary = {
   readonly publicId: string;
   readonly title: string;
   readonly summary?: string;
   readonly coverUrl?: string;
-  readonly writingIds: readonly string[]
+  readonly writingCount: number;
 };
+
+export type Series = SeriesSummary & { readonly writingIds: readonly string[] };

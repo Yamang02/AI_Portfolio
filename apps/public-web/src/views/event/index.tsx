@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CalendarCheck, GraduationCap } from 'lucide-react';
 import type { Event } from '@/entities/event';
+import { getDataMode } from '@/shared/config';
 import { getEvent } from '@/entities/event/api';
 import { EventLink, EventModal } from '@/features/event';
 import { Markdown } from '@/features/markdown';
@@ -12,7 +13,9 @@ import styles from './event.module.css';
 export async function EventContent({ event, dismiss = 'back' }: Readonly<{
   event: Event; modal?: true; dismiss?: 'back' | 'replace-resume';
 }>) {
-  const related = await Promise.all(event.relatedEvents.map(async (item) => ({ item, event: await getEvent(item.id) })));
+  const related = getDataMode() === 'fixture'
+    ? await Promise.all(event.relatedEvents.map(async (item) => ({ item, event: await getEvent(item.id) })))
+    : event.relatedEvents.map((item) => ({ item, event: null }));
   const meta = [formatPeriod(event.period), ...event.organizations.map((item) => item.name)].filter(Boolean);
   const metaLine = <>행사 · {meta.join(' · ')}</>;
   const content = <SmallLayout>

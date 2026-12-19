@@ -10,11 +10,14 @@ export type Writing = {
   readonly type: WritingType;
   readonly title?: string;
   readonly summary?: string;
-  readonly body: string;
+  readonly body?: string;
+  readonly excerpt?: string;
   readonly coverUrl?: string;
   readonly publishedAt: string;
   readonly technologies: readonly string[];
+  readonly technologyIds: readonly string[];
   readonly tags: readonly string[];
+  readonly tagIds: readonly string[];
   readonly series: readonly SeriesMembership[];
   readonly related: readonly RelatedContent[]
 };

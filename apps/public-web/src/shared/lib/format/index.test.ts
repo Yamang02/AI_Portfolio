@@ -10,5 +10,7 @@ describe("precision-aware dates", () => {
     expect(formatPeriod({ start: year })).toBe("2020");
     expect(formatPeriod({ start: year, end: month })).toBe("2020 – 2021.03");
     expect(formatPeriod({ start: month, ongoing: true })).toBe("2021.03 – 현재");
+    expect(formatPeriod({ end: month })).toBe("2021.03");
+    expect(formatPeriod({})).toBe("—");
   });
 });

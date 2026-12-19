@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Teaching } from '@/entities/teaching';
+import type { TeachingListItem } from '@/entities/teaching';
 import { serializeListQuery, type ListQuery } from '@/features/list-query';
 import { ViewSegment } from '@/shared/ui';
 import { TeachingRows } from './TeachingRows';
@@ -15,7 +15,7 @@ export function TeachingViewControl({ query }: Readonly<{ query: ListQuery }>) {
   }} />;
 }
 
-export function TeachingDisplay({ items, query }: Readonly<{ items: readonly Teaching[]; query: ListQuery }>) {
+export function TeachingDisplay({ items, query }: Readonly<{ items: readonly TeachingListItem[]; query: ListQuery }>) {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 639px)');

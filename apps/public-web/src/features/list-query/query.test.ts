@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseListQuery, serializeListQuery } from './query';
+import { mapListQueryToApiParams, mapListSelectionsToApiParams, parseListQuery, serializeListQuery } from './query';
 
 const config = {
   groups: {
@@ -24,6 +24,47 @@ describe('list query', () => {
     } });
     expect(serializeListQuery(query)).toBe('?type=note&series=two');
     expect(parseListQuery({ page: '999999999999999999999' }, config).page).toBe(1);
+  });
+  it('maps only unique legacy names to IDs and preserves unknown or ambiguous names as ignored filters', () => {
+    const legacyConfig = {
+      groups: {
+        organization: [
+          { id: '17', name: 'Unique Center', count: 2 },
+          { id: '18', name: 'Same Name', count: 1 },
+          { id: '19', name: 'Same Name', count: 1 },
+        ],
+      },
+      sorts: {},
+      legacyNameGroups: ['organization'],
+    } as const;
+    const query = parseListQuery({ organization: ['Unique Center', 'Same Name', 'Missing'] }, legacyConfig);
+    expect(query.selections.organization).toEqual(['17']);
+    expect(serializeListQuery(query)).toBe('?organization=17');
+  });
+  it('maps validated selections to repeated API parameters', () => {
+    const query = parseListQuery({ type: ['note', 'essay'], tag: ['4', '5'] }, {
+      groups: { type: config.groups.type, tag: [{ id: '4', name: 'One', count: 1 }, { id: '5', name: 'Two', count: 1 }] },
+      sorts: {},
+    });
+    const params = mapListSelectionsToApiParams(query.selections, { type: 'types', tag: 'tagIds' });
+    expect(params.getAll('types')).toEqual(['note', 'essay']);
+    expect(params.getAll('tagIds')).toEqual(['4', '5']);
+    expect(params.toString()).toBe('types=note&types=essay&tagIds=4&tagIds=5');
+  });
+  it('maps search and allowlisted sort values without sending the Web page number', () => {
+    const query = parseListQuery({ search: 'term', type: 'note', sort: 'recent', page: '3' }, {
+      groups: { type: config.groups.type },
+      sorts: { recent: '최근' },
+    });
+    const params = mapListQueryToApiParams(query, {
+      selectionParameters: { type: 'types' },
+      searchParameter: 'search',
+      sortByParameter: 'sortBy',
+      sortOrderParameter: 'sortOrder',
+      sortValues: { recent: { by: 'publishedAt', order: 'desc' } },
+    });
+    expect(params.toString()).toBe('types=note&search=term&sortBy=publishedAt&sortOrder=desc');
+    expect(params.has('page')).toBe(false);
   });
   it('ignores page for all-results lists and omits it from query serialization', () => {
     const query = parseListQuery({ page: '2' }, { ...config, ignorePage: true });

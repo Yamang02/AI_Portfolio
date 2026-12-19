@@ -1,9 +1,9 @@
-import type { Link, Named, Performance, Period, RelatedContent, Session } from "@/entities/common";
+import type { Link, Named, Performance, PeriodProjection, RelatedContent, Session } from "@/entities/common";
 export type Activity = {
   readonly publicId: string;
   readonly title: string;
   readonly type: Named;
-  readonly period: Period;
+  readonly period: PeriodProjection;
   readonly organizations: readonly Named[];
   readonly roles: readonly string[];
   readonly performance: Performance;

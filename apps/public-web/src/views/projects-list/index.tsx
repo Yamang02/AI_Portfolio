@@ -1,5 +1,5 @@
 import { FolderKanban, User, Users } from 'lucide-react';
-import { listProjects } from '@/entities/project/api';
+import { listProjectMetadata, listProjects } from '@/entities/project/api';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
@@ -8,11 +8,21 @@ import { CardTitle } from './CardTitle';
 import styles from './projects.module.css';
 
 export async function ProjectsList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
-  const all = await listProjects();
-  const config = { groups: all.categoryCounts, sorts: { manual: '관리자 지정', recent: '최근 수행', published: '최근 발행' }, ignorePage: true };
+  const sorts = { manual: '관리자 지정', recent: '최근 수행', published: '최근 발행' };
+  const first = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
+  const requestedSort = first(searchParams.sort);
+  const initialSort = requestedSort && Object.hasOwn(sorts, requestedSort) ? requestedSort as keyof typeof sorts : 'manual';
+  const hasConditions = Boolean(first(searchParams.search)?.trim() ||
+    ['participation', 'status', 'technology'].some((key) => {
+      const value = searchParams[key];
+      return Array.isArray(value) ? value.some(Boolean) : Boolean(value);
+    }));
+  const initial = hasConditions ? undefined : await listProjects({ sort: initialSort });
+  const all = initial ?? await listProjectMetadata();
+  const config = { groups: all.categoryCounts, sorts, ignorePage: true, legacyNameGroups: ['technology'] };
   const query = parseListQuery(searchParams, config);
   const sort = query.sort === 'recent' || query.sort === 'published' ? query.sort : 'manual';
-  const result = await listProjects({ search: query.search, sort, page: query.page, ...query.selections });
+  const result = initial ?? await listProjects({ search: query.search, sort, page: query.page, ...query.selections });
   const filters = [
     { key: 'participation', label: '참여 형태', options: result.categoryCounts.participation ?? [] },
     { key: 'status', label: '진행 상태', options: result.categoryCounts.status ?? [] },

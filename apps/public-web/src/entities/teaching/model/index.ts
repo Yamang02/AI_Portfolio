@@ -1,9 +1,9 @@
-import type { Link, ListResult, Named, Performance, Period, RelatedContent, Session } from "@/entities/common";
+import type { Link, ListResult, Named, Performance, PeriodProjection, RelatedContent, Session } from "@/entities/common";
 export type Teaching = {
   readonly publicId: string;
   readonly title: string;
   readonly type: Named;
-  readonly period: Period;
+  readonly period: PeriodProjection;
   readonly organizations: readonly Named[];
   readonly roles: readonly string[];
   readonly performance: Performance;
@@ -24,6 +24,21 @@ export type TeachingSummary = {
   readonly types: readonly Named[];
   readonly calculatedAt: string
 };
+export type TeachingListItem = {
+  readonly publicId: string;
+  readonly title: string;
+  readonly type: Named;
+  readonly period: PeriodProjection;
+  readonly organizations: readonly Named[];
+  readonly roles: readonly string[];
+  readonly performance: Performance;
+  readonly coverUrl?: string;
+  readonly description?: string;
+  readonly resources: readonly Link[];
+  readonly skills: readonly string[];
+  readonly technologies: readonly string[];
+  readonly events: readonly Named[];
+};
 export type TeachingQuery = {
   readonly search?: string;
   readonly type?: readonly string[];
@@ -33,6 +48,6 @@ export type TeachingQuery = {
   readonly sort?: "recent" | "oldest";
   readonly page?: number
 };
-export type TeachingList = ListResult<Teaching> & {
+export type TeachingList = ListResult<TeachingListItem> & {
   readonly summary: TeachingSummary
 };

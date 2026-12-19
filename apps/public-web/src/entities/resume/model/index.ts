@@ -1,42 +1,60 @@
-import type { Link, Period } from "@/entities/common";
+import type { Link, PartialDate, Performance, PeriodProjection } from "@/entities/common";
+
+export type ResumeRowKind = "work" | "teaching" | "activity" | "project" | "course" | "certification" | "education";
+
 export type ResumeRow = {
   readonly title: string;
-  readonly kind: "work" | "teaching" | "activity" | "project" | "course" | "certification" | "education";
-  readonly period: Period;
+  readonly kind: ResumeRowKind;
+  readonly period: PeriodProjection;
   readonly organization?: string;
   readonly role?: string;
   readonly href?: string;
   readonly summary?: string;
   readonly coverUrl?: string;
-  readonly technologies?: readonly string[]
-  readonly publishedAt?: string
+  readonly technologies?: readonly string[];
+  readonly publishedAt?: string;
+  readonly performance?: Performance;
+  readonly showPeriod?: boolean;
+  readonly showCount?: boolean;
+  readonly showDuration?: boolean;
 };
+
 export type ResumeGroup = {
   readonly title?: string;
   readonly event?: {
     readonly publicId: string;
     readonly title: string;
-    readonly period: Period
+    readonly period: PeriodProjection;
   };
-  readonly rows: readonly ResumeRow[]
+  readonly rows: readonly ResumeRow[];
 };
+
 export type ResumeSection = {
   readonly id: string;
-  readonly title: string;
-  readonly groups: readonly ResumeGroup[]
+  readonly key?: string | null;
+  readonly title?: string;
+  readonly type?: string;
+  readonly layout?: string;
+  readonly groupBy?: string;
+  readonly groups: readonly ResumeGroup[];
 };
+
 export type ResumePage = {
   readonly page: "timeline" | "developer" | "educator" | "entrepreneur";
+  readonly source?: "fixture" | "api";
   readonly name: string;
   readonly imageUrl?: string;
   readonly headline: string;
   readonly summary: string;
   readonly links: readonly Link[];
-  readonly email?: string;
   readonly sections: readonly ResumeSection[];
+  readonly timelineSections?: readonly ResumeSection[];
+  readonly showTimelineFallback?: boolean;
   readonly company?: {
     readonly name: string;
     readonly description: string;
-    readonly url: string
-  }
+    readonly url: string;
+  };
 };
+
+export type { PartialDate };
