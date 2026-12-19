@@ -11,7 +11,7 @@
 ## Branches and merges
 - Follow the [branch and merge policy](docs/dev/branching.md). The branch, commit and push authorization rules above still apply.
 - Never push, force-push or rewrite history on `main`, `staging` or `dev`. Deliver changes only as a PR from a work branch with `dev` as the base.
-- Do not merge PRs. The user squash-merges work-branch PRs and merges `dev` → `staging` → `main` promotions and hotfix back-merges with a merge commit.
+- Squash-merge work-branch PRs; merge `dev` → `staging` → `main` promotions and hotfix back-merges with a merge commit.
 
 ## Skill authority
 - `.agents/skills/` is the canonical skill location. Do not use retired `.cursor/skills/` routing.
