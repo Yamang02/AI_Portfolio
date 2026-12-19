@@ -1,14 +1,12 @@
+import { Star, User, Users } from 'lucide-react';
 import { listFeaturedProjectsOrEmpty, listProjectMetadata, listProjects } from '@/entities/project/api';
 import { projectOptionLabel } from '@/entities/project/labels';
 import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { ListLayout, Section } from '@/shared/ui';
+import { Legend, ListLayout, Section } from '@/shared/ui';
 import { FeaturedProjects, ProjectCard } from '@/widgets/project-card';
 import styles from './projects.module.css';
-
-/** Technology options visible before the "더 보기" toggle. */
-const TECHNOLOGY_VISIBLE = 8;
 
 function labelled(group: string, options: readonly CategoryCount[]): CategoryCount[] {
   return options.map((option) => ({ ...option, name: projectOptionLabel(group, option.id, option.name) }));
@@ -40,8 +38,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
   const filters = [
     { key: 'participation', label: '참여 형태', options: labelled('participation', result.categoryCounts.participation ?? []) },
     { key: 'status', label: '진행 상태', options: labelled('status', result.categoryCounts.status ?? []) },
-    { key: 'technology', label: 'Technology', options: byUsage(result.categoryCounts.technology ?? []),
-      visibleCount: TECHNOLOGY_VISIBLE },
+    { key: 'technology', label: 'Technology', options: byUsage(result.categoryCounts.technology ?? []) },
   ];
   const featuredIds = new Set(featured.map((project) => project.publicId));
   return <ListLayout title={<MotionTitle title="프로젝트" />}
@@ -50,6 +47,11 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
     </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
       overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
+      <Legend className={styles.legend} items={[
+        { key: 'individual', label: '개인', icon: <User aria-hidden="true" /> },
+        { key: 'team', label: '팀', icon: <Users aria-hidden="true" /> },
+        ...(featured.length ? [{ key: 'featured', label: '주요 프로젝트', icon: <Star aria-hidden="true" className={styles.legendStar} /> }] : []),
+      ]} />
       <div className={styles.grid}>
         {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
           featured={featuredIds.has(item.publicId)} restoreList />)}

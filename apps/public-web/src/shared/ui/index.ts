@@ -18,3 +18,5 @@ export { TeachingPerformanceBand } from './TeachingPerformanceBand';
 export { SiteIconLink } from './SiteIconLink';
 export { getSiteFromUrl } from './site';
 export type { SiteName } from './site';
+export { Legend } from './Legend';
+export type { LegendItem } from './Legend';

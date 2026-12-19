@@ -50,9 +50,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
         <p className={styles.summary}>{project.summary}</p>
         {shown.length > 0 && <div className={styles.chips}>
           {shown.map((technology) => <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}
-          {hidden.length > 0 && <span title={hidden.join(', ')}>
-            <Chip variant="badge" kind="technology">{`+${hidden.length}`}</Chip>
-          </span>}
+          {hidden.length > 0 && <Chip variant="badge" kind="technology" title={hidden.join(', ')}>{`+${hidden.length}`}</Chip>}
         </div>}
       </div>
     </CardLink>

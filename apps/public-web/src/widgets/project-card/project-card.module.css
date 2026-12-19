@@ -23,7 +23,8 @@
   background: transparent;
   color: var(--ds-color-text-primary);
 }
-.featuredBadge[data-placeholder] { color: var(--ds-color-action-primary-default); }
+/* One featured marker on every thumbnail: mustard fill with a dark star, the same on photos and placeholders. */
+.featuredBadge, .featuredBadge[data-placeholder] { background: var(--ds-color-featured); color: var(--ds-color-on-featured); }
 /* Title, then the period on its own right-aligned line, then a fixed two-line summary so cards in a row line up. */
 .text { display: flex; flex-direction: column; padding-top: var(--ds-spacing-3); }
 .cardTitle { composes: heading3Line from '../../shared/ui/text-stack.module.css'; min-width: 0; margin: 0; overflow: hidden; font-size: var(--ds-text-heading-3-size); text-overflow: ellipsis; white-space: nowrap; }
@@ -41,7 +42,7 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
-.chips { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); margin-top: var(--ds-spacing-3); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); margin-top: var(--ds-spacing-3); }
 @media (hover: hover) {
   .link:hover .cardTitle[data-overflow='true'], .link:focus-visible .cardTitle[data-overflow='true'] { text-overflow: clip; }
   .link:hover .cardTitle[data-overflow='true'] .titleText,

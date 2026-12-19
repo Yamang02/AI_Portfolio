@@ -22,6 +22,10 @@
 }
 .options { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: var(--ds-spacing-6); }
+/* A long filter group fills a fixed number of rows, then continues in further columns with no divider between them. */
+@media (min-width: 640px) {
+  .filterGroup .options { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--filter-rows, 10), auto); column-gap: var(--ds-spacing-6); justify-content: start; }
+}
 .group legend { width: 100%; padding: 0; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
   font-weight: 600; color: var(--ds-color-text-secondary); }
 .options { margin-top: 2px; }

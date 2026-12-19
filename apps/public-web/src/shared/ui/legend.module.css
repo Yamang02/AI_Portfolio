@@ -1,0 +1,12 @@
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+  padding: 4px var(--ds-spacing-3);
+  border: var(--ds-border-width-thin) dashed var(--ds-color-border-default);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-caption-size);
+  cursor: default;
+}
+.label { font-weight: 600; }
+.items { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-3); margin: 0; padding: 0; list-style: none; }
