@@ -46,7 +46,7 @@ Use the repo’s real branch naming (e.g. `feat/E##/P01-scope` per GC-01).
 
 ## 4. Setup
 
-Use the actual repository's npm scripts and approved Maven/Docker workflow; inspect manifests before environment preparation. Do not assume other stack tools.
+Use the root pnpm workspace scripts in `docs/dev/development.md`; inspect manifests before environment preparation. Do not assume other stack tools.
 
 ## 5. Baseline verify
 

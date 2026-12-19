@@ -15,10 +15,9 @@ Own the selection and execution of checks. `evidence-before-completion` alone au
 5. Record command, environment, actual exit code/output, and unverified boundaries.
 
 ## Existing commands
-- Main website/admin: `npm run build:frontend`, `npm run test:frontend`.
-- Profile: `npm run build:profile` (no test script currently declared).
-- Backend: `npm run test:backend`, `npm run build:backend`; inspect Maven/Docker execution requirements first.
-- Root: `npm run test`, `npm run build`.
+- Install: `pnpm install` at the repository root.
+- Public Web (`apps/public-web`): `npm run check:frontend`, `npm run test:frontend`, `npm run build:frontend`, `npm run test:e2e:frontend`.
+- Profile (`apps/profile`): `npm run typecheck:profile`, `npm run test:profile`, `npm run build:profile`; see docs/dev/development.md for Node/runtime requirements.
 - Do not assume a root `verify` script or tooling absent from tracked manifests.
 
 ## Test kinds
@@ -32,3 +31,7 @@ Test writing is permitted during implementation when behavior or risk warrants i
 
 ## Claims
 Distinguish `passed`, `failed`, `not run`, and `not available`. Do not claim that a check proves more than its assertions cover. See `docs/dev/development.md`.
+
+## Repository split
+
+Public Target work is read-only Query/Renderer/compatibility. Full Schema/Migration/GRANT/View implementation belongs to Admin. Documentation-only changes select source preservation, links/anchors, diff, ownership and public-scope checks; builds alone do not prove these.

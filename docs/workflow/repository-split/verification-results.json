@@ -1,0 +1,318 @@
+{
+  "repository": "public",
+  "branch": "redesign/portfolio-v2",
+  "head": "746faa78d1dcd642a450b065363871cd43ce639e",
+  "indexChanges": "",
+  "changes": [
+    {
+      "status": " M",
+      "path": ".agents/skills/dev-documentation-governance/SKILL.md"
+    },
+    {
+      "status": " M",
+      "path": ".agents/skills/react-stack/SKILL.md"
+    },
+    {
+      "status": " M",
+      "path": ".agents/skills/secure-coding-checklist/SKILL.md"
+    },
+    {
+      "status": " M",
+      "path": ".agents/skills/test-selection-and-verification/SKILL.md"
+    },
+    {
+      "status": " M",
+      "path": "AGENTS.md"
+    },
+    {
+      "status": " M",
+      "path": "README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/backlog.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/backend/target-architecture.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/database-migration-mapping.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/database-schema-contract.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/database-schema-conventions.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/frontend/target-architecture.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/dev/target-architecture.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/P01.schema-analysis-design.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/Readme.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/epic/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/behavior.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/constraints.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/domain.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/experience/README.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/product/experience/admin-surfaces.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/experience/flow.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/experience/ia.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/architecture/portfolio-schema-admin-current-state.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/technical/infrastructure/README.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/01-infrastructure-inventory.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/02-billing-report.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/03-workload-report.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/05-migration-feasibility-report.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/06-performance-benchmark-plan.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/07-open-issues-and-decision-points.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/README.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/README.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/aws-billing-daily-30d.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/billing-service-sku.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-endpoint-top30d.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-request-hourly-30d.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-workload-summary-30d.json"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-daily-90d.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-invoice-month.csv"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/01-production-schema.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/02-domain-data-inventory.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/05-migration-readiness.md"
+    },
+    {
+      "status": " D",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/06-product-domain-validation.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/workflow/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/workflow/product-review.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/contracts/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/contracts/ownership.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/technical/repository-split/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/workflow/repository-split/inventory.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/workflow/repository-split/plan.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/workflow/repository-split/skills.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/workflow/repository-split/verification.md"
+    }
+  ],
+  "nonDocumentChanges": [],
+  "utf8Checked": 361,
+  "encodingFailures": [
+    "docs\\epic\\archive\\legacy-epics\\ai-service-migration\\02-code-removal-checklist.md",
+    "docs\\epic\\archive\\legacy-epics\\portfolio-renewal-refactor\\phase-2-design.md"
+  ],
+  "secretCandidates": [],
+  "missingBaseline": [
+    "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/P01.schema-analysis-design.md",
+    "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/Readme.md",
+    "docs/product/experience/admin-surfaces.md",
+    "docs/technical/architecture/portfolio-schema-admin-current-state.md",
+    "docs/technical/infrastructure/audits/2026-11-27/01-infrastructure-inventory.md",
+    "docs/technical/infrastructure/audits/2026-11-27/02-billing-report.md",
+    "docs/technical/infrastructure/audits/2026-11-27/03-workload-report.md",
+    "docs/technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md",
+    "docs/technical/infrastructure/audits/2026-11-27/05-migration-feasibility-report.md",
+    "docs/technical/infrastructure/audits/2026-11-27/06-performance-benchmark-plan.md",
+    "docs/technical/infrastructure/audits/2026-11-27/07-open-issues-and-decision-points.md",
+    "docs/technical/infrastructure/audits/2026-11-27/data/aws-billing-daily-30d.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/billing-service-sku.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-endpoint-top30d.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-request-hourly-30d.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-workload-summary-30d.json",
+    "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-daily-90d.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-invoice-month.csv",
+    "docs/technical/infrastructure/audits/2026-11-27/data/README.md",
+    "docs/technical/infrastructure/audits/2026-11-27/README.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/01-production-schema.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/02-domain-data-inventory.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/05-migration-readiness.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/06-product-domain-validation.md"
+  ],
+  "changedBaseline": [
+    "docs/backlog.md",
+    "docs/dev/backend/target-architecture.md",
+    "docs/dev/database-migration-mapping.md",
+    "docs/dev/database-schema-contract.md",
+    "docs/dev/database-schema-conventions.md",
+    "docs/dev/frontend/target-architecture.md",
+    "docs/dev/README.md",
+    "docs/dev/target-architecture.md",
+    "docs/epic/README.md",
+    "docs/product/behavior.md",
+    "docs/product/constraints.md",
+    "docs/product/domain.md",
+    "docs/product/experience/flow.md",
+    "docs/product/experience/ia.md",
+    "docs/product/experience/README.md",
+    "docs/product/README.md",
+    "docs/README.md",
+    "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/README.md",
+    "docs/technical/infrastructure/README.md",
+    "docs/workflow/product-review.md",
+    "docs/workflow/README.md",
+    ".agents/skills/dev-documentation-governance/SKILL.md",
+    ".agents/skills/react-stack/SKILL.md",
+    ".agents/skills/secure-coding-checklist/SKILL.md",
+    ".agents/skills/test-selection-and-verification/SKILL.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "sourceHashes": {
+    "files": 98,
+    "mismatches": 0
+  },
+  "contractsIdentical": true,
+  "protectedUnchanged": true,
+  "publicScope": {
+    "files": 27,
+    "privateImplementationTokens": [],
+    "privateRelativeLinks": []
+  }
+}

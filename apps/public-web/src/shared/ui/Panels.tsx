@@ -1,0 +1,238 @@
+'use client';
+
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
+import { IconText } from './IconText';
+import { IconButton, RemovableChip } from './InteractivePrimitives';
+import selection from './selection.module.css';
+import { Dialog } from './Overlays';
+import styles from './panels.module.css';
+
+type ControlBoxProps = Readonly<{
+  query: string;
+  onQueryChange: (value: string) => void;
+  onClearQuery?: () => void;
+  sortLabel: string;
+  sortOptions: readonly string[];
+  onSort: (value: string) => void;
+  filters: ReactNode;
+  filterCount?: number;
+  sortDisabled?: boolean;
+}>;
+
+export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false }: ControlBoxProps) {
+  const id = useId();
+  const filterId = useId();
+  const sortButtonRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  useEffect(() => {
+    const popover = popoverRef.current;
+    const button = sortButtonRef.current;
+    if (!popover || !button) return;
+    const position = () => {
+      if (!popover.matches(':popover-open')) return;
+      const anchor = button.getBoundingClientRect();
+      const menu = popover.getBoundingClientRect();
+      const gap = 8;
+      const left = Math.max(0, Math.min(anchor.right - menu.width, window.innerWidth - menu.width));
+      const below = anchor.bottom + gap;
+      const top = below + menu.height <= window.innerHeight ? below : Math.max(0, anchor.top - gap - menu.height);
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    };
+    popover.addEventListener('toggle', position);
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    return () => {
+      popover.removeEventListener('toggle', position);
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+    };
+  }, []);
+  return (
+    <div>
+    <div className={styles.controls}>
+      <label className={styles.search}>
+        <span className={styles.visuallyHidden}>검색</span>
+        <span className={styles.searchField}>
+          <Search size={18} aria-hidden="true" />
+          <input type="search" placeholder="검색" value={query} onChange={(event) => onQueryChange(event.target.value)}
+            onKeyDown={(event) => { if (event.key === 'Escape' && query) { event.preventDefault(); onClearQuery(); } }} />
+          {query && <button type="button" className={styles.clearSearch} aria-label="검색어 지우기" title="검색어 지우기"
+            onMouseDown={(event) => event.preventDefault()} onClick={onClearQuery}><X size={18} aria-hidden="true" /></button>}
+        </span>
+      </label>
+      <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
+        disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
+          <IconText size="body-sm" icon={<ArrowUpDown aria-hidden="true" />} className={styles.controlPair}>{sortLabel}</IconText></button>
+      <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
+        {sortOptions.map((option) => (
+          <button
+            type="button"
+            key={option}
+            className={selection.railOption}
+            onClick={(event) => {
+              onSort(option);
+              event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
+            }}
+            aria-current={option === sortLabel ? 'true' : undefined}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      <button type="button" className={styles.controlButton}
+        aria-label={filterCount > 0 ? `필터, ${filterCount}개 적용` : '필터'} title={filterCount > 0 ? `필터, ${filterCount}개 적용` : '필터'} data-active={filterCount > 0 || filterOpen || sheetOpen}
+        aria-expanded={filterOpen || sheetOpen} aria-controls={sheetOpen ? `${filterId}-sheet` : filterId}
+        onClick={() => {
+          if (window.matchMedia('(max-width: 639px)').matches) setSheetOpen(true);
+          else setFilterOpen(!filterOpen);
+        }}>
+        <IconText size="body-sm" icon={<span className={styles.conditionIcon}><ListFilter aria-hidden="true" />{filterCount > 0 && <span className={styles.conditionDot} aria-hidden="true" />}</span>} className={styles.controlPair}>필터</IconText>
+      </button>
+    </div>
+    {!sheetOpen && <div id={filterId} className={styles.filterArea} hidden={!filterOpen}>{filters}</div>}
+    <Dialog open={sheetOpen} onClose={() => setSheetOpen(false)} label="필터" kind="sheet">
+      {sheetOpen &&
+      <div id={`${filterId}-sheet`} className={styles.filterSheet}>
+        <div className={styles.panelBar}><strong>필터</strong>
+          <IconButton label="필터 닫기" onClick={() => setSheetOpen(false)}><X /></IconButton>
+        </div>
+        <div className={styles.sheetFilters}>{filters}</div>
+      </div>
+      }
+    </Dialog>
+    </div>
+  );
+}
+
+type ListHeaderProps = Readonly<{
+  count: number;
+  loading?: boolean;
+  keepCountWhileLoading?: boolean;
+  conditions: readonly (string | Readonly<{ id: string; label: string; ariaLabel: string }>)[];
+  onRemove: (id: string) => void;
+  onReset: () => void;
+  legend?: ReactNode;
+}>;
+
+export function ListHeader({ count, loading, keepCountWhileLoading = false, conditions, onRemove, onReset, legend }: ListHeaderProps) {
+  const chips = conditions.map((condition) => typeof condition === 'string'
+    ? { id: condition, label: condition, ariaLabel: `${condition} 조건 해제`, removeId: condition }
+    : { ...condition, removeId: condition.id });
+  return (
+    <div className={styles.listHeader}>
+      <div className={styles.listHeaderMain}>
+        <strong aria-label={loading ? (keepCountWhileLoading ? '목록 불러오는 중' : '… 불러오는 중') : `${count}건`}
+          data-loading={loading && keepCountWhileLoading ? true : undefined}>
+          {loading && !keepCountWhileLoading ? '… 불러오는 중' : `${count}건`}
+        </strong>
+        {conditions.length > 0 && <IconButton label="조건 모두 해제" size="small" onClick={onReset}><RotateCcw aria-hidden="true" /></IconButton>}
+        {conditions.length > 0 && <div className={styles.conditionChips}>
+          {chips.map(({ id, label, ariaLabel, removeId }) => <RemovableChip key={id} label={label} ariaLabel={ariaLabel} onRemove={() => onRemove(removeId)} />)}
+        </div>}
+      </div>
+      {legend}
+    </div>
+  );
+}
+
+function useSessionCollapsed(storageKey: string) {
+  const collapsed = useSyncExternalStore(
+    (notify) => {
+      window.addEventListener('category-panel-change', notify);
+      return () => window.removeEventListener('category-panel-change', notify);
+    },
+    () => sessionStorage.getItem(storageKey) === 'collapsed',
+    () => false,
+  );
+  function toggle() {
+    sessionStorage.setItem(storageKey, !collapsed ? 'collapsed' : 'expanded');
+    window.dispatchEvent(new Event('category-panel-change'));
+  }
+  return [collapsed, toggle] as const;
+}
+
+export function CategoryPanel({ children, storageKey = 'category-panel' }: Readonly<{
+  children: ReactNode;
+  count?: number;
+  storageKey?: string;
+}>) {
+  const [collapsed, toggle] = useSessionCollapsed(storageKey);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
+        <div className={styles.panelBar}>
+          {!collapsed && <strong>분류</strong>}
+          <IconButton label="분류" onClick={toggle}><PanelLeft aria-hidden="true" /></IconButton>
+        </div>
+        {!collapsed && <div className={styles.categoryOptions}>{children}</div>}
+      </aside>
+      <div className={styles.mobilePanelButton}>
+        <IconButton label="분류" onClick={() => setOpen(true)}><PanelLeft aria-hidden="true" /></IconButton>
+      </div>
+      <Dialog open={open} onClose={() => setOpen(false)} label="분류" kind="panel">
+        <div className={styles.panelBar}>
+          <strong>분류</strong>
+          <IconButton label="분류 닫기" onClick={() => setOpen(false)}><X /></IconButton>
+        </div>
+        <div className={styles.categoryOptions}>{children}</div>
+      </Dialog>
+    </>
+  );
+}
+
+type TocItem = Readonly<{ id: string; label: string }>;
+
+export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState(items[0]?.id ?? '');
+  useEffect(() => {
+    const update = () => {
+      const visible = items.filter(({ id }) =>
+        (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 160,
+      );
+      if (visible.length) setCurrent(visible[visible.length - 1]?.id ?? '');
+      else setCurrent(items[0]?.id ?? '');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [items]);
+  const links = (
+    <nav aria-label="목차 항목" className={styles.tocLinks}>
+      {items.map(({ id, label }) => (
+        <a
+          key={id}
+          className={selection.railOption}
+          href={`#${id}`}
+          aria-current={current === id ? 'location' : undefined}
+          onClick={() => { setCurrent(id); setOpen(false); }}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+  if (items.length < 3) return null;
+  return (
+    <>
+      <aside aria-label="목차" className={styles.toc}>
+        {links}
+      </aside>
+      <div className={styles.tocBar}>
+        <button type="button" aria-label="목차 열기" title="목차 열기" onClick={() => setOpen(true)}>목차 열기</button>
+      </div>
+      <Dialog open={open} onClose={() => setOpen(false)} label="목차" kind="sheet">
+        <div className={styles.panelBar}>
+          <strong>목차</strong>
+          <IconButton label="목차 닫기" onClick={() => setOpen(false)}><X /></IconButton>
+        </div>
+        {links}
+      </Dialog>
+    </>
+  );
+}

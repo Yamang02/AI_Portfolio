@@ -1,0 +1,58 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
+.link { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.link h2 { text-decoration: none; }
+.link:hover h2, .link:focus-visible h2 { color: var(--ds-color-action-primary-default); text-decoration: none; }
+.link:hover { color: inherit; }
+.link:focus-visible { outline-offset: 4px; }
+.link > .thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.thumbnail > :not(.participationBadge) { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+.image { background-position: center; background-size: cover; }
+.participationBadge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--ds-color-overlay-scrim);
+  color: var(--ds-color-overlay-on);
+}
+.participationBadge[data-placeholder] {
+  background: transparent;
+  color: var(--ds-color-text-primary);
+}
+/* The period's first ink is 11px below the text stack at wide widths; the shared target is 16px. */
+.text { composes: bodySmCardTop from '../../shared/ui/text-stack.module.css'; display: flex; flex-direction: column; --body-sm-card-top-ink-inset: 11px; }
+.titleRow { display: flex; flex-direction: column; }
+.cardTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; min-width: 0; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
+.titleText { display: block; }
+.period { order: -1; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); font-variant-numeric: tabular-nums; }
+.period { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; }
+.summary { composes: bodyMdLine bodyMdAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; font-size: var(--ds-text-body-md-size); font-weight: var(--ds-text-body-md-weight); }
+@media (min-width: 640px) and (hover: hover) {
+  .titleRow { flex-direction: row; align-items: baseline; gap: 12px; }
+  .cardTitle { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .titleText { width: max-content; }
+  .period { order: 0; flex: none; white-space: nowrap; }
+  .link:hover .cardTitle[data-overflow='true'], .link:focus-visible .cardTitle[data-overflow='true'] { text-overflow: clip; }
+  .link:hover .cardTitle[data-overflow='true'] .titleText,
+  .link:focus-visible .cardTitle[data-overflow='true'] .titleText {
+    animation: marquee var(--marquee-cycle) linear infinite;
+  }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  46% { transform: translateX(calc(0px - var(--marquee-distance))); }
+  54% { transform: translateX(calc(0px - var(--marquee-distance))); }
+  100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titleText { animation: none !important; }
+}
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) {
+  /* The stacked period's first ink is 7px below the text stack: 12px target - 7px = 5px margin. */
+  .text { --body-sm-card-top-ink-inset: 7px; }
+}

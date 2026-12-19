@@ -1,0 +1,183 @@
+.page {
+  max-width: 1280px;
+  margin: auto;
+  padding: var(--ds-spacing-10) var(--ds-spacing-6) 0;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-6);
+}
+.listBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-3);
+}
+.list > div:first-child + .listBody { margin-top: -20px; }
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+.detailPage {
+  width: 100%;
+  --detail-backbar-top: var(--ds-spacing-11);
+  --detail-backbar-height: var(--ds-spacing-11);
+  --detail-toc-top: calc(var(--detail-backbar-top) + var(--detail-backbar-height) + var(--ds-spacing-2) * 2);
+}
+.backBar { --backbar-top: var(--detail-backbar-top); }
+.backBar {
+  position: sticky;
+  top: var(--backbar-top);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  min-height: var(--ds-spacing-11);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  isolation: isolate;
+}
+.backBar::before {
+  content: '';
+  position: fixed;
+  top: var(--backbar-top);
+  left: 0;
+  z-index: -1;
+  right: 0;
+  height: var(--ds-spacing-11);
+  background: var(--ds-color-bg-base);
+}
+.backBar[hidden] { display: none; }
+.backBar :global(a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--ds-spacing-11);
+  height: var(--ds-spacing-11);
+  color: var(--ds-color-text-secondary);
+  text-decoration: none;
+}
+.backBar :global(a:hover), .backBar :global(a:focus-visible) {
+  color: var(--ds-color-action-primary-default);
+  text-decoration: none;
+}
+.backBar :global(a:focus-visible) { outline: 2px solid var(--ds-color-action-primary-default); outline-offset: -2px; }
+@supports (background: color-mix(in srgb, white 80%, transparent)) and (backdrop-filter: blur(16px)) {
+  .backBar::before { background: color-mix(in srgb, var(--ds-color-bg-base) 80%, transparent); backdrop-filter: blur(16px); }
+}
+.stickyTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: var(--ds-spacing-2);
+  color: var(--ds-color-text-primary);
+  font-size: var(--ds-text-body-sm-size);
+  line-height: var(--ds-text-body-sm-leading);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stickyTitle[hidden] { display: none; }
+.detailGrid { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-6);
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-16);
+}
+.detailintro {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.detailsections {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.detailsections :global(.markdown) > * { max-width: 720px; }
+.detailsections :global(.markdown) > :global(div[class*="code"]), .detailsections :global(.markdown) > :global(div[class*="diagram"]),
+.detailsections :global(.markdown) > :global(table), .detailsections :global(.markdown) > :global(button[class*="imageButton"]) { width: 100%; max-width: none; }
+.detailsections > section:first-child { margin-top: 48px; }
+.detailsections > section + section { margin-top: var(--ds-spacing-16); }
+.detailsections details > summary {
+  min-height: var(--ds-spacing-11);
+  font-size: var(--ds-text-body-md-size);
+  line-height: var(--ds-text-body-md-leading);
+  font-weight: var(--ds-text-body-md-weight);
+  font-variant-numeric: tabular-nums;
+}
+.detailInfo { grid-column: 1; grid-row: 2; min-width: 0; margin-top: var(--ds-spacing-6); }
+.detailInfo > div { height: 100%; }
+.titleRow { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
+.titleRow h1 { grid-column: 2; margin: 0 0 0 -5px; }
+.titleBack { grid-column: 1; grid-row: 1; height: 45px; }
+.titleRow :global(a) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ds-color-text-secondary); text-decoration: none; }
+/* The 44px hit area centered 1.5px above measured 45px line ink; 0.5px brings it within 1px. */
+.titleBack :global(svg) { transform: translateY(0.5px); }
+.titleRow :global(a:hover), .titleRow :global(a:focus-visible) { color: var(--ds-color-action-primary-default); text-decoration: none; }
+.titleRow :global(a:focus-visible) { outline: 2px solid var(--ds-color-action-primary-default); outline-offset: -2px; }
+@media (min-width: 1024px) {
+  .detailGrid { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 48px; align-items: stretch; }
+  .detailintro, .detailsections { grid-column: 1; }
+  .detailInfo { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+@media (min-width: 1360px) {
+  .titleRow { display: block; }
+  .titleRow h1 { margin: 0; }
+  .titleBack { position: absolute; top: 0; left: -44px; }
+  .titleRow :global(a) { justify-content: flex-end; padding-right: var(--ds-spacing-2); }
+}
+@media (max-width: 1359px) {
+  /* The title starts at 44px minus its 5px chevron-gap inset. */
+  .detailintro :global(header) > :global([class*="metadata"]),
+  .detailintro :global(header) > :global([class*="seriesHeader"]) { margin-left: 39px; }
+}
+.small {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-spacing-3);
+}
+.sectionHeader h2 {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-heading-2-size);
+  line-height: var(--ds-text-heading-2-leading);
+  font-weight: var(--ds-text-heading-2-weight);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-3);
+  scroll-margin-top: 160px;
+}
+@media (max-width: 639px) {
+  .page :global(h1) { line-height: 1.2; }
+  /* The back link matches the 36px mobile first line box (30px x 1.2); measured ink center sits 4px above its middle. */
+  .titleBack { height: 36px; }
+  .titleBack :global(svg) { transform: translateY(-4px); }
+  /* Mobile h1 adds 6px to its line box and moves ink 3px; compensate to retain the 24px list gap. */
+  .list > div:first-child h1 { margin-bottom: -3px; }
+  .detailPage {
+    --detail-backbar-top: calc(var(--ds-spacing-11) * 2);
+    --detail-toc-top: calc(var(--detail-backbar-top) + var(--detail-backbar-height) + var(--ds-spacing-2) * 2);
+  }
+}
+@media (max-width: 639px) {
+  .list > div:first-child { margin-bottom: 6px; }
+}

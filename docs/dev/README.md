@@ -6,14 +6,21 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 
 | Subject | Canonical route |
 |---|---|
+| Target Architecture (redesign; approved decisions) | [target-architecture.md](./target-architecture.md) |
 | Cross-stack coding rules | [conventions.md](./conventions.md) |
-| Frontend / Main / Admin / Profile | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
-| Java / Spring Boot / API / DB | [backend/README.md](./backend/README.md) → [backend conventions](./backend/conventions.md) |
+| Public read model conventions | [database-schema-conventions.md](./database-schema-conventions.md) |
+| Public query/access contract (review) | [database-schema-contract.md](./database-schema-contract.md) |
+| Public identity/migration compatibility | [database-migration-mapping.md](./database-migration-mapping.md) |
+| Public Web / Profile frontend rules | [frontend/README.md](./frontend/README.md) → [frontend conventions](./frontend/conventions.md) |
+| Public Portfolio 시각 체계 (토큰, 글자 단계, 레이아웃 문법) | [frontend/design-system.md](./frontend/design-system.md) |
+| Public API target / retired Spring reference | [backend/target-architecture.md](./backend/target-architecture.md) · [Public API conventions](./backend/public-api-conventions.md); legacy Java/Spring notes are historical only |
 | Commands, verification, runtime setup | [development.md](./development.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
 | Local SonarQube policy | [quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) |
 
 ## Reading and authority
+
+Target Architecture owns approved future-state Public decisions. Full physical Schema/Migration and Admin internals belong to Portfolio_Admin; local [contracts](../contracts/README.md) preserve independent consumer requirements. The integrated Spring backend and Vite frontend were removed in E24 (2026-12-18); their stack-specific notes are historical references. Public API is not implemented. Resolve conflicts by distinguishing current code from target policy.
 
 1. Relevant [Product](../product/README.md) meaning or approved workflow design.
 2. This router → relevant Frontend/Backend subject authority.

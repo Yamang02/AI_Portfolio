@@ -1,0 +1,225 @@
+import Link from 'next/link';
+import { ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  CalendarCheck,
+  FolderKanban,
+  GraduationCap,
+  Award,
+  School } from 'lucide-react';
+import { Ticket } from 'lucide-react';
+import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
+import { EventLink } from '@/features/event';
+import { ResumeContact } from '@/features/contact';
+import { MotionTitle } from '@/features/jamo-motion';
+import { ActivityLink } from '@/views/activity-detail';
+import { formatPeriod } from '@/shared/lib/format';
+import { Chip, DefaultThumbnail, IconText, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import styles from './resume.module.css';
+import yearTable from '@/shared/styles/year-table.module.css';
+
+const pages = [
+  { page: 'timeline', href: '/resume', label: '활동 이력' },
+  { page: 'developer', href: '/resume/developer', label: '개발' },
+  { page: 'educator', href: '/resume/educator', label: '교육' },
+  { page: 'entrepreneur', href: '/resume/entrepreneur', label: '사업' },
+] as const;
+
+const fixtureSectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonly string[]> = {
+  developer: ['work', 'projects', 'learning', 'certifications'],
+  educator: ['teaching', 'teaching-career', 'education', 'certifications'],
+  entrepreneur: ['entrepreneur-projects'],
+};
+const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur: '사업가' } as const;
+
+const kinds = {
+  work: { label: '경력', Icon: BriefcaseBusiness },
+  teaching: { label: '교육', Icon: GraduationCap },
+  activity: { label: '활동', Icon: CalendarCheck },
+  event: { label: '행사', Icon: Ticket },
+  project: { label: '프로젝트', Icon: FolderKanban },
+  course: { label: '과정', Icon: BookOpen },
+  certification: { label: '자격', Icon: Award },
+  education: { label: '학력', Icon: School },
+} as const;
+
+function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
+  const { label, Icon } = kinds[kind];
+  return <span className={styles.kind} title={label}><IconText size="body-sm"
+    icon={<Icon aria-hidden="true" />}><span className={styles.srOnly}>{label}</span></IconText></span>;
+}
+
+function ColumnHeader() {
+  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
+}
+
+function sortByStartDate(rows: readonly ResumeRow[]): ResumeRow[] {
+  return [...rows].sort((left, right) => {
+    const leftDate = left.period.start?.value ?? left.period.end?.value ?? '';
+    const rightDate = right.period.start?.value ?? right.period.end?.value ?? '';
+    return rightDate.localeCompare(leftDate);
+  });
+}
+
+function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
+  if (!row.href) return <span>{row.title}</span>;
+  if (row.kind === 'activity' && row.href.startsWith('/activities/')) {
+    return <ActivityLink
+      publicId={decodeURIComponent(row.href.slice('/activities/'.length))}>{row.title}</ActivityLink>;
+  }
+  return <Link href={row.href}>{row.title}</Link>;
+}
+
+function Row({ row }: Readonly<{ row: ResumeRow }>) {
+  return (
+    <div className={styles.row}>
+      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
+      <div className={styles.rowTitle}>
+        <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
+        <RowTitle row={row} />
+      </div>
+      {(row.organization || row.role) && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{[row.organization,
+        row.role].filter(Boolean).join(' · ')}</span>}
+    </div>
+  );
+}
+
+function Group({ group }: Readonly<{ group: ResumeGroup }>) {
+  if (!group.rows.length) return null;
+  return (
+    <div className={styles.group}>
+      {group.title && <h3>{group.title}</h3>}
+      {group.event ? (
+        <div className={styles.event}>
+          <div className={styles.row}>
+            <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{formatPeriod(group.event.period)}</span>
+            <div className={styles.rowTitle}>
+              <span className={styles.mobileLabel}>기록: </span><Kind kind="event" />
+              <EventLink publicId={group.event.publicId}>{group.event.title}</EventLink>
+            </div>
+          </div>
+          <div className={styles.eventRows}>{group.rows.map((row,
+            i) => <Row key={`${row.title}-${i}`} row={row} />)}</div>
+        </div>
+      ) : group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}
+    </div>
+  );
+}
+
+function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly ResumeRow[]; cards: boolean; developer?: boolean }>) {
+  return (
+    <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
+      {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
+        const content = <>
+          {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
+            <DefaultThumbnail icon={<FolderKanban />} />}
+          <div className={styles.projectText}>
+            {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
+            <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
+            {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
+            {cards && row.technologies
+              && <div
+              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}</div>}
+          </div>
+        </>;
+        return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
+          {!cards && !developer && row.href ? <Link className={styles.projectLink} href={row.href}>{content}</Link> : content}
+        </article>;
+      })}
+    </div>
+  );
+}
+
+export function Resume({ data, animateTitle = true }: Readonly<{ data: ResumePage; animateTitle?: boolean }>) {
+  const timelineSections = data.timelineSections
+    ?? (data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : []);
+  const pinnedProjects = data.page === 'timeline' && data.source !== 'api'
+    ? data.sections.find((section) => section.id === 'projects')?.groups.flatMap((group) => group.rows) ?? []
+    : [];
+  const timelineRows = timelineSections.flatMap((section) => section.groups.flatMap((group) => group.rows));
+  const workRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'work'));
+  const educationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'education'));
+  const certificationRows = sortByStartDate(timelineRows.filter((row) => row.kind === 'certification'));
+  const recentProjects = [...pinnedProjects].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')).slice(0, 3);
+  const sections = data.page === 'timeline'
+    ? timelineSections
+    : data.source === 'api'
+      ? data.sections
+      : fixtureSectionIds[data.page].flatMap((id) => data.sections.filter((section) => section.id === id));
+  const visibleSections = sections.filter((section) => section.title && section.groups.some((group) => group.rows.length > 0));
+  const showTimeline = data.page === 'timeline' || data.showTimelineFallback === true;
+  const visibleTimelineSections = timelineSections.filter((section) => section.groups.some((group) => group.rows.length > 0));
+  const displayedSections = showTimeline ? visibleTimelineSections : visibleSections;
+  const presentKinds = new Set(displayedSections.flatMap((section) => section.groups.flatMap((group) => [
+    ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.map((row) => row.kind),
+  ])));
+  return (
+    <ResumeLayout
+      header={
+        <><MotionTitle title="이력" animate={animateTitle} /><div className={styles.header}>
+          <div className={styles.profile}>
+            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
+            <div className={styles.bio}>
+              <div className={styles.identity}>
+                <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+              </div>
+              <p className={styles.summary}>{data.summary}</p>
+            </div>
+          </div>
+          <ResumeContact links={data.links} />
+        </div></>
+      }
+      navigation={
+        <div className={styles.navigationLine}><nav aria-label="이력 페이지" className={styles.navigation}>
+          <Link href={pages[0].href} aria-current={data.page === 'timeline' ? 'page' : undefined}>활동 이력</Link>
+          <div className={styles.roles}>{pages.slice(1).map((page) => (
+            <Link key={page.page} href={page.href} aria-current={data.page === page.page ? 'page' : undefined}>
+              {page.label}
+            </Link>
+          ))}</div>
+        </nav><ul className={styles.legend} aria-label="유형 범례">{(Object.keys(kinds) as (keyof typeof kinds)[])
+          .filter((kind) => presentKinds.has(kind)).map((kind) => {
+            const { label, Icon } = kinds[kind];
+            return <li key={kind}><IconText size="caption" icon={<Icon aria-hidden="true" />}>{label}</IconText></li>;
+          })}</ul></div>
+      }
+    >
+      <div className={styles.resumeSections}>
+      {data.page === 'timeline' && <>
+        <Section title="경력"><ColumnHeader />{workRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>
+        {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
+        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
+        {recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
+        <Section title="전체 이력"><ColumnHeader />{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+          className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
+            section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
+          {section.groups.map((group, i) => <Group key={i} group={group} />)}
+        </YearGroup>)}</Section>
+      </>}
+      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력"><ColumnHeader />{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+        className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
+          section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
+        {section.groups.map((group, i) => <Group key={i} group={group} />)}
+      </YearGroup>)}</Section>}
+      {visibleSections.map((section) => {
+        if (data.page === 'timeline' || data.showTimelineFallback) return null;
+        const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'entrepreneur-projects';
+        const isProjects = data.page === 'developer' && isProjectSection;
+        const isVentures = data.page === 'entrepreneur' && isProjectSection;
+        const actionHref = data.page === 'educator' && (data.source === 'api' ? section.type === 'teaching' : section.id === 'teaching') ? '/teaching' : null;
+        return (
+          <Section key={section.id} title={section.title} action={actionHref && (
+            <Link className={styles.allLink} href={actionHref} aria-label={`${section.title} 전체 보기`} title="전체 보기">
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          )}>
+            {isProjects || isVentures ? (
+              <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} developer={isProjects} />
+            ) : <><ColumnHeader />{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
+          </Section>
+        );
+      })}
+      </div>
+    </ResumeLayout>
+  );
+}

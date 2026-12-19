@@ -1,0 +1,46 @@
+import { User, Users } from 'lucide-react';
+import type { Project } from '@/entities/project';
+import { ListBackLink } from '@/features/list-query';
+import { extractHeadings, Markdown } from '@/features/markdown';
+import { formatPeriod } from '@/shared/lib/format';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, SiteIconLink, TimelineList } from '@/shared/ui';
+import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
+import styles from './detail.module.css';
+import detailStyles from '@/shared/ui/detail-grammar.module.css';
+
+export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
+  const back = <div className={styles.back}><ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} /></div>;
+  const headings = [
+    ...(project.overview ? extractHeadings(project.overview, 'overview-') : []),
+    ...(project.contributions ? [{ id: 'contributions', label: '기여' }] : []),
+    ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
+    ...(project.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : []),
+  ];
+  const attributes = [
+    project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{project.participation === 'team' ? '팀' : '개인'}</IconText>,
+    project.status && <span key="status">{{ in_progress: '진행 중', completed: '완료', on_hold: '보류' }[project.status]}</span>,
+    ...project.roles.map((role) => <span key={role}>{role}</span>),
+  ].filter(Boolean);
+  const infoGroups = [
+    { label: '속성', content: <div className={detailStyles.infoInline}>{attributes}</div> },
+    { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
+    { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
+  ];
+  return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
+    header={<header className={detailStyles.header}>
+      <DetailTitle back={back}><h1>{project.title}</h1></DetailTitle>
+      <p className={detailStyles.metadata}>{formatPeriod(project.period)}</p>
+    </header>}>
+      {project.coverUrl && <CoverImage url={project.coverUrl} title={project.title} />}
+      {project.summary && <p className={detailStyles.summary}>{project.summary}</p>}
+      {project.overview && <div className={styles.body}><Markdown headingPrefix="overview-">{project.overview}</Markdown></div>}
+        {project.contributions
+          && <Section
+          id="contributions" title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
+        {project.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={project.related.map((item) => ({
+          href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
+          title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
+          content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
+        }))} /></Section>}
+  </DetailLayout>;
+}

@@ -1,0 +1,7 @@
+.coverHeader { display: none; }
+.mediaBody { display: block; }
+.detailsections > section:first-child { margin-top: 48px; }
+.performance { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
+.performanceInline { display: none; }
+ .mediaBody + section { margin-top: 48px; }
+@media (max-width: 1023px) { .coverHeader { display: block; } .mediaBody { display: none; } }

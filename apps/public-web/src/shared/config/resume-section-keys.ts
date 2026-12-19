@@ -1,0 +1,8 @@
+// These are environment independent Web composition keys supplied by Admin.
+export const RESUME_ROLE_SECTION_CONFIG = {
+  developer: ["work", "projects", "learning", "certifications"],
+  educator: ["teaching", "teaching-career", "education", "certifications"],
+  entrepreneur: ["entrepreneur-projects"],
+} as const satisfies Readonly<Record<"developer" | "educator" | "entrepreneur", readonly string[]>>;
+
+export const TEACHING_REPRESENTATIVE_ORGANIZATION_SECTION_KEY = "teaching-organizations";

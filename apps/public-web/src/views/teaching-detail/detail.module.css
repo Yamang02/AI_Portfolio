@@ -1,0 +1,3 @@
+.coverHeader { display: block; }
+.performanceBand + section, .detailsections > section:first-child { margin-top: 48px; }
+:global([class*="summary"]) + .performanceBand { margin-top: var(--ds-spacing-6); }

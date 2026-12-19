@@ -1,0 +1,767 @@
+{
+  "repository": "public",
+  "files": 357,
+  "links": 775,
+  "allLinks": 974,
+  "errors": [
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../epic/ux-data-loading-optimization.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx#L31-L42",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/useArticleQuery.ts#L32",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/useArticleQuery.ts#L21",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx#L125",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/useArticleQuery.ts#L28-L34",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/articleApi.ts#L57-L63",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx#L31",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/useArticleQuery.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx#L125",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/articleApi.ts#L57-L63",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleDetailPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/useArticleQuery.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/entities/article/api/articleApi.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/article-detail-flash-issue.md",
+      "target": "../../frontend/src/main/pages/ProjectDetailPage",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/frontend-structure-refactoring.md",
+      "target": "../../epic/frontend-structure-optimization.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/remaining-tasks.md",
+      "target": "../../epic/frontend-structure-optimization.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../epic/ux-data-loading-optimization.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleListPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/main/pages/ProjectsListPage/ProjectsListPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/shared/hooks/useContentHeightRecalc.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ProjectCard.tsx#L194-L199",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ArticleCard.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ProjectCard.tsx#L68-L133",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ArticleCard.tsx#L42-L107",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/shared/hooks/useContentHeightRecalc.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/main/pages/ArticleListPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/main/pages/ProjectsListPage/ProjectsListPage.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ProjectCard.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/design-system/components/Card/ArticleCard.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/admin/shared/ui/markdown/MarkdownEditor.tsx#L1-L33",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/admin/api/adminUploadApi.ts#L53-L69",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/web/admin/controller/AdminUploadController.java#L41-L149",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/web/admin/controller/AdminUploadController.java#L332",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/admin/shared/ui/markdown/MarkdownEditor.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/admin/pages/ArticleEdit.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../frontend/src/admin/api/adminUploadApi.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/web/admin/controller/AdminUploadController.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/scroll-height-calculation-issue.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/application/admin/service/ImageUploadService.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/structure-improvement-after-phase6.md",
+      "target": "../../epic/frontend-structure-optimization.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/backlog/archive/structure-improvement-after-phase6.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-6-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/P01-infrastructure-analysis.md",
+      "target": "../../technical/infrastructure/inventory.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/P01-infrastructure-analysis.md",
+      "target": "../../technical/infrastructure/inventory.private.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/P01-infrastructure-analysis.md",
+      "target": "../../technical/infrastructure/README.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/Readme.md",
+      "target": "../../technical/infrastructure/inventory.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/Readme.md",
+      "target": "../../technical/infrastructure/inventory.private.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E02.2026-04-02_infrastructure-as-code/Readme.md",
+      "target": "../../technical/infrastructure/README.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E04.2026-04-03_article-statistics-null-safety/P05.skill-review-and-remediation.md",
+      "target": "../../basis/coding/CC-01-logic-level-rules.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E04.2026-04-03_article-statistics-null-safety/Readme.md",
+      "target": "../../basis/coding/CC-01-logic-level-rules.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/E16.2026-04-12_infra-audit-and-domain-strategy/Readme.md",
+      "target": "../../E17.2026-04-12_multi-site-schema-and-content-model/",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ai-service-migration/03-migration-steps.md",
+      "target": "./04-testing-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/files-to-modify.md",
+      "target": "./implementation-plan.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/files-to-modify.md",
+      "target": "./implementation-plan.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-migration/migration-guide.md",
+      "target": "./architecture.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../backlog/archive/frontend-structure-refactoring.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../backlog/archive/remaining-tasks.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../backlog/archive/structure-improvement-after-phase6.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../technical/architecture/frontend-architecture.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../technical/guides/frontend/fsd-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/frontend-structure-optimization.md",
+      "target": "../technical/architecture/structure-analysis-and-improvements.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-3-completion.md",
+      "target": "../../technical/design-system/color-palette.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-3-design.md",
+      "target": "../../technical/design-system/color-palette.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-3-design.md",
+      "target": "../../technical/design-system/phase-3-implementation-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-3-design.md",
+      "target": "../../technical/design-system/phase-3-usage-examples.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-4-5-checklist.md",
+      "target": "../../technical/design-system/color-palette-revised.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-4-5-enhancement-design.md",
+      "target": "../../technical/design-system/color-palette-revised.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-4-5-enhancement-design.md",
+      "target": "../../technical/design-system/color-palette-revised.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-4-design.md",
+      "target": "../../technical/design-system/color-palette.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-7-design.md",
+      "target": "../../frontend/HARDCODED_COLORS_REPORT.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/phase-7-design.md",
+      "target": "../../frontend/src/design-system/tokens/colors.ts",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/README.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/current-state.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-1-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-1-completion.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-2-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-2-completion.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-3-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-3-completion.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-4-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-4-5-enhancement-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-5-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-5-completion.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-6-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-6-checklist.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/epic/portfolio-renewal-refactor/phase-6-completion.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/technical/design-system/",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/technical/architecture/frontend-architecture.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/portfolio-renewal-refactor/PR_MESSAGE.md",
+      "target": "./docs/technical/architecture/structure-analysis-and-improvements.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-checklist.md",
+      "target": "../../technical/architecture/backend-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-checklist.md",
+      "target": "../../technical/guides/backend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-checklist.md",
+      "target": "../../technical/architecture/frontend-architecture.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-checklist.md",
+      "target": "../../technical/guides/frontend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-design.md",
+      "target": "frontend/src/admin/shared/ui/markdown/MarkdownEditor.tsx#L1",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-1-design.md",
+      "target": "frontend/src/shared/ui/markdown/MarkdownRenderer.tsx#L1",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-2-checklist.md",
+      "target": "../../technical/architecture/backend-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-2-checklist.md",
+      "target": "../../technical/guides/backend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-2-checklist.md",
+      "target": "../../technical/architecture/frontend-architecture.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/phase-2-checklist.md",
+      "target": "../../technical/guides/frontend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "uploaded-url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "image-url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/PRD.md",
+      "target": "url",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/README.md",
+      "target": "../../technical/guides/agent-development-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/README.md",
+      "target": "../../technical/guides/backend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/profile-article/README.md",
+      "target": "../../technical/guides/frontend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-architecture-review-evaluation.md",
+      "target": "../ai/agent_guideline/backend/hexagonal-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-architecture-review.md",
+      "target": "../ai/agent_guideline/backend/hexagonal-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-architecture-review.md",
+      "target": "../ai/agent_guideline/backend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-service-refactoring-todo.md",
+      "target": "../ai/agent_guideline/backend/hexagonal-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-service-refactoring-todo.md",
+      "target": "../ai/agent_guideline/backend/crud-template-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/refactor/backend-service-refactoring-todo.md",
+      "target": ".claude/CLAUDE.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/seo-aeo-optimization/README.md",
+      "target": "./deployment-update.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/checklist.md",
+      "target": "../../backlog/archive/article-detail-flash-issue.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/checklist.md",
+      "target": "../../backlog/archive/scroll-height-calculation-issue.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/design.md",
+      "target": "../../frontend/src/entities/article/ui/ArticleCard/ArticleCard.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/design.md",
+      "target": "../../frontend/src/entities/project/ui/ProjectCard/ProjectCard.tsx",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/README.md",
+      "target": "../../backlog/archive/article-detail-flash-issue.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/README.md",
+      "target": "../../backlog/archive/scroll-height-calculation-issue.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/epic/archive/legacy-epics/ux-data-loading-optimization/README.md",
+      "target": "../../backlog/archive/scroll-height-calculation-issue.md#마크다운-에디터-이미지-업로드-개선-방안",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/application/portfolio/PortfolioService.java#L104",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/persistence/postgres/PostgresPortfolioRepository.java#L61-L82",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/web/controller/DataController.java#L65-L71",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/config/CacheConfig.java#L36-L48",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/application/portfolio/PortfolioApplicationService.java#L29-L34",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/application/portfolio/PortfolioService.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/web/controller/DataController.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/persistence/postgres/PostgresPortfolioRepository.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../backend/src/main/java/com/aiportfolio/backend/infrastructure/config/CacheConfig.java",
+      "kind": "path"
+    },
+    {
+      "file": "docs/issues/cache/cache-and-data-processing-improvements.md",
+      "target": "../../.claude/CLAUDE.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/architecture/current-service-architecture.md",
+      "target": "./guides/backend-architecture-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/architecture/structure-analysis-and-improvements.md",
+      "target": "../../backlog/features/structure-improvement-after-phase6.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/architecture/structure-analysis-and-improvements.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-6-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/architecture/structure-analysis-and-improvements.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-6-checklist.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/design-system/color-palette-revised.md",
+      "target": "../epic/portfolio-renewal-refactor/phase-4-5-enhancement-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/design-system/color-palette.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-4-5-enhancement-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/design-system/phase-3-implementation-guide.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-3-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/design-system/phase-3-usage-examples.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-3-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/design-system/phase-3-usage-examples.md",
+      "target": "../../epic/portfolio-renewal-refactor/phase-3-design.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/guides/DEVELOPMENT.md",
+      "target": "./ai-service-architecture-layers.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/guides/DEVELOPMENT.md",
+      "target": "./ai-service-data-flow.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/guides/DEVELOPMENT.md",
+      "target": "./deployment/deployment-strategy.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/guides/frontend/style-guide.md",
+      "target": "../design-system/usage-guide.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/infrastructure/inventory.md",
+      "target": "./terraform-migration-plan.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/infrastructure/README.md",
+      "target": "./terraform-migration-plan.md",
+      "kind": "path"
+    },
+    {
+      "file": "docs/technical/infrastructure/README.md",
+      "target": "./terraform-migration-plan.md",
+      "kind": "path"
+    }
+  ],
+  "active": {
+    "files": 77,
+    "links": 148,
+    "allLinks": 150,
+    "errors": []
+  },
+  "preExistingBrokenLinks": 157,
+  "introduced": [],
+  "method": "Markdown inline/image/reference destinations outside fenced examples; relative filesystem targets and GitHub-style heading anchors; external URLs and authoring placeholders excluded. Historical source resolves relative to original repository, not copied code."
+}

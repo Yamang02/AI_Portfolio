@@ -1,7 +1,7 @@
 # Backend conventions
 
-> Status: maintained
-> Scope: `backend/`
+> Status: historical reference (integrated backend removed in E24, 2026-12-18)
+> Scope: removed `backend/` Java/Spring implementation
 
 이 문서는 Java/Spring Boot 백엔드 코딩 관례를 소유한다. 공통 원칙은 [../conventions.md](../conventions.md)를 따른다.
 
