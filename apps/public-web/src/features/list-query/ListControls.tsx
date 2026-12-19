@@ -12,7 +12,8 @@ import { ListRestoration } from './restoration';
 import styles from './list.module.css';
 import selection from '@/shared/ui/selection.module.css';
 
-type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean }>;
+// visibleCount collapses a long option list behind a "더 보기" toggle; selected options always stay visible.
+type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean; visibleCount?: number }>;
 type Ending = Readonly<{ kind: 'all' }> | Readonly<{ kind: 'more'; size: number }> |
   Readonly<{ kind: 'pages'; size: number; pageCount: number }>;
 type Props = Readonly<{
@@ -43,7 +44,7 @@ export function ListControls({ query: serverQuery,
   const [pending, startTransition] = useTransition();
   const [query, setOptimisticQuery] = useOptimistic(serverQuery);
   const [search, setSearch] = useState(query.search ?? '');
-  const [visibleSeries, setVisibleSeries] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     const update = () => setSearch(new URLSearchParams(window.location.search).get('search') ?? '');
     window.addEventListener('popstate', update);
@@ -72,7 +73,12 @@ export function ListControls({ query: serverQuery,
     navigate({ ...query, selections: { ...query.selections, [group.key]: selected } });
   }
   function groupControls(group: Group, isFilter = false) {
-    const options = group.key === 'series' && !visibleSeries ? group.options.slice(0, 5) : group.options;
+    const visibleCount = group.visibleCount ?? (group.key === 'series' ? 5 : undefined);
+    const collapsed = visibleCount !== undefined && group.options.length > visibleCount && !expandedGroups.has(group.key);
+    const selected = query.selections[group.key] ?? [];
+    const options = collapsed
+      ? group.options.filter((option, index) => index < visibleCount || selected.includes(option.id))
+      : group.options;
     return (
       <fieldset key={group.key} className={`${styles.group} ${isFilter ? styles.filterGroup : ''}`}>
         <legend><span>{group.label}</span></legend>
@@ -97,8 +103,10 @@ export function ListControls({ query: serverQuery,
             <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </label>
         ))}
-        {group.key === 'series' && group.options.length > 5 && !visibleSeries &&
-          <button type="button" onClick={() => setVisibleSeries(true)}>더 보기</button>}
+        {collapsed &&
+          <button type="button" onClick={() => setExpandedGroups(new Set([...expandedGroups, group.key]))}>
+            더 보기 <span className={styles.count}>{group.options.length - options.length}</span>
+          </button>}
         </div>
       </fieldset>
     );

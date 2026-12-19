@@ -1,5 +1,6 @@
 import { User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
+import { participationLabels, statusLabels } from '@/entities/project/labels';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
@@ -17,8 +18,8 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
     ...(project.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : []),
   ];
   const attributes = [
-    project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{project.participation === 'team' ? '팀' : '개인'}</IconText>,
-    project.status && <span key="status">{{ in_progress: '진행 중', completed: '완료', on_hold: '보류' }[project.status]}</span>,
+    project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{participationLabels[project.participation]}</IconText>,
+    project.status && <span key="status">{statusLabels[project.status]}</span>,
     ...project.roles.map((role) => <span key={role}>{role}</span>),
   ].filter(Boolean);
   const infoGroups = [
