@@ -15,6 +15,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Public Portfolio 시각 체계 (토큰, 글자 단계, 레이아웃 문법) | [frontend/design-system.md](./frontend/design-system.md) |
 | Public API target / retired Spring reference | [backend/target-architecture.md](./backend/target-architecture.md) · [Public API conventions](./backend/public-api-conventions.md); legacy Java/Spring notes are historical only |
 | Commands, verification, runtime setup | [development.md](./development.md) |
+| Branches, PRs, merge methods | [branching.md](./branching.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
 | Local SonarQube policy | [quality basis](../basis/quality/SQ-01-local-sonarqube-workflow.md) |
 
