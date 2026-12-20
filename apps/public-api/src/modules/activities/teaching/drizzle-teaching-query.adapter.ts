@@ -34,6 +34,7 @@ import {
   technologyReference,
   writing,
 } from '../../../database/schema';
+import { publicTeachingOrganization } from '../shared/organization-visibility';
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { normalizeManagedAssetUrl } from '../../../shared/application/markdown';
 import {
@@ -255,7 +256,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         .from(teaching)
         .innerJoin(
           organizationRelation,
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
         )
         .innerJoin(
           organization,
@@ -294,7 +295,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
           eq(organization.id, organizationRelation.organizationId),
         )
         .where(and(
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
           sql`${organization.name} ILIKE ${pattern} ESCAPE '!'`,
         ));
       conditions.push(or(
@@ -312,7 +313,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       const matchingOrganization = this.db.select({ id: organizationRelation.id })
         .from(organizationRelation)
         .where(and(
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
           inArray(
             organizationRelation.organizationId,
             criteria.organizationIds.map(Number),
@@ -395,7 +396,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       .from(teaching)
       .innerJoin(
         organizationRelation,
-        eq(organizationRelation.teachingId, teaching.id),
+        and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
       .where(publishedPredicate(teaching))
@@ -408,7 +409,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
       .innerJoin(
         organizationRelation,
-        eq(organizationRelation.teachingId, teaching.id),
+        and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
       .where(this.filters(criteria, 'organization'))
@@ -494,7 +495,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         ),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
-      .where(inArray(organizationRelation.teachingId, ids))
+      .where(and(inArray(organizationRelation.teachingId, ids), publicTeachingOrganization))
       .orderBy(
         asc(organizationRelation.teachingId),
         asc(organizationRelation.sortOrder),
