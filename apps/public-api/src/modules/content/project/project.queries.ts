@@ -15,4 +15,8 @@ export class ProjectQueries {
   detail(publicId: string) {
     return this.readPort.detail(publicId);
   }
+
+  async featured() {
+    return { items: await this.readPort.featured() };
+  }
 }

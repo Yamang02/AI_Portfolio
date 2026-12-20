@@ -29,7 +29,10 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
   const kind = mapResumeRowKind(dto.kind);
   if (!kind) return undefined;
   const period = mapApiPeriod(dto.period) ?? {};
-  const organization = dto.organizations?.map(({ name }) => name).join(" · ") || dto.organization;
+  const [firstOrganization, ...otherOrganizations] = dto.organizations ?? [];
+  const organization = firstOrganization
+    ? `${firstOrganization.name}${otherOrganizations.length ? ` 외 ${otherOrganizations.length}곳` : ""}`
+    : dto.organization;
   const role = dto.roles?.join(" · ");
   const href = dto.publicId && (kind === "project" || kind === "teaching" || kind === "activity")
     ? `/${RESUME_PATH_BY_KIND[kind]}/${encodeURIComponent(dto.publicId)}`
@@ -42,6 +45,7 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
     ...(role ? { role } : {}),
     ...(href ? { href } : {}),
     ...(dto.summary !== undefined ? { summary: dto.summary } : {}),
+    ...(dto.highlights?.length ? { highlights: dto.highlights } : {}),
     ...(dto.coverUrl !== undefined ? { coverUrl: dto.coverUrl } : {}),
     ...(dto.technologies?.length ? { technologies: dto.technologies.map(({ name }) => name) } : {}),
     ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
@@ -49,6 +53,11 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
     ...(dto.showPeriod !== undefined ? { showPeriod: dto.showPeriod } : {}),
     ...(dto.showCount !== undefined ? { showCount: dto.showCount } : {}),
     ...(dto.showDuration !== undefined ? { showDuration: dto.showDuration } : {}),
+    ...(dto.projects?.length ? { projects: dto.projects.map((project) => ({
+      title: project.title,
+      href: `/${RESUME_PATH_BY_KIND.project}/${encodeURIComponent(project.publicId)}`,
+      period: mapApiPeriod(project.period) ?? {},
+    })) } : {}),
   };
 }
 
@@ -112,7 +121,7 @@ export function mapApiResume(
   sectionKeysByRole?: ResumeRoleSectionKeyMap,
 ): ResumePage {
   const sections = dto.sections
-    .filter((section) => section.type !== "skill" && section.type !== "technology")
+    .filter((section) => section.type !== "technology")
     .map(mapResumeSection);
   const timelineSections = mapTimeline(dto.timeline);
   let selectedSections: readonly ResumeSection[];
@@ -125,6 +134,7 @@ export function mapApiResume(
     source: "api",
     name: dto.name,
     ...(dto.characterAssetUrl !== undefined ? { imageUrl: dto.characterAssetUrl } : {}),
+    ...(dto.nickname ? { nickname: dto.nickname } : {}),
     headline: dto.headline ?? "",
     summary: page === "timeline" ? dto.summary ?? "" : roleIntro ?? "",
     links: dto.links.map(mapApiLink),

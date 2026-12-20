@@ -16,7 +16,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
   const sections = activitySections(activity);
   const back = <div className={styles.back}><ActivityBack publicId={activity.publicId} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoInline}>
+    { label: '속성', content: <div className={detailStyles.infoLines}>
       {activity.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
       {activity.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
     </div> },
@@ -28,11 +28,12 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
     { label: '자료', content: <div className={detailStyles.linkButtons}>{activity.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<><header className={detailStyles.header}><DetailTitle back={back}><h1>{activity.title}</h1></DetailTitle>
+    header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ActivityBack publicId={activity.publicId} showLabel />}><h1>{activity.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{activity.type.name} · {formatPeriod(activity.period)}</p>
     </header>{activity.coverUrl && <div className={styles.coverHeader}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}</>}>
       {activity.coverUrl && <div className={styles.mediaBody}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}
-      {activity.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{activity.description}</Markdown></div>}
+      {activity.description && <Section id="overview" title="개요"><div className={detailStyles.overview}>
+        <Markdown headingPrefix="overview-">{activity.description}</Markdown></div></Section>}
       {activity.sessions.length > 0 && <Sessions sessions={activity.sessions} />}
       {activity.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={activity.related.map((item) => ({
         href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,

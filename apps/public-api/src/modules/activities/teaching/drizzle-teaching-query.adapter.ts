@@ -25,8 +25,8 @@ import {
   project,
   publicReadSchema,
   relatedContent,
-  skill,
-  skillReference,
+  tag,
+  tagReference,
   teaching,
   teachingPublicPerformance,
   teachingType,
@@ -34,6 +34,7 @@ import {
   technologyReference,
   writing,
 } from '../../../database/schema';
+import { publicTeachingOrganization } from '../shared/organization-visibility';
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { normalizeManagedAssetUrl } from '../../../shared/application/markdown';
 import {
@@ -255,7 +256,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         .from(teaching)
         .innerJoin(
           organizationRelation,
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
         )
         .innerJoin(
           organization,
@@ -294,7 +295,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
           eq(organization.id, organizationRelation.organizationId),
         )
         .where(and(
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
           sql`${organization.name} ILIKE ${pattern} ESCAPE '!'`,
         ));
       conditions.push(or(
@@ -312,7 +313,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       const matchingOrganization = this.db.select({ id: organizationRelation.id })
         .from(organizationRelation)
         .where(and(
-          eq(organizationRelation.teachingId, teaching.id),
+          and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
           inArray(
             organizationRelation.organizationId,
             criteria.organizationIds.map(Number),
@@ -395,7 +396,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       .from(teaching)
       .innerJoin(
         organizationRelation,
-        eq(organizationRelation.teachingId, teaching.id),
+        and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
       .where(publishedPredicate(teaching))
@@ -408,7 +409,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
       .innerJoin(
         organizationRelation,
-        eq(organizationRelation.teachingId, teaching.id),
+        and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
       .where(this.filters(criteria, 'organization'))
@@ -456,10 +457,10 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     const result = new Map<number, TeachingExpansion>();
     if (!ids.length) return result;
 
-    const [organizations, skills, technologies, events, resources, markdownUrls] =
+    const [organizations, topics, technologies, events, resources, markdownUrls] =
       await Promise.all([
         this.organizations(ids),
-        this.skills(ids),
+        this.topics(ids),
         this.technologies(ids),
         this.events(ids),
         this.resources(ids),
@@ -468,7 +469,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     for (const root of roots) {
       result.set(root.id, {
         organizations: organizations.get(root.id) ?? [],
-        skills: skills.get(root.id) ?? [],
+        topics: topics.get(root.id) ?? [],
         technologies: technologies.get(root.id) ?? [],
         events: events.get(root.id) ?? [],
         resources: resources.get(root.id) ?? [],
@@ -494,7 +495,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         ),
       )
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
-      .where(inArray(organizationRelation.teachingId, ids))
+      .where(and(inArray(organizationRelation.teachingId, ids), publicTeachingOrganization))
       .orderBy(
         asc(organizationRelation.teachingId),
         asc(organizationRelation.sortOrder),
@@ -515,23 +516,24 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     return grouped;
   }
 
-  private async skills(ids: readonly number[]) {
+  // Teaching topics are tags (2026-12-20): a short fixed list chosen per teaching in Admin.
+  private async topics(ids: readonly number[]) {
     const rows = await this.db.select({
-      ownerId: skillReference.teachingId,
-      id: skill.id,
-      name: skill.name,
+      ownerId: tagReference.teachingId,
+      id: tag.id,
+      name: tag.name,
     })
-      .from(skillReference)
+      .from(tagReference)
       .innerJoin(
         teaching,
         and(
-          eq(teaching.id, skillReference.teachingId),
+          eq(teaching.id, tagReference.teachingId),
           publishedPredicate(teaching),
         ),
       )
-      .innerJoin(skill, eq(skill.id, skillReference.skillId))
-      .where(inArray(skillReference.teachingId, ids))
-      .orderBy(asc(skillReference.teachingId), asc(skill.name), asc(skill.id));
+      .innerJoin(tag, eq(tag.id, tagReference.tagId))
+      .where(inArray(tagReference.teachingId, ids))
+      .orderBy(asc(tagReference.teachingId), asc(tag.name), asc(tag.id));
     return this.groupNamedRows(rows);
   }
 
@@ -798,7 +800,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       performance: mapTeachingPerformance(root.performanceCount, root.durationMinutes),
       ...(root.coverUrl ? { coverUrl: root.coverUrl } : {}),
       ...(excerpt ? { descriptionExcerpt: excerpt } : {}),
-      skills: mapNamedRows(expansion?.skills ?? []),
+      topics: mapNamedRows(expansion?.topics ?? []),
       technologies: mapNamedRows(expansion?.technologies ?? []),
       events: (expansion?.events ?? []).flatMap((row) => {
         const reference = mapContentReference(row.publicId, row.title);
@@ -842,7 +844,7 @@ type TeachingRoot = {
 
 type TeachingExpansion = {
   readonly organizations: readonly NamedRow[];
-  readonly skills: readonly NamedRow[];
+  readonly topics: readonly NamedRow[];
   readonly technologies: readonly NamedRow[];
   readonly events: readonly { readonly publicId: string; readonly title: string }[];
   readonly resources: readonly Link[];

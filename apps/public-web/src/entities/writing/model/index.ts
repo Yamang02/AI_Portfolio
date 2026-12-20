@@ -13,7 +13,7 @@ export type Writing = {
   readonly body?: string;
   readonly excerpt?: string;
   readonly coverUrl?: string;
-  readonly publishedAt: string;
+  readonly publishedAt?: string;
   readonly technologies: readonly string[];
   readonly technologyIds: readonly string[];
   readonly tags: readonly string[];
@@ -28,6 +28,8 @@ export type WritingQuery = {
   readonly year?: readonly string[];
   readonly technology?: readonly string[];
   readonly tag?: readonly string[];
+  /** Project public IDs; a post matches when it links to the project in either direction. */
+  readonly project?: readonly string[];
   readonly sort?: "recent" | "oldest";
   readonly page?: number
 };

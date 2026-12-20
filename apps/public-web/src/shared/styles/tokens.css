@@ -45,6 +45,13 @@
   --ds-global-attention-light: #C2553F;
   --ds-global-attention-dark: #E07A63;
   --ds-color-attention: var(--ds-global-attention-light);
+  /* Featured marker: a plain clear yellow star. */
+  --ds-global-featured-light: #F5B700;
+  --ds-global-featured-dark: #FFC933;
+  --ds-color-featured: var(--ds-global-featured-light);
+  --ds-global-on-featured-light: #1E2427;
+  --ds-global-on-featured-dark: #15191B;
+  --ds-color-on-featured: var(--ds-global-on-featured-light);
   --ds-text-display-lg-size: 36px;
   --ds-text-display-lg-leading: 1.25;
   --ds-text-display-lg-weight: 700;
@@ -102,5 +109,7 @@
     --ds-color-border-default: var(--ds-global-border-default-dark);
     --ds-color-border-focus: var(--ds-global-border-focus-dark);
     --ds-color-attention: var(--ds-global-attention-dark);
+    --ds-color-featured: var(--ds-global-featured-dark);
+    --ds-color-on-featured: var(--ds-global-on-featured-dark);
   }
 }

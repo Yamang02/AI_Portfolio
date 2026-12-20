@@ -27,7 +27,7 @@ export function mapApiTeachingListItem(item: ApiTeachingSummary): TeachingListIt
     ...(item.coverUrl !== undefined ? { coverUrl: item.coverUrl } : {}),
     ...(item.descriptionExcerpt !== undefined ? { description: item.descriptionExcerpt } : {}),
     resources: item.resources.map(mapApiLink),
-    skills: item.skills.map(({ name }) => name),
+    topics: item.topics.map(({ name }) => name),
     technologies: item.technologies.map(({ name }) => name),
     events: item.events.map(mapApiContentReference),
   };
@@ -46,7 +46,7 @@ export function mapApiTeachingDetail(item: ApiTeachingDetail): Teaching {
     ...(item.description !== undefined ? { description: item.description } : {}),
     sessions: item.sessions.map(mapApiSession),
     resources: item.resources.map(mapApiLink),
-    skills: item.skills.map(({ name }) => name),
+    topics: item.topics.map(({ name }) => name),
     technologies: item.technologies.map(({ name }) => name),
     events: item.events.map(mapApiContentReference),
     related: item.related.map(mapApiRelatedContent),

@@ -69,6 +69,15 @@ export class WritingListQueryDto {
   @Matches(/^\d+$/, { each: true })
   tagIds?: string[];
 
+  @ApiPropertyOptional({ type: [String], description: 'Project public IDs; a post matches when it links to the project in either direction.' })
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) => repeated(value))
+  @IsArray()
+  @ArrayMaxSize(100)
+  @IsString({ each: true })
+  @MaxLength(200, { each: true })
+  projectIds?: string[];
+
   @ApiPropertyOptional({ default: 0, minimum: 0 })
   @IsOptional()
   @Type(() => Number)
@@ -110,6 +119,9 @@ export class WritingFacetsDto {
 
   @ApiProperty({ type: [CategoryCountDto] })
   tag!: CategoryCountDto[];
+
+  @ApiProperty({ type: [CategoryCountDto], description: 'Projects the listed posts link to, in either direction.' })
+  project!: CategoryCountDto[];
 }
 
 export class WritingSummaryDto {
@@ -131,8 +143,8 @@ export class WritingSummaryDto {
   @ApiPropertyOptional()
   coverUrl?: string;
 
-  @ApiProperty({ format: 'date-time' })
-  publishedAt!: string;
+  @ApiPropertyOptional({ format: 'date-time', description: 'First publication time, omitted when unknown for legacy content.' })
+  publishedAt?: string;
 
   @ApiProperty({ type: [NamedReferenceDto] })
   technologies!: NamedReferenceDto[];

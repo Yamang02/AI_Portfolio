@@ -133,18 +133,22 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
   const h1 = page.getByRole('heading', { name: '기록 아카이브', level: 1 });
   const titleRow = h1.locator('..');
   const inlineBack = titleRow.getByRole('link', { name: '프로젝트 목록으로 돌아가기' });
-  await expect(inlineBack).toHaveAttribute('title', '프로젝트 목록으로 돌아가기');
-  await expect(inlineBack).toHaveText('');
-  await expect(inlineBack).toHaveCSS('text-decoration-line', 'none');
-  await expect(inlineBack).toHaveCSS('width', '44px');
-  await expect(inlineBack).toHaveCSS('height', '44px');
-  await expect(inlineBack.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  // Narrow screens put "< 프로젝트 목록" on the line above the title instead.
+  const eyebrowBack = page.locator('main [class*="eyebrowBack"]').getByRole('link', { name: '프로젝트 목록으로 돌아가기' });
+  const visibleBack = testInfo.project.name === 'narrow' ? eyebrowBack : inlineBack;
+  await expect(visibleBack).toHaveAttribute('title', '프로젝트 목록으로 돌아가기');
+  await expect(visibleBack).toHaveText(testInfo.project.name === 'narrow' ? '프로젝트 목록' : '');
+  await expect(visibleBack).toHaveCSS('text-decoration-line', 'none');
+  if (testInfo.project.name === 'narrow') await expect(inlineBack).toBeHidden();
+  else await expect(inlineBack).toHaveCSS('width', '44px');
+  await expect(visibleBack).toHaveCSS('height', '44px');
+  await expect(visibleBack.locator('svg')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('main [class*="backBar"]')).toBeHidden();
   await expect(page.getByRole('heading', { name: '사용 기술' })).toHaveCount(0);
   await expect(page.locator('main header p')).toHaveCount(1);
   const content = await page.locator('main [class*="detailintro"]').boundingBox();
   const titleBox = await h1.boundingBox();
-  const svgBox = await inlineBack.locator('svg').boundingBox();
+  const svgBox = await visibleBack.locator('svg').boundingBox();
   if (testInfo.project.name === 'wide') {
     const shell = await page.locator('header').first().boundingBox();
     expect(Math.abs((titleBox!.y - shell!.y - shell!.height) - resumeOffset)).toBeLessThanOrEqual(2);
@@ -166,7 +170,7 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
           return value;
         })() };
     });
-    expect(Math.abs(svgBox!.x + svgBox!.width - content!.x + 8)).toBeLessThanOrEqual(2);
+    expect(Math.abs(svgBox!.x + svgBox!.width - content!.x + 16)).toBeLessThanOrEqual(2);
     expect(Math.abs(info!.x - content!.x - content!.width - 48)).toBeLessThanOrEqual(1);
     expect(Math.abs(info!.width - 240)).toBeLessThanOrEqual(1);
     const titleRowBox = await titleRow.boundingBox();
@@ -231,10 +235,12 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     expect(narrowResumeOffset).toBeCloseTo(40, 0);
     expect(narrowResumeHeading!.y + narrowResumeHeading!.height).toBeLessThanOrEqual(narrowAvatar!.y);
     await page.goto('/projects/archive');
-    const narrowDetailHeading = await page.getByRole('heading', { name: '기록 아카이브', level: 1 }).boundingBox();
+    // The back line now leads the header; its text line sits where the title used to start.
+    const narrowFirstLine = await page.locator('main [class*="eyebrowBack"] a span').boundingBox();
     const narrowShell = await page.locator('header').first().boundingBox();
-    expect(Math.abs((narrowDetailHeading!.y - narrowShell!.y - narrowShell!.height) - narrowResumeOffset)).toBeLessThanOrEqual(2);
-    expect(titleBox!.x).toBeGreaterThan(svgBox!.x + svgBox!.width);
+    expect(Math.abs((narrowFirstLine!.y - narrowShell!.y - narrowShell!.height) - narrowResumeOffset)).toBeLessThanOrEqual(4);
+    expect(svgBox!.y + svgBox!.height).toBeLessThanOrEqual(titleBox!.y);
+    expect(Math.abs(titleBox!.x - content!.x)).toBeLessThanOrEqual(1);
     await expect(page.getByRole('button', { name: '목차 열기' })).toBeHidden();
     const metadata = await page.locator('main header p').first().innerText();
     expect(metadata).toBe('2023.03 – 2024.02');
@@ -298,21 +304,18 @@ test('writing uses the selected series and its boundary neighbors', async ({ pag
   await expect(previousMemo).toContainText('이전');
 });
 
-test('T04 related content uses timeline rows and R3 media and summary order', async ({ page }) => {
+test('T04 project detail shows featured posts as cards and as sidebar buttons, and no related list', async ({ page }) => {
   await page.goto('/projects/archive');
-  const cover = page.locator('main [class*="cover"]');
-  const summary = page.locator('main [class*="summary"]');
-  const body = page.locator('main [class*="detailsections"] > [class*="body"]').first();
-  const [coverBox, summaryBox, bodyBox] = await Promise.all([cover.boundingBox(), summary.boundingBox(), body.boundingBox()]);
-  expect(Math.abs(summaryBox!.y - coverBox!.y - coverBox!.height - 24)).toBeLessThanOrEqual(1);
-  expect(Math.abs(bodyBox!.y - summaryBox!.y - summaryBox!.height - 48)).toBeLessThanOrEqual(1);
-  const rows = page.locator('#related [class*="_row"]');
-  await expect(rows).toHaveCount(3);
-  for (let index = 0; index < await rows.count(); index += 1) {
-    const row = rows.nth(index);
-    expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    if (index > 0) await expect(row).toHaveCSS('border-top-width', '1px');
-  }
+  await expect(page.locator('#related')).toHaveCount(0);
+  const cards = page.locator('#featured-writings article');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('기술 글');
+  await expect(cards.first().getByRole('heading', { name: '아카이브 만들기' })).toBeVisible();
+  await expect(cards.first().getByRole('link')).toHaveAttribute('href', '/writing/archive-story');
+  const cover = page.locator('main [class*="cover"]').first();
+  const overview = page.locator('#overview');
+  const [coverBox, overviewBox] = await Promise.all([cover.boundingBox(), overview.boundingBox()]);
+  expect(Math.abs(overviewBox!.y - coverBox!.y - coverBox!.height - 48)).toBeLessThanOrEqual(1);
 });
 
 test('P31 teaching and activity covers follow the project cover geometry', async ({ page }) => {

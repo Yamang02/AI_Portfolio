@@ -73,45 +73,20 @@ test('project card and filter group presentation follows the viewport', async ({
 
   const firstCard = page.locator('main article').first();
   await expect(firstCard.getByRole('link')).toHaveAccessibleName(/기록 아카이브/);
-  const placeholderCard = page.locator('main article').nth(1);
-  const badge = placeholderCard.getByRole('img', { name: /^(팀|개인)$/ });
-  await expect(badge).toBeVisible();
-  await expect(badge).toHaveAttribute('data-placeholder', '');
-  await expect(firstCard.getByRole('img')).toHaveCount(1);
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    const colors = await badge.evaluate((element) => {
-      const sample = document.createElement('span');
-      sample.style.color = 'var(--ds-color-text-primary)';
-      document.body.append(sample);
-      const primary = getComputedStyle(sample).color;
-      sample.remove();
-      return {
-      background: getComputedStyle(element).backgroundColor,
-      icon: getComputedStyle(element.querySelector('svg')!).color,
-      borderWidth: getComputedStyle(element).borderTopWidth,
-      primary,
-    };
-    });
-    expect(colors).toEqual({ background: 'rgba(0, 0, 0, 0)', icon: colors.primary, borderWidth: '0px', primary: colors.primary });
-    await badge.evaluate((element) => element.removeAttribute('data-placeholder'));
-    await expect(badge).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.64)');
-    await expect(badge.locator('svg')).toHaveCSS('color', 'rgb(255, 255, 255)');
-    await badge.evaluate((element) => element.setAttribute('data-placeholder', ''));
-  }
+  // Participation sits on the line above the title, as an icon and its label; the thumbnail carries no participation badge.
+  const meta = firstCard.locator('[class*="meta"]').first();
+  await expect(meta).toContainText(/개인|팀/);
+  await expect(meta.locator('svg')).toHaveCount(1);
+  await expect(page.locator('main [class*="participationBadge"]')).toHaveCount(0);
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.getByRole('list', { name: '참여 형태 범례' }).locator('li')).toHaveText(['팀', '개인']);
-  const badgeGeometry = await badge.evaluate((element) => {
-    const badgeRect = element.getBoundingClientRect();
-    const thumbnailRect = element.parentElement!.getBoundingClientRect();
-    return { width: badgeRect.width, height: badgeRect.height, left: badgeRect.left - thumbnailRect.left,
-      bottom: thumbnailRect.bottom - badgeRect.bottom, iconCount: element.querySelectorAll('svg').length };
-  });
-  expect(badgeGeometry).toMatchObject({ width: 24, height: 24, iconCount: 1 });
-  expect(Math.abs(badgeGeometry.left - 8)).toBeLessThanOrEqual(1);
-  expect(Math.abs(badgeGeometry.bottom - 8)).toBeLessThanOrEqual(1);
-  await expect(firstCard.locator('[class*="meta"] svg')).toHaveCount(0);
-  await expect(firstCard.locator('[class*="participationBadge"]')).toHaveCount(1);
+  await expect(page.getByRole('list', { name: '참여 형태 범례' })).toHaveCount(0);
+  // The featured mark is a yellow star with no box behind it.
+  const featuredMark = page.getByRole('img', { name: '주요 프로젝트' }).first();
+  if (await featuredMark.count()) {
+    await expect(featuredMark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    const fill = await featuredMark.locator('svg').evaluate((element) => getComputedStyle(element).fill);
+    expect(fill).toBe('rgb(245, 183, 0)');
+  }
 
   const title = firstCard.locator('h2');
   if (narrow) {
@@ -151,9 +126,8 @@ test('project card and filter group presentation follows the viewport', async ({
         periodFamily: getComputedStyle(period).fontFamily,
         periodColor: getComputedStyle(period).color, secondaryColor };
     });
-    expect(row.titleTop).toBeLessThan(row.periodBottom);
-    expect(row.periodTop).toBeLessThan(row.titleBottom);
-    expect(row.periodLeft - row.titleRight).toBeGreaterThanOrEqual(12);
+    // The period is on the line above the title, at the right edge.
+    expect(row.periodBottom).toBeLessThanOrEqual(row.titleTop + 1);
     expect(Math.abs(row.periodRight - row.rowRight)).toBeLessThanOrEqual(1);
     expect(row.titleHeight).toBe(24);
     expect(row.whiteSpace).toBe('nowrap');

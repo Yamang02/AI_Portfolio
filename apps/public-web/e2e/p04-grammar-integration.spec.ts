@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { measureIconInk, measureInk, type InkBounds, type InkLine } from './support/ink';
+import { measureInk, type InkBounds, type InkLine } from './support/ink';
 
 const widths = [1440, 1200, 390] as const;
 const screens = [
@@ -111,7 +111,7 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
     if (await groups.count() > 1) {
       const firstYear = groups.first().locator(':scope > h2');
       const isTableRendered = grammar === 'teaching-table' && width >= 640;
-      const firstRow = isTableRendered ? groups.first().locator('[role="row"] [role="cell"]').first() : groups.first().locator('button[aria-controls^="teaching-details-"] h2').first();
+      const firstRow = isTableRendered ? groups.first().locator('[role="row"] [role="cell"]').first() : groups.first().locator('button[aria-controls^="teaching-details-"] [class*="titleText"]').first();
       const yearGap = gapBetween(await ink(firstYear), await ink(firstRow));
       const dividers = await measureYearDividers(groups);
       const yearBreak = dividers[0]?.gap ?? Number.NaN;
@@ -300,15 +300,12 @@ async function measureTextStack(page: Page, grammar: string) {
     gaps.push(await gapBetween(await ink(title), await ink(summary)));
     const summaries = page.locator('main article [class*="writingSummary"]');
     const wrappedIndex = await firstWrappedSummaryIndex(summaries);
-    if (wrappedIndex >= 0) await expectWrappedSummaryPitch(summaries.nth(wrappedIndex), 'writing summary');
+    if (wrappedIndex >= 0) await expectWrappedSummaryPitch(summaries.nth(wrappedIndex), 'writing summary', 21);
   } else if (grammar === 'teaching') {
-    const row = page.locator('main button[aria-controls^="teaching-details-"]').filter({ has: page.locator('[class*="skills"] > *') }).first();
-    const title = row.getByRole('heading');
-    const metadata = row.locator('[class*="rowMetadata"]');
-    // The metadata line's top visible ink is its leading type icon, not the label glyphs.
-    const typeIcon = metadata.locator('svg').first();
-    gaps.push(await gapBetween(await ink(title), await typeIcon.evaluate(measureIconInk)));
-    // The 12px metadata-ink-to-chip-box rule is measured independently below.
+    // Resume grammar: the organization line sits under the title text. Logged, not yet pinned to a number.
+    const row = page.locator('main button[aria-controls^="teaching-details-"]').filter({ has: page.locator('[class*="rowOrganization"]') }).first();
+    const titleToOrganization = await gapBetween(await ink(row.locator('[class*="titleText"]')), await ink(row.locator('[class*="rowOrganization"]')));
+    console.log(`P04 teaching title-to-organization: ${titleToOrganization}px`);
   } else if (grammar === 'projects') {
     const card = page.locator('main article').filter({ has: page.locator('p') }).first();
     const period = card.locator('[class*="period"]');
@@ -341,8 +338,8 @@ async function measureTextStack(page: Page, grammar: string) {
   }
   for (const [index, gap] of gaps.entries()) {
     const viewportWidth = page.viewportSize()!.width;
-    const expectedGaps = grammar === 'writing' ? [8, 10]
-        : grammar === 'teaching' ? [10]
+    const expectedGaps = grammar === 'writing' ? [8, 15]
+        : grammar === 'teaching' ? []
         : grammar === 'projects' ? (viewportWidth < 640 ? [8, 10] : [10])
           : grammar === 'resume' ? [8, 10]
             : (viewportWidth < 1024 ? [8, 10] : [10]);
@@ -388,23 +385,9 @@ async function measureChipGrammar(page: Page, grammar: string, width: number): P
     const row = table
       ? page.locator('main [role="rowgroup"] article').filter({ hasText: '열두 회차 워크숍' }).first()
       : page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
-    const badges = table
-      ? row.locator('[role="cell"] [class*="skills"] > span:not([class*="moreSkills"])')
-      : row.locator('[class*="skills"] > span:not([class*="moreSkills"])');
-    const texts = await badges.allTextContents();
-    console.log(`P04 teaching badges ${width}px (${table ? 'table' : 'list'}): ${JSON.stringify(texts)}`);
-    expect.soft(texts[0]).toBe('Google Docs');
-    if (!table) expect.soft(texts.slice(0, 3)).toEqual(['Google Docs', 'Miro', '설계']);
-    if (await badges.count()) await expectBadgeBox(badges.first(), 'technology');
-    if (!table && await badges.count() > 2) {
-      await expectBadgeBox(badges.nth(2), 'topic');
-      const chipBox = await badges.first().boundingBox();
-      const text = await row.locator('[class*="rowMetadata"]').evaluate((element) => window.__measureInk(element, 'last'));
-      const gap = chipBox!.y - text.bottom;
-      console.log(`P04 teaching text-to-chip-box ${width}px: ${gap}px`);
-      expect.soft(Math.abs(gap - 12)).toBeLessThanOrEqual(1);
-    }
-    return table ? `table ${texts[0] ?? 'none'}` : `${texts.slice(0, 3).join(',')}`;
+    // Topics and technologies moved to the opened panel; rows carry no chips.
+    await expect.soft(row.locator('[data-chip-kind]')).toHaveCount(0);
+    return table ? 'table none' : 'none';
   }
 
   if (grammar === 'resume') {

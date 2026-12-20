@@ -6,18 +6,12 @@
   font-weight: var(--ds-text-body-sm-weight);
   font-variant-numeric: tabular-nums;
 }
-.summary {
-  max-width: 720px;
-  margin: var(--ds-spacing-6) 0 0;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-body-lg-size);
-  line-height: var(--ds-text-body-lg-leading);
-  font-weight: var(--ds-text-body-lg-weight);
-}
-.summary > :first-child { margin-top: 0; }
-.summary + section { margin-top: 48px; }
-.infoInline { display: flex; flex-wrap: wrap; gap: 0 var(--ds-spacing-2); }
-.infoInline > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); color: var(--ds-color-text-secondary); }
+/* The summary is a plain paragraph under its own section title (개요, or 요약 on writing), with no surface. */
+.lead { margin: 0; }
+.lead + * { margin-top: var(--ds-spacing-3); }
+.overview > :first-child { margin-top: 0; }
+/* One attribute per line, each with its icon. Long names wrap under their own text, never cut off. */
+.infoLines { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .linkButtons { display: flex; flex-direction: column; gap: var(--ds-spacing-2); }
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .infoChips > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

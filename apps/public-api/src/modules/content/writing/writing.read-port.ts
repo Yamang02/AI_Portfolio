@@ -10,6 +10,8 @@ export interface WritingListQuery {
   readonly years?: readonly string[];
   readonly technologyIds?: readonly string[];
   readonly tagIds?: readonly string[];
+  /** Project public IDs; a post matches when it links to the project in either direction. */
+  readonly projectIds?: readonly string[];
   readonly offset: number;
   readonly limit: number;
   readonly sortOrder: 'asc' | 'desc';
@@ -28,7 +30,7 @@ export interface WritingSummaryReadModel {
   readonly summary?: string;
   readonly excerpt?: string;
   readonly coverUrl?: string;
-  readonly publishedAt: string;
+  readonly publishedAt?: string;
   readonly technologies: readonly NamedReference[];
   readonly tags: readonly NamedReference[];
   readonly series: readonly WritingSeriesMembership[];
@@ -51,6 +53,7 @@ export interface WritingCategoryCounts {
   readonly year: readonly { readonly id: string; readonly name: string; readonly count: number }[];
   readonly technology: readonly { readonly id: string; readonly name: string; readonly count: number }[];
   readonly tag: readonly { readonly id: string; readonly name: string; readonly count: number }[];
+  readonly project: readonly { readonly id: string; readonly name: string; readonly count: number }[];
 }
 
 export interface WritingListReadModel {

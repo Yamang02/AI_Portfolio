@@ -16,9 +16,12 @@ import { DATABASE } from '../../../database/database.tokens';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   asset,
+  homeFeatured,
   project,
   projectLink,
   relatedContent,
+  tag,
+  tagReference,
   technology,
   technologyReference,
   writing,
@@ -27,15 +30,22 @@ import {
 import {
   mapNamedReference,
   mapPeriod,
+  mapPublication,
   publicAssetPredicate,
   publishedPredicate,
 } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import type {
+  ProjectFeaturedWritingReadModel,
   ProjectListQuery,
   ProjectRelatedReadModel,
   ProjectReadPort,
 } from './project.read-port';
+import { technologyDisplayOrder } from '../../../shared/application/query/technology-order';
+import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
+import { toExcerpt } from '../content.types';
+import { sanitizeOwnerMarkdown } from '../writing/markdown-projection';
+import { readWritingMarkdownUrls } from '../writing/owner-markdown-urls';
 
 interface ProjectSummaryRow {
   readonly id: number;
@@ -54,13 +64,35 @@ interface ProjectSummaryRow {
   readonly order: number;
 }
 
+const summaryColumns = {
+  id: project.id,
+  publicId: project.publicId,
+  title: project.title,
+  summary: project.summary,
+  status: project.status,
+  participation: project.participation,
+  roles: project.roles,
+  startDate: project.startDate,
+  startDatePrecision: project.startDatePrecision,
+  endDate: project.endDate,
+  endDatePrecision: project.endDatePrecision,
+  isEndDateUndetermined: project.isEndDateUndetermined,
+  publishedAt: project.publishedAt,
+  order: project.sortOrder,
+};
+
 @Injectable()
 export class DrizzleProjectQueryAdapter implements ProjectReadPort {
-  constructor(@Inject(DATABASE) private readonly db: NodePgDatabase<typeof publicReadSchema>) {}
+  constructor(
+    @Inject(DATABASE) private readonly db: NodePgDatabase<typeof publicReadSchema>,
+    @Inject(MANAGED_ASSET_TENANT)
+    private readonly managedCloudName: string | undefined,
+  ) {}
 
   async list(input: ProjectListQuery) {
     const where = and(...this.filters(input));
     const sortOrder = input.sortOrder ?? (input.sortBy === 'order' ? 'asc' : 'desc');
+    const sortDate = input.sortBy === 'publishedAt' ? project.publishedAt : project.startDate;
     const order = input.sortBy === 'order'
       ? sortOrder === 'desc' ? desc(project.sortOrder) : asc(project.sortOrder)
       : input.sortBy === 'startDate'
@@ -94,7 +126,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
           ),
         )
         .where(where)
-        .orderBy(sql`${project.startDate} IS NULL`, order, asc(project.id))
+        .orderBy(sql`${sortDate} IS NULL`, order, asc(project.id))
         .limit(input.limit)
         .offset(input.offset),
       this.db
@@ -103,6 +135,40 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         .where(where),
     ]);
     const rootRows = dedupe(rows, (row) => row.id);
+    const items = await this.summaries(rootRows);
+    return {
+      items,
+      total: Number(totalRows[0]?.count ?? 0),
+      offset: input.offset,
+      limit: input.limit,
+      categoryCounts: await this.facets(input),
+    };
+  }
+
+  async featured() {
+    const rows = await this.db
+      .select({
+        ...summaryColumns,
+        cover: asset.deliveryLocator,
+        featuredOrder: homeFeatured.sortOrder,
+      })
+      .from(homeFeatured)
+      .innerJoin(project, and(eq(project.id, homeFeatured.projectId), publishedPredicate(project)))
+      .leftJoin(
+        asset,
+        and(
+          eq(asset.id, project.coverAssetId),
+          publicAssetPredicate({ isPublic: sql`true` }, asset),
+        ),
+      )
+      .where(isNotNull(homeFeatured.projectId))
+      .orderBy(asc(homeFeatured.sortOrder), asc(homeFeatured.id));
+    return this.summaries(dedupe(rows, (row) => row.id));
+  }
+
+  private async summaries(
+    rootRows: readonly (ProjectSummaryRow & { readonly cover: string | null })[],
+  ) {
     const ids = rootRows.map((row) => row.id);
     const techRows = ids.length > 0
       ? await this.db
@@ -121,17 +187,10 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         )
         .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
         .where(inArray(technologyReference.projectId, ids))
-        .orderBy(asc(technology.name), asc(technology.id))
+        .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name))
       : [];
     const techByProject = group(techRows, (row) => row.projectId);
-    const items = rootRows.map((row) => this.toSummary(row, techByProject));
-    return {
-      items,
-      total: Number(totalRows[0]?.count ?? 0),
-      offset: input.offset,
-      limit: input.limit,
-      categoryCounts: await this.facets(input),
-    };
+    return rootRows.map((row) => this.toSummary(row, techByProject));
   }
 
   private toSummary(
@@ -155,7 +214,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       ...(period !== undefined ? { period } : {}),
       roles: row.roles ?? [],
       technologies,
-      publishedAt: publishedAt(row.publishedAt),
+      ...mapPublication(row.publishedAt),
       order: row.order,
     };
   }
@@ -188,7 +247,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
     const ownerProject = alias(project, 'owner_project');
     const targetProject = alias(project, 'target_project');
     const targetWriting = alias(writing, 'target_writing');
-    const [links, techs, related] = await Promise.all([
+    const [links, techs, related, incoming, featuredWritings, tags] = await Promise.all([
       this.db
         .select({ label: projectLink.label, url: projectLink.url })
         .from(projectLink)
@@ -213,7 +272,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         )
         .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
         .where(eq(technologyReference.projectId, row.id))
-        .orderBy(asc(technology.name), asc(technology.id)),
+        .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name)),
       this.db
         .select({
           projectId: targetProject.publicId,
@@ -247,10 +306,24 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
           eq(relatedContent.ownerProjectId, row.id),
           or(isNotNull(targetProject.id), isNotNull(targetWriting.id)),
         )),
+      // Most links are owned by the post and point at the project; read that direction too.
+      this.db
+        .select({ writingId: writing.publicId, writingTitle: writing.title })
+        .from(relatedContent)
+        .innerJoin(writing, and(eq(writing.id, relatedContent.ownerWritingId), publishedPredicate(writing)))
+        .where(eq(relatedContent.targetProjectId, row.id)),
+      this.featuredWritings(row.id),
+      // Tags sit under the technologies on the detail and open the writing list filtered by the tag.
+      this.db
+        .select({ id: tag.id, name: tag.name })
+        .from(tagReference)
+        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .where(eq(tagReference.projectId, row.id))
+        .orderBy(asc(tag.name), asc(tag.id)),
     ]);
     const base = await this.summaryDetail(row, await this.cover(row.id), techs);
     const relatedItems: ProjectRelatedReadModel[] = [];
-    for (const item of related) {
+    for (const item of [...related, ...incoming.map((item) => ({ projectId: null, projectTitle: null, ...item }))]) {
       if (item.projectId !== null && item.projectTitle !== null) {
         relatedItems.push({
           kind: 'project',
@@ -270,8 +343,59 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       ...(row.overview !== null ? { overview: row.overview } : {}),
       ...(row.contributions !== null ? { contributions: row.contributions } : {}),
       links,
-      related: relatedItems,
+      related: relatedItems.filter((item, index) => relatedItems.findIndex((other) =>
+        other.kind === item.kind && other.publicId === item.publicId) === index),
+      featuredWritings,
+      tags: tags
+        .map((item) => mapNamedReference(item.id, item.name))
+        .filter((item): item is NamedReference => item !== undefined),
     };
+  }
+
+  /**
+   * Posts marked featured for the project, whichever side owns the link, in their set order. Summary and excerpt
+   * pass through the same markdown sanitizing as the post's own page.
+   */
+  private async featuredWritings(projectId: number): Promise<ProjectFeaturedWritingReadModel[]> {
+    const rows = await this.db
+      .select({
+        id: writing.id,
+        publicId: writing.publicId,
+        type: writing.type,
+        title: writing.title,
+        summary: writing.summary,
+        content: writing.content,
+        sortOrder: relatedContent.sortOrder,
+        relationId: relatedContent.id,
+      })
+      .from(relatedContent)
+      .innerJoin(writing, and(
+        or(
+          and(eq(relatedContent.ownerProjectId, projectId), eq(writing.id, relatedContent.targetWritingId)),
+          and(eq(relatedContent.targetProjectId, projectId), eq(writing.id, relatedContent.ownerWritingId)),
+        ),
+        publishedPredicate(writing),
+      ))
+      .where(eq(relatedContent.isPrimary, true))
+      .orderBy(sql`${relatedContent.sortOrder} ASC NULLS LAST`, asc(relatedContent.id));
+    const unique = rows.filter((item, index) => rows.findIndex((other) => other.id === item.id) === index);
+    const urls = await readWritingMarkdownUrls(this.db, unique.map((item) => item.id));
+    return unique.map((item) => {
+      const summary = item.summary === null
+        ? undefined
+        : sanitizeOwnerMarkdown(item.summary, item.id, urls, this.managedCloudName);
+      const body = item.content === null
+        ? undefined
+        : sanitizeOwnerMarkdown(item.content, item.id, urls, this.managedCloudName);
+      const excerpt = body ? toExcerpt(body) : undefined;
+      return {
+        publicId: item.publicId,
+        type: item.type,
+        ...(item.title !== null ? { title: item.title } : {}),
+        ...(summary ? { summary } : {}),
+        ...(excerpt ? { excerpt } : {}),
+      };
+    });
   }
 
   private async summaryDetail(
@@ -291,7 +415,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       technologies: techs
         .map((item) => mapNamedReference(item.id, item.name))
         .filter((item): item is NamedReference => item !== undefined),
-      publishedAt: publishedAt(row.publishedAt),
+      ...mapPublication(row.publishedAt),
       order: row.order,
     };
   }
@@ -394,13 +518,6 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
-}
-
-function publishedAt(value: Date | null): string {
-  if (value === null) {
-    throw new Error('Published content is missing its publication timestamp.');
-  }
-  return value.toISOString();
 }
 
 function dedupe<T>(rows: readonly T[], key: (row: T) => number): T[] {

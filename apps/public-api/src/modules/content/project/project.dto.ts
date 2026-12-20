@@ -123,8 +123,8 @@ export class ProjectSummaryDto {
   @ApiProperty({ type: [NamedReferenceDto] })
   technologies!: NamedReferenceDto[];
 
-  @ApiProperty({ format: 'date-time' })
-  publishedAt!: string;
+  @ApiPropertyOptional({ format: 'date-time', description: 'First publication time, omitted when unknown for legacy content.' })
+  publishedAt?: string;
 
   @ApiProperty()
   order!: number;
@@ -136,6 +136,28 @@ export class ProjectListResponseDto extends ListPageDto {
 
   @ApiProperty({ type: ProjectFacetsDto })
   categoryCounts!: ProjectFacetsDto;
+}
+
+export class ProjectFeaturedResponseDto {
+  @ApiProperty({ type: [ProjectSummaryDto], description: 'Published featured projects in Home featured order.' })
+  items!: ProjectSummaryDto[];
+}
+
+export class ProjectFeaturedWritingDto {
+  @ApiProperty()
+  publicId!: string;
+
+  @ApiProperty({ enum: ['article', 'dev_log', 'essay', 'note'] })
+  type!: 'article' | 'dev_log' | 'essay' | 'note';
+
+  @ApiPropertyOptional()
+  title?: string;
+
+  @ApiPropertyOptional({ description: 'The post summary, sanitized.' })
+  summary?: string;
+
+  @ApiPropertyOptional({ description: 'Plain text from the start of the sanitized body.' })
+  excerpt?: string;
 }
 
 export class ProjectDetailDto extends ProjectSummaryDto {
@@ -150,4 +172,10 @@ export class ProjectDetailDto extends ProjectSummaryDto {
 
   @ApiProperty({ type: [RelatedContentDto] })
   related!: RelatedContentDto[];
+
+  @ApiProperty({ type: [ProjectFeaturedWritingDto], description: 'Featured posts in their set order.' })
+  featuredWritings!: ProjectFeaturedWritingDto[];
+
+  @ApiProperty({ type: [NamedReferenceDto], description: 'Tags on the project; each opens the writing list filtered by it.' })
+  tags!: NamedReferenceDto[];
 }

@@ -23,27 +23,20 @@ export const assetReference = pgTable('asset_reference', {
   isPublic: boolean('is_public').notNull(),
 });
 
-export const skill = pgTable('skill', {
-  id: integer('id').notNull(),
-  name: text('name').notNull(),
-  description: text('description'),
-});
-
-export const skillReference = pgTable('skill_reference', {
-  id: integer('id').notNull(),
-  skillId: integer('skill_id').notNull(),
-  teachingId: integer('teaching_id'),
-});
-
 export const relatedContent = pgTable('related_content', {
   id: integer('id').notNull(),
   ownerProjectId: integer('owner_project_id'),
   ownerWritingId: integer('owner_writing_id'),
   ownerTeachingId: integer('owner_teaching_id'),
   ownerActivityId: integer('owner_activity_id'),
+  ownerWorkExperienceId: integer('owner_work_experience_id'),
+  ownerEducationId: integer('owner_education_id'),
   targetProjectId: integer('target_project_id'),
   targetWritingId: integer('target_writing_id'),
   description: text('description'),
+  /** A project's featured posts and their order (Admin migration 0004 grants these two columns). */
+  isPrimary: boolean('is_primary').notNull(),
+  sortOrder: integer('sort_order'),
 });
 
 export const organizationRelation = pgTable('organization_relation', {

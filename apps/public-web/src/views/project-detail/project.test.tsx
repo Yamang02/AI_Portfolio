@@ -17,4 +17,17 @@ describe('project detail', () => {
     expect(html).toContain('rel="noreferrer"');
     expect(html).toContain('/projects?technology=TypeScript');
   });
+  it('links to every post of the project in the writing list, and hides the link when there are none', () => {
+    const project = projects[0]!;
+    const html = renderToStaticMarkup(<ProjectDetail project={project} writingCount={3} />);
+    expect(html).toContain(`href="/writing?project=${encodeURIComponent(project.publicId)}"`);
+    expect(html).toContain('이 프로젝트 글 3개 보기');
+    expect(renderToStaticMarkup(<ProjectDetail project={project} />)).not.toContain('이 프로젝트 글');
+  });
+  it('lists project tags under the technologies, each opening the writing list filtered by it', () => {
+    const html = renderToStaticMarkup(<ProjectDetail project={{ ...projects[0]!, tags: ['Claude Code'], tagIds: ['12'] }} />);
+    expect(html).toContain('태그');
+    expect(html).toContain('href="/writing?tag=12"');
+    expect(html.indexOf('/projects?technology=')).toBeLessThan(html.indexOf('/writing?tag=12'));
+  });
 });

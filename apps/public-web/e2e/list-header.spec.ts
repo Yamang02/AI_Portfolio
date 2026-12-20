@@ -6,8 +6,9 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   const legend = page.getByRole('list', { name: '참여 형태 범례' });
   const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
   const card = page.locator('main article').first();
-  await expect(legend.locator('li')).toHaveText(['팀', '개인']);
-  await expect(card.getByRole('img', { name: '팀' })).toHaveCount(1);
+  // Cards show participation as an icon and its label, so the list has no legend.
+  await expect(legend).toHaveCount(0);
+  await expect(card.locator('[class*="meta"]').first()).toContainText('팀');
   const sort = page.getByRole('button', { name: /^정렬:/ });
   const filter = page.locator('main button[aria-controls]');
   const visibleGap = await page.evaluate(() => {
@@ -37,9 +38,6 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
     else await expect(label).toBeHidden();
   }
   if (testInfo.project.name === 'wide') {
-    const [l, c, grid] = await Promise.all([legend.boundingBox(), count.boundingBox(), card.locator('..').boundingBox()]);
-    expect(Math.abs(l!.x + l!.width - (grid!.x + grid!.width))).toBeLessThanOrEqual(1);
-    expect(Math.abs(l!.y + l!.height / 2 - (c!.y + c!.height / 2))).toBeLessThanOrEqual(1);
     const icon = sort.locator('svg');
     const before = await icon.evaluate((e) => getComputedStyle(e).color);
     await sort.hover();
@@ -98,7 +96,7 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     await expect(page.getByRole('radiogroup', { name: '보기' })).toBeHidden();
   }
   else {
-    await expect(header.getByRole('columnheader')).toHaveText(['과정', '기술·주제', '기관', '역할', '']);
+    await expect(header.getByRole('columnheader')).toHaveText(['기간', '과정', '기관', '역할', '']);
     const metrics = await table.evaluate((t) => {
       const header = t.querySelector('[role="row"]')!;
       const row = t.querySelector('[role="rowgroup"] [role="row"]')!;

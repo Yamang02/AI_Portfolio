@@ -366,6 +366,13 @@
           "coverUrl": {
             "type": "string"
           },
+          "featuredWritings": {
+            "description": "Featured posts in their set order.",
+            "items": {
+              "$ref": "#/components/schemas/ProjectFeaturedWritingDto"
+            },
+            "type": "array"
+          },
           "links": {
             "items": {
               "$ref": "#/components/schemas/LinkDto"
@@ -392,6 +399,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -418,6 +426,13 @@
           "summary": {
             "type": "string"
           },
+          "tags": {
+            "description": "Tags on the project; each opens the writing list filtered by it.",
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceDto"
+            },
+            "type": "array"
+          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceDto"
@@ -433,10 +448,11 @@
           "title",
           "roles",
           "technologies",
-          "publishedAt",
           "order",
           "links",
-          "related"
+          "related",
+          "featuredWritings",
+          "tags"
         ],
         "type": "object"
       },
@@ -465,6 +481,53 @@
           "participation",
           "status",
           "technology"
+        ],
+        "type": "object"
+      },
+      "ProjectFeaturedResponseDto": {
+        "properties": {
+          "items": {
+            "description": "Published featured projects in Home featured order.",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSummaryDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "ProjectFeaturedWritingDto": {
+        "properties": {
+          "excerpt": {
+            "description": "Plain text from the start of the sanitized body.",
+            "type": "string"
+          },
+          "publicId": {
+            "type": "string"
+          },
+          "summary": {
+            "description": "The post summary, sanitized.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "article",
+              "dev_log",
+              "essay",
+              "note"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicId",
+          "type"
         ],
         "type": "object"
       },
@@ -583,6 +646,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -618,7 +682,6 @@
           "title",
           "roles",
           "technologies",
-          "publishedAt",
           "order"
         ],
         "type": "object"
@@ -779,6 +842,10 @@
           "name": {
             "type": "string"
           },
+          "nickname": {
+            "description": "Nickname shown above the name on the timeline tab.",
+            "type": "string"
+          },
           "roleIntros": {
             "$ref": "#/components/schemas/ResumeRoleIntrosDto"
           },
@@ -825,6 +892,13 @@
           "coverUrl": {
             "type": "string"
           },
+          "highlights": {
+            "description": "Career rows only: public bullets, achievements first, then responsibilities, in Admin order.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "kind": {
             "type": "string"
           },
@@ -842,6 +916,13 @@
           },
           "period": {
             "$ref": "#/components/schemas/ResumePeriodDto"
+          },
+          "projects": {
+            "description": "Timeline career and education rows only: projects linked from the row, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/ResumeRowProjectDto"
+            },
+            "type": "array"
           },
           "publicId": {
             "type": "string"
@@ -882,6 +963,24 @@
         },
         "required": [
           "kind",
+          "title"
+        ],
+        "type": "object"
+      },
+      "ResumeRowProjectDto": {
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/ResumePeriodDto"
+          },
+          "publicId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicId",
           "title"
         ],
         "type": "object"
@@ -1161,12 +1260,6 @@
             },
             "type": "array"
           },
-          "skills": {
-            "items": {
-              "$ref": "#/components/schemas/NamedReferenceResponseDto"
-            },
-            "type": "array"
-          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1175,6 +1268,12 @@
           },
           "title": {
             "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceResponseDto"
+            },
+            "type": "array"
           },
           "type": {
             "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1187,7 +1286,7 @@
           "organizations",
           "roles",
           "performance",
-          "skills",
+          "topics",
           "technologies",
           "events",
           "resources",
@@ -1313,12 +1412,6 @@
             },
             "type": "array"
           },
-          "skills": {
-            "items": {
-              "$ref": "#/components/schemas/NamedReferenceResponseDto"
-            },
-            "type": "array"
-          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1327,6 +1420,12 @@
           },
           "title": {
             "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceResponseDto"
+            },
+            "type": "array"
           },
           "type": {
             "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1339,7 +1438,7 @@
           "organizations",
           "roles",
           "performance",
-          "skills",
+          "topics",
           "technologies",
           "events",
           "resources"
@@ -1362,6 +1461,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -1408,7 +1508,6 @@
         "required": [
           "publicId",
           "type",
-          "publishedAt",
           "technologies",
           "tags",
           "series",
@@ -1418,6 +1517,13 @@
       },
       "WritingFacetsDto": {
         "properties": {
+          "project": {
+            "description": "Projects the listed posts link to, in either direction.",
+            "items": {
+              "$ref": "#/components/schemas/CategoryCountDto"
+            },
+            "type": "array"
+          },
           "series": {
             "items": {
               "$ref": "#/components/schemas/CategoryCountDto"
@@ -1454,7 +1560,8 @@
           "series",
           "year",
           "technology",
-          "tag"
+          "tag",
+          "project"
         ],
         "type": "object"
       },
@@ -1470,6 +1577,13 @@
             "default": 0,
             "minimum": 0,
             "type": "object"
+          },
+          "projectIds": {
+            "description": "Project public IDs; a post matches when it links to the project in either direction.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "search": {
             "maxLength": 200,
@@ -1571,6 +1685,7 @@
             "type": "string"
           },
           "publishedAt": {
+            "description": "First publication time, omitted when unknown for legacy content.",
             "format": "date-time",
             "type": "string"
           },
@@ -1611,7 +1726,6 @@
         "required": [
           "publicId",
           "type",
-          "publishedAt",
           "technologies",
           "tags",
           "series"
@@ -2543,6 +2657,200 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/ProjectListResponseDto"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response envelope."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "VALIDATION_ERROR"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "additionalProperties": true,
+                      "nullable": true,
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Invalid request input."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "NOT_FOUND"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "additionalProperties": true,
+                      "nullable": true,
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Resource not found or not public."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "TOO_MANY_REQUESTS"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "additionalProperties": true,
+                      "nullable": true,
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request rate limit exceeded."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "INTERNAL_ERROR"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "additionalProperties": true,
+                      "nullable": true,
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Unexpected server error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "SERVICE_UNAVAILABLE"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "additionalProperties": true,
+                      "nullable": true,
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Required service unavailable."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/v1/projects/featured": {
+      "get": {
+        "operationId": "ProjectController_featured",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "SUCCESS"
+                      ],
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ProjectFeaturedResponseDto"
                     },
                     "message": {
                       "type": "string"
@@ -4317,6 +4625,20 @@
             "schema": {
               "items": {
                 "pattern": "^\\d+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "projectIds",
+            "required": false,
+            "schema": {
+              "description": "Project public IDs; a post matches when it links to the project in either direction.",
+              "items": {
                 "type": "string"
               },
               "type": "array"

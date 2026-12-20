@@ -2,7 +2,7 @@
   border-block: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .band > div:first-child { width: 120px; flex: none; aspect-ratio: 16 / 9; }
 .band h2, .band p { margin: 0; }
-.seriesImage, .image { background-size: cover; background-position: center; height: 100%; }
+.seriesImage, .image { height: 100%; }
 .row + .row { border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .link { display: block;
   color: inherit;
@@ -11,9 +11,10 @@
 .link:hover h2, .link:focus-visible h2 { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .link:hover { color: inherit; }
 .link h2 { text-decoration: none; }
-.image { background-size: cover; background-position: center; }
 .writingFooter { display: flex; align-items: flex-start; gap: 24px; margin: 0; }
-.writingSummary { composes: bodySmSummaryLine bodySmSummaryAfterHeading3 from '../../shared/ui/text-stack.module.css'; display: -webkit-box; flex: 1; overflow: hidden; margin-bottom: 0; padding-right: 100px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* The summary sits a step below the title: the gap under the title is wider than the gap between summary lines, so
+   the two lines read as one unit under it. body-sm keeps its own 1.5 leading (21px). */
+.writingSummary { margin-top: 6px; line-height: var(--ds-text-body-sm-leading); display: -webkit-box; flex: 1; overflow: hidden; margin-bottom: 0; padding-right: 100px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 /* Date line box: 90px thumbnail - 20px line height + 3px bottom ink inset = 73px top; narrow: 39px. */
 .publishedAt { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; --writing-date-line-bottom-ink-inset: 3px; position: absolute; top: calc(var(--writing-thumbnail-height) - 20px + var(--writing-date-line-bottom-ink-inset)); right: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row { --writing-thumbnail-height: 90px; }

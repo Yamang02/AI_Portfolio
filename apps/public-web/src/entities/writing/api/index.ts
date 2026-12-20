@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
@@ -33,7 +34,7 @@ function mapWriting(dto: WritingSummaryDto | WritingDetailDto): Writing {
     ...(body !== undefined ? { body } : {}),
     ...(excerpt !== undefined ? { excerpt } : {}),
     ...(dto.coverUrl !== undefined ? { coverUrl: dto.coverUrl } : {}),
-    publishedAt: dto.publishedAt.slice(0, 10),
+    ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt.slice(0, 10) } : {}),
     technologies: dto.technologies.map((technology) => technology.name),
     technologyIds: dto.technologies.map((technology) => technology.id),
     tags: dto.tags.map((tag) => tag.name),
@@ -66,6 +67,7 @@ function writingBaseParams(query: WritingQuery) {
       year: query.year ?? [],
       technology: query.technology ?? [],
       tag: query.tag ?? [],
+      project: query.project ?? [],
     },
   }, {
     selectionParameters: {
@@ -73,6 +75,7 @@ function writingBaseParams(query: WritingQuery) {
       year: "years",
       technology: "technologyIds",
       tag: "tagIds",
+      project: "projectIds",
     },
     searchParameter: "search",
     sortByParameter: "sortBy",
@@ -86,6 +89,7 @@ function writingBaseParams(query: WritingQuery) {
     ...(params.getAll("years").length ? { years: params.getAll("years") } : {}),
     ...(params.getAll("technologyIds").length ? { technologyIds: params.getAll("technologyIds") } : {}),
     ...(params.getAll("tagIds").length ? { tagIds: params.getAll("tagIds") } : {}),
+    ...(params.getAll("projectIds").length ? { projectIds: params.getAll("projectIds") } : {}),
     sortBy: "publishedAt" as const,
     sortOrder: (params.get("sortOrder") ?? "desc") as "asc" | "desc",
   };
@@ -126,7 +130,7 @@ export async function listWriting(query: WritingQuery = {}): Promise<WritingList
   return listWritingFixture(query);
 }
 
-export async function getWriting(publicId: string): Promise<Writing | null> {
+async function loadWriting(publicId: string): Promise<Writing | null> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();
     return writings.find((writing) => writing.publicId === publicId) ?? null;
@@ -143,3 +147,6 @@ export async function getWriting(publicId: string): Promise<Writing | null> {
     throw error;
   }
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getWriting = cache(loadWriting);

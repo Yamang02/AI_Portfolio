@@ -1,4 +1,4 @@
-export type SiteName = 'github' | 'linkedin' | 'youtube' | 'instagram' | 'x' | 'medium' | 'velog' | 'tistory' | 'web';
+export type SiteName = 'github' | 'linkedin' | 'youtube' | 'instagram' | 'x' | 'medium' | 'velog' | 'tistory' | 'threads' | 'web';
 
 const SITE_HOSTS: Readonly<Record<string, Exclude<SiteName, 'web'>>> = {
   'github.com': 'github',
@@ -11,6 +11,8 @@ const SITE_HOSTS: Readonly<Record<string, Exclude<SiteName, 'web'>>> = {
   'medium.com': 'medium',
   'velog.io': 'velog',
   'tistory.com': 'tistory',
+  'threads.net': 'threads',
+  'threads.com': 'threads',
 };
 
 export function getSiteFromUrl(url: string): SiteName | null {

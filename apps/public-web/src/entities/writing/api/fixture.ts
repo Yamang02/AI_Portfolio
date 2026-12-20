@@ -109,7 +109,7 @@ const options = {
   type: [
     {
       id: "article",
-      name: "글"
+      name: "기술 글"
     },
     {
       id: "dev_log",
@@ -171,6 +171,12 @@ const options = {
       id: "개발",
       name: "개발"
     }
+  ],
+  project: [
+    {
+      id: "archive",
+      name: "기록 아카이브"
+    }
   ]
 };
 
@@ -178,9 +184,10 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
   const values = {
     type: (w: Writing) => [w.type],
     series: (w: Writing) => w.series.map(s => s.publicId),
-    year: (w: Writing) => [w.publishedAt.slice(0, 4)],
+    year: (w: Writing) => w.publishedAt ? [w.publishedAt.slice(0, 4)] : [],
     technology: (w: Writing) => w.technologies,
-    tag: (w: Writing) => w.tags
+    tag: (w: Writing) => w.tags,
+    project: (w: Writing) => w.related.filter((item) => item.kind === "project").map((item) => item.publicId)
   };
   const filter = (omit?: keyof typeof options) => writings.filter((writing) =>
     searchMatches(q.search, [writing.title, writing.body]) &&
@@ -194,6 +201,8 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
       return (a.series.find((s) => s.publicId === q.series)?.order ?? 0) -
         (b.series.find((s) => s.publicId === q.series)?.order ?? 0);
     }
+    if (!a.publishedAt) return b.publishedAt ? 1 : a.publicId.localeCompare(b.publicId);
+    if (!b.publishedAt) return -1;
     return q.sort === "oldest"
       ? a.publishedAt.localeCompare(b.publishedAt)
       : b.publishedAt.localeCompare(a.publishedAt);
@@ -207,7 +216,8 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
       series: counts(options.series, filter("series"), values.series),
       year: counts(options.year, filter("year"), values.year),
       technology: counts(options.technology, filter("technology"), values.technology),
-      tag: counts(options.tag, filter("tag"), values.tag)
+      tag: counts(options.tag, filter("tag"), values.tag),
+      project: counts(options.project, filter("project"), values.project)
     }
   };
 }

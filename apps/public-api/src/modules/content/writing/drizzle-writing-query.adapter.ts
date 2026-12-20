@@ -16,7 +16,6 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DATABASE } from '../../../database/database.tokens';
 import {
   asset,
-  assetReference,
   project,
   publicReadSchema,
   relatedContent,
@@ -30,7 +29,8 @@ import {
 } from '../../../database/schema';
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
-import { mapNamedReference, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
+import { readWritingMarkdownUrls } from './owner-markdown-urls';
+import { mapNamedReference, mapPublication, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
 import type {
@@ -79,7 +79,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         ...(safe !== undefined && row.summary !== null ? { summary: safe } : {}),
         ...(excerpt ? { excerpt } : {}),
         ...(coverUrl !== undefined ? { coverUrl } : {}),
-        publishedAt: publishedAt(row.publishedAt),
+        ...mapPublication(row.publishedAt),
         technologies: (techById.get(row.id) ?? [])
           .map((item) => mapNamedReference(item.id, item.name))
           .filter((item): item is NamedReference => item !== undefined),
@@ -187,7 +187,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         ? { excerpt: toExcerpt(safeContent) }
         : {}),
       ...(cover ? { coverUrl: cover } : {}),
-      publishedAt: publishedAt(root.publishedAt),
+      ...mapPublication(root.publishedAt),
       technologies: technologies
         .map((item) => mapNamedReference(item.id, item.name))
         .filter((item): item is NamedReference => item !== undefined),
@@ -235,14 +235,14 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       : desc(writing.publishedAt);
     return this.selectRootRows()
       .where(and(...this.filters(input)))
-      .orderBy(publicationOrder, desc(writing.id))
+      .orderBy(sql`${writing.publishedAt} IS NULL`, publicationOrder, desc(writing.id))
       .limit(input.limit)
       .offset(input.offset);
   }
 
   private filters(
     input: WritingListQuery,
-    excluded?: 'type' | 'series' | 'year' | 'technology' | 'tag',
+    excluded?: 'type' | 'series' | 'year' | 'technology' | 'tag' | 'project',
   ) {
     const conditions = [publishedPredicate(writing)];
     if (input.search) {
@@ -301,6 +301,25 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           )),
       ));
     }
+    if (excluded !== 'project' && input.projectIds?.length) {
+      const linkedProject = alias(project, 'filter_project');
+      conditions.push(exists(
+        this.db.select({ id: relatedContent.id })
+          .from(relatedContent)
+          .innerJoin(linkedProject, and(
+            or(
+              eq(linkedProject.id, relatedContent.targetProjectId),
+              eq(linkedProject.id, relatedContent.ownerProjectId),
+            ),
+            inArray(linkedProject.publicId, [...input.projectIds]),
+            publishedPredicate(linkedProject),
+          ))
+          .where(or(
+            and(eq(relatedContent.ownerWritingId, writing.id), eq(relatedContent.targetProjectId, linkedProject.id)),
+            and(eq(relatedContent.targetWritingId, writing.id), eq(relatedContent.ownerProjectId, linkedProject.id)),
+          )),
+      ));
+    }
     return conditions;
   }
   private async cover(id: number): Promise<string | null> {
@@ -351,28 +370,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
   }
 
   private async ownerMarkdownUrls(ids: readonly number[]) {
-    if (!ids.length) return [];
-    const rows = await this.db
-      .select({ ownerId: assetReference.writingId, url: asset.deliveryLocator })
-      .from(assetReference)
-      .innerJoin(writing, and(eq(writing.id, assetReference.writingId), publishedPredicate(writing)))
-      .innerJoin(
-        asset,
-        and(
-          eq(asset.id, assetReference.assetId),
-          eq(asset.state, 'active'),
-          eq(asset.isPubliclyDeliverable, true),
-        ),
-      )
-      .where(and(
-        inArray(assetReference.writingId, ids),
-        eq(assetReference.source, 'markdown'),
-        eq(assetReference.isPublic, true),
-        isNotNull(asset.deliveryLocator),
-      ));
-    return rows.flatMap((row) => row.ownerId !== null && row.url !== null
-      ? [{ ownerId: row.ownerId, url: row.url }]
-      : []);
+    return readWritingMarkdownUrls(this.db, ids);
   }
 
   private async technologiesFor(ids: readonly number[]) {
@@ -488,7 +486,8 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
     return related;
   }
   private async facets(input: WritingListQuery) {
-    const [types, years, technologies, tags, seriesRows] = await Promise.all([
+    const facetProject = alias(project, 'facet_project');
+    const [types, years, technologies, tags, seriesRows, projects] = await Promise.all([
       this.db.select({ id: writing.type, count: sql<number>`count(distinct ${writing.id})::int` })
         .from(writing)
         .where(and(...this.filters(input, 'type')))
@@ -534,6 +533,27 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .where(and(...this.filters(input, 'series')))
         .groupBy(series.id, series.publicId, series.title)
         .orderBy(asc(series.title), asc(series.id)),
+      // Posts link to projects mostly from the post side; both directions count.
+      this.db.select({
+        id: facetProject.publicId,
+        name: facetProject.title,
+        count: sql<number>`count(distinct ${writing.id})::int`,
+      })
+        .from(writing)
+        .innerJoin(relatedContent, or(
+          eq(relatedContent.ownerWritingId, writing.id),
+          eq(relatedContent.targetWritingId, writing.id),
+        ))
+        .innerJoin(facetProject, and(
+          or(
+            and(eq(relatedContent.ownerWritingId, writing.id), eq(facetProject.id, relatedContent.targetProjectId)),
+            and(eq(relatedContent.targetWritingId, writing.id), eq(facetProject.id, relatedContent.ownerProjectId)),
+          ),
+          publishedPredicate(facetProject),
+        ))
+        .where(and(...this.filters(input, 'project')))
+        .groupBy(facetProject.id, facetProject.publicId, facetProject.title)
+        .orderBy(asc(facetProject.title), asc(facetProject.id)),
     ]);
     const typeValues = ['article', 'dev_log', 'essay', 'note'] as const;
     const typeCounts = new Map(types.map((row) => [row.id, Number(row.count)]));
@@ -563,19 +583,17 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         name: row.name,
         count: Number(row.count),
       })),
+      project: projects.map((row) => ({
+        id: row.id,
+        name: row.name,
+        count: Number(row.count),
+      })),
     };
   }
 }
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
-}
-
-function publishedAt(value: Date | null): string {
-  if (value === null) {
-    throw new Error('Published content is missing its publication timestamp.');
-  }
-  return value.toISOString();
 }
 
 function group<T extends { readonly writingId: number | null }>(

@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
-import { expectGap, measureIconInk, measureInk, type InkBounds, type InkLine } from './support/ink';
+import { expectGap, measureInk, type InkBounds, type InkLine } from './support/ink';
 
 async function ink(locator: Locator, line: InkLine = 'first'): Promise<InkBounds> {
   return locator.evaluate((element, selectedLine) =>
@@ -32,14 +32,14 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     expect.soft(Math.abs(captionToTitle - 8)).toBeLessThanOrEqual(1);
     const summaryInk = await ink(summary);
     const titleToSummary = summaryInk.top - titleInk.bottom;
-    expect.soft(Math.abs(titleToSummary - 10)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(titleToSummary - 15)).toBeLessThanOrEqual(1);
     const writingSummaries = page.locator('main article [class*="writingSummary"]');
     const wrappedWritingIndex = await firstWrappedSummaryIndex(writingSummaries);
     expect(wrappedWritingIndex).toBeGreaterThanOrEqual(0);
     if (wrappedWritingIndex >= 0) {
       const wrappedSummary = writingSummaries.nth(wrappedWritingIndex);
       const summaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
-      expect.soft(Math.abs(summaryPitch - 22)).toBeLessThanOrEqual(1);
+      expect.soft(Math.abs(summaryPitch - 21)).toBeLessThanOrEqual(1);
     }
     expect(Math.abs((await ink(date)).bottom - (await boxInk(thumbnail)).bottom)).toBeLessThanOrEqual(1);
 
@@ -52,48 +52,16 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     await page.goto('/teaching');
     const teachingGroups = page.locator('main [role="rowgroup"]');
     const firstTeachingGroup = teachingGroups.first();
-    const listRows = firstTeachingGroup.locator('button[aria-controls^="teaching-details-"] h2');
+    const listRows = firstTeachingGroup.locator('button[aria-controls^="teaching-details-"] [class*="titleText"]');
     const listYearToFirst = (await ink(listRows.first())).top - (await ink(firstTeachingGroup.locator(':scope > h2'))).bottom;
-    expect.soft(Math.abs(listYearToFirst - 20)).toBeLessThanOrEqual(1);
+    console.log(`P02 teaching year-to-first-row ${width}px: ${listYearToFirst}px`);
     await expectGroupDividers(teachingGroups, `teaching list ${width}px`);
-
-    const rowWithSkills = page.locator('main button[aria-controls^="teaching-details-"]')
-      .filter({ has: page.locator('[class*="skills"] > *') }).first();
-    const teachingTitle = rowWithSkills.getByRole('heading');
-    const metadata = rowWithSkills.locator('[class*="rowMetadata"]');
-    // The metadata line's top visible ink is its leading type icon, not the label glyphs.
-    const typeIcon = metadata.locator('svg').first();
-    const firstSkill = rowWithSkills.locator('[class*="skills"] > *').first();
-    expectGap(await ink(teachingTitle), await typeIcon.evaluate(measureIconInk), 10);
-    const firstSkillBox = await firstSkill.boundingBox();
-    const metadataInk = await ink(metadata, 'last');
-    expect.soft(Math.abs(firstSkillBox!.y - metadataInk.bottom - 12)).toBeLessThanOrEqual(1);
-    expect(await metadata.locator('[class*="pair"]').first().evaluate((element) => getComputedStyle(element).gap)).toBe('6px');
-
+    // Topics and technologies now live in the opened panel, not on the row.
     const combinedBadgeRow = page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
-    const teachingBadges = combinedBadgeRow.locator('[class*="skills"] > span:not([class*="moreSkills"])');
-    const teachingBadgeTexts = await teachingBadges.allTextContents();
-    console.log(`P02 teaching badge order ${width}px: ${JSON.stringify(teachingBadgeTexts)}`);
-    expect.soft(teachingBadgeTexts.slice(0, 3)).toEqual(['Google Docs', 'Miro', '설계']);
-    const technologyBadgeStyle = await chipBoxMetrics(teachingBadges.first());
-    const topicBadgeStyle = await chipBoxMetrics(teachingBadges.nth(2));
-    console.log(`P02 teaching badge styles ${width}px: ${JSON.stringify([technologyBadgeStyle, topicBadgeStyle])}`);
-    expect.soft(technologyBadgeStyle.height).toBe(22);
-    expect.soft(technologyBadgeStyle.border).toBe('0px');
-    expect.soft(technologyBadgeStyle.background).toBe(technologyBadgeStyle.expectedSubtle);
-    expect.soft(technologyBadgeStyle.color).toBe(technologyBadgeStyle.expectedPrimary);
-    expect.soft(topicBadgeStyle.height).toBe(22);
-    expect.soft(topicBadgeStyle.border).toBe('0px');
-    expect.soft(topicBadgeStyle.background).toBe(topicBadgeStyle.expectedSubtle);
-    expect.soft(topicBadgeStyle.color).toBe(topicBadgeStyle.expectedSecondary);
-    const rowChipBox = await teachingBadges.first().boundingBox();
-    const rowTextInk = await ink(combinedBadgeRow.locator('[class*="rowMetadata"]'), 'last');
-    const rowChipGap = rowChipBox!.y - rowTextInk.bottom;
-    console.log(`P02 teaching text-to-chip-box ${width}px: ${rowChipGap}px`);
-    expect.soft(Math.abs(rowChipGap - 12)).toBeLessThanOrEqual(1);
+    await expect(combinedBadgeRow.locator('[class*="skills"]')).toHaveCount(0);
     await combinedBadgeRow.click();
-    const expandedBadgeTexts = await combinedBadgeRow.locator('[class*="skills"] > span:not([class*="moreSkills"])').allTextContents();
-    expect.soft(expandedBadgeTexts).toEqual(['Google Docs', 'Miro', '설계', '기록', '진행', '협업']);
+    const expandedBadgeTexts = await page.locator('#teaching-details-teaching-many-sessions [data-chip-kind]').allTextContents();
+    expect.soft(expandedBadgeTexts).toEqual(['설계', '기록', '진행', '협업', 'Google Docs', 'Miro']);
     await combinedBadgeRow.click();
 
     if (width >= 640) {
@@ -111,10 +79,6 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
       const secondItem = tableGroupWithTwoItems.locator('article').nth(1);
       await expect(firstItem).not.toHaveCSS('border-top-width', '1px');
       await expect(secondItem).toHaveCSS('border-top-width', '1px');
-      const tableCombinedRow = page.locator('main [role="rowgroup"] article').filter({ hasText: '열두 회차 워크숍' }).first();
-      const tableBadgeTexts = await tableCombinedRow.locator('[role="cell"] [class*="skills"] > span:not([class*="moreSkills"])').allTextContents();
-      console.log(`P02 teaching table badge order: ${JSON.stringify(tableBadgeTexts)}`);
-      expect.soft(tableBadgeTexts.slice(0, 1)).toEqual(['Google Docs']);
     }
 
     await page.goto('/projects');

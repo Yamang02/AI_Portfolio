@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격', '학력'], headers: 4 },
+    { path: '/resume', kinds: ['경력', '강의', '활동', '행사', '프로젝트', '자격', '학력'], headers: 5 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
-    { path: '/resume/educator', kinds: ['교육', '행사', '학력'], headers: 3 },
+    { path: '/resume/educator', kinds: ['강의', '행사', '학력'], headers: 3 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
   ];
   for (const item of cases) {
@@ -60,8 +60,8 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.locator('footer')).toHaveText(
     '© 2026 야망솔루션 · 대표 이정준 · 사업자등록번호 882-30-01752 · 정보통신업 · 컴퓨터 프로그래밍 서비스업',
   );
-  await expect(page.locator('main').getByRole('link', { name: '프로필' })).toBeVisible();
-  await expect(page.locator('header').getByRole('link', { name: '프로필' })).toHaveCount(0);
+  await expect(page.locator('main').getByRole('link', { name: '프로필 사이트' })).toBeVisible();
+  await expect(page.locator('header').getByRole('link', { name: '프로필 사이트' })).toHaveCount(0);
   const plainTitle = page.locator('#certifications').getByText('가상 자격 인증', { exact: true });
   await expect(plainTitle).toBeVisible();
   await expect(plainTitle).toHaveJSProperty('tagName', 'SPAN');
@@ -81,7 +81,7 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.getByRole('heading', { name: '학습' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
   await page.goto('/resume/educator');
-  await expect(page.getByRole('link', { name: '교육 활동 전체 보기' })).toHaveAttribute('href', '/teaching');
+  await expect(page.getByRole('link', { name: /전체 보기$/ })).toHaveCount(0);
   await expect(page.locator('main section h2')).toHaveText(['교육 활동', '교직 경력', '학력']);
   await expect(page.locator('main section').filter({ has: page.getByRole('heading', { name: '학력' }) }).getByText('과정:')).toHaveCount(0);
   await page.goto('/resume');

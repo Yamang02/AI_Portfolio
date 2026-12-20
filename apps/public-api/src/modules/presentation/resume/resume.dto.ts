@@ -65,6 +65,17 @@ export class ResumeEventReferenceDto {
   period?: ResumePeriodDto;
 }
 
+export class ResumeRowProjectDto {
+  @ApiProperty()
+  publicId!: string;
+
+  @ApiProperty()
+  title!: string;
+
+  @ApiPropertyOptional({ type: ResumePeriodDto })
+  period?: ResumePeriodDto;
+}
+
 export class ResumeRowDto {
   @ApiProperty()
   kind!: string;
@@ -93,8 +104,20 @@ export class ResumeRowDto {
   @ApiPropertyOptional()
   summary?: string;
 
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Career rows only: public bullets, achievements first, then responsibilities, in Admin order.',
+  })
+  highlights?: string[];
+
   @ApiPropertyOptional()
   coverUrl?: string;
+
+  @ApiPropertyOptional({
+    type: [ResumeRowProjectDto],
+    description: 'Timeline career and education rows only: projects linked from the row, newest first.',
+  })
+  projects?: ResumeRowProjectDto[];
 
   @ApiPropertyOptional({ type: [ResumeNamedReferenceDto] })
   technologies?: ResumeNamedReferenceDto[];
@@ -170,6 +193,9 @@ export class ResumeReadModelDto {
 
   @ApiPropertyOptional()
   characterAssetUrl?: string;
+
+  @ApiPropertyOptional({ description: 'Nickname shown above the name on the timeline tab.' })
+  nickname?: string;
 
   @ApiProperty({ type: [ResumeSectionDto] })
   sections!: ResumeSectionDto[];

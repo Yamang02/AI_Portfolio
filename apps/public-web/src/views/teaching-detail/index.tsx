@@ -13,26 +13,24 @@ import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
 export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
   const sections = teachingSections(teaching);
-  const organization = teaching.organizations[0]?.name;
-  const organizationLabel = teaching.organizations.length > 1
-    ? `${organization} 외 ${teaching.organizations.length - 1}곳`
-    : organization;
   const back = <div className={styles.back}><ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoInline}>
-      {organizationLabel && <IconText icon={<Building2 aria-hidden="true" />} size="body-sm">{organizationLabel}</IconText>}
+    { label: '속성', content: <div className={detailStyles.infoLines}>
+      {/* The detail is where every organization is listed; list rows show "첫 기관 외 N곳". */}
+      {teaching.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
       {teaching.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
     </div> },
     { label: '행사', content: teaching.events.map((item) => <EventLink key={item.id} publicId={item.id}>{item.name}</EventLink>) },
     { label: '자료', content: <div className={detailStyles.linkButtons}>{teaching.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
-    { label: '주제', content: <div className={detailStyles.infoChips}>{teaching.skills.map((item) => <span key={item} title={item}><Chip variant="badge" kind="topic">{item}</Chip></span>)}</div> },
+    { label: '주제', content: <div className={detailStyles.infoChips}>{teaching.topics.map((item) => <span key={item} title={item}><Chip variant="badge" kind="topic">{item}</Chip></span>)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{teaching.technologies.map((item) => <span key={item} title={item}><Chip variant="badge" kind="technology">{item}</Chip></span>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<><header className={detailStyles.header}><DetailTitle back={back}><h1>{teaching.title}</h1></DetailTitle>
+    header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} showLabel />}><h1>{teaching.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{teaching.type.name} · {formatPeriod(teaching.period)}</p>
     </header>{teaching.coverUrl && <div className={styles.coverHeader}><CoverImage url={teaching.coverUrl} title={teaching.title} /></div>}</>}>
-      {teaching.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{teaching.description}</Markdown></div>}
+      {teaching.description && <Section id="overview" title="개요"><div className={detailStyles.overview}>
+        <Markdown headingPrefix="overview-">{teaching.description}</Markdown></div></Section>}
       {(teaching.performance.count != null || teaching.performance.hours != null)
         && <TeachingPerformanceBand count={teaching.performance.count} hours={teaching.performance.hours} size="small"
           className={styles.performanceBand} />}

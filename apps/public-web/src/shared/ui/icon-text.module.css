@@ -1,5 +1,9 @@
-.pair { display: inline-flex; align-items: center; }
-.icon { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+/* The icon box is exactly one line of the label tall, so icon and text share one center whether the pair sits in a
+   flex row or in running text (vertical-align keeps an inline pair off the text baseline). The icon sits on the first
+   line, and a label that wraps continues under its own first letter, not under the icon. */
+.pair { display: inline-flex; align-items: flex-start; max-width: 100%; vertical-align: middle; }
+.label { min-width: 0; }
+.icon { display: inline-flex; flex: none; align-items: center; justify-content: center; height: 1lh; }
 .icon > svg { flex: none; }
 .caption { gap: 4px; font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); }
 .body-sm { gap: 6px; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }

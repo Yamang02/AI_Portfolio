@@ -10,6 +10,21 @@
   padding: var(--ds-spacing-3) 0;
 }
 .figures { margin: 0; }
+/* Figure cells: a large number with its label to the right on one baseline ("12 기관"), evenly spaced. The label
+   comes first in the markup (dt before dd), so the row is reversed. */
+.band:has(.cells) { align-items: flex-end; }
+.cells { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-3) var(--ds-spacing-8); margin: 0; }
+.cell { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: var(--ds-spacing-2); }
+.cell dd {
+  margin: 0;
+  font-family: var(--ds-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ds-text-display-md-size);
+  line-height: var(--ds-text-display-md-leading);
+  font-weight: var(--ds-text-display-md-weight);
+  color: var(--ds-color-action-primary-default);
+}
+.cell dt { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: 400; }
 .band[data-size='small'] .figures {
   font-size: var(--ds-text-body-sm-size);
   line-height: var(--ds-text-body-sm-leading);

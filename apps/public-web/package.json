@@ -7,7 +7,8 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "node scripts/dev-fixture.mjs",
+    "dev": "next dev --hostname 127.0.0.1 --port 43100",
+    "dev:mock": "node scripts/dev-fixture.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

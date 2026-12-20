@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { components } from "@/shared/api/generated/public-api";
 import { assertFixtureAdapter } from "@/entities/common/api";
 import {
@@ -14,6 +15,7 @@ import type { RawSearchParams } from "@/features/list-query";
 import type { CategoryCount } from "@/entities/common";
 import type { TeachingQuery } from "../model";
 import { listTeachingFixture, teachings } from "./fixture";
+import { expandTypeSelection, groupTeachingTypes, regroupCounts } from "./type-groups";
 import { mapApiCategoryCounts, mapApiTeachingDetail, mapApiTeachingListItem, mapApiTeachingStatistics } from "./mapping";
 
 type ApiTeachingList = components["schemas"]["TeachingListResponseDto"];
@@ -54,7 +56,7 @@ export async function getTeachingStatistics() {
   return mapApiTeachingStatistics(data);
 }
 
-export async function getTeaching(publicId: string) {
+async function loadTeaching(publicId: string) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
     return teachings.find((teaching) => teaching.publicId === publicId) ?? null;
@@ -76,14 +78,17 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
     const all = listTeachingFixture();
-    const query = parseListQuery(rawSearchParams, teachingListConfig(all.categoryCounts));
+    const typeGroups = groupTeachingTypes(all.categoryCounts.type ?? []);
+    const query = parseListQuery(rawSearchParams, teachingListConfig({ ...all.categoryCounts, type: typeGroups.options }));
     const list = listTeachingFixture({
       ...query.selections,
+      type: expandTypeSelection(query.selections.type, typeGroups),
       search: query.search,
       page: query.page,
       sort: query.sort === "oldest" ? "oldest" : "recent",
     });
-    return { query, list, overallTotal: all.total };
+    const categoryCounts: Readonly<Record<string, readonly CategoryCount[]>> = { ...list.categoryCounts, type: regroupCounts(list.categoryCounts.type ?? [], typeGroups) };
+    return { query, list: { ...list, categoryCounts }, overallTotal: all.total };
   }
 
   const client = createPublicApiClient();
@@ -101,8 +106,13 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
     };
   };
   const metadata = await fetchListMetadata({ fetchPage, unfiltered: false, requestCounter });
-  const query = parseListQuery(rawSearchParams, teachingListConfig(metadata.categoryCounts as Readonly<Record<string, readonly CategoryCount[]>>));
-  const apiParams = mapListQueryToApiParams(query, teachingQueryMapping);
+  const metadataCounts = metadata.categoryCounts as Readonly<Record<string, readonly CategoryCount[]>>;
+  const typeGroups = groupTeachingTypes(metadataCounts.type ?? []);
+  const query = parseListQuery(rawSearchParams, teachingListConfig({ ...metadataCounts, type: typeGroups.options }));
+  const apiParams = mapListQueryToApiParams({
+    ...query,
+    selections: { ...query.selections, type: expandTypeSelection(query.selections.type, typeGroups) },
+  }, teachingQueryMapping);
   const apiSelections = Object.fromEntries(["typeIds", "years", "organizationIds", "roles"]
     .map((key) => [key, apiParams.getAll(key)]).filter(([, values]) => (values as string[]).length > 0));
   const search = apiParams.get("search");
@@ -140,8 +150,14 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
     list: {
       items: result.items.map(mapApiTeachingListItem),
       total: result.total,
-      categoryCounts: mapApiCategoryCounts(result.categoryCounts as ApiTeachingList["categoryCounts"]),
+      categoryCounts: ((): Readonly<Record<string, readonly CategoryCount[]>> => {
+        const counts: Readonly<Record<string, readonly CategoryCount[]>> = mapApiCategoryCounts(result.categoryCounts as ApiTeachingList["categoryCounts"]);
+        return { ...counts, type: regroupCounts(counts.type ?? [], typeGroups) };
+      })(),
       summary,
     },
   };
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getTeaching = cache(loadTeaching);

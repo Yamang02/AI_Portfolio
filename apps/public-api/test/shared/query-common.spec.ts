@@ -6,6 +6,7 @@ import {
   mapPartialDate,
   mapPerformance,
   mapPeriod,
+  mapPublication,
   publicAssetPredicate,
   publicSessionPredicate,
   publishedPredicate,
@@ -24,11 +25,12 @@ import {
 describe('shared query predicates', () => {
   const dialect = new PgDialect();
 
-  it('requires published status and a publication timestamp', () => {
+  it('requires published status, keeps legacy unknown publication dates and excludes future ones', () => {
     const query = dialect.sqlToQuery(publishedPredicate(project));
 
     expect(query.sql).toContain('publication_status');
-    expect(query.sql).toContain('published_at');
+    expect(query.sql).toContain('"published_at" IS NULL OR');
+    expect(query.sql).toContain('"published_at" <= now()');
     expect(query.params).toEqual(['published']);
   });
 
@@ -46,7 +48,7 @@ describe('shared query predicates', () => {
 
     expect(query.sql).toContain('is_public');
     expect(query.sql).toContain('publication_status');
-    expect(query.sql).toContain('published_at');
+    expect(query.sql).toContain('"published_at" <= now()');
     expect(query.params).toEqual([true, 'published']);
   });
 
@@ -56,6 +58,12 @@ describe('shared query predicates', () => {
 });
 
 describe('shared query validation and mapping', () => {
+  it('omits unknown publication dates and preserves actual publication instants', () => {
+    expect(mapPublication(null)).toEqual({});
+    expect(mapPublication(new Date('2024-05-01T21:30:00+09:00')))
+      .toEqual({ publishedAt: '2024-05-01T12:30:00.000Z' });
+  });
+
   it('validates pagination defaults, bounds, and integer forms', () => {
     expect(validatePagination()).toEqual({ ok: true, value: { offset: 0, limit: 20 } });
     expect(validatePagination({ offset: '30', limit: 100 }))

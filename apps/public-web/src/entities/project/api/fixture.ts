@@ -28,6 +28,15 @@ export const projects: readonly Project[] = [
     technologyIds: ["TypeScript", "React"],
     coverUrl: "/fixtures/archive-cover.svg",
     links: [{ label: "Repository", url: "https://github.com/example/archive" }],
+    tags: ["기록"],
+    tagIds: ["기록"],
+    featuredWritings: [{
+      publicId: "archive-story",
+      type: "article",
+      title: "아카이브 만들기",
+      summary: "가상의 아카이브를 만든 과정을 정리한 글입니다.",
+      excerpt: "기록을 모으는 일에서 시작해 찾기 쉬운 구조를 만드는 데까지의 과정을 적었습니다."
+    }],
     related: [
       {
         kind: "writing",
@@ -66,6 +75,9 @@ export const projects: readonly Project[] = [
     technologyIds: ["TypeScript"],
     links: [],
     related: [],
+    featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: "2023-01-01",
     order: 2
   },
@@ -84,6 +96,9 @@ export const projects: readonly Project[] = [
     technologyIds: ["React"],
     links: [],
     related: [],
+    featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: "2021-01-01",
     order: 3
   },
@@ -102,6 +117,9 @@ export const projects: readonly Project[] = [
     technologyIds: [index % 2 === 0 ? "React" : "TypeScript"],
     links: [],
     related: [],
+    featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: `${2010 + index}-07-01`,
     order: index + 4,
   })),
@@ -159,7 +177,11 @@ export function listProjectsFixture(q: ProjectQuery = {}): ProjectList {
       if (!bStart) return -1;
       return bStart.localeCompare(aStart) || a.publicId.localeCompare(b.publicId);
     }
-    if (q.sort === "published") return b.publishedAt.localeCompare(a.publishedAt);
+    if (q.sort === "published") {
+      if (!a.publishedAt) return b.publishedAt ? 1 : a.publicId.localeCompare(b.publicId);
+      if (!b.publishedAt) return -1;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    }
     return a.order - b.order;
   });
   return {

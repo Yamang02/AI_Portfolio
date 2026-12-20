@@ -39,6 +39,7 @@ import {
   type NamedRow,
 } from '../shared/activity-mappers';
 import type { ActivityDetail, Link, RelatedContent, Session } from '../shared/activity.types';
+import { publicOrganization } from '../shared/organization-visibility';
 import type { ActivityReadPort } from './activity.read-port';
 
 type Database = NodePgDatabase<typeof publicReadSchema>;
@@ -154,7 +155,7 @@ export class DrizzleActivityQueryAdapter implements ActivityReadPort {
         publishedPredicate(activity),
       ))
       .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
-      .where(eq(organizationRelation.activityId, ownerId))
+      .where(and(eq(organizationRelation.activityId, ownerId), publicOrganization()))
       .orderBy(asc(organizationRelation.sortOrder), asc(organizationRelation.id));
     return this.deduplicateOrganizations(rows);
   }

@@ -18,7 +18,7 @@ const readModel: components["schemas"]["ResumeReadModelDto"] = {
     { id: "section-work", key: "work", type: "work", title: "경력", groups: [{ rows: [{ kind: "work", title: "Developer", period: { start: apiDate("2022", "year") } }] }] },
     { id: "section-projects", key: "projects", type: "project", title: "Projects", layout: "cards", groups: [{ rows: [{ kind: "project", title: "Project", publicId: "project-public", period: { end: apiDate("2024-03", "month") }, showPeriod: false, showCount: false, showDuration: true, performance: { count: 0, hours: 0 }, technologies: [{ id: "t-1", name: "TypeScript" }] }] }] },
     { id: "section-null", key: null, type: "other", title: "No stable key", groups: [{ rows: [{ kind: "work", title: "Unselected" }] }] },
-    { id: "section-skills", key: "skills", type: "skill", title: "Skills", groups: [{ rows: [{ kind: "skill", title: "Should not render" }] }] },
+    { id: "section-skills", key: "skills", type: "technology", title: "Skills", groups: [{ rows: [{ kind: "technology", title: "Should not render" }] }] },
   ],
   timeline: [
     { event: { publicId: "event-public", title: "Public Event", period: { start: apiDate("2023", "year") } }, rows: [
@@ -55,6 +55,19 @@ describe("Resume API projection", () => {
     expect(page.sections[1]?.groups[0]?.rows[0]).toMatchObject({ kind: "project", href: "/projects/project-undated", period: {} });
     expect(page.sections.some(({ title }) => title === "Skills")).toBe(false);
     expect(JSON.stringify(page)).not.toContain("email");
+  });
+
+  it("shows the first organization and how many more on a row", () => {
+    const page = mapApiResume({
+      ...readModel,
+      timeline: [{ rows: [{ kind: "teaching", title: "Shared", publicId: "teaching-shared", organizations: [
+        { id: "org-1", name: "First Org" }, { id: "org-2", name: "Second Org" }, { id: "org-3", name: "Third Org" },
+      ] }] }],
+    }, "timeline");
+
+    expect(page.sections.flatMap((section) => section.groups.flatMap((group) => group.rows))).toEqual([
+      expect.objectContaining({ title: "Shared", organization: "First Org 외 2곳" }),
+    ]);
   });
 
   it("keeps role selection unconfigured as a safe full timeline fallback", () => {

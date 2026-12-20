@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { createPostgresPool } from '../../src/database/postgres-pool';
 import { createReadinessCheck } from '../../src/database/readiness-check';
@@ -50,6 +50,22 @@ const fixtureIds = {
 
 describe('Public database contract', () => {
   let pool: ReturnType<typeof createPostgresPool> | undefined;
+
+  it('includes published legacy rows with unknown dates while excluding draft, unpublished and future-dated rows', async () => {
+    const database = requireDatabase();
+    const result = await database.execute(sql`
+      SELECT candidate.label FROM (VALUES
+        ('legacy', 'published', NULL::timestamptz),
+        ('dated', 'published', TIMESTAMPTZ '2024-05-01T00:00:00Z'),
+        ('draft', 'draft', NULL::timestamptz),
+        ('hidden', 'unpublished', TIMESTAMPTZ '2024-05-01T00:00:00Z'),
+        ('scheduled', 'published', now() + interval '1 day')
+      ) AS candidate(label, publication_status, published_at)
+      WHERE ${publishedPredicate({ publicationStatus: sql`candidate.publication_status`, publishedAt: sql`candidate.published_at` })}
+      ORDER BY candidate.label
+    `);
+    expect(result.rows).toEqual([{ label: 'dated' }, { label: 'legacy' }]);
+  });
 
   beforeAll(async () => {
     if (!integrationDatabaseUrl) {

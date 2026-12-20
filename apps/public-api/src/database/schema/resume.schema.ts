@@ -33,6 +33,7 @@ export const resumePublicIdentity = pgTable('resume_public_identity', {
   name: text('name').notNull(),
   characterAssetId: integer('character_asset_id'),
   links: jsonb('links').$type<readonly PublicResumeLink[]>(),
+  nickname: text('nickname'),
 });
 
 export const resumePublicSection = pgTable('resume_public_section', {
@@ -58,7 +59,6 @@ export const resumePublicSectionItem = pgTable('resume_public_section_item', {
   activityId: integer('activity_id'),
   certificationId: integer('certification_id'),
   projectId: integer('project_id'),
-  skillId: integer('skill_id'),
   technologyId: integer('technology_id'),
   sortOrder: integer('sort_order').notNull(),
   settings: jsonb('settings').$type<Readonly<Record<string, never>>>(),
@@ -69,6 +69,16 @@ export const resumePublicSectionItem = pgTable('resume_public_section_item', {
   showDuration: boolean('show_duration'),
 });
 
+/** Career bullets (2026-12-20). Only rows marked public reach the resume. */
+export const workExperiencePoint = pgTable('work_experience_point', {
+  id: integer('id').notNull(),
+  workExperienceId: integer('work_experience_id').notNull(),
+  kind: text('kind').notNull(),
+  sortOrder: integer('sort_order').notNull(),
+  isPublic: boolean('is_public').notNull(),
+  content: text('content').notNull(),
+});
+
 export const workExperience = pgTable('work_experience', {
   id: integer('id').notNull(),
   publicId: text('public_id').notNull(),
@@ -76,6 +86,8 @@ export const workExperience = pgTable('work_experience', {
   position: text('position'),
   organizationId: integer('organization_id'),
   description: text('description'),
+  responsibilities: text('responsibilities').array(),
+  achievements: text('achievements').array(),
   startDate: date('start_date', { mode: 'string' }),
   startDatePrecision: datePrecision('start_date_precision'),
   endDate: date('end_date', { mode: 'string' }),
@@ -124,4 +136,5 @@ export const resumeTechnologyReference = pgTable('technology_reference', {
   teachingId: integer('teaching_id'),
   activityId: integer('activity_id'),
   certificationId: integer('certification_id'),
+  sortOrder: integer('sort_order'),
 });

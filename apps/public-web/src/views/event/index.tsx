@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { CalendarCheck, GraduationCap } from 'lucide-react';
 import type { Event } from '@/entities/event';
 import { getDataMode } from '@/shared/config';
 import { getEvent } from '@/entities/event/api';
 import { EventLink, EventModal } from '@/features/event';
 import { Markdown } from '@/features/markdown';
-import { formatPeriod } from '@/shared/lib/format';
-import { ModalSection, SmallLayout, TimelineList } from '@/shared/ui';
+import { isConversationTeaching } from '@/shared/lib/teaching-role';
+import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
+import { KIND_ICONS, ModalSection, SmallLayout, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './event.module.css';
 
@@ -20,21 +20,23 @@ export async function EventContent({ event, dismiss = 'back' }: Readonly<{
   const metaLine = <>행사 · {meta.join(' · ')}</>;
   const content = <SmallLayout>
     {event.activities.length > 0 && <ModalSection title="이 행사의 활동">
-      <TimelineList items={event.activities.map((item) => {
-        const kindLabel = item.kind === 'teaching' ? '교육' : '활동';
+      <TimelineList items={byStartAscending(event.activities).map((item) => {
+        const conversation = item.kind === 'teaching' && isConversationTeaching(item.roles);
+        const kindLabel = item.kind !== 'teaching' ? '활동' : conversation ? '멘토링·코칭·심사' : '강의';
+        const Icon = KIND_ICONS[item.kind === 'activity' ? 'activity' : conversation ? 'conversation' : 'teaching'];
         const period = formatPeriod(item.period);
         const showPeriod = period !== formatPeriod(event.period);
+        const title = titleWithinEvent(item.title, event.title, item.roles);
         return {
           href: `/${item.kind === 'teaching' ? 'teaching' : 'activities'}/${encodeURIComponent(item.publicId)}`,
-          title: item.title,
+          title,
           kind: item.kind,
+          meta: item.roles.length ? item.roles.join(' · ') : undefined,
           date: showPeriod ? period : undefined,
-          icon: item.kind === 'teaching'
-            ? <span title={kindLabel}><GraduationCap size={16} role="img" aria-label={kindLabel} /></span>
-            : <span title={kindLabel}><CalendarCheck size={16} role="img" aria-label={kindLabel} /></span>,
+          icon: <span title={kindLabel}><Icon size={16} role="img" aria-label={kindLabel} /></span>,
           content: item.kind === 'activity'
-            ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink>
-            : <Link href={`/teaching/${encodeURIComponent(item.publicId)}`}>{item.title}</Link>,
+            ? <ActivityLink publicId={item.publicId}>{title}</ActivityLink>
+            : <Link href={`/teaching/${encodeURIComponent(item.publicId)}`}>{title}</Link>,
         };
       })} />
     </ModalSection>}

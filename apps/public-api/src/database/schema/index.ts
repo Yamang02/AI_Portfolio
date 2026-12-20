@@ -11,6 +11,7 @@ import {
   teachingType,
 } from './activities.schema';
 import {
+  homeFeatured,
   project,
   projectLink,
   series,
@@ -28,8 +29,6 @@ import {
   eventRelation,
   organizationRelation,
   relatedContent,
-  skill,
-  skillReference,
 } from './relations.schema';
 import {
   certification,
@@ -40,10 +39,12 @@ import {
   resumePublicSectionItem,
   resumeTechnologyReference,
   workExperience,
+  workExperiencePoint,
 } from './resume.schema';
 
 export const publicReadTables = {
   project,
+  homeFeatured,
   projectLink,
   writing,
   series,
@@ -61,8 +62,6 @@ export const publicReadTables = {
   activityType,
   asset,
   assetReference,
-  skill,
-  skillReference,
   relatedContent,
   organizationRelation,
   eventActivity,
@@ -72,6 +71,7 @@ export const publicReadTables = {
   resumePublicSection,
   resumePublicSectionItem,
   workExperience,
+  workExperiencePoint,
   education,
   certification,
 } as const;
@@ -137,6 +137,7 @@ export {
   asset,
   assetReference,
   event,
+  homeFeatured,
   eventActivity,
   eventRelation,
   organization,
@@ -147,8 +148,6 @@ export {
   relatedContent,
   series,
   seriesWriting,
-  skill,
-  skillReference,
   tag,
   tagReference,
   teaching,
@@ -165,4 +164,5 @@ export {
   resumePublicSectionItem,
   resumeTechnologyReference,
   workExperience,
+  workExperiencePoint,
 };

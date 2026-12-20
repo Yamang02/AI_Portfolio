@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_ORIGIN = 'https://portfolio.yamang02.com';
+import { SITE_INDEXABLE, SITE_ORIGIN } from '@/shared/seo';
 
 export default function robots(): MetadataRoute.Robots {
+  if (!SITE_INDEXABLE) return { rules: { userAgent: '*', disallow: '/' } };
   return {
     rules: { userAgent: '*', allow: '/', disallow: '/dev/' },
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,

@@ -4,7 +4,7 @@ import { extractHeadings, Markdown } from './index';
 
 describe('public Markdown', () => {
   it('extracts stable unique headings', () => {
-    expect(extractHeadings('# Hello\n\n## Hello\n\nPlain')).toEqual([
+    expect(extractHeadings('## Hello\n\n## Hello\n\nPlain')).toEqual([
       { id: 'hello', label: 'Hello' }, { id: 'hello-1', label: 'Hello' },
     ]);
   });
@@ -50,5 +50,15 @@ describe('public Markdown', () => {
     expect(safe).toContain('<summary>자세히</summary>');
     expect(unsafe).not.toContain('<details');
     expect(unsafe).not.toContain('onclick');
+  });
+  it('shows one Enter as a line break and keeps blank lines as paragraphs', () => {
+    const html = renderToStaticMarkup(<Markdown>{'첫 줄\n둘째 줄 **굵게\n이어서**\n\n새 문단'}</Markdown>);
+    expect(html).toMatch(/첫 줄<br\/>\s*둘째 줄/);
+    expect(html).toMatch(/굵게<br\/>\s*이어서/);
+    expect(html.match(/<p>/g)).toHaveLength(2);
+  });
+
+  it('collects only ## and ### headings for the table of contents', () => {
+    expect(extractHeadings('# 하나\n\n## 둘\n\n### 셋\n\n#### 넷').map((item) => item.label)).toEqual(['둘', '셋']);
   });
 });

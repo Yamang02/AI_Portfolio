@@ -21,12 +21,14 @@ test('view segment selection, keyboard outline and zero label gap follow the sha
 test('shared icon text steps use the requested visible gaps', async ({ page }, testInfo) => {
   if (testInfo.project.name !== 'wide') return;
   await installInk(page);
-  await page.goto('/projects');
-  const captionItem = page.getByRole('list', { name: '참여 형태 범례' }).locator('li').first();
+  // Caption-size icon text: the resume legend (the project list no longer has one).
+  await page.goto('/resume');
+  const captionItem = page.getByRole('list', { name: '아이콘 범례' }).locator('li').first();
   const captionIcon = await captionItem.locator('svg').evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));
   const captionText = await captionItem.locator('span').last().evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));
   expectGap(captionIcon, captionText, 4);
 
+  await page.goto('/projects');
   const sortButton = page.getByRole('button', { name: /^정렬:/ });
   const bodySmIcon = await sortButton.locator('svg').evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));
   const bodySmText = await sortButton.locator('span').last().evaluate((element) => (window as unknown as Window & { __measureInk: typeof measureInk }).__measureInk(element));

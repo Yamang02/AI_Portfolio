@@ -48,7 +48,7 @@ async function run(): Promise<void> {
   });
 
   try {
-    const projects = new ProjectQueries(new DrizzleProjectQueryAdapter(database));
+    const projects = new ProjectQueries(new DrizzleProjectQueryAdapter(database, process.env.PUBLIC_API_ASSET_MANAGED_CLOUD_NAME));
     const projectPageCounts = await countListQueries(projects);
     const allProjects = await projects.list({
       offset: 0,
@@ -88,6 +88,17 @@ async function run(): Promise<void> {
       'Project year precision date was not preserved',
     );
     assertAbsent(projectDetail.related, fixtures.writingHiddenTarget, 'Project related content');
+    // The contract fixture links the published article to the project from the article's side and marks it featured.
+    assert(
+      projectDetail.featuredWritings.length === 1 && projectDetail.featuredWritings[0]?.publicId === fixtures.writingArticle,
+      'featured post linked from the post side was not projected',
+    );
+    assertContains(projectDetail.related, fixtures.writingArticle, 'Project related content (post-owned link)');
+    assertAbsent(projectDetail.featuredWritings, fixtures.writingHiddenTarget, 'Project featured posts');
+    assert(
+      projectDetail.tags.length === 1 && projectDetail.tags[0]?.name === 'Contract Tag Used',
+      'project tag was not projected',
+    );
     assertNoInternalIds(projectDetail);
     const projectAssetReferences = await database
       .select({
@@ -173,6 +184,19 @@ async function run(): Promise<void> {
     assertNoInternalIds(allWritings);
 
     queryCount = 0;
+    const projectWritings = await writings.list({
+      offset: 0,
+      limit: 100,
+      sortBy: 'publishedAt',
+      sortOrder: 'desc',
+      projectIds: [fixtures.projectPublic],
+    });
+    assertContains(projectWritings.items, fixtures.writingArticle, 'writings filtered by project (post-owned link)');
+    assertAbsent(projectWritings.items, fixtures.writingHiddenTarget, 'writings filtered by project');
+    assert(
+      projectWritings.categoryCounts.project.some((item) => item.id === fixtures.projectPublic && item.count >= 1),
+      'project facet did not count the post-owned link',
+    );
     const articleDetail = await writings.detail(fixtures.writingArticle);
     const articleDetailQueries = queryCount;
     assert(articleDetail.coverUrl !== undefined, 'deliverable Writing cover was omitted');

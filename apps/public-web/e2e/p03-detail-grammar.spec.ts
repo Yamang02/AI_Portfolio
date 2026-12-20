@@ -20,7 +20,9 @@ test('P03 detail grammar follows shared ink rules at 1440, 1200 and 390px', asyn
         const h1 = main.querySelector('h1')!;
         const metadata = header.querySelector('[class*="metadata"]')!;
         const summary = main.querySelector('[class*="summary"]');
-        const back = h1.parentElement!.querySelector('a')!;
+        const narrow = window.innerWidth < 640;
+        // Narrow screens move the back link onto the line above the title; wider screens keep it beside the title.
+        const back = (narrow ? main.querySelector('[class*="eyebrowBack"] a') : h1.parentElement!.querySelector('a'))!;
         const titleInk = window.__measureInk(h1, 'first');
         const titleRange = document.createRange();
         titleRange.selectNodeContents(h1);
@@ -32,8 +34,12 @@ test('P03 detail grammar follows shared ink rules at 1440, 1200 and 390px', asyn
           headerGap: getComputedStyle(header).rowGap,
           metadataFont: getComputedStyle(metadata).fontSize,
           summary: summary && { font: getComputedStyle(summary).fontSize, line: getComputedStyle(summary).lineHeight },
+          narrow,
+          backText: back.textContent,
           centerDelta: (chevron.top + chevron.bottom - titleInk.top - titleInk.bottom) / 2,
           chevronGap: window.innerWidth >= 1360 ? titleContent.left - chevron.right : titleInk.left - chevron.right,
+          titleStart: titleInk.left - titleContent.left,
+          chevronAboveTitle: chevron.bottom <= titleInk.top,
           lineStartDelta: metadataInk.left - titleInk.left,
           h1LineHeight: getComputedStyle(h1).lineHeight,
           titleLines,
@@ -46,11 +52,17 @@ test('P03 detail grammar follows shared ink rules at 1440, 1200 and 390px', asyn
 
       expect(result.headerGap, `${path} shared header`).toBe('4px');
       expect(result.metadataFont, `${path} metadata`).toBe('14px');
-      expect(Math.abs(result.centerDelta), `${path} first-line chevron center`).toBeLessThanOrEqual(1);
-      expect(Math.abs(result.chevronGap - 8), `${path} chevron-to-title gap`).toBeLessThanOrEqual(1);
+      if (result.narrow) {
+        expect(result.chevronAboveTitle, `${path} narrow back link above the title`).toBe(true);
+        expect(Math.abs(result.titleStart), `${path} narrow title uses the full width`).toBeLessThanOrEqual(2);
+        if (!path.startsWith('/writing/archive-story')) expect(result.backText, `${path} narrow back label`).not.toBe('');
+      } else {
+        expect(Math.abs(result.centerDelta), `${path} first-line chevron center`).toBeLessThanOrEqual(1);
+        expect(Math.abs(result.chevronGap - (width >= 1360 ? 16 : 13)), `${path} chevron-to-title gap`).toBeLessThanOrEqual(1);
+      }
       if (width < 1360) expect(Math.abs(result.lineStartDelta), `${path} metadata start`).toBeLessThanOrEqual(1);
-      if (width < 1360 && result.seriesStartDelta != null) expect(Math.abs(result.seriesStartDelta), `${path} series start`).toBeLessThanOrEqual(1);
-      if (width === 390 && path === '/writing/writing-example-1') expect(result.titleLines).toBeGreaterThan(1);
+      if (width >= 640 && width < 1360 && result.seriesStartDelta != null) expect(Math.abs(result.seriesStartDelta), `${path} series start`).toBeLessThanOrEqual(1);
+      if (width === 1200 && path === '/writing/writing-example-1') expect(result.titleLines).toBeGreaterThan(1);
       if (path === '/teaching/workshop' || path === '/projects/archive' || path === '/writing/archive-story') {
         expect(result.summary, `${path} summary body-lg`).toEqual({ font: '18px', line: '31.5px' });
       }

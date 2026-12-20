@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useState, useTransition, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, User, Users } from 'lucide-react';
-import { CategoryPanel, ControlBox, EmptyState, IconText, ListHeader, LoadingContent } from '@/shared/ui';
+import { CategoryPanel, ControlBox, EmptyState, ListHeader, LoadingContent } from '@/shared/ui';
 import type { CategoryCount } from '@/entities/common';
 import { serializeListQuery, type ListQuery, type QueryConfig } from './query';
 import { removeConditionById } from './remove-condition';
@@ -12,7 +12,8 @@ import { ListRestoration } from './restoration';
 import styles from './list.module.css';
 import selection from '@/shared/ui/selection.module.css';
 
-type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean }>;
+// visibleCount collapses a long option list behind a "더 보기" toggle; selected options always stay visible.
+type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean; visibleCount?: number }>;
 type Ending = Readonly<{ kind: 'all' }> | Readonly<{ kind: 'more'; size: number }> |
   Readonly<{ kind: 'pages'; size: number; pageCount: number }>;
 type Props = Readonly<{
@@ -25,6 +26,8 @@ type Props = Readonly<{
   area: string;
   ending: Ending;
   viewControl?: ReactNode;
+  /** Optional legend shown to the right of the result count. */
+  legend?: ReactNode;
   children: ReactNode;
 }>;
 
@@ -37,13 +40,14 @@ export function ListControls({ query: serverQuery,
   area,
   ending,
   viewControl,
+  legend,
   children }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [query, setOptimisticQuery] = useOptimistic(serverQuery);
   const [search, setSearch] = useState(query.search ?? '');
-  const [visibleSeries, setVisibleSeries] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     const update = () => setSearch(new URLSearchParams(window.location.search).get('search') ?? '');
     window.addEventListener('popstate', update);
@@ -72,7 +76,12 @@ export function ListControls({ query: serverQuery,
     navigate({ ...query, selections: { ...query.selections, [group.key]: selected } });
   }
   function groupControls(group: Group, isFilter = false) {
-    const options = group.key === 'series' && !visibleSeries ? group.options.slice(0, 5) : group.options;
+    const visibleCount = group.visibleCount ?? (group.key === 'series' ? 5 : undefined);
+    const collapsed = visibleCount !== undefined && group.options.length > visibleCount && !expandedGroups.has(group.key);
+    const selected = query.selections[group.key] ?? [];
+    const options = collapsed
+      ? group.options.filter((option, index) => index < visibleCount || selected.includes(option.id))
+      : group.options;
     return (
       <fieldset key={group.key} className={`${styles.group} ${isFilter ? styles.filterGroup : ''}`}>
         <legend><span>{group.label}</span></legend>
@@ -85,7 +94,7 @@ export function ListControls({ query: serverQuery,
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
             disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
-            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
+            <span className={styles.optionName} title={option.name}>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </button>
         ) : (
           <label key={option.id} className={option.count === 0 ? styles.zero : undefined}>
@@ -94,11 +103,13 @@ export function ListControls({ query: serverQuery,
               disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
               onChange={() => select(group, option.id)} />
             {group.key === 'participation' && (option.id === 'team' ? <Users size={16} /> : <User size={16} />)}
-            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
+            <span className={styles.optionName} title={option.name}>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </label>
         ))}
-        {group.key === 'series' && group.options.length > 5 && !visibleSeries &&
-          <button type="button" onClick={() => setVisibleSeries(true)}>더 보기</button>}
+        {collapsed &&
+          <button type="button" onClick={() => setExpandedGroups(new Set([...expandedGroups, group.key]))}>
+            더 보기 <span className={styles.count}>{group.options.length - options.length}</span>
+          </button>}
         </div>
       </fieldset>
     );
@@ -153,9 +164,7 @@ export function ListControls({ query: serverQuery,
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
       <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
-          onRemove={remove} onReset={reset} legend={viewControl ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
-            <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
-            <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li></ul> : undefined)} /></div>
+          onRemove={remove} onReset={reset} legend={viewControl ?? legend} /></div>
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
             '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? clearSearch : reset}>

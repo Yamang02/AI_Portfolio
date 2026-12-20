@@ -22,6 +22,10 @@
 }
 .options { display: flex; flex-direction: column; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .longOptions { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: var(--ds-spacing-6); }
+/* A long filter group fills a fixed number of rows, then continues in further columns with no divider between them. */
+@media (min-width: 640px) {
+  .filterGroup .options { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--filter-rows, 10), auto); column-gap: var(--ds-spacing-6); justify-content: start; }
+}
 .group legend { width: 100%; padding: 0; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
   font-weight: 600; color: var(--ds-color-text-secondary); }
 .options { margin-top: 2px; }
@@ -31,6 +35,10 @@
   padding: 0; color: var(--ds-color-text-primary); cursor: pointer; text-align: left; }
 .count { font-family: var(--ds-font-sans); font-variant-numeric: tabular-nums; font-size: var(--ds-text-body-sm-size); font-weight: 400; color: var(--ds-color-text-muted); }
 .singleOption { display: flex; align-items: center; gap: var(--ds-spacing-2); }
+/* Option names stay on one line; a long name ends in an ellipsis and shows in full as a tooltip. */
+.group label, .singleOption { min-width: 0; max-width: 100%; }
+.optionName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group .count { flex: none; }
 :global(aside[aria-label='분류 패널']) .count, :global(dialog[aria-label='분류']) .count { margin-left: auto; }
 .group .zero { color: var(--ds-color-text-muted); }
 .group button:disabled, .group label:has(input:disabled) { cursor: default; }

@@ -86,6 +86,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProjectController_featured"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{publicId}": {
         parameters: {
             query?: never;
@@ -341,6 +357,8 @@ export interface components {
             /** @description Markdown text. */
             contributions?: string;
             coverUrl?: string;
+            /** @description Featured posts in their set order. */
+            featuredWritings: components["schemas"]["ProjectFeaturedWritingDto"][];
             links: components["schemas"]["LinkDto"][];
             order: number;
             overview?: string;
@@ -348,13 +366,18 @@ export interface components {
             participation?: "individual" | "team";
             period?: components["schemas"]["PeriodDto"];
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             related: components["schemas"]["RelatedContentDto"][];
             roles: string[];
             /** @enum {string} */
             status?: "in_progress" | "completed" | "on_hold";
             summary?: string;
+            /** @description Tags on the project; each opens the writing list filtered by it. */
+            tags: components["schemas"]["NamedReferenceDto"][];
             technologies: components["schemas"]["NamedReferenceDto"][];
             title: string;
         };
@@ -362,6 +385,20 @@ export interface components {
             participation: components["schemas"]["CategoryCountDto"][];
             status: components["schemas"]["CategoryCountDto"][];
             technology: components["schemas"]["CategoryCountDto"][];
+        };
+        ProjectFeaturedResponseDto: {
+            /** @description Published featured projects in Home featured order. */
+            items: components["schemas"]["ProjectSummaryDto"][];
+        };
+        ProjectFeaturedWritingDto: {
+            /** @description Plain text from the start of the sanitized body. */
+            excerpt?: string;
+            publicId: string;
+            /** @description The post summary, sanitized. */
+            summary?: string;
+            title?: string;
+            /** @enum {string} */
+            type: "article" | "dev_log" | "essay" | "note";
         };
         ProjectListQueryDto: {
             /** @default 20 */
@@ -394,8 +431,11 @@ export interface components {
             participation?: "individual" | "team";
             period?: components["schemas"]["PeriodDto"];
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             roles: string[];
             /** @enum {string} */
             status?: "in_progress" | "completed" | "on_hold";
@@ -448,6 +488,8 @@ export interface components {
             headline?: string;
             links: components["schemas"]["ResumeLinkDto"][];
             name: string;
+            /** @description Nickname shown above the name on the timeline tab. */
+            nickname?: string;
             roleIntros?: components["schemas"]["ResumeRoleIntrosDto"];
             sections: components["schemas"]["ResumeSectionDto"][];
             summary?: string;
@@ -460,11 +502,15 @@ export interface components {
         };
         ResumeRowDto: {
             coverUrl?: string;
+            /** @description Career rows only: public bullets, achievements first, then responsibilities, in Admin order. */
+            highlights?: string[];
             kind: string;
             organization?: string;
             organizations?: components["schemas"]["ResumeNamedReferenceDto"][];
             performance?: components["schemas"]["ResumePerformanceDto"];
             period?: components["schemas"]["ResumePeriodDto"];
+            /** @description Timeline career and education rows only: projects linked from the row, newest first. */
+            projects?: components["schemas"]["ResumeRowProjectDto"][];
             publicId?: string;
             publishedAt?: string;
             reference?: components["schemas"]["ResumeNamedReferenceDto"];
@@ -474,6 +520,11 @@ export interface components {
             showPeriod?: boolean;
             summary?: string;
             technologies?: components["schemas"]["ResumeNamedReferenceDto"][];
+            title: string;
+        };
+        ResumeRowProjectDto: {
+            period?: components["schemas"]["ResumePeriodDto"];
+            publicId: string;
             title: string;
         };
         ResumeSectionDto: {
@@ -549,9 +600,9 @@ export interface components {
             resources: components["schemas"]["LinkResponseDto"][];
             roles: string[];
             sessions: components["schemas"]["SessionResponseDto"][];
-            skills: components["schemas"]["NamedReferenceResponseDto"][];
             technologies: components["schemas"]["NamedReferenceResponseDto"][];
             title: string;
+            topics: components["schemas"]["NamedReferenceResponseDto"][];
             type: components["schemas"]["NamedReferenceResponseDto"];
         };
         TeachingListRequest: Record<string, never>;
@@ -583,9 +634,9 @@ export interface components {
             publicId: string;
             resources: components["schemas"]["LinkResponseDto"][];
             roles: string[];
-            skills: components["schemas"]["NamedReferenceResponseDto"][];
             technologies: components["schemas"]["NamedReferenceResponseDto"][];
             title: string;
+            topics: components["schemas"]["NamedReferenceResponseDto"][];
             type: components["schemas"]["NamedReferenceResponseDto"];
         };
         WritingDetailDto: {
@@ -594,8 +645,11 @@ export interface components {
             coverUrl?: string;
             excerpt?: string;
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             related: components["schemas"]["RelatedContentDto"][];
             series: components["schemas"]["SeriesMembershipDto"][];
             summary?: string;
@@ -606,6 +660,8 @@ export interface components {
             type: "article" | "dev_log" | "essay" | "note";
         };
         WritingFacetsDto: {
+            /** @description Projects the listed posts link to, in either direction. */
+            project: components["schemas"]["CategoryCountDto"][];
             series: components["schemas"]["CategoryCountDto"][];
             tag: components["schemas"]["CategoryCountDto"][];
             technology: components["schemas"]["CategoryCountDto"][];
@@ -617,6 +673,8 @@ export interface components {
             limit: Record<string, never>;
             /** @default 0 */
             offset: Record<string, never>;
+            /** @description Project public IDs; a post matches when it links to the project in either direction. */
+            projectIds?: string[];
             search?: string;
             seriesId?: string;
             /**
@@ -645,8 +703,11 @@ export interface components {
             coverUrl?: string;
             excerpt?: string;
             publicId: string;
-            /** Format: date-time */
-            publishedAt: string;
+            /**
+             * Format: date-time
+             * @description First publication time, omitted when unknown for legacy content.
+             */
+            publishedAt?: string;
             series: components["schemas"]["SeriesMembershipDto"][];
             summary?: string;
             tags: components["schemas"]["NamedReferenceDto"][];
@@ -1116,6 +1177,111 @@ export interface operations {
                         /** @enum {string} */
                         code: "SUCCESS";
                         data: components["schemas"]["ProjectListResponseDto"];
+                        message?: string;
+                    };
+                };
+            };
+            /** @description Invalid request input. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Resource not found or not public. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Request rate limit exceeded. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "TOO_MANY_REQUESTS";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Unexpected server error. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "INTERNAL_ERROR";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+            /** @description Required service unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "SERVICE_UNAVAILABLE";
+                        data: {
+                            [key: string]: unknown;
+                        } | null;
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    ProjectController_featured: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response envelope. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        code: "SUCCESS";
+                        data: components["schemas"]["ProjectFeaturedResponseDto"];
                         message?: string;
                     };
                 };
@@ -1965,6 +2131,7 @@ export interface operations {
                 years?: string[];
                 technologyIds?: string[];
                 tagIds?: string[];
+                projectIds?: string[];
                 offset?: number;
                 limit?: number;
                 sortBy?: "publishedAt";

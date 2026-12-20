@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
@@ -18,6 +19,7 @@ import { listProjectsFixture, projects } from "./fixture";
 type ProjectSummaryDto = components["schemas"]["ProjectSummaryDto"];
 type ProjectDetailDto = components["schemas"]["ProjectDetailDto"];
 type ProjectListDto = components["schemas"]["ProjectListResponseDto"];
+type ProjectFeaturedDto = components["schemas"]["ProjectFeaturedResponseDto"];
 type ProjectCategoryCounts = Readonly<Record<string, readonly { readonly id: string; readonly name: string; readonly count: number }[]>>;
 
 const SORTS = {
@@ -43,7 +45,16 @@ function mapProject(dto: ProjectSummaryDto | ProjectDetailDto): Project {
     technologyIds: dto.technologies.map((technology) => technology.id),
     links: detail ? dto.links.map(mapApiLink) : [],
     related: detail ? dto.related.map(mapApiRelatedContent) : [],
-    publishedAt: dto.publishedAt,
+    featuredWritings: detail ? (dto.featuredWritings ?? []).map((item) => ({
+      publicId: item.publicId,
+      type: item.type,
+      ...(item.title !== undefined ? { title: item.title } : {}),
+      ...(item.summary !== undefined ? { summary: item.summary } : {}),
+      ...(item.excerpt !== undefined ? { excerpt: item.excerpt } : {}),
+    })) : [],
+    tags: detail ? (dto.tags ?? []).map((tag) => tag.name) : [],
+    tagIds: detail ? (dto.tags ?? []).map((tag) => tag.id) : [],
+    ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
     order: dto.order,
   };
 }
@@ -136,7 +147,38 @@ export async function listProjects(query: ProjectQuery = {}): Promise<ProjectLis
   return listProjectsFixture(query);
 }
 
-export async function getProject(publicId: string): Promise<Project | null> {
+const FEATURED_PROJECT_LIMIT = 3;
+
+/** Published Home featured projects in Admin order, at most three. */
+export async function listFeaturedProjects(): Promise<readonly Project[]> {
+  if (getDataMode() !== "api") {
+    assertFixtureAdapter();
+    return [...projects].sort((left, right) => left.order - right.order).slice(0, FEATURED_PROJECT_LIMIT);
+  }
+  const client = createPublicApiClient();
+  const data = await requestPublicApi<ProjectFeaturedDto>(() => client.GET("/api/v1/projects/featured", {}));
+  return data.items.map(mapProject).slice(0, FEATURED_PROJECT_LIMIT);
+}
+
+/**
+ * Featured projects for an optional page section. Any failure (an API that predates the route, a transport
+ * error, bad configuration) is logged on the server and yields no section, so the page itself still renders.
+ */
+export async function listFeaturedProjectsOrEmpty(): Promise<readonly Project[]> {
+  try {
+    return await listFeaturedProjects();
+  } catch (error) {
+    // One plain line: the dev overlay and server logs show an object of undefined fields as `{}`.
+    const fields = error instanceof Error ? error as Error & { kind?: unknown; status?: unknown; code?: unknown } : undefined;
+    const detail = fields
+      ? `${fields.name} kind=${String(fields.kind)} status=${String(fields.status)} code=${String(fields.code)}: ${fields.message}`
+      : `non-error ${typeof error}`;
+    console.error(`Featured projects unavailable; hiding the section. ${detail}`);
+    return [];
+  }
+}
+
+async function loadProject(publicId: string): Promise<Project | null> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();
     return projects.find((project) => project.publicId === publicId) ?? null;
@@ -153,3 +195,6 @@ export async function getProject(publicId: string): Promise<Project | null> {
     throw error;
   }
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getProject = cache(loadProject);

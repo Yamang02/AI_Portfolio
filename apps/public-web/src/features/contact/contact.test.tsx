@@ -28,11 +28,18 @@ describe('ResumeContact', () => {
   it('keeps public links and the profile link while omitting unavailable email UI', () => {
     const html = renderToStaticMarkup(<ResumeContact links={[{ label: 'Portfolio', url: 'https://example.org' }]} />);
 
-    expect(html).toContain('aria-label="프로필"');
+    expect(html).toContain('aria-label="프로필 사이트"');
     expect(html).toContain('Portfolio');
     expect(html).not.toContain('lucide-mail');
     expect(html).not.toContain('_printEmail_');
     expect(html).not.toContain('@');
+  });
+
+  it('titles the resume header links and draws Threads with its own mark', () => {
+    const html = renderToStaticMarkup(<ResumeContact title="외부 링크" links={[{ label: 'threads', url: 'https://www.threads.com/@example' }]} />);
+    expect(html).toContain('role="group" aria-label="외부 링크"');
+    expect(html).toContain('>외부 링크</p>');
+    expect(html).not.toContain('lucide-globe');
   });
 
   it('shows explicit email input only when one is supplied', () => {

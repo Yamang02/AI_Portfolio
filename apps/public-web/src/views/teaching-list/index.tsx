@@ -28,7 +28,6 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
     note={<>
       {shownOrganizations.length > 0 && <span>{shownOrganizations.map((item) => item.name).join(' · ')}
         {otherOrganizations > 0 && ` 외 ${otherOrganizations}곳`}</span>}
-      <span>{summary.types.map((item) => item.name).join(' · ')}</span>
     </>} asOf={summary.calculatedAt.slice(0, 10).replaceAll('-', '.')} />}>
     <ListControls query={query} config={config} categories={categories} filters={filters}
       total={result.total} overall={overallTotal} area="교육이" ending={{ kind: 'more', size: 24 }}

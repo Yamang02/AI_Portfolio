@@ -8,7 +8,7 @@ import { projects } from '@/entities/project/api/fixture';
 import { teachings } from '@/entities/teaching/api/fixture';
 import { writings } from '@/entities/writing/api/fixture';
 
-const SITE_ORIGIN = 'https://portfolio.yamang02.com';
+import { SITE_ORIGIN } from '@/shared/seo';
 const PAGE_SIZE = 100;
 const MAX_PAGES = 10;
 
@@ -27,13 +27,21 @@ type WritingList = components['schemas']['WritingListResponseDto'];
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = getDataMode() === 'fixture'
-    ? fixturePaths()
+  const entries: readonly SitemapPath[] = getDataMode() === 'fixture'
+    ? fixturePaths().map((path) => ({ path }))
     : await apiPaths();
-  return [...new Set(paths)].map((path) => ({ url: `${SITE_ORIGIN}${path}` }));
+  // lastModified is the publish date for now; it moves to the update date once the public role can read updated_at.
+  const seen = new Set<string>();
+  return entries.flatMap(({ path, lastModified }) => {
+    if (seen.has(path)) return [];
+    seen.add(path);
+    return [{ url: `${SITE_ORIGIN}${path}`, ...(lastModified ? { lastModified } : {}) }];
+  });
 }
 
-async function apiPaths(): Promise<string[]> {
+type SitemapPath = Readonly<{ path: string; lastModified?: string }>;
+
+async function apiPaths(): Promise<SitemapPath[]> {
   const client = createPublicApiClient();
   const [projectIds, writingIds, teachingIds, resume] = await Promise.all([
     readAllPublicIds((request) => requestPublicApi<ProjectList>(
@@ -61,13 +69,12 @@ async function apiPaths(): Promise<string[]> {
   }
 
   return [
-    '/resume', '/resume/developer', '/resume/educator', '/resume/entrepreneur',
-    '/projects', '/teaching', '/writing',
-    ...projectIds.items.map(({ publicId }) => `/projects/${encodeURIComponent(publicId)}`),
-    ...writingIds.items.map(({ publicId }) => `/writing/${encodeURIComponent(publicId)}`),
-    ...teachingIds.items.map(({ publicId }) => `/teaching/${encodeURIComponent(publicId)}`),
-    ...[...activityIds].map((publicId) => `/activities/${encodeURIComponent(publicId)}`),
-    ...[...eventIds].map((publicId) => `/events/${encodeURIComponent(publicId)}`),
+    ...['/resume', '/resume/developer', '/resume/educator', '/resume/entrepreneur', '/projects', '/teaching', '/writing'].map((path) => ({ path })),
+    ...projectIds.items.map(({ publicId, publishedAt }) => ({ path: `/projects/${encodeURIComponent(publicId)}`, lastModified: publishedAt })),
+    ...writingIds.items.map(({ publicId, publishedAt }) => ({ path: `/writing/${encodeURIComponent(publicId)}`, lastModified: publishedAt })),
+    ...teachingIds.items.map(({ publicId }) => ({ path: `/teaching/${encodeURIComponent(publicId)}` })),
+    ...[...activityIds].map((publicId) => ({ path: `/activities/${encodeURIComponent(publicId)}` })),
+    ...[...eventIds].map((publicId) => ({ path: `/events/${encodeURIComponent(publicId)}` })),
   ];
 }
 

@@ -58,7 +58,7 @@ const INDIVIDUAL_RESUME_SOURCE_IDS = [
 const RESUME_EVENT_GROUP_PUBLIC_ID = 'contract-resume-event-teaching-group';
 const HIDDEN_RESUME_EVENT_PUBLIC_ID = 'contract-resume-event-private';
 // Contract DB manifest entries: work, education, certifications, projects,
-// teaching, activities, teaching-organizations; the skill section has no key.
+// teaching, activities, teaching-organizations; the technology section has no key.
 const EXPECTED_RESUME_SECTION_KEYS = [
   'work', 'education', 'certifications', 'projects', 'teaching', 'activities', 'teaching-organizations',
 ] as const;
@@ -70,7 +70,7 @@ const EXPECTED_RESUME_SECTION_KEY_BY_TYPE = {
   teaching: 'teaching',
   activity: 'activities',
   organization: 'teaching-organizations',
-  skill: null,
+  technology: null,
 } as const;
 
 async function run(): Promise<void> {
@@ -144,6 +144,7 @@ async function run(): Promise<void> {
     assert.ok(projectionQueryCount >= 1 && projectionQueryCount <= 16,
       `Resume adapter made ${projectionQueryCount} queries; expected at most 16 fixed/batched queries.`);
     assert.ok(projection.name.length > 0);
+    assert.equal(projection.nickname, 'Contract Alias');
     assert.ok(projection.headline);
     assert.ok(projection.summary);
     assert.ok(Array.isArray(projection.links) && projection.links.length >= 2);
@@ -244,8 +245,8 @@ async function run(): Promise<void> {
     const manifestSections = await database.select({ type: resumePublicSection.type,
       key: resumePublicSection.sectionKey }).from(resumePublicSection)
       .orderBy(asc(resumePublicSection.sortOrder), asc(resumePublicSection.id));
-    assert.equal(manifestSections.find(({ type }) => type === 'skill')?.key, null,
-      'The manifest skill section has no stable section key.');
+    assert.equal(manifestSections.find(({ type }) => type === 'technology')?.key, null,
+      'The manifest technology section has no stable section key.');
     assert.deepEqual(manifestSections.map(({ key }) => key).filter((key): key is string => key !== null).sort(),
       [...EXPECTED_RESUME_SECTION_KEYS].sort(), 'All contract DB manifest sections must expose the expected stable keys.');
     assert.deepEqual(Object.fromEntries(manifestSections.map(({ type, key }) => [type, key])),
@@ -289,6 +290,12 @@ async function run(): Promise<void> {
       row.publicId === 'contract-resume-teaching-event-a'));
     assert.ok(teachingSection.groups.find((group) => group.id === 'group-b')?.rows.some((row) =>
       row.publicId === 'contract-resume-teaching-event-b'));
+    // A hosting company (organization role 운영) is kept in Admin but never shown publicly.
+    const hostedTeachingRows = projection.sections.flatMap((section) => section.groups)
+      .flatMap((group) => group.rows)
+      .filter((row) => row.publicId === 'contract-resume-teaching-event-b');
+    assert.ok(hostedTeachingRows.length > 0);
+    for (const row of hostedTeachingRows) assert.equal(row.organizations, undefined);
     for (const publicId of INDIVIDUAL_RESUME_SOURCE_IDS) {
       assert.ok(sectionRows.some((row) => row.publicId === publicId));
       assert.ok(projection.sections.some((section) => section.groups.some((group) =>
@@ -306,6 +313,9 @@ async function run(): Promise<void> {
       start: { value: '2020', precision: 'year' }, ongoing: true,
     });
     assert.deepEqual(formerWork?.period?.start, { value: '2018-04', precision: 'month' });
+    // Only public bullets reach the resume, achievements first; private text never leaves the database.
+    assert.deepEqual(currentWork?.highlights, ['Contract public win', 'Contract public duty']);
+    assert.equal(JSON.stringify(projection).includes('Contract private win'), false);
     assert.deepEqual(educationRow?.period?.start, { value: '2015', precision: 'year' });
     const certificate = timelineRowsForChecks.find((row) =>
       row.publicId === 'contract-resume-cert-public-number');

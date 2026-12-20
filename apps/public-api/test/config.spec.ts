@@ -16,7 +16,7 @@ describe('Public API startup configuration', () => {
       NODE_ENV: 'test',
       PUBLIC_API_DATABASE_URL: 'postgresql://127.0.0.1/public_api_test',
     })).toEqual({
-      port: 3200,
+      port: 43101,
       corsOrigins: [],
       throttleTtlMs: 60_000,
       throttleLimit: 100,

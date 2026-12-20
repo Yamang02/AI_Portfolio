@@ -7,6 +7,7 @@ import {
 } from '@nestjs/swagger';
 import {
   ProjectDetailDto,
+  ProjectFeaturedResponseDto,
   ProjectListQueryDto,
   ProjectListResponseDto,
 } from './project.dto';
@@ -22,6 +23,12 @@ export class ProjectController {
   @Get()
   list(@Query() query: ProjectListQueryDto) {
     return this.queries.list(query);
+  }
+
+  @ApiOkResponse({ type: ProjectFeaturedResponseDto })
+  @Get('featured')
+  featured() {
+    return this.queries.featured();
   }
 
   @ApiOkResponse({ type: ProjectDetailDto })
