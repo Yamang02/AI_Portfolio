@@ -39,6 +39,7 @@ import {
   resumePublicSectionItem,
   resumeTechnologyReference,
   workExperience,
+  workExperiencePoint,
 } from './resume.schema';
 
 export const publicReadTables = {
@@ -70,6 +71,7 @@ export const publicReadTables = {
   resumePublicSection,
   resumePublicSectionItem,
   workExperience,
+  workExperiencePoint,
   education,
   certification,
 } as const;
@@ -162,4 +164,5 @@ export {
   resumePublicSectionItem,
   resumeTechnologyReference,
   workExperience,
+  workExperiencePoint,
 };

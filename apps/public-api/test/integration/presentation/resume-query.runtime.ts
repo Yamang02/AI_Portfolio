@@ -312,6 +312,9 @@ async function run(): Promise<void> {
       start: { value: '2020', precision: 'year' }, ongoing: true,
     });
     assert.deepEqual(formerWork?.period?.start, { value: '2018-04', precision: 'month' });
+    // Only public bullets reach the resume, achievements first; private text never leaves the database.
+    assert.deepEqual(currentWork?.highlights, ['Contract public win', 'Contract public duty']);
+    assert.equal(JSON.stringify(projection).includes('Contract private win'), false);
     assert.deepEqual(educationRow?.period?.start, { value: '2015', precision: 'year' });
     const certificate = timelineRowsForChecks.find((row) =>
       row.publicId === 'contract-resume-cert-public-number');

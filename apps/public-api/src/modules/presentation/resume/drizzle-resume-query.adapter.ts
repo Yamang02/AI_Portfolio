@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, eq, inArray, isNotNull, or } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   activity,
@@ -23,6 +23,7 @@ import {
   teachingPublicPerformance,
   technology,
   workExperience,
+  workExperiencePoint,
 } from '../../../database/schema';
 import { DATABASE } from '../../../database/database.tokens';
 import {
@@ -309,7 +310,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
   }
 
   private async readTimeline(): Promise<Array<{ sourceKind: string; sourceId: number; row: ResumeRow }>> {
-    const [work, educationRows, certifications, projects, teachings, activities] = await Promise.all([
+    const [work, educationRows, certifications, projects, teachings, activities, points] = await Promise.all([
       this.db.select({
         id: workExperience.id,
         publicId: workExperience.publicId,
@@ -404,6 +405,15 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
       }).from(activity).leftJoin(activityPublicPerformance,
         eq(activityPublicPerformance.activityId, activity.id))
         .where(publishedPredicate(activity)),
+      this.db.select({
+        workExperienceId: workExperiencePoint.workExperienceId,
+        kind: workExperiencePoint.kind,
+        isPublic: workExperiencePoint.isPublic,
+        // Private bullets only tell that a career has bullets; their text never leaves the database.
+        content: sql<string | null>`CASE WHEN ${workExperiencePoint.isPublic} THEN ${workExperiencePoint.content} END`,
+      }).from(workExperiencePoint)
+        .orderBy(asc(workExperiencePoint.workExperienceId), asc(workExperiencePoint.sortOrder),
+          asc(workExperiencePoint.id)),
     ]);
 
     const sourceRows: Array<{
@@ -419,7 +429,8 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
           isEndDateUndetermined: row.ongoing }, row.organizationName ?? undefined),
         ...(row.position ? { roles: [row.position] } : {}),
         // The company description and long text stay in Admin; the public row carries short highlights only.
-        ...careerHighlights(row.achievements, row.responsibilities),
+        ...careerHighlights(row.achievements, row.responsibilities,
+          points.filter((point) => point.workExperienceId === row.id)),
       } })),
       ...educationRows.map((row) => ({ sourceKind: 'education', sourceId: row.id,
         row: this.row(
@@ -735,7 +746,14 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
 function careerHighlights(
   achievements: readonly string[] | null,
   responsibilities: readonly string[] | null,
+  points: readonly { readonly kind: string; readonly isPublic: boolean; readonly content: string | null }[],
 ): { highlights?: string[] } {
-  const highlights = [...(achievements ?? []), ...(responsibilities ?? [])];
+  // Bullets edited in Admin win: only public ones, achievements first, each kind in Admin order.
+  // A career that has no bullets yet falls back to the two older lists.
+  const highlights = points.length
+    ? [...points.filter((point) => point.isPublic && point.kind === 'achievement'),
+      ...points.filter((point) => point.isPublic && point.kind !== 'achievement')]
+      .flatMap((point) => (point.content === null ? [] : [point.content]))
+    : [...(achievements ?? []), ...(responsibilities ?? [])];
   return highlights.length ? { highlights } : {};
 }
