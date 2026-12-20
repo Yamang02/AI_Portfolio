@@ -17,7 +17,7 @@ function apiResult(status: number, data: unknown) {
 const rows = ["teaching-a", "teaching-b"].map((publicId) => ({
   publicId, title: publicId, type: { id: "workshop", name: "워크숍" },
   period: { end: { value: "2024-06", precision: "month" as const } },
-  organizations: [], roles: [], performance: { count: 0 }, skills: [], technologies: [], events: [], resources: [],
+  organizations: [], roles: [], performance: { count: 0 }, topics: [], technologies: [], events: [], resources: [],
 }));
 const categories = { type: [{ id: "workshop", name: "워크숍", count: 2 }], year: [], organization: [], role: [] };
 

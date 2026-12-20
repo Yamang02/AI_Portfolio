@@ -47,7 +47,7 @@ export const teachings: readonly Teaching[] = [
       }
     ],
     resources: [],
-    skills: ["설계"],
+    topics: ["설계"],
     technologies: ["TypeScript"],
     events: [
       {
@@ -96,7 +96,7 @@ export const teachings: readonly Teaching[] = [
     performance: {},
     sessions: [],
     resources: [],
-    skills: [],
+    topics: [],
     technologies: [],
     events: [],
     related: []
@@ -121,7 +121,7 @@ export const teachings: readonly Teaching[] = [
       resources: [],
     })),
     resources: [],
-    skills: ["설계", "기록", "진행", "협업"],
+    topics: ["설계", "기록", "진행", "협업"],
     technologies: ["Google Docs", "Miro"],
     events: [],
     related: [],
@@ -150,7 +150,7 @@ export const teachings: readonly Teaching[] = [
     performance: {},
     sessions: [],
     resources: [],
-    skills: index % 4 === 0 ? ["설계", "기록", "진행", "협업"] : index % 3 === 0 ? ["진행"] : [],
+    topics: index % 4 === 0 ? ["설계", "기록", "진행", "협업"] : index % 3 === 0 ? ["진행"] : [],
     technologies: [],
     events: [],
     related: [],

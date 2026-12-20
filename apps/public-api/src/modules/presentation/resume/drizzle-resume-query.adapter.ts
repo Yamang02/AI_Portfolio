@@ -87,7 +87,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
             activityId: resumePublicSectionItem.activityId,
             certificationId: resumePublicSectionItem.certificationId,
             projectId: resumePublicSectionItem.projectId,
-            skillId: resumePublicSectionItem.skillId,
             technologyId: resumePublicSectionItem.technologyId,
             organizationId: resumePublicSectionItem.organizationId,
             sortOrder: resumePublicSectionItem.sortOrder,
@@ -568,7 +567,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
             reference: { id: String(item.organizationId), name } }
         : undefined;
     }
-    if (item.sectionType === 'skill' || item.sectionType === 'technology') return undefined;
+    if (item.sectionType === 'technology') return undefined;
     const [kind, id] = item.workExperienceId !== null ? ['workExperience', item.workExperienceId]
       : item.educationId !== null ? ['education', item.educationId]
         : item.teachingId !== null ? ['teaching', item.teachingId]

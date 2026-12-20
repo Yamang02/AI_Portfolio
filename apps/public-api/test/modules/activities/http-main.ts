@@ -31,7 +31,7 @@ const fakeQueries = {
       organizations: [],
       roles: [],
       performance: {},
-      skills: [],
+      topics: [],
       technologies: [],
       events: [],
       resources: [],

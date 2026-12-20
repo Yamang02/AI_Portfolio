@@ -18,7 +18,7 @@ const readModel: components["schemas"]["ResumeReadModelDto"] = {
     { id: "section-work", key: "work", type: "work", title: "경력", groups: [{ rows: [{ kind: "work", title: "Developer", period: { start: apiDate("2022", "year") } }] }] },
     { id: "section-projects", key: "projects", type: "project", title: "Projects", layout: "cards", groups: [{ rows: [{ kind: "project", title: "Project", publicId: "project-public", period: { end: apiDate("2024-03", "month") }, showPeriod: false, showCount: false, showDuration: true, performance: { count: 0, hours: 0 }, technologies: [{ id: "t-1", name: "TypeScript" }] }] }] },
     { id: "section-null", key: null, type: "other", title: "No stable key", groups: [{ rows: [{ kind: "work", title: "Unselected" }] }] },
-    { id: "section-skills", key: "skills", type: "skill", title: "Skills", groups: [{ rows: [{ kind: "skill", title: "Should not render" }] }] },
+    { id: "section-skills", key: "skills", type: "technology", title: "Skills", groups: [{ rows: [{ kind: "technology", title: "Should not render" }] }] },
   ],
   timeline: [
     { event: { publicId: "event-public", title: "Public Event", period: { start: apiDate("2023", "year") } }, rows: [

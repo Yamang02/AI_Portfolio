@@ -19,9 +19,9 @@ function TypeIcon({ teaching, size }: Readonly<{ teaching: TeachingListItem; siz
   return Icon ? <Icon size={size} aria-hidden="true" /> : null;
 }
 
-function Skills({ teaching, limit, expanded = false }: Readonly<{ teaching: TeachingListItem; limit: number; expanded?: boolean }>) {
+function TopicChips({ teaching, limit, expanded = false }: Readonly<{ teaching: TeachingListItem; limit: number; expanded?: boolean }>) {
   const chips = [...teaching.technologies.map((label) => ({ label, kind: 'technology' as const })),
-    ...teaching.skills.map((label) => ({ label, kind: 'topic' as const }))];
+    ...teaching.topics.map((label) => ({ label, kind: 'topic' as const }))];
   if (!chips.length) return null;
   const visible = expanded ? chips : chips.slice(0, limit);
   return <div className={styles.skills}>{visible.map(({ label, kind }) =>
@@ -85,7 +85,7 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
           className={`${styles.organizationPair} ${styles.metadataPair}`}
           icon={<Building2 aria-hidden="true" />}><span className={styles.pairText}>{organizationLabel}</span></IconText></span></>}
     </div>
-    <div className={styles.subjects}><Skills teaching={teaching} limit={3} expanded={expanded} /></div>
+    <div className={styles.subjects}><TopicChips teaching={teaching} limit={3} expanded={expanded} /></div>
     <Chevron direction="down" className={styles.chevron} />
   </ListRow>;
   return <article className={styles.item}>
@@ -93,7 +93,7 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
       aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((value) => !value)}>{row}</button>
       : <div role="row" className={styles.tableRow}>
         <span role="cell" className={styles.tableTitle}><TypeIcon teaching={teaching} size={16} /><span className={styles.tableName}>{teaching.title}</span><span className={styles.tableType}>· {teaching.type.name}</span></span>
-        <span role="cell"><Skills teaching={teaching} limit={1} expanded={expanded} /></span>
+        <span role="cell"><TopicChips teaching={teaching} limit={1} expanded={expanded} /></span>
         <span role="cell" className={`${styles.tableOrganization} ${styles.tableSecondary}`}>{organizationLabel}</span>
         <span role="cell" className={styles.tableSecondary}>{teaching.roles.join(' · ')}</span>
         <button type="button" className={styles.tableHit} aria-label={`${teaching.title} 펼치기`}

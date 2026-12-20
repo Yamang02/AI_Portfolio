@@ -584,9 +584,9 @@ export interface components {
             resources: components["schemas"]["LinkResponseDto"][];
             roles: string[];
             sessions: components["schemas"]["SessionResponseDto"][];
-            skills: components["schemas"]["NamedReferenceResponseDto"][];
             technologies: components["schemas"]["NamedReferenceResponseDto"][];
             title: string;
+            topics: components["schemas"]["NamedReferenceResponseDto"][];
             type: components["schemas"]["NamedReferenceResponseDto"];
         };
         TeachingListRequest: Record<string, never>;
@@ -618,9 +618,9 @@ export interface components {
             publicId: string;
             resources: components["schemas"]["LinkResponseDto"][];
             roles: string[];
-            skills: components["schemas"]["NamedReferenceResponseDto"][];
             technologies: components["schemas"]["NamedReferenceResponseDto"][];
             title: string;
+            topics: components["schemas"]["NamedReferenceResponseDto"][];
             type: components["schemas"]["NamedReferenceResponseDto"];
         };
         WritingDetailDto: {

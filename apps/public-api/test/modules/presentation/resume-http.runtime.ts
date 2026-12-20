@@ -18,7 +18,7 @@ async function run(): Promise<void> {
     links: [{ label: 'Portfolio', url: 'https://example.invalid' }],
     sections: [
       { id: '1', key: 'work', type: 'work', groups: [] },
-      { id: '2', key: null, type: 'skill', groups: [] },
+      { id: '2', key: null, type: 'technology', groups: [] },
     ],
     timeline: [],
   };

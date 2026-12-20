@@ -58,7 +58,6 @@ export const resumePublicSectionItem = pgTable('resume_public_section_item', {
   activityId: integer('activity_id'),
   certificationId: integer('certification_id'),
   projectId: integer('project_id'),
-  skillId: integer('skill_id'),
   technologyId: integer('technology_id'),
   sortOrder: integer('sort_order').notNull(),
   settings: jsonb('settings').$type<Readonly<Record<string, never>>>(),

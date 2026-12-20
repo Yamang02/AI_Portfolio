@@ -11,7 +11,7 @@ export type Teaching = {
   readonly description?: string;
   readonly sessions: readonly Session[];
   readonly resources: readonly Link[];
-  readonly skills: readonly string[];
+  readonly topics: readonly string[];
   readonly technologies: readonly string[];
   readonly events: readonly Named[];
   readonly related: readonly RelatedContent[]
@@ -35,7 +35,7 @@ export type TeachingListItem = {
   readonly coverUrl?: string;
   readonly description?: string;
   readonly resources: readonly Link[];
-  readonly skills: readonly string[];
+  readonly topics: readonly string[];
   readonly technologies: readonly string[];
   readonly events: readonly Named[];
 };
