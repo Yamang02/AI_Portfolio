@@ -5,6 +5,7 @@ import {
   siGithub,
   siInstagram,
   siMedium,
+  siThreads,
   siTistory,
   siVelog,
   siX,
@@ -23,6 +24,7 @@ const BRAND_ICONS: Partial<Record<SiteName, SimpleIcon>> = {
   medium: siMedium,
   velog: siVelog,
   tistory: siTistory,
+  threads: siThreads,
 };
 
 type SiteIconLinkProps = Readonly<{ label: string; url: string; variant?: 'icon' | 'text' | 'button' }>;

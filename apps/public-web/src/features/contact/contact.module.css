@@ -2,6 +2,7 @@
 .textLink { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--ds-color-text-secondary); font: inherit; font-size: var(--ds-text-body-sm-size); text-decoration: none; cursor: pointer; }
 .textLink svg { width: 16px; height: 16px; }
 .textLink:hover, .textLink:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
+.linksTitle { flex-basis: 100%; margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .printAddress { display: none; }
 .printEmail { display: none; }
 .dialogHead { display: flex; justify-content: space-between; align-items: center; padding: var(--ds-spacing-6); border-bottom: 1px solid var(--ds-color-border-default); }
@@ -24,7 +25,7 @@
 .actions button[type='submit']:disabled { opacity: .6; cursor: default; }
 .dialogBody form > [role='alert'] { margin: -8px 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .honey { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (min-width: 1024px) { .links { grid-column: 3; grid-row: 1; justify-self: start; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; } }
+@media (min-width: 1024px) { .links { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; } .linksTitle { flex-basis: auto; } }
 @media (max-width: 1023px) { .links { row-gap: 0; column-gap: 16px; } }
 @media (hover: none) { .textLink { min-height: 44px; } }
 @media print { .links { display: flex; } .links button { display: none; } .printAddress { display: inline; } .printEmail { display: inline; } }

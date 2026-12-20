@@ -14,8 +14,8 @@ test('title template and profile icon remain stable', async ({ page }) => {
     await page.evaluate(() => document.fonts.ready);
     const first = page.locator('main [class*="links"] a').first();
     await expect(first).toHaveAttribute('href', profileUrl);
-    await expect(first).toHaveAttribute('aria-label', '프로필');
-    await expect(first).toHaveAttribute('title', '프로필');
+    await expect(first).toHaveAttribute('aria-label', '프로필 사이트');
+    await expect(first).toHaveAttribute('title', '프로필 사이트');
     await expect(first).toHaveAttribute('target', '_blank');
     await expect(first).toHaveAttribute('rel', 'noreferrer');
     await expect(first.locator('svg')).toHaveClass(/lucide-circle-user/);
