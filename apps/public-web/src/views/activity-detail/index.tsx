@@ -32,7 +32,8 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
       <p className={detailStyles.metadata}>{activity.type.name} · {formatPeriod(activity.period)}</p>
     </header>{activity.coverUrl && <div className={styles.coverHeader}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}</>}>
       {activity.coverUrl && <div className={styles.mediaBody}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}
-      {activity.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{activity.description}</Markdown></div>}
+      {activity.description && <Section id="overview" title="개요"><div className={detailStyles.overview}>
+        <Markdown headingPrefix="overview-">{activity.description}</Markdown></div></Section>}
       {activity.sessions.length > 0 && <Sessions sessions={activity.sessions} />}
       {activity.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={activity.related.map((item) => ({
         href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,

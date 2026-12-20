@@ -8,8 +8,7 @@
 .body:first-child { margin-top: 48px; }
 .cover + section, .detailsections > section:first-child { margin-top: 48px; }
 .body > :first-child { margin-top: 0; }
-.cover + :global([class*="summary"]) { margin-top: var(--ds-spacing-6); }
-:global([class*="summary"]) + .body { margin-top: 48px; }
+section + .body { margin-top: 48px; }
 .body + section { margin-top: var(--ds-spacing-16); }
 .visuallyHidden {
   position: absolute;

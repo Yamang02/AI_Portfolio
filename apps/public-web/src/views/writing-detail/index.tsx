@@ -13,7 +13,7 @@ const labels = { article: '글', dev_log: '개발 일지', essay: '수필', note
 
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;
-  const headings = [...extractHeadings(writing.body ?? ''),
+  const headings = [...(writing.summary ? [{ id: 'summary', label: '요약' }] : []), ...extractHeadings(writing.body ?? ''),
     ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : []),
     ...(writing.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
   const ids = index >= 0 && series ? [series.writingIds[index - 1], series.writingIds[index + 1]] : [];
@@ -36,7 +36,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
       <p className={detailStyles.metadata}>{labels[writing.type]}{writing.publishedAt && ` · ${writing.publishedAt.replaceAll('-', '.')}`}</p>
     </header>}>
       {writing.coverUrl && <LetterboxImage url={writing.coverUrl} className={styles.cover} label="글 대표 이미지" />}
-      {writing.summary && <p className={detailStyles.summary}>{writing.summary}</p>}
+      {writing.summary && <Section id="summary" title="요약"><p className={detailStyles.lead}>{writing.summary}</p></Section>}
       {writing.body && <div className={styles.body}><Markdown>{writing.body}</Markdown></div>}
       {series && index >= 0 ? <Section id="series" title="연재">
         <TimelineList items={neighbors.flatMap((item, neighborIndex) => item ? [{
