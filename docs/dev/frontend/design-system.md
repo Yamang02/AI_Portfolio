@@ -76,7 +76,7 @@ YamangDesign 변경과 패키지화는 그 저장소의 별도 작업이다.
 
 한글 긴 글(본문, 소개, 요약)의 행간은 1.75다. 좁은 화면(640px 미만)의 h1은 `display-md` 크기를 쓴다.
 
-리틱체 파일은 라이선스상 가공·재배포가 금지되어 저장소에 커밋하지 않고, 서브셋이나 형식 변환도 하지 않는다. 원본 OTF 중 `REATICFixed-Regular`(400)·`REATICFixed-Bold`(700)만 쓰고, CSS는 같은 도메인 경로 `/fonts/reatic/<원본 파일명>`만 참조한다. 로컬에서는 git 제외 폴더 `apps/public-web/public/fonts/reatic/`에 원본을 둔다. 운영(Railway)에서는 원본을 AWS S3(CloudFront)에 두고 `next.config.ts` rewrite가 `/fonts/reatic/*`를 그곳으로 넘긴다(2026-12-17 사용자 결정, rewrite·업로드는 배포 설정 때 구현). 파일이 없거나 실패하면 Pretendard로 보인다.
+리틱체 파일은 라이선스상 가공·재배포가 금지되어 저장소에 커밋하지 않고, 서브셋이나 형식 변환도 하지 않는다. 원본 OTF 중 `REATICFixed-Regular`(400)·`REATICFixed-Bold`(700)만 쓰고, CSS는 같은 도메인 경로 `/fonts/reatic/<원본 파일명>`만 참조한다. 로컬에서는 git 제외 폴더 `apps/public-web/public/fonts/reatic/`에 원본을 둔다. 운영(Railway)에서는 원본을 AWS S3(CloudFront)에 두고 `next.config.ts` rewrite가 `/fonts/reatic/*`를 그곳으로 넘긴다(2026-12-17 사용자 결정). 주소는 빌드 변수 `PUBLIC_WEB_REATIC_FONT_ORIGIN`으로 준다([배포](../deploy.md)). 파일이 없거나 실패하면 Pretendard로 보인다.
 
 ## 5. 선, 간격, 누름 영역
 
