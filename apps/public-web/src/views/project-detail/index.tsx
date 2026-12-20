@@ -29,7 +29,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
     header={<header className={detailStyles.header}>
-      <DetailTitle back={back}><h1>{project.title}</h1></DetailTitle>
+      <DetailTitle back={back} narrowBack={<ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} showLabel />}><h1>{project.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{formatPeriod(project.period)}</p>
     </header>}>
       {project.coverUrl && <CoverImage url={project.coverUrl} title={project.title} />}

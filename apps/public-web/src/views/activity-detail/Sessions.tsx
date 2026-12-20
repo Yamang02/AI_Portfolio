@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Chevron } from '@/shared/ui/Chevron';
 import type { Session } from '@/entities/common';
 import { Markdown } from '@/features/markdown';
 import { formatDate } from '@/shared/lib/format';
@@ -24,7 +24,7 @@ export function Sessions({ sessions }: Readonly<{ sessions: readonly Session[] }
       }}>
       <summary className={styles.expand}>{index + 1}회 · {formatDate(session.date)} · {session.topic}
         {session.summary && ` · ${session.summary}`}{session.minutes != null && ` · ${session.minutes}분`}
-        <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
+        <Chevron direction="down" className={styles.chevron} />
       </summary>
       <div className={styles.details}>
         {session.content && <div><h3>내용</h3><Markdown>{session.content}</Markdown></div>}

@@ -6,10 +6,14 @@
   font-weight: var(--ds-text-body-sm-weight);
   font-variant-numeric: tabular-nums;
 }
+/* The summary sits on a light surface under the title, one step larger than body text and in the body color.
+   No left rule: body quotes and callouts already use one. */
 .summary {
   max-width: 720px;
   margin: var(--ds-spacing-6) 0 0;
-  color: var(--ds-color-text-secondary);
+  padding: var(--ds-spacing-3) var(--ds-spacing-6);
+  background: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-primary);
   font-size: var(--ds-text-body-lg-size);
   line-height: var(--ds-text-body-lg-leading);
   font-weight: var(--ds-text-body-lg-weight);
