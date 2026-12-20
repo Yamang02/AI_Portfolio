@@ -1,7 +1,7 @@
 .header { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ds-spacing-3); margin-top: -8px; }
 /* The header and the record sections share one column template. */
 /* The period column is wider than its longest date so the kind icons in the next column get some air. */
-.header, .resumeSections { --resume-period-width: 214px; --resume-grid-template: var(--resume-period-width) minmax(0, 1fr) minmax(0, 1fr); }
+.top, .resumeSections { --resume-period-width: 214px; --resume-grid-template: var(--resume-period-width) minmax(0, 1fr) minmax(0, 1fr); }
 .profile { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ds-spacing-8); row-gap: var(--ds-spacing-3); min-width: 0; }
 .avatar { width: 80px; height: 80px; background-position: center; background-size: cover; }
 .bio { display: contents; }
@@ -163,19 +163,18 @@
   .avatar { width: 120px; height: 120px; }
 }
 @media (min-width: 1024px) {
-  /* Wide screens: the links sit a fixed gap after the widest the intro can get (photo column + intro max width), so
-     they stay put on every tab however long that tab's intro is. A last flexible column fills the rest of the page,
-     so the tab line below spans the full width and the legend stays on the right edge. */
-  .top { --resume-intro-max: 40rem; display: grid; grid-template-columns: minmax(0, calc(var(--resume-period-width) + var(--ds-spacing-3) + var(--resume-intro-max))) max-content minmax(0, 1fr); column-gap: var(--ds-spacing-10); row-gap: var(--ds-spacing-6); }
+  /* Wide screens: the header uses the record table's own columns (기간 | 내용 | 역할), so the links start on the 역할
+     column's line on every tab. The tab line spans all columns, so the legend sits on the page's right edge. */
+  .top { display: grid; grid-template-columns: var(--resume-grid-template); column-gap: var(--ds-spacing-3); row-gap: var(--ds-spacing-6); }
   .header { display: contents; }
   .navigationLine { grid-column: 1 / -1; grid-row: 2; }
-  .headerLinks { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
+  .headerLinks { grid-column: 3; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
   /* One band on one top line: the photo, the small line above the name and the 외부 링크 title all start at the
      same height, and the name starts on the same line as the record titles below (period column + gap). */
-  .profile { grid-column: 1; margin-top: -8px; grid-template-columns: calc(var(--resume-period-width) + var(--ds-spacing-3) - var(--ds-spacing-8)) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-row: 1; column-gap: var(--ds-spacing-8); }
+  .profile { grid-column: 1 / 3; margin-top: -8px; grid-template-columns: calc(var(--resume-period-width) + var(--ds-spacing-3) - var(--ds-spacing-8)) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-row: 1; column-gap: var(--ds-spacing-8); }
   .avatar { width: 160px; height: 160px; grid-column: 1; grid-row: 1 / span 2; }
   .identity { grid-column: 2; grid-row: 1; }
-  .summary { grid-column: 2; grid-row: 2; align-self: start; max-width: var(--resume-intro-max); }
+  .summary { grid-column: 2; grid-row: 2; align-self: start; }
 }
 
 @media (min-width: 640px) {
