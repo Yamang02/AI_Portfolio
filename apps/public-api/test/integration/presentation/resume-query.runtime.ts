@@ -144,6 +144,7 @@ async function run(): Promise<void> {
     assert.ok(projectionQueryCount >= 1 && projectionQueryCount <= 16,
       `Resume adapter made ${projectionQueryCount} queries; expected at most 16 fixed/batched queries.`);
     assert.ok(projection.name.length > 0);
+    assert.equal(projection.nickname, 'Contract Alias');
     assert.ok(projection.headline);
     assert.ok(projection.summary);
     assert.ok(Array.isArray(projection.links) && projection.links.length >= 2);
