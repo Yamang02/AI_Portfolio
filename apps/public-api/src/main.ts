@@ -48,7 +48,12 @@ export async function createApp(rootModule: Type<unknown> | DynamicModule = AppM
 async function bootstrap(): Promise<void> {
   const app = await createApp();
   const config = app.get(ConfigService);
-  await app.listen(config.getOrThrow<number>('port'));
+  const port = config.getOrThrow<number>('port');
+  await app.listen(port);
+  // The Nest logger only shows warnings and errors, so say once where the API listens.
+  // PORT, when set (hosting platforms set it), takes precedence over PUBLIC_API_PORT.
+  const source = process.env.PORT !== undefined && process.env.PORT.trim() !== '' ? 'PORT' : 'PUBLIC_API_PORT';
+  process.stdout.write(`Public API listening on port ${port} (from ${source}).\n`);
 }
 
 if (typeof require !== 'undefined' && require.main === module) void bootstrap();
