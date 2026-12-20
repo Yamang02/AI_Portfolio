@@ -60,6 +60,10 @@
 .rowProjectTitle a { overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .rowProjectTitle a:hover, .rowProjectTitle a:focus-visible { color: var(--ds-color-action-primary-default); }
 .rowBody > .rowTitle { font-weight: 600; }
+/* The organization sits under the title, aligned with the title text after the 16px icon and 8px gap. */
+.rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.eventRows .rowBody > .rowTitle { font-weight: 400; }
+.eventRows .rowOrganization { margin-left: 40px; }
 .rowTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 .highlights { margin: 0; padding-left: 1.1em; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .highlights li::marker { color: var(--ds-color-text-muted); }
@@ -68,7 +72,17 @@
 }
 .rowTitle a, .projectText a { text-decoration: none; }
 .rowTitle a:hover, .rowTitle a:focus-visible, .projectText a:hover, .projectText a:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
-.event { background: var(--ds-color-bg-surface-brand); margin-inline: -12px; padding-inline: 12px; }
+/* An event tints only its content column, lightly, instead of the whole row. */
+.event { position: relative; isolation: isolate; border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.event::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: calc(190px + var(--ds-spacing-3) - 8px);
+  width: calc((100% - 190px - 2 * var(--ds-spacing-3)) / 2 + 16px);
+  background: var(--ds-color-bg-subtle);
+}
 .eventRows {
   padding: 0;
 }
@@ -76,11 +90,7 @@
 .event .row { border-bottom: 0; }
 /* First row period ink top is 22.5px. */
 .year { --year-row-ink-top-inset: 22.5px; }
-/* An event surface starts at its box edge; set its top inset to zero to keep it below the year heading. */
-.year.yearStartingEvent { --year-row-ink-top-inset: 0px; }
-/* An event surface edge already separates the year; hide the divider line but keep its 1px slot for the 24px rule. */
-.year.yearEndingEvent { --year-divider-color: transparent; }
-.year .group:last-child > .row:last-child { border-bottom: 0; }
+.year .group:last-child > .row:last-child, .year .group:last-child > .event { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .developerCards { grid-template-columns: 1fr; gap: var(--ds-spacing-16); }
 .developerCards .card {
@@ -130,7 +140,9 @@
   .rowProjects li { grid-template-columns: 1fr; gap: 0; }
   .rowProjectTitle { margin-left: 0; }
   .cards { grid-template-columns: 1fr; }
-  .event { margin-inline: 0; padding: 12px; }
+  .event { padding: 12px; }
+  .event::before { left: 0; width: 100%; }
+  .rowOrganization, .eventRows .rowOrganization { margin-left: 0; }
   .eventRows { border-left: var(--ds-border-width-thin) solid var(--ds-color-border-strong); padding-left: 12px; }
   .eventRows .rowTitle { margin-left: 0; }
   .projectLink { grid-template-columns: 100px minmax(0, 1fr); gap: var(--ds-spacing-3); }

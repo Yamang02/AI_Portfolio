@@ -52,7 +52,7 @@ function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
 }
 
 function ColumnHeader() {
-  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>기록</span><span>기관·역할</span></div>;
+  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>내용</span><span>역할</span></div>;
 }
 
 function sortByStartDate(rows: readonly ResumeRow[]): ResumeRow[] {
@@ -94,19 +94,23 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
   );
 }
 
-/** One line per record: period, type icon with title, and organization·role. Career rows lead with the company. */
+/** Like the 경력 table: period, the title with its organization on a faint line below, and the role alone on the
+ * right. Career rows lead with the company, so they have no organization line. */
 function Row({ row }: Readonly<{ row: ResumeRow }>) {
   const career = row.kind === 'work' && Boolean(row.organization);
   const title = career ? { ...row, title: row.organization! } : row;
-  const meta = (career ? [row.role] : [row.organization, row.role]).filter(Boolean).join(' · ');
+  const organization = career ? undefined : row.organization;
   return (
     <div className={styles.row}>
       <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
-      <div className={styles.rowTitle}>
-        <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
-        <RowTitle row={title} />
+      <div className={styles.rowBody}>
+        <div className={styles.rowTitle}>
+          <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
+          <RowTitle row={title} />
+        </div>
+        {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
       </div>
-      {meta && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{meta}</span>}
+      {row.role && <span className={styles.meta}><span className={styles.mobileLabel}>역할: </span>{row.role}</span>}
       {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
         {row.projects.map((project) => <li key={project.href}>
           <span className={styles.period}>{formatPeriod(project.period)}</span>
@@ -246,15 +250,13 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력">{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
-          className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
-            section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
+        <Section title="전체 이력"><ColumnHeader />{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
+          className={styles.year} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}
         </YearGroup>)}</Section>
       </>}
       {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력">{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
-        className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
-          section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
+        className={styles.year} key={section.id}>
         {section.groups.map((group, i) => <Group key={i} group={group} />)}
       </YearGroup>)}</Section>}
       {visibleSections.map((section) => {

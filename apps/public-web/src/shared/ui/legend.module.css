@@ -8,5 +8,8 @@
   font-size: var(--ds-text-caption-size);
   cursor: default;
 }
-.label { font-weight: 600; }
-.items { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-3); margin: 0; padding: 0; list-style: none; }
+.legend { line-height: var(--ds-text-caption-leading); }
+/* The label, each icon and each word share the caption line box, so they center on one line. */
+.label { display: inline-flex; align-items: center; font-weight: 600; line-height: var(--ds-text-caption-leading); }
+.items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-3); margin: 0; padding: 0; list-style: none; }
+.items > li { display: inline-flex; align-items: center; }

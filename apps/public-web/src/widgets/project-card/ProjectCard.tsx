@@ -32,7 +32,13 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
-        {project.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${project.coverUrl})` }} /> :
+        {project.coverUrl ? (featured
+          // Featured covers show the whole picture; the same image, blurred, fills the letterbox.
+          ? <>
+            <div className={styles.imageBackdrop} aria-hidden="true" style={{ backgroundImage: `url(${project.coverUrl})` }} />
+            <div className={styles.imageContain} style={{ backgroundImage: `url(${project.coverUrl})` }} />
+          </>
+          : <div className={styles.image} style={{ backgroundImage: `url(${project.coverUrl})` }} />) :
           <DefaultThumbnail icon={<FolderKanban />} />}
         {featured && <span className={styles.featuredMark} role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
           <Star size={20} aria-hidden="true" />
