@@ -50,6 +50,11 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
     ...(dto.showPeriod !== undefined ? { showPeriod: dto.showPeriod } : {}),
     ...(dto.showCount !== undefined ? { showCount: dto.showCount } : {}),
     ...(dto.showDuration !== undefined ? { showDuration: dto.showDuration } : {}),
+    ...(dto.projects?.length ? { projects: dto.projects.map((project) => ({
+      title: project.title,
+      href: `/${RESUME_PATH_BY_KIND.project}/${encodeURIComponent(project.publicId)}`,
+      period: mapApiPeriod(project.period) ?? {},
+    })) } : {}),
   };
 }
 

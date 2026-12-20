@@ -13,6 +13,7 @@ import {
   organizationRelation,
   project,
   publicReadSchema,
+  relatedContent,
   resumePublic,
   resumePublicIdentity,
   resumePublicSection,
@@ -213,7 +214,8 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
       links,
       ...(character[0]?.url ? { characterAssetUrl: character[0].url } : {}),
       sections,
-      timeline: this.groupTimeline(this.applyTimelinePerformance(timelineEntries, items), eventsBySource),
+      timeline: this.groupTimeline(
+        await this.withLinkedProjects(this.applyTimelinePerformance(timelineEntries, items)), eventsBySource),
     };
   }
 
@@ -696,7 +698,33 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
     };
   }
 
-  private timelineSortKey(row: ResumeRow): string {
+  /** Attaches the published projects that a career or education row links to (owner → target project). */
+  private async withLinkedProjects<T extends { sourceKind: string; sourceId: number; row: ResumeRow }>(
+    entries: readonly T[],
+  ): Promise<T[]> {
+    const projects = new Map(entries.filter((entry) => entry.sourceKind === 'project')
+      .map((entry) => [entry.sourceId, entry.row]));
+    if (projects.size === 0) return [...entries];
+    const links = await this.db.select({
+      workExperienceId: relatedContent.ownerWorkExperienceId,
+      educationId: relatedContent.ownerEducationId,
+      projectId: relatedContent.targetProjectId,
+    }).from(relatedContent).where(and(isNotNull(relatedContent.targetProjectId),
+      or(isNotNull(relatedContent.ownerWorkExperienceId), isNotNull(relatedContent.ownerEducationId))));
+    return entries.map((entry) => {
+      if (entry.sourceKind !== 'workExperience' && entry.sourceKind !== 'education') return entry;
+      const linked = links.filter((link) => (entry.sourceKind === 'workExperience'
+        ? link.workExperienceId : link.educationId) === entry.sourceId)
+        .flatMap((link) => {
+          const row = link.projectId === null ? undefined : projects.get(link.projectId);
+          return row?.publicId ? [{ publicId: row.publicId, title: row.title, ...(row.period ? { period: row.period } : {}) }] : [];
+        })
+        .sort((left, right) => this.timelineSortKey(right).localeCompare(this.timelineSortKey(left)));
+      return linked.length ? { ...entry, row: { ...entry.row, projects: linked } } : entry;
+    });
+  }
+
+  private timelineSortKey(row: Pick<ResumeRow, 'period'>): string {
     return row.period?.start?.value ?? row.period?.end?.value ?? '0000';
   }
 }

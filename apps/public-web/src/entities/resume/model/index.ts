@@ -19,6 +19,8 @@ export type ResumeRow = {
   readonly showPeriod?: boolean;
   readonly showCount?: boolean;
   readonly showDuration?: boolean;
+  /** Full-history career and education rows: projects linked from the row. */
+  readonly projects?: readonly { readonly title: string; readonly href: string; readonly period: PeriodProjection }[];
 };
 
 export type ResumeGroup = {

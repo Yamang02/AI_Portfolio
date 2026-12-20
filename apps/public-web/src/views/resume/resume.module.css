@@ -36,7 +36,9 @@
 }
 .navigation a { min-height: var(--ds-spacing-11); display: flex; align-items: center; justify-content: center; }
 .group h3 { margin: var(--ds-spacing-6) 0 var(--ds-spacing-2); }
-.group + .group { margin-top: var(--ds-spacing-8); }
+/* Rows in a list sit close; only an event block keeps some air around it. */
+.group + .group { margin-top: 0; }
+.group + .group:has(> .event), .group:has(> .event) + .group { margin-top: var(--ds-spacing-3); }
 .row {
   display: grid;
   grid-template-columns: var(--resume-grid-template);
@@ -50,6 +52,13 @@
 .period, .meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .period { font-variant-numeric: tabular-nums; }
 .rowBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+/* Projects linked from a career or education row: small sub-lines under the row, in the same columns. */
+.rowProjects { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rowProjects li { display: grid; grid-template-columns: var(--resume-grid-template); gap: var(--ds-spacing-3); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.rowProjectTitle { display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; margin-left: 16px; color: var(--ds-color-text-secondary); }
+.rowProjectTitle svg { flex: none; width: 14px; height: 14px; }
+.rowProjectTitle a { overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.rowProjectTitle a:hover, .rowProjectTitle a:focus-visible { color: var(--ds-color-action-primary-default); }
 .rowBody > .rowTitle { font-weight: 600; }
 .rowTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 .highlights { margin: 0; padding-left: 1.1em; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
@@ -118,6 +127,8 @@
   .roles { padding: 0; border: 0; }
   .roles a { flex: 1; }
   .row { grid-template-columns: 1fr; gap: var(--ds-spacing-2); }
+  .rowProjects li { grid-template-columns: 1fr; gap: 0; }
+  .rowProjectTitle { margin-left: 0; }
   .cards { grid-template-columns: 1fr; }
   .event { margin-inline: 0; padding: 12px; }
   .eventRows { border-left: var(--ds-border-width-thin) solid var(--ds-color-border-strong); padding-left: 12px; }
