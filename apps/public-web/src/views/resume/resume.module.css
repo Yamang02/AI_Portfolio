@@ -164,8 +164,9 @@
 }
 @media (min-width: 1024px) {
   /* Wide screens: the links sit a fixed gap after the widest the intro can get (photo column + intro max width), so
-     they stay put on every tab however long that tab's intro is. The tab line spans the full width below. */
-  .top { --resume-intro-max: 40rem; display: grid; grid-template-columns: minmax(0, calc(var(--resume-period-width) + var(--ds-spacing-3) + var(--resume-intro-max))) max-content; justify-content: start; column-gap: var(--ds-spacing-10); row-gap: var(--ds-spacing-6); }
+     they stay put on every tab however long that tab's intro is. A last flexible column fills the rest of the page,
+     so the tab line below spans the full width and the legend stays on the right edge. */
+  .top { --resume-intro-max: 40rem; display: grid; grid-template-columns: minmax(0, calc(var(--resume-period-width) + var(--ds-spacing-3) + var(--resume-intro-max))) max-content minmax(0, 1fr); column-gap: var(--ds-spacing-10); row-gap: var(--ds-spacing-6); }
   .header { display: contents; }
   .navigationLine { grid-column: 1 / -1; grid-row: 2; }
   .headerLinks { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
