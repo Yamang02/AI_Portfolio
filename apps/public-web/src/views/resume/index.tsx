@@ -246,7 +246,9 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
   return (
     <ResumeLayout
       header={
-        <><MotionTitle title="이력" animate={animateTitle} /><div className={styles.header}>
+        <><MotionTitle title="이력" animate={animateTitle} />
+        {/* The header and the tab line share one grid on wide screens, so the links column starts where the legend does. */}
+        <div className={styles.top}><div className={styles.header}>
           <div className={styles.profile}>
             {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
             <div className={styles.bio}>
@@ -259,10 +261,8 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               <p className={styles.summary}>{data.summary}</p>
             </div>
           </div>
-          <ResumeContact links={data.links} title="외부 링크" />
-        </div></>
-      }
-      navigation={
+          <ResumeContact links={data.links} title="외부 링크" className={styles.headerLinks} />
+        </div>
         <div className={styles.navigationLine}><nav aria-label="이력 페이지" className={styles.navigation}>
           <Link href={pages[0].href} aria-current={data.page === 'timeline' ? 'page' : undefined}>활동 이력</Link>
           <div className={styles.roles}>{pages.slice(1).map((page) => (
@@ -274,8 +274,9 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
           .filter((kind) => presentKinds.has(kind)).map((kind) => {
             const { label, Icon } = kinds[kind];
             return { key: kind, label, icon: <Icon aria-hidden="true" /> };
-          })} /></div>
+          })} /></div></div></>
       }
+      navigation={null}
     >
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && <>
