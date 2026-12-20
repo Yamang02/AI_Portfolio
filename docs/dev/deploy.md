@@ -5,7 +5,7 @@
 ## 방식
 
 - Railway가 이 저장소를 직접 연결해 빌드한다. 서비스마다 Dockerfile을 두고, 서비스 설정은 [Railway IaC](#railway-iac) 파일 `.railway/railway.ts`가 정한다.
-- 환경별 Branch: Staging 환경은 `staging`, Production 환경은 `main`([Branch 정책](./branching.md)). `staging` → `main` 승격 PR 머지가 Production 배포다.
+- Production 환경은 `main`을 따른다([Branch 정책](./branching.md)). `dev` → `main` 승격 PR 머지가 Production 배포다. Staging 환경은 아직 없다(2026-12-20 JJ).
 - 빌드 맥락은 저장소 Root다(`docker build -f apps/<app>/Dockerfile .`). `watchPatterns`로 다른 앱만 바뀐 커밋은 다시 빌드하지 않는다.
 - Profile은 지금처럼 AWS(S3·CloudFront)로 배포한다.
 

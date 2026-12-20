@@ -1,14 +1,7 @@
 name: "[Staging] Profile → AWS S3 + CloudFront"
 
+# The staging branch was retired on 2026-12-20; run this by hand to update the Profile staging site.
 on:
-  push:
-    branches: [ staging ]
-    paths:
-      - 'apps/profile/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/profile-staging-aws.yml'
   workflow_dispatch:
 
 jobs:
