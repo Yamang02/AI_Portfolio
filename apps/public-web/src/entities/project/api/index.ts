@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
@@ -166,7 +167,7 @@ export async function listFeaturedProjectsOrEmpty(): Promise<readonly Project[]>
   }
 }
 
-export async function getProject(publicId: string): Promise<Project | null> {
+async function loadProject(publicId: string): Promise<Project | null> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();
     return projects.find((project) => project.publicId === publicId) ?? null;
@@ -183,3 +184,6 @@ export async function getProject(publicId: string): Promise<Project | null> {
     throw error;
   }
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getProject = cache(loadProject);

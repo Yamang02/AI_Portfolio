@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { components } from "@/shared/api/generated/public-api";
 import { assertFixtureAdapter } from "@/entities/common/api";
 import {
@@ -54,7 +55,7 @@ export async function getTeachingStatistics() {
   return mapApiTeachingStatistics(data);
 }
 
-export async function getTeaching(publicId: string) {
+async function loadTeaching(publicId: string) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
     return teachings.find((teaching) => teaching.publicId === publicId) ?? null;
@@ -145,3 +146,6 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
     },
   };
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getTeaching = cache(loadTeaching);

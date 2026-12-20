@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { components } from "@/shared/api/generated/public-api";
 import { assertFixtureAdapter, mapApiContentReference, mapApiLink, mapApiNamedReference, mapApiPeriod, mapApiPerformance, mapApiRelatedContent, mapApiSession } from "@/entities/common/api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
@@ -24,7 +25,7 @@ function mapActivity(dto: components["schemas"]["ActivityDetailResponseDto"]): A
   };
 }
 
-export async function getActivity(publicId: string) {
+async function loadActivity(publicId: string) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
     return activities.find((activity) => activity.publicId === publicId) ?? null;
@@ -40,3 +41,6 @@ export async function getActivity(publicId: string) {
     throw error;
   }
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getActivity = cache(loadActivity);

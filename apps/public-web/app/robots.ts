@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_ORIGIN = 'https://portfolio.yamang02.com';
+import { SITE_ORIGIN } from '@/shared/seo';
 
 export default function robots(): MetadataRoute.Robots {
   return {

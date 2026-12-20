@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
     'tsx', 'ts', 'jsx', 'js',
   ],
   outputFileTracingRoot: workspaceRoot,
+  // 2026-12-20: three old teaching records moved from edu- to tch- ids. Keep the old addresses working permanently.
+  async redirects() {
+    return [
+      { source: '/teaching/edu-003', destination: '/teaching/tch-015', permanent: true },
+      { source: '/teaching/edu-004', destination: '/teaching/tch-016', permanent: true },
+      { source: '/teaching/edu-005', destination: '/teaching/tch-017', permanent: true },
+    ];
+  },
   turbopack: {
     root: workspaceRoot,
   },

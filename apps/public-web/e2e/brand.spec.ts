@@ -5,9 +5,9 @@ const profileUrl = 'https://www.yamang02.com/';
 test('title template and profile icon remain stable', async ({ page }) => {
   await page.goto('/resume');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page).toHaveTitle('YamangLog');
+  await expect(page).toHaveTitle('이력 | 야망록');
   await page.goto('/projects/archive');
-  await expect(page).toHaveTitle('기록 아카이브 | YamangLog');
+  await expect(page).toHaveTitle('기록 아카이브 | 야망록');
 
   for (const path of ['/resume', '/resume/developer', '/resume/educator', '/resume/entrepreneur']) {
     await page.goto(path);
