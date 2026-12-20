@@ -309,7 +309,7 @@ test('T04 project detail shows featured posts as cards and as sidebar buttons, a
   await expect(page.locator('#related')).toHaveCount(0);
   const cards = page.locator('#featured-writings article');
   await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText('글');
+  await expect(cards.first()).toContainText('기술 글');
   await expect(cards.first().getByRole('heading', { name: '아카이브 만들기' })).toBeVisible();
   await expect(cards.first().getByRole('link')).toHaveAttribute('href', '/writing/archive-story');
   const cover = page.locator('main [class*="cover"]').first();
