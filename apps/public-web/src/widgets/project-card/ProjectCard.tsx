@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { FolderKanban, Star, User, Users } from 'lucide-react';
+import { Star, User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText, LetterboxImage } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, KIND_ICONS, LetterboxImage } from '@/shared/ui';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
 
@@ -33,7 +33,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
         {project.coverUrl ? <LetterboxImage url={project.coverUrl} /> :
-          <DefaultThumbnail icon={<FolderKanban />} />}
+          <DefaultThumbnail icon={<KIND_ICONS.project />} />}
         {featured && <span className={styles.featuredMark} role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
           <Star size={20} aria-hidden="true" />
         </span>}

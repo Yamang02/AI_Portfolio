@@ -1,19 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { MessagesSquare, Presentation } from 'lucide-react';
 import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
 import { isConversationTeaching } from '@/shared/lib/teaching-role';
-import { Chevron, Chip, LetterboxImage, SiteIconLink, YearGroup } from '@/shared/ui';
+import { Chevron, Chip, KIND_ICONS, LetterboxImage, SiteIconLink, YearGroup } from '@/shared/ui';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
 /** Same rule as the resume: mentoring, coaching and judging show a speech bubble, everything taught a class board. */
 function TypeIcon({ teaching, size }: Readonly<{ teaching: TeachingListItem; size?: number }>) {
-  const Icon = isConversationTeaching(teaching.roles) ? MessagesSquare : Presentation;
+  const Icon = KIND_ICONS[isConversationTeaching(teaching.roles) ? 'conversation' : 'teaching'];
   return <Icon size={size} aria-hidden="true" />;
 }
 
