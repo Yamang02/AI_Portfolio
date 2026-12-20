@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SITE_NAME } from './site';
+import { SITE_INDEXABLE, SITE_NAME } from './site';
 
 type ShareInput = Readonly<{
   path: string;
@@ -27,6 +27,7 @@ export function shareMetadata({ path, title, description, image, type = 'website
 
 /** List pages: a URL with filters is a view of the list, so search engines follow it but do not index it. */
 export function listRobots(searchParams: Readonly<Record<string, string | string[] | undefined>>, indexable: readonly string[] = []): Metadata['robots'] {
+  if (!SITE_INDEXABLE) return { index: false, follow: false };
   const filtered = Object.entries(searchParams).some(([key, value]) => value !== undefined && value !== '' && !indexable.includes(key));
   return filtered ? { index: false, follow: true } : undefined;
 }

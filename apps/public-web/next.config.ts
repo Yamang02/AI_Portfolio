@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     'tsx', 'ts', 'jsx', 'js',
   ],
   outputFileTracingRoot: workspaceRoot,
+  // The deploy image runs the traced standalone server; local `next start` and the e2e suites keep the default output.
+  ...(process.env.PUBLIC_WEB_STANDALONE === '1' ? { output: 'standalone' as const } : {}),
   // 2026-12-20: three old teaching records moved from edu- to tch- ids. Keep the old addresses working permanently.
   async redirects() {
     return [
