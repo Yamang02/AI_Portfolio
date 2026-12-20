@@ -26,6 +26,8 @@ type Props = Readonly<{
   area: string;
   ending: Ending;
   viewControl?: ReactNode;
+  /** Shown to the right of the result count; replaces the default participation legend on project lists. */
+  legend?: ReactNode;
   children: ReactNode;
 }>;
 
@@ -38,6 +40,7 @@ export function ListControls({ query: serverQuery,
   area,
   ending,
   viewControl,
+  legend,
   children }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -161,7 +164,7 @@ export function ListControls({ query: serverQuery,
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
       <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
-          onRemove={remove} onReset={reset} legend={viewControl ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
+          onRemove={remove} onReset={reset} legend={viewControl ?? legend ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
             <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
             <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li></ul> : undefined)} /></div>
         <LoadingContent loading={pending}>

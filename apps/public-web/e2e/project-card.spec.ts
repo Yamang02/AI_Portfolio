@@ -79,7 +79,7 @@ test('project card and filter group presentation follows the viewport', async ({
   await expect(meta.locator('svg')).toHaveCount(1);
   await expect(page.locator('main [class*="participationBadge"]')).toHaveCount(0);
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.getByRole('list', { name: '참여 형태 범례' }).locator('li')).toHaveText(['팀', '개인']);
+  await expect(page.getByRole('list', { name: '참여 형태 범례' }).locator('li')).toHaveText(['팀', '개인', '주요 프로젝트']);
   // The featured mark is a yellow star with no box behind it.
   const featuredMark = page.getByRole('img', { name: '주요 프로젝트' }).first();
   if (await featuredMark.count()) {
