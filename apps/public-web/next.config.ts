@@ -5,6 +5,20 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 // pnpm Workspace의 의존성이 저장소 루트 node_modules에 있으므로 루트를 추적 기준으로 삼는다.
 const workspaceRoot = fileURLToPath(new URL('../..', import.meta.url));
 
+// REATIC may not be redistributed, so it is not in the repository or the image. Production serves the
+// original files from a storage origin (S3/CloudFront) through this same-origin path. Read at build time.
+function resolveReaticFontOrigin(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+  const url = new URL(trimmed);
+  if (url.protocol !== 'https:' || url.search !== '' || url.hash !== '' || url.username !== '' || url.password !== '') {
+    throw new Error('PUBLIC_WEB_REATIC_FONT_ORIGIN must be a plain https origin or path prefix.');
+  }
+  return url.href.replace(/\/+$/, '');
+}
+
+const reaticFontOrigin = resolveReaticFontOrigin(process.env.PUBLIC_WEB_REATIC_FONT_ORIGIN);
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   pageExtensions: [
@@ -22,6 +36,13 @@ const nextConfig: NextConfig = {
       { source: '/teaching/edu-005', destination: '/teaching/tch-017', permanent: true },
     ];
   },
+  ...(reaticFontOrigin === undefined
+    ? {}
+    : {
+        async rewrites() {
+          return [{ source: '/fonts/reatic/:file', destination: `${reaticFontOrigin}/:file` }];
+        },
+      }),
   turbopack: {
     root: workspaceRoot,
   },

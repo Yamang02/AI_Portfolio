@@ -7,7 +7,10 @@ WORKDIR /app
 
 FROM base AS build
 ARG PUBLIC_WEB_SITE_ORIGIN
-ENV PUBLIC_WEB_SITE_ORIGIN=$PUBLIC_WEB_SITE_ORIGIN PUBLIC_WEB_STANDALONE=1 NODE_ENV=production
+# Where the licensed REATIC font files live (see docs/dev/deploy.md). Rewrites are fixed at build time.
+ARG PUBLIC_WEB_REATIC_FONT_ORIGIN
+ENV PUBLIC_WEB_SITE_ORIGIN=$PUBLIC_WEB_SITE_ORIGIN PUBLIC_WEB_REATIC_FONT_ORIGIN=$PUBLIC_WEB_REATIC_FONT_ORIGIN \
+  PUBLIC_WEB_STANDALONE=1 NODE_ENV=production
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/public-web/package.json apps/public-web/
 RUN pnpm install --frozen-lockfile --filter public-web... --prod=false
