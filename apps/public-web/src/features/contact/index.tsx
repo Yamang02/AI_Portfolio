@@ -11,12 +11,12 @@ export type ContactMessage = Readonly<{ name: string; replyEmail: string; subjec
 export type ContactSend = (message: ContactMessage) => Promise<void>;
 const defaultSend: ContactSend = async () => { throw new Error('아직 메일을 보낼 수 없습니다. 위 주소로 직접 보내 주세요.'); };
 
-export function ResumeContact({ links, email, title }: Readonly<{ links: readonly Link[]; email?: string; title?: string }>) {
+export function ResumeContact({ links, email, title, className }: Readonly<{ links: readonly Link[]; email?: string; title?: string; className?: string }>) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const close = () => { setOpen(false); window.setTimeout(() => buttonRef.current?.focus(), 0); };
   return <>
-    <div className={styles.links} role={title ? 'group' : undefined} aria-label={title}>
+    <div className={className ? `${styles.links} ${className}` : styles.links} role={title ? 'group' : undefined} aria-label={title}>
       {title && <p className={styles.linksTitle} aria-hidden="true">{title}</p>}
       <a className={styles.textLink} href="https://www.yamang02.com/" target="_blank" rel="noreferrer" aria-label="프로필 사이트" title="프로필 사이트"><CircleUser aria-hidden="true" />프로필 사이트<span className={styles.printAddress} aria-hidden="true"> (yamang02.com)</span></a>
       {links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="text" />)}
