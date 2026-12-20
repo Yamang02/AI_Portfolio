@@ -20,7 +20,7 @@ describe('design system tokens and specimen values', () => {
       expect(light.get(`--ds-global-${name}-light`)).toBe(day);
       expect(light.get(`--ds-global-${name}-dark`)).toBe(night);
     }
-    expect(dark.size).toBe(16);
+    expect(dark.size).toBe(17);
   });
   it('matches type, spacing and border tables', () => {
     for (const [name, values] of Object.entries(typography)) {

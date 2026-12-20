@@ -5,7 +5,7 @@ import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText } from '@/shared/ui';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
 
@@ -34,19 +34,19 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
       <div className={styles.thumbnail}>
         {project.coverUrl ? <div className={styles.image} style={{ backgroundImage: `url(${project.coverUrl})` }} /> :
           <DefaultThumbnail icon={<FolderKanban />} />}
-        {project.participation && <span className={styles.participationBadge}
-          data-placeholder={project.coverUrl ? undefined : ''} role="img"
-          aria-label={participationLabels[project.participation]}>
-          {project.participation === 'team' ? <Users size={16} aria-hidden="true" /> : <User size={16} aria-hidden="true" />}
-        </span>}
-        {featured && <span className={styles.featuredBadge} data-placeholder={project.coverUrl ? undefined : ''}
-          role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
-          <Star size={16} aria-hidden="true" fill="currentColor" />
+        {featured && <span className={styles.featuredMark} role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
+          <Star size={20} aria-hidden="true" />
         </span>}
       </div>
       <div className={styles.text}>
+        {(project.participation || period) && <div className={styles.meta}>
+          {project.participation && <IconText size="body-sm" className={styles.participation}
+            icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />}>
+            {participationLabels[project.participation]}
+          </IconText>}
+          {period && <span className={styles.period}>{period}</span>}
+        </div>}
         <CardTitle title={project.title} />
-        {period && <span className={styles.period}>{period}</span>}
         <p className={styles.summary}>{project.summary}</p>
         {shown.length > 0 && <div className={styles.chips}>
           {shown.map((technology) => <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}
