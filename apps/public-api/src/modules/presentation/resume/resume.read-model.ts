@@ -60,6 +60,8 @@ export interface ResumeReadModel {
   };
   readonly links: readonly ResumeLink[];
   readonly characterAssetUrl?: string;
+  /** Shown above the name on the timeline tab, where no role title applies. */
+  readonly nickname?: string;
   readonly sections: readonly ResumeSection[];
   readonly timeline: readonly ResumeSection['groups'][number][];
 }

@@ -134,6 +134,7 @@ export function mapApiResume(
     source: "api",
     name: dto.name,
     ...(dto.characterAssetUrl !== undefined ? { imageUrl: dto.characterAssetUrl } : {}),
+    ...(dto.nickname ? { nickname: dto.nickname } : {}),
     headline: dto.headline ?? "",
     summary: page === "timeline" ? dto.summary ?? "" : roleIntro ?? "",
     links: dto.links.map(mapApiLink),

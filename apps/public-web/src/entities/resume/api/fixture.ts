@@ -51,6 +51,7 @@ const map: ResumeRow = {
 };
 const base = {
   name: "가상의 이름",
+  nickname: "가상 닉네임",
   headline: "기록을 만드는 사람",
   summary: "가상의 소개 문장입니다.",
   imageUrl: "/fixtures/character.svg",

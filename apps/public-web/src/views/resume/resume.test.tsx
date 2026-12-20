@@ -138,4 +138,12 @@ describe('Resume rows', () => {
     expect(html.match(/2026\.11\.14/g)).toHaveLength(1);
     expect(html).toContain('2026.11.10');
   });
+  it('shows the nickname above the name on the timeline and keeps typed line breaks in the intro', () => {
+    const data: ResumePage = {
+      page: 'timeline', name: '이름', nickname: '닉네임', headline: '', summary: '첫 줄\n- 둘째 줄', links: [], sections: [],
+    };
+    const html = renderToStaticMarkup(<Resume data={data} featuredProjects={[]} />);
+    expect(html).toMatch(/<p class="[^"]*roleTitle[^"]*">\s*닉네임<\/p><h2>이름<\/h2>/);
+    expect(html).toContain('첫 줄\n- 둘째 줄');
+  });
 });

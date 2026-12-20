@@ -259,7 +259,10 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
             {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
             <div className={styles.bio}>
               <div className={styles.identity}>
-                {data.page !== 'timeline' && <p className={styles.roleTitle}>{roleTitles[data.page]}</p>}
+                {/* The small line above the name keeps its place on every tab: the role on a role tab, the nickname on the
+                    timeline, so switching tabs does not move the name. */}
+                {(data.page !== 'timeline' || data.nickname) && <p className={styles.roleTitle}>
+                  {data.page === 'timeline' ? data.nickname : roleTitles[data.page]}</p>}
                 <h2>{data.name}</h2>{data.page === 'timeline' && <p>{data.headline}</p>}
               </div>
               <p className={styles.summary}>{data.summary}</p>

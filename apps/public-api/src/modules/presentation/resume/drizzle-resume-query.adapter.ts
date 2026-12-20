@@ -61,6 +61,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         name: resumePublicIdentity.name,
         characterAssetId: resumePublicIdentity.characterAssetId,
         links: resumePublicIdentity.links,
+        nickname: resumePublicIdentity.nickname,
       }).from(resumePublicIdentity).limit(1),
       this.db.select({
         id: resumePublicSection.id,
@@ -210,6 +211,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
 
     return {
       name: identity[0].name,
+      ...(identity[0].nickname ? { nickname: identity[0].nickname } : {}),
       ...(configuration.headline ? { headline: configuration.headline } : {}),
       ...(configuration.summary ? { summary: configuration.summary } : {}),
       ...(roleIntros ? { roleIntros } : {}),

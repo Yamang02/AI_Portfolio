@@ -10,7 +10,8 @@
 .identity p, .summary { margin: 0; }
 /* On a role tab the role sits small and faint above the name. */
 .identity .roleTitle { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-secondary); }
+/* Line breaks typed in Admin stay as line breaks; nothing in the text is read as markup. */
+.summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-secondary); white-space: pre-line; }
 .allLink {
   display: inline-flex;
   align-items: center;

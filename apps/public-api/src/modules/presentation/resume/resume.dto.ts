@@ -194,6 +194,9 @@ export class ResumeReadModelDto {
   @ApiPropertyOptional()
   characterAssetUrl?: string;
 
+  @ApiPropertyOptional({ description: 'Nickname shown above the name on the timeline tab.' })
+  nickname?: string;
+
   @ApiProperty({ type: [ResumeSectionDto] })
   sections!: ResumeSectionDto[];
 
