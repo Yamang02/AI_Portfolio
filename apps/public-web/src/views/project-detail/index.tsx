@@ -13,7 +13,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const back = <div className={styles.back}><ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} /></div>;
   const headings = [
     ...(project.overview ? extractHeadings(project.overview, 'overview-') : []),
-    ...(project.contributions ? [{ id: 'contributions', label: '기여' }] : []),
+    ...(project.contributions ? [{ id: 'contributions', label: '핵심 성과' }] : []),
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
     ...(project.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : []),
   ];
@@ -37,7 +37,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
       {project.overview && <div className={styles.body}><Markdown headingPrefix="overview-">{project.overview}</Markdown></div>}
         {project.contributions
           && <Section
-          id="contributions" title="기여"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
+          id="contributions" title="핵심 성과"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
         {project.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={project.related.map((item) => ({
           href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
           title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
