@@ -1,4 +1,14 @@
 import type { Link, ListResult, PeriodProjection, RelatedContent } from "@/entities/common";
+import type { WritingType } from "@/entities/writing/model";
+
+/** A post featured on the project, with its own summary and the start of its body for the card. */
+export type ProjectFeaturedWriting = {
+  readonly publicId: string;
+  readonly type: WritingType;
+  readonly title?: string;
+  readonly summary?: string;
+  readonly excerpt?: string
+};
 export type Project = {
   readonly publicId: string;
   readonly title: string;
@@ -14,6 +24,7 @@ export type Project = {
   readonly technologyIds: readonly string[];
   readonly links: readonly Link[];
   readonly related: readonly RelatedContent[];
+  readonly featuredWritings: readonly ProjectFeaturedWriting[];
   readonly publishedAt?: string;
   readonly order: number
 };

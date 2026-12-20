@@ -304,21 +304,18 @@ test('writing uses the selected series and its boundary neighbors', async ({ pag
   await expect(previousMemo).toContainText('이전');
 });
 
-test('T04 related content uses timeline rows and R3 media and summary order', async ({ page }) => {
+test('T04 project detail shows featured posts as cards and as sidebar buttons, and no related list', async ({ page }) => {
   await page.goto('/projects/archive');
-  const cover = page.locator('main [class*="cover"]');
-  const summary = page.locator('main [class*="summary"]');
-  const body = page.locator('main [class*="detailsections"] > [class*="body"]').first();
-  const [coverBox, summaryBox, bodyBox] = await Promise.all([cover.boundingBox(), summary.boundingBox(), body.boundingBox()]);
-  expect(Math.abs(summaryBox!.y - coverBox!.y - coverBox!.height - 24)).toBeLessThanOrEqual(1);
-  expect(Math.abs(bodyBox!.y - summaryBox!.y - summaryBox!.height - 48)).toBeLessThanOrEqual(1);
-  const rows = page.locator('#related [class*="_row"]');
-  await expect(rows).toHaveCount(3);
-  for (let index = 0; index < await rows.count(); index += 1) {
-    const row = rows.nth(index);
-    expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    if (index > 0) await expect(row).toHaveCSS('border-top-width', '1px');
-  }
+  await expect(page.locator('#related')).toHaveCount(0);
+  const cards = page.locator('#featured-writings article');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('글');
+  await expect(cards.first().getByRole('heading', { name: '아카이브 만들기' })).toBeVisible();
+  await expect(cards.first().getByRole('link')).toHaveAttribute('href', '/writing/archive-story');
+  const cover = page.locator('main [class*="cover"]').first();
+  const overview = page.locator('#overview');
+  const [coverBox, overviewBox] = await Promise.all([cover.boundingBox(), overview.boundingBox()]);
+  expect(Math.abs(overviewBox!.y - coverBox!.y - coverBox!.height - 48)).toBeLessThanOrEqual(1);
 });
 
 test('P31 teaching and activity covers follow the project cover geometry', async ({ page }) => {

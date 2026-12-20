@@ -357,6 +357,8 @@ export interface components {
             /** @description Markdown text. */
             contributions?: string;
             coverUrl?: string;
+            /** @description Featured posts in their set order. */
+            featuredWritings: components["schemas"]["ProjectFeaturedWritingDto"][];
             links: components["schemas"]["LinkDto"][];
             order: number;
             overview?: string;
@@ -385,6 +387,16 @@ export interface components {
         ProjectFeaturedResponseDto: {
             /** @description Published featured projects in Home featured order. */
             items: components["schemas"]["ProjectSummaryDto"][];
+        };
+        ProjectFeaturedWritingDto: {
+            /** @description Plain text from the start of the sanitized body. */
+            excerpt?: string;
+            publicId: string;
+            /** @description The post summary, sanitized. */
+            summary?: string;
+            title?: string;
+            /** @enum {string} */
+            type: "article" | "dev_log" | "essay" | "note";
         };
         ProjectListQueryDto: {
             /** @default 20 */

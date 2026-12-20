@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { Globe } from 'lucide-react';
 import {
   siGithub,
@@ -59,4 +61,14 @@ export function SiteIconLink({ label, url, variant = 'icon' }: SiteIconLinkProps
   >{variant === 'icon' ? <Mark site={site} /> : <IconText className={styles.pair} icon={<Mark site={site} />} size="body-sm">
     <span className={styles.label}>{label}</span>{variant === 'text' && <span className={styles.printAddress} aria-hidden="true"> ({printAddress})</span>}
   </IconText>}</a>;
+}
+
+/**
+ * A link inside the site drawn like the external link button (same box, icon and label), for the detail sidebar's
+ * featured posts. It opens in the same tab.
+ */
+export function InternalLinkButton({ href, label, icon }: Readonly<{ href: string; label: string; icon: ReactNode }>) {
+  return <Link className={`${styles.link} ${styles.button}`} href={href} title={label}>
+    <IconText className={styles.pair} icon={icon} size="body-sm"><span className={styles.label}>{label}</span></IconText>
+  </Link>;
 }

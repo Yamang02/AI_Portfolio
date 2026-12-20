@@ -1,3 +1,4 @@
+import { writingTypeLabels } from '@/entities/writing/labels';
 import Link from 'next/link';
 import type { Writing } from '@/entities/writing';
 import type { Series } from '@/entities/series';
@@ -9,7 +10,7 @@ import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 import styles from './detail.module.css';
 
-const labels = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
+const labels = writingTypeLabels;
 
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;

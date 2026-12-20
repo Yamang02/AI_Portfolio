@@ -45,6 +45,13 @@ function mapProject(dto: ProjectSummaryDto | ProjectDetailDto): Project {
     technologyIds: dto.technologies.map((technology) => technology.id),
     links: detail ? dto.links.map(mapApiLink) : [],
     related: detail ? dto.related.map(mapApiRelatedContent) : [],
+    featuredWritings: detail ? (dto.featuredWritings ?? []).map((item) => ({
+      publicId: item.publicId,
+      type: item.type,
+      ...(item.title !== undefined ? { title: item.title } : {}),
+      ...(item.summary !== undefined ? { summary: item.summary } : {}),
+      ...(item.excerpt !== undefined ? { excerpt: item.excerpt } : {}),
+    })) : [],
     ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
     order: dto.order,
   };

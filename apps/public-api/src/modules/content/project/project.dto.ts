@@ -143,6 +143,23 @@ export class ProjectFeaturedResponseDto {
   items!: ProjectSummaryDto[];
 }
 
+export class ProjectFeaturedWritingDto {
+  @ApiProperty()
+  publicId!: string;
+
+  @ApiProperty({ enum: ['article', 'dev_log', 'essay', 'note'] })
+  type!: 'article' | 'dev_log' | 'essay' | 'note';
+
+  @ApiPropertyOptional()
+  title?: string;
+
+  @ApiPropertyOptional({ description: 'The post summary, sanitized.' })
+  summary?: string;
+
+  @ApiPropertyOptional({ description: 'Plain text from the start of the sanitized body.' })
+  excerpt?: string;
+}
+
 export class ProjectDetailDto extends ProjectSummaryDto {
   @ApiPropertyOptional()
   overview?: string;
@@ -155,4 +172,7 @@ export class ProjectDetailDto extends ProjectSummaryDto {
 
   @ApiProperty({ type: [RelatedContentDto] })
   related!: RelatedContentDto[];
+
+  @ApiProperty({ type: [ProjectFeaturedWritingDto], description: 'Featured posts in their set order.' })
+  featuredWritings!: ProjectFeaturedWritingDto[];
 }

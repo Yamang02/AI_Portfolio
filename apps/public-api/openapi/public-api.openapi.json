@@ -366,6 +366,13 @@
           "coverUrl": {
             "type": "string"
           },
+          "featuredWritings": {
+            "description": "Featured posts in their set order.",
+            "items": {
+              "$ref": "#/components/schemas/ProjectFeaturedWritingDto"
+            },
+            "type": "array"
+          },
           "links": {
             "items": {
               "$ref": "#/components/schemas/LinkDto"
@@ -436,7 +443,8 @@
           "technologies",
           "order",
           "links",
-          "related"
+          "related",
+          "featuredWritings"
         ],
         "type": "object"
       },
@@ -480,6 +488,38 @@
         },
         "required": [
           "items"
+        ],
+        "type": "object"
+      },
+      "ProjectFeaturedWritingDto": {
+        "properties": {
+          "excerpt": {
+            "description": "Plain text from the start of the sanitized body.",
+            "type": "string"
+          },
+          "publicId": {
+            "type": "string"
+          },
+          "summary": {
+            "description": "The post summary, sanitized.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "article",
+              "dev_log",
+              "essay",
+              "note"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicId",
+          "type"
         ],
         "type": "object"
       },
