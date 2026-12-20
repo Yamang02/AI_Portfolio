@@ -14,7 +14,7 @@ import { EventLink } from '@/features/event';
 import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
-import { formatPeriod } from '@/shared/lib/format';
+import { formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, IconText, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
@@ -119,7 +119,6 @@ function Row({ row, organizationColumn = false }: Readonly<{
       {right && <span className={styles.meta}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '역할: '}</span>{right}</span>}
       {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
         {row.projects.map((project) => <li key={project.href}>
-          <span className={styles.period}>{formatPeriod(project.period)}</span>
           <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>
         </li>)}
       </ul> : null}
@@ -140,6 +139,7 @@ function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
 
 function Group({ group }: Readonly<{ group: ResumeGroup }>) {
   if (!group.rows.length) return null;
+  const eventTitle = group.event?.title ?? '';
   return (
     <div className={styles.group}>
       {group.title && <h3>{group.title}</h3>}
@@ -153,7 +153,7 @@ function Group({ group }: Readonly<{ group: ResumeGroup }>) {
             </div>
           </div>
           <div className={styles.eventRows}>{group.rows.map((row,
-            i) => <Row key={`${row.title}-${i}`} row={row} />)}</div>
+            i) => <Row key={`${row.title}-${i}`} row={{ ...row, title: titleWithinEvent(row.title, eventTitle) }} />)}</div>
         </div>
       ) : group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}
     </div>

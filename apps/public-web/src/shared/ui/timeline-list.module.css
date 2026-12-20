@@ -9,3 +9,4 @@
 .date { flex: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; }
 .direction { flex: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .direction::before { content: '·'; margin: 0 var(--ds-spacing-2); }
+.meta + time::before { content: '·'; margin: 0 var(--ds-spacing-2); }

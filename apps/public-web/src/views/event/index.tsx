@@ -5,7 +5,7 @@ import { getDataMode } from '@/shared/config';
 import { getEvent } from '@/entities/event/api';
 import { EventLink, EventModal } from '@/features/event';
 import { Markdown } from '@/features/markdown';
-import { formatPeriod } from '@/shared/lib/format';
+import { formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { ModalSection, SmallLayout, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './event.module.css';
@@ -24,17 +24,19 @@ export async function EventContent({ event, dismiss = 'back' }: Readonly<{
         const kindLabel = item.kind === 'teaching' ? '교육' : '활동';
         const period = formatPeriod(item.period);
         const showPeriod = period !== formatPeriod(event.period);
+        const title = titleWithinEvent(item.title, event.title);
         return {
           href: `/${item.kind === 'teaching' ? 'teaching' : 'activities'}/${encodeURIComponent(item.publicId)}`,
-          title: item.title,
+          title,
           kind: item.kind,
+          meta: item.roles.length ? item.roles.join(' · ') : undefined,
           date: showPeriod ? period : undefined,
           icon: item.kind === 'teaching'
             ? <span title={kindLabel}><GraduationCap size={16} role="img" aria-label={kindLabel} /></span>
             : <span title={kindLabel}><CalendarCheck size={16} role="img" aria-label={kindLabel} /></span>,
           content: item.kind === 'activity'
-            ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink>
-            : <Link href={`/teaching/${encodeURIComponent(item.publicId)}`}>{item.title}</Link>,
+            ? <ActivityLink publicId={item.publicId}>{title}</ActivityLink>
+            : <Link href={`/teaching/${encodeURIComponent(item.publicId)}`}>{title}</Link>,
         };
       })} />
     </ModalSection>}
