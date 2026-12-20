@@ -1,3 +1,4 @@
+import { writingTypeLabels } from '@/entities/writing/labels';
 import { MotionTitle } from '@/features/jamo-motion';
 import { listWriting } from '@/entities/writing/api';
 import type { WritingType } from '@/entities/writing';
@@ -6,7 +7,7 @@ import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } fr
 import { DefaultThumbnail, KIND_ICONS, LetterboxImage, ListLayout, ListRow } from '@/shared/ui';
 import styles from './writing.module.css';
 
-const labels: Record<WritingType, string> = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
+const labels = writingTypeLabels;
 function isWritingType(value: string): value is WritingType { return Object.hasOwn(labels, value); }
 
 export async function WritingList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {

@@ -16,7 +16,6 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DATABASE } from '../../../database/database.tokens';
 import {
   asset,
-  assetReference,
   project,
   publicReadSchema,
   relatedContent,
@@ -30,6 +29,7 @@ import {
 } from '../../../database/schema';
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
+import { readWritingMarkdownUrls } from './owner-markdown-urls';
 import { mapNamedReference, mapPublication, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
@@ -351,28 +351,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
   }
 
   private async ownerMarkdownUrls(ids: readonly number[]) {
-    if (!ids.length) return [];
-    const rows = await this.db
-      .select({ ownerId: assetReference.writingId, url: asset.deliveryLocator })
-      .from(assetReference)
-      .innerJoin(writing, and(eq(writing.id, assetReference.writingId), publishedPredicate(writing)))
-      .innerJoin(
-        asset,
-        and(
-          eq(asset.id, assetReference.assetId),
-          eq(asset.state, 'active'),
-          eq(asset.isPubliclyDeliverable, true),
-        ),
-      )
-      .where(and(
-        inArray(assetReference.writingId, ids),
-        eq(assetReference.source, 'markdown'),
-        eq(assetReference.isPublic, true),
-        isNotNull(asset.deliveryLocator),
-      ));
-    return rows.flatMap((row) => row.ownerId !== null && row.url !== null
-      ? [{ ownerId: row.ownerId, url: row.url }]
-      : []);
+    return readWritingMarkdownUrls(this.db, ids);
   }
 
   private async technologiesFor(ids: readonly number[]) {

@@ -4,10 +4,13 @@ import { participationLabels, statusLabels } from '@/entities/project/labels';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, SiteIconLink, TimelineList } from '@/shared/ui';
-import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
+import Link from 'next/link';
+import { writingTypeLabels } from '@/entities/writing/labels';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, InternalLinkButton, KIND_ICONS, Section, SiteIconLink } from '@/shared/ui';
 import styles from './detail.module.css';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
+
+const writingHref = (publicId: string) => `/writing/${encodeURIComponent(publicId)}`;
 
 export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const back = <div className={styles.back}><ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} /></div>;
@@ -16,7 +19,7 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
     ...(project.overview ? extractHeadings(project.overview, 'overview-') : []),
     ...(project.contributions ? [{ id: 'contributions', label: '핵심 성과' }] : []),
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
-    ...(project.related.length ? [{ id: 'related', label: '관련 콘텐츠' }] : []),
+    ...(project.featuredWritings.length ? [{ id: 'featured-writings', label: '대표 글' }] : []),
   ];
   const attributes = [
     project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{participationLabels[project.participation]}</IconText>,
@@ -26,6 +29,10 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
+    // Featured posts sit under the external links, drawn like them but opening inside the site.
+    { label: '대표 글', content: project.featuredWritings.length > 0 && <div className={detailStyles.linkButtons}>{project.featuredWritings.map((item) =>
+      <InternalLinkButton key={item.publicId} href={writingHref(item.publicId)} label={item.title ?? writingTypeLabels[item.type]}
+        icon={<KIND_ICONS.writing aria-hidden="true" />} />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
@@ -41,10 +48,17 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
         {project.contributions
           && <Section
           id="contributions" title="핵심 성과"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
-        {project.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={project.related.map((item) => ({
-          href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
-          title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
-          content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
-        }))} /></Section>}
+        {/* Featured posts as cards under 핵심 성과; other linked posts are not listed here. */}
+        {project.featuredWritings.length > 0 && <Section id="featured-writings" title="대표 글">
+          <div className={styles.writingCards}>{project.featuredWritings.map((item) =>
+            <article key={item.publicId} className={styles.writingCard}>
+              <Link href={writingHref(item.publicId)} className={styles.writingCardLink}>
+                <span className={styles.writingCardType}>{writingTypeLabels[item.type]}</span>
+                <h3 className={styles.writingCardTitle}>{item.title ?? writingTypeLabels[item.type]}</h3>
+                {item.summary && <p className={styles.writingCardSummary}>{item.summary}</p>}
+                {item.excerpt && <p className={styles.writingCardExcerpt}>{item.excerpt}</p>}
+              </Link>
+            </article>)}</div>
+        </Section>}
   </DetailLayout>;
 }

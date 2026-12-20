@@ -19,7 +19,7 @@ export type { IconTextSize } from './IconText';
 export { TimelineList } from './TimelineList';
 export type { TimelineItem } from './TimelineList';
 export { TeachingPerformanceBand } from './TeachingPerformanceBand';
-export { SiteIconLink } from './SiteIconLink';
+export { InternalLinkButton, SiteIconLink } from './SiteIconLink';
 export { getSiteFromUrl } from './site';
 export type { SiteName } from './site';
 export { Legend } from './Legend';

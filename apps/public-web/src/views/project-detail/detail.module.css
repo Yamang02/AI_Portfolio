@@ -1,1 +1,16 @@
 .cover + section, .detailsections > section:first-child { margin-top: 48px; }
+/* Featured posts: two or three cards in a row with type, title, two lines of summary and the start of the body.
+   No date, cover or tags. */
+.writingCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
+.writingCard { min-width: 0; border: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.writingCardLink { display: flex; flex-direction: column; gap: var(--ds-spacing-2); height: 100%; padding: var(--ds-spacing-6); color: inherit; text-decoration: none; }
+.writingCardLink:hover, .writingCardLink:focus-visible { border-color: var(--ds-color-action-primary-default); }
+.writingCard:has(.writingCardLink:hover), .writingCard:has(.writingCardLink:focus-visible) { border-color: var(--ds-color-action-primary-default); }
+.writingCardLink:hover .writingCardTitle, .writingCardLink:focus-visible .writingCardTitle { color: var(--ds-color-action-primary-default); }
+.writingCardType { color: var(--ds-color-text-secondary); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); }
+.writingCardTitle { margin: 0; font-size: var(--ds-text-heading-3-size); line-height: 24px; font-weight: 600; }
+.writingCardSummary, .writingCardExcerpt { display: -webkit-box; margin: 0; overflow: hidden; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.writingCardSummary { color: var(--ds-color-text-primary); }
+.writingCardExcerpt { color: var(--ds-color-text-secondary); }
+@media (max-width: 1023px) { .writingCards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .writingCards { grid-template-columns: minmax(0, 1fr); } }

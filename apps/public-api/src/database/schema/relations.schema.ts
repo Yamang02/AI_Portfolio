@@ -34,6 +34,9 @@ export const relatedContent = pgTable('related_content', {
   targetProjectId: integer('target_project_id'),
   targetWritingId: integer('target_writing_id'),
   description: text('description'),
+  /** A project's featured posts and their order (Admin migration 0004 grants these two columns). */
+  isPrimary: boolean('is_primary').notNull(),
+  sortOrder: integer('sort_order'),
 });
 
 export const organizationRelation = pgTable('organization_relation', {
