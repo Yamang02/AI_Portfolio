@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import type { ResumeGroup, ResumePage, ResumeRow, ResumeSection } from '@/entities/resume';
 import { EventLink } from '@/features/event';
@@ -300,20 +299,14 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'entrepreneur-projects';
         const isProjects = data.page === 'developer' && isProjectSection;
         const isVentures = data.page === 'entrepreneur' && isProjectSection;
-        const actionHref = data.page === 'educator' && (data.source === 'api' ? section.type === 'teaching' : section.id === 'teaching') ? '/teaching' : null;
         return (
-          <Section key={section.id} title={section.title} action={actionHref && (
-            <Link className={styles.allLink} href={actionHref} aria-label={`${section.title} 전체 보기`} title="전체 보기">
-              <ArrowUpRight aria-hidden="true" />
-            </Link>
-          )}>
+          <Section key={section.id} title={section.title}>
             {isProjects || isVentures ? (
               <Projects rows={section.groups.flatMap((group) => group.rows)} cards={isProjects} developer={isProjects} />
             ) : <><ColumnHeader />{section.groups.map((group, i) => <Group key={i} group={group} />)}</>}
           </Section>
         );
       })}
-      {data.page === 'entrepreneur' && <Section title="연락하기"><ResumeContact links={data.links} /></Section>}
       </div>
     </ResumeLayout>
   );

@@ -81,7 +81,7 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.getByRole('heading', { name: '학습' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: '주요 프로젝트 전체 보기' })).toHaveCount(0);
   await page.goto('/resume/educator');
-  await expect(page.getByRole('link', { name: '교육 활동 전체 보기' })).toHaveAttribute('href', '/teaching');
+  await expect(page.getByRole('link', { name: /전체 보기$/ })).toHaveCount(0);
   await expect(page.locator('main section h2')).toHaveText(['교육 활동', '교직 경력', '학력']);
   await expect(page.locator('main section').filter({ has: page.getByRole('heading', { name: '학력' }) }).getByText('과정:')).toHaveCount(0);
   await page.goto('/resume');
