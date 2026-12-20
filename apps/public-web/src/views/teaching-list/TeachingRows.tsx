@@ -1,22 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, Building2, GraduationCap, IdCard, Presentation, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { Building2, IdCard, MessagesSquare, Presentation } from 'lucide-react';
 import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
+import { isConversationTeaching } from '@/shared/lib/teaching-role';
 import { Chevron, Chip, IconText, LetterboxImage, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
-const TYPE_ICONS: Record<string, LucideIcon> = {
-  course: BookOpen, lecture: Presentation, workshop: Wrench, mentoring: Users, tutoring: GraduationCap,
-};
-
+/** Same rule as the resume: mentoring, coaching and judging show a speech bubble, everything taught a class board. */
 function TypeIcon({ teaching, size }: Readonly<{ teaching: TeachingListItem; size?: number }>) {
-  const Icon = TYPE_ICONS[teaching.type.id];
-  return Icon ? <Icon size={size} aria-hidden="true" /> : null;
+  const Icon = isConversationTeaching(teaching.roles) ? MessagesSquare : Presentation;
+  return <Icon size={size} aria-hidden="true" />;
 }
 
 function TopicChips({ teaching, limit, expanded = false }: Readonly<{ teaching: TeachingListItem; limit: number; expanded?: boolean }>) {
