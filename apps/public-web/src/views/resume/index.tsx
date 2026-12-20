@@ -14,7 +14,7 @@ import { EventLink } from '@/features/event';
 import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
-import { formatPeriod, titleWithinEvent } from '@/shared/lib/format';
+import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, IconText, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
@@ -97,10 +97,12 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
 
 /** Like the 경력 table: period, the title with its organization on a faint line below, and the role alone on the
  * right. Career rows lead with the company, so they have no organization line. */
-function Row({ row, organizationColumn = false }: Readonly<{
+function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<{
   row: ResumeRow;
   /** Puts the organization in the right column instead of under the title (자격: 발급기관). */
   organizationColumn?: boolean;
+  /** Under an event, a record's own dates are secondary to the event's. */
+  mutedPeriod?: boolean;
 }>) {
   const career = row.kind === 'work' && Boolean(row.organization);
   const title = career ? { ...row, title: row.organization! } : row;
@@ -108,7 +110,7 @@ function Row({ row, organizationColumn = false }: Readonly<{
   const right = organizationColumn ? row.organization : row.role;
   return (
     <div className={styles.row}>
-      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
+      <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
       <div className={styles.rowBody}>
         <div className={styles.rowTitle}>
           <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
@@ -137,25 +139,51 @@ function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
     .filter((section) => section.groups.length > 0);
 }
 
+const splitRoles = (role?: string): string[] => role?.split(/\s*[,·]\s*/u).filter(Boolean) ?? [];
+
+/** The organization every record of an event shares, shown once under the event. */
+function sharedOrganization(rows: readonly ResumeRow[]): string | undefined {
+  const [first] = rows;
+  return first?.organization && rows.every((row) => row.organization === first.organization) ? first.organization : undefined;
+}
+
+/** An event heads its records like any other row: bold title, the shared organization once. Each record keeps one
+ * line with its role on the right; its dates and organization show only where they differ from the event's. */
+function EventGroup({ event, rows }: Readonly<{ event: NonNullable<ResumeGroup['event']>; rows: readonly ResumeRow[] }>) {
+  const eventPeriod = formatPeriod(event.period);
+  const organization = sharedOrganization(rows);
+  return (
+    <div className={styles.event}>
+      <div className={styles.row}>
+        <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{eventPeriod}</span>
+        <div className={styles.rowBody}>
+          <div className={styles.rowTitle}>
+            <span className={styles.mobileLabel}>기록: </span><Kind kind="event" />
+            <EventLink publicId={event.publicId}>{event.title}</EventLink>
+          </div>
+          {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
+        </div>
+      </div>
+      <div className={styles.eventRows}>{byStartAscending(rows).map((row, i) => {
+        const samePeriod = formatPeriod(row.period) === eventPeriod;
+        return <Row key={`${row.title}-${i}`} mutedPeriod row={{
+          ...row,
+          title: titleWithinEvent(row.title, event.title, splitRoles(row.role)),
+          ...(samePeriod ? { showPeriod: false } : {}),
+          ...(organization && row.organization === organization ? { organization: undefined } : {}),
+        }} />;
+      })}</div>
+    </div>
+  );
+}
+
 function Group({ group }: Readonly<{ group: ResumeGroup }>) {
   if (!group.rows.length) return null;
-  const eventTitle = group.event?.title ?? '';
   return (
     <div className={styles.group}>
       {group.title && <h3>{group.title}</h3>}
-      {group.event ? (
-        <div className={styles.event}>
-          <div className={styles.row}>
-            <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{formatPeriod(group.event.period)}</span>
-            <div className={styles.rowTitle}>
-              <span className={styles.mobileLabel}>기록: </span><Kind kind="event" />
-              <EventLink publicId={group.event.publicId}>{group.event.title}</EventLink>
-            </div>
-          </div>
-          <div className={styles.eventRows}>{group.rows.map((row,
-            i) => <Row key={`${row.title}-${i}`} row={{ ...row, title: titleWithinEvent(row.title, eventTitle) }} />)}</div>
-        </div>
-      ) : group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}
+      {group.event ? <EventGroup event={group.event} rows={group.rows} />
+        : group.rows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}
     </div>
   );
 }
