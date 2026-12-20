@@ -70,6 +70,22 @@ resource "aws_cloudfront_distribution" "main" {
     }
   }
 
+  # 경로별 추가 동작. viewer-request 함수 없이 오리진 파일을 그대로 내준다(예: 다른 사이트가 불러 쓰는 글꼴).
+  dynamic "ordered_cache_behavior" {
+    for_each = var.extra_cache_behaviors
+    content {
+      path_pattern     = ordered_cache_behavior.value.path_pattern
+      allowed_methods  = ["GET", "HEAD"]
+      cached_methods   = ["GET", "HEAD"]
+      target_origin_id = var.origin_id
+
+      viewer_protocol_policy     = "redirect-to-https"
+      compress                   = true
+      cache_policy_id            = ordered_cache_behavior.value.cache_policy_id
+      response_headers_policy_id = ordered_cache_behavior.value.response_headers_policy_id
+    }
+  }
+
   dynamic "custom_error_response" {
     for_each = var.custom_error_responses
     content {

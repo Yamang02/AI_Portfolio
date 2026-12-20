@@ -94,6 +94,16 @@ module "frontend_profile" {
 
   default_root_object              = "index.html"
   enable_index_html_cache_behavior = false
+
+  # 리틱체 원본 OTF(라이선스상 저장소에 없음). portfolio.yamang02.com(Railway Public Web)이 rewrite로 불러 쓴다.
+  # 2026-12-20 콘솔 밖(AWS API)으로 먼저 만든 동작과 같게 맞춘 것이다.
+  extra_cache_behaviors = [
+    {
+      path_pattern               = "fonts/reatic/*"
+      cache_policy_id            = "658327ea-f89d-4fab-a63d-7e88639e58f6" # Managed-CachingOptimized
+      response_headers_policy_id = "60669652-455b-4ae9-85a4-c4c02393f86c" # Managed-SimpleCORS
+    },
+  ]
   directory_index_routes = {
     (var.domain_name)          = ["/en"]
     ("www.${var.domain_name}") = ["/en"]
