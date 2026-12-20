@@ -289,7 +289,7 @@ async function run(): Promise<void> {
       row.publicId === 'contract-resume-teaching-event-a'));
     assert.ok(teachingSection.groups.find((group) => group.id === 'group-b')?.rows.some((row) =>
       row.publicId === 'contract-resume-teaching-event-b'));
-    // A hosting company (organization role 협력사) is kept in Admin but never shown publicly.
+    // A hosting company (organization role 운영) is kept in Admin but never shown publicly.
     const hostedTeachingRows = projection.sections.flatMap((section) => section.groups)
       .flatMap((group) => group.rows)
       .filter((row) => row.publicId === 'contract-resume-teaching-event-b');
