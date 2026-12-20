@@ -341,6 +341,8 @@ async function run(): Promise<void> {
     queryCount = 0;
     const fixtureStatistics = await teachingQueries.statistics();
     assert.equal(fixtureStatistics.count, 0);
+    assert.equal(fixtureStatistics.organizations.some((item) =>
+      item.name === 'Contract Resume Host Organization'), false);
     assert.equal('hours' in fixtureStatistics, false);
     const fixtureStatisticsQueryCount = queryCount;
 
