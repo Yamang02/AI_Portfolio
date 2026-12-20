@@ -1,4 +1,4 @@
-import { User, Users } from 'lucide-react';
+import { CircleCheck, IdCard, User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import { participationLabels, statusLabels } from '@/entities/project/labels';
 import { ListBackLink } from '@/features/list-query';
@@ -19,11 +19,11 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   ];
   const attributes = [
     project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{participationLabels[project.participation]}</IconText>,
-    project.status && <span key="status">{statusLabels[project.status]}</span>,
-    ...project.roles.map((role) => <span key={role}>{role}</span>),
+    project.status && <IconText key="status" icon={<CircleCheck aria-hidden="true" />} size="body-sm">{statusLabels[project.status]}</IconText>,
+    ...project.roles.map((role) => <IconText key={role} icon={<IdCard aria-hidden="true" />} size="body-sm">{role}</IconText>),
   ].filter(Boolean);
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoInline}>{attributes}</div> },
+    { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];

@@ -36,7 +36,7 @@ import {
 import type { ResumeReadModel, ResumeRow, ResumeSection } from './resume.read-model';
 import type { ResumeReadPort } from './resume.read-port';
 import { mapPublicLinks, mapRoleIntros } from './resume-projection';
-import { isPublicTeachingOrganization } from '../../activities/shared/organization-visibility';
+import { isPublicOrganization } from '../../activities/shared/organization-visibility';
 import { technologyDisplayOrder } from '../../../shared/application/query/technology-order';
 
 type Database = NodePgDatabase<typeof publicReadSchema>;
@@ -534,7 +534,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
       const relatedOrganizations = row.kind === 'teaching' || row.kind === 'activity'
         ? relations.filter((relation) =>
             (row.kind === 'teaching' ? relation.teachingId : relation.activityId) === id
-            && (row.kind !== 'teaching' || isPublicTeachingOrganization(relation.roles)))
+            && isPublicOrganization(relation.roles))
             .map((relation) => mapNamedReference(relation.organizationId, relation.organizationName))
             .filter((value) => value !== undefined)
         : [];

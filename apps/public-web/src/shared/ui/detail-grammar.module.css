@@ -20,8 +20,8 @@
 }
 .summary > :first-child { margin-top: 0; }
 .summary + section { margin-top: 48px; }
-.infoInline { display: flex; flex-wrap: wrap; gap: 0 var(--ds-spacing-2); }
-.infoInline > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); color: var(--ds-color-text-secondary); }
+/* One attribute per line, each with its icon. Long names wrap under their own text, never cut off. */
+.infoLines { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .linkButtons { display: flex; flex-direction: column; gap: var(--ds-spacing-2); }
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .infoChips > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
