@@ -28,7 +28,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
     { label: '자료', content: <div className={detailStyles.linkButtons}>{activity.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<><header className={detailStyles.header}><DetailTitle back={back}><h1>{activity.title}</h1></DetailTitle>
+    header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ActivityBack publicId={activity.publicId} showLabel />}><h1>{activity.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{activity.type.name} · {formatPeriod(activity.period)}</p>
     </header>{activity.coverUrl && <div className={styles.coverHeader}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}</>}>
       {activity.coverUrl && <div className={styles.mediaBody}><CoverImage url={activity.coverUrl} title={activity.title} /></div>}

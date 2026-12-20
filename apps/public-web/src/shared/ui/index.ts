@@ -11,6 +11,7 @@ export { ListRow } from './ListRow';
 export { YearGroup } from './YearGroup';
 export { ViewSegment } from './ViewSegment';
 export { IconText } from './IconText';
+export { Chevron } from './Chevron';
 export type { IconTextSize } from './IconText';
 export { TimelineList } from './TimelineList';
 export type { TimelineItem } from './TimelineList';

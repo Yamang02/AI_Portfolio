@@ -56,8 +56,20 @@ export function DetailLayout({ back, header, info, children }: Slots & Readonly<
   );
 }
 
-export function DetailTitle({ back, children }: Slots & Readonly<{ back: ReactNode }>) {
-  return <div className={styles.titleRow}><span className={styles.titleBack}>{back}</span>{children}</div>;
+/**
+ * Detail title with the back link beside it. `eyebrow` is a line above the title (a post's series).
+ * On narrow screens `narrowBack` moves the back link onto that line, so the title gets the full width.
+ */
+export function DetailTitle({ back, narrowBack, eyebrow, children }: Slots & Readonly<{ back: ReactNode; narrowBack?: ReactNode; eyebrow?: ReactNode }>) {
+  const row = <div className={`${styles.titleRow} ${narrowBack ? styles.titleRowNarrowBack : ''}`}><span className={styles.titleBack}>{back}</span>{children}</div>;
+  if (!eyebrow && !narrowBack) return row;
+  return <div className={styles.titleBlock}>
+    <div className={`${styles.eyebrow} ${eyebrow ? '' : styles.eyebrowNarrowOnly}`}>
+      {narrowBack && <span className={styles.eyebrowBack}>{narrowBack}</span>}
+      {eyebrow && <div className={styles.eyebrowContent}>{eyebrow}</div>}
+    </div>
+    {row}
+  </div>;
 }
 
 export function ResumeLayout({

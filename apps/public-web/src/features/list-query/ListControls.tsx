@@ -91,7 +91,7 @@ export function ListControls({ query: serverQuery,
             aria-pressed={(query.selections[group.key] ?? []).includes(option.id)}
             disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
             onClick={() => select(group, option.id)}>
-            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
+            <span className={styles.optionName} title={option.name}>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </button>
         ) : (
           <label key={option.id} className={option.count === 0 ? styles.zero : undefined}>
@@ -100,7 +100,7 @@ export function ListControls({ query: serverQuery,
               disabled={option.count === 0 && !(query.selections[group.key] ?? []).includes(option.id)}
               onChange={() => select(group, option.id)} />
             {group.key === 'participation' && (option.id === 'team' ? <Users size={16} /> : <User size={16} />)}
-            <span>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
+            <span className={styles.optionName} title={option.name}>{option.name}</span>{' '}<b className={styles.count}>{option.count}</b>
           </label>
         ))}
         {collapsed &&

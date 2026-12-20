@@ -1,9 +1,8 @@
-@media (max-width: 1023px) {
-  .seriesHeader { flex-wrap: wrap; }
-}
-.seriesHeader { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.seriesHeader a { color: inherit; }
+/* One line: a long series name ends in an ellipsis, with the full name in its tooltip. */
+.seriesHeader { display: flex; flex-wrap: nowrap; gap: var(--ds-spacing-2); min-width: 0; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.seriesHeader a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
 .seriesHeader > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); }
+.seriesPosition { flex: none; font-variant-numeric: tabular-nums; }
 .cover { width: 100%; aspect-ratio: 16 / 9; margin-top: var(--ds-spacing-8); background-position: center; background-size: cover; }
 .body { width: 100%; max-width: none; min-width: 0; }
 .body:first-child { margin-top: 48px; }

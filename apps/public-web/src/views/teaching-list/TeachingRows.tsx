@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, Building2, ChevronDown, ChevronRight, GraduationCap, IdCard, Presentation, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { BookOpen, Building2, GraduationCap, IdCard, Presentation, Users, Wrench, type LucideIcon } from 'lucide-react';
 import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, IconText, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
+import { Chevron, Chip, IconText, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
@@ -61,7 +61,7 @@ function DisclosurePanel({ teaching }: Readonly<{
         </div>)}
       </dl>
       <ListDetailLink className={styles.detail} href={`/teaching/${encodeURIComponent(teaching.publicId)}`}>
-        상세 보기 <ChevronRight aria-hidden="true" />
+        상세 보기 <Chevron direction="right" />
       </ListDetailLink>
     </div>
   </div>;
@@ -86,7 +86,7 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
           icon={<Building2 aria-hidden="true" />}><span className={styles.pairText}>{organizationLabel}</span></IconText></span></>}
     </div>
     <div className={styles.subjects}><Skills teaching={teaching} limit={3} expanded={expanded} /></div>
-    <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
+    <Chevron direction="down" className={styles.chevron} />
   </ListRow>;
   return <article className={styles.item}>
     {view === 'list' ? <button type="button" className={styles.listTrigger} aria-label={`${teaching.title} 펼치기`}
@@ -98,7 +98,7 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
         <span role="cell" className={styles.tableSecondary}>{teaching.roles.join(' · ')}</span>
         <button type="button" className={styles.tableHit} aria-label={`${teaching.title} 펼치기`}
           aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((value) => !value)}>
-          <span className={styles.tableChevron}><ChevronDown className={styles.chevron} size={16} aria-hidden="true" /></span>
+          <span className={styles.tableChevron}><Chevron direction="down" className={styles.chevron} /></span>
         </button>
       </div>}
     <div id={detailId} hidden={!expanded}>

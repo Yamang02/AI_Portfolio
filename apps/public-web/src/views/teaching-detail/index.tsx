@@ -29,7 +29,7 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
     { label: '기술', content: <div className={detailStyles.infoChips}>{teaching.technologies.map((item) => <span key={item} title={item}><Chip variant="badge" kind="technology">{item}</Chip></span>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
-    header={<><header className={detailStyles.header}><DetailTitle back={back}><h1>{teaching.title}</h1></DetailTitle>
+    header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} showLabel />}><h1>{teaching.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{teaching.type.name} · {formatPeriod(teaching.period)}</p>
     </header>{teaching.coverUrl && <div className={styles.coverHeader}><CoverImage url={teaching.coverUrl} title={teaching.title} /></div>}</>}>
       {teaching.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{teaching.description}</Markdown></div>}

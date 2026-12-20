@@ -1,0 +1,2 @@
+.chevron { flex: none; width: 18px; height: 18px; color: var(--ds-color-text-secondary); }
+:is(a, button):is(:hover, :focus-visible) .chevron { color: var(--ds-color-action-primary-default); }

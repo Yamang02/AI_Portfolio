@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Chevron } from '@/shared/ui/Chevron';
 import type { Session } from '@/entities/common';
 import { Markdown } from '@/features/markdown';
 import { formatDate } from '@/shared/lib/format';
@@ -49,7 +49,7 @@ export function Sessions({ sessions }: Readonly<{ sessions: readonly Session[] }
             }}>
             <summary className={styles.expand} role="button" aria-expanded={isExpanded} aria-controls={detailsId}
               aria-label={`${index + 1}회 상세 ${isExpanded ? '접기' : '펼치기'}`}>
-              {rowContent}<ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
+              {rowContent}<Chevron direction="down" className={styles.chevron} />
             </summary>
             <div className={styles.details} id={detailsId}>
             {session.content && <div><h3>내용</h3><Markdown>{session.content}</Markdown></div>}

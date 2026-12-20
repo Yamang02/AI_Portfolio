@@ -15,7 +15,7 @@
 .metadataItem { display: inline-flex; align-items: center; flex: none; min-width: 0; }
 .metadataItem > svg { flex: none; }
 .metadataDivider { flex: none; margin: 0 6px; }
-.chevron { flex: none; color: var(--ds-color-text-muted); transition: transform 160ms ease; }
+.chevron { transition: transform 160ms ease; }
 .item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
 .organization { flex: 1 1 auto; overflow: hidden; }
 .organizationPair { min-width: 0; max-width: 100%; overflow: hidden; }
@@ -24,7 +24,7 @@
 .subjects { composes: bodySmAfterMetadata from '../../shared/ui/text-stack.module.css'; }
 .moreSkills { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; white-space: nowrap; }
 /* The 24px title line centers a 16px chevron 4px below the content top. */
-.listTrigger .chevron { position: absolute; top: 4px; right: 0; }
+.listTrigger .chevron { position: absolute; top: 3px; right: 0; }
 .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
 .panel.withCover { grid-template-columns: 240px minmax(0, 1fr); }
 .panelCover { width: 240px; aspect-ratio: 16 / 9; background-position: center; background-size: cover; }

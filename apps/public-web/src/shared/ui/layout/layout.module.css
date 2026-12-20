@@ -120,7 +120,7 @@
 .detailInfo { grid-column: 1; grid-row: 2; min-width: 0; margin-top: var(--ds-spacing-6); }
 .detailInfo > div { height: 100%; }
 .titleRow { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
-.titleRow h1 { grid-column: 2; margin: 0 0 0 -5px; }
+.titleRow h1 { grid-column: 2; margin: 0; }
 .titleBack { grid-column: 1; grid-row: 1; height: 45px; }
 .titleRow :global(a) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ds-color-text-secondary); text-decoration: none; }
 /* The 44px hit area centered 1.5px above measured 45px line ink; 0.5px brings it within 1px. */
@@ -136,12 +136,30 @@
   .titleRow { display: block; }
   .titleRow h1 { margin: 0; }
   .titleBack { position: absolute; top: 0; left: -44px; }
-  .titleRow :global(a) { justify-content: flex-end; padding-right: var(--ds-spacing-2); }
+  .titleRow :global(a) { justify-content: flex-end; padding-right: calc(var(--ds-spacing-2) * 2); }
 }
 @media (max-width: 1359px) {
-  /* The title starts at 44px minus its 5px chevron-gap inset. */
-  .detailintro :global(header) > :global([class*="metadata"]),
-  .detailintro :global(header) > :global([class*="seriesHeader"]) { margin-left: 39px; }
+  /* The title starts after the 44px back-link column. */
+  .detailintro :global(header) > :global([class*="metadata"]) { margin-left: 44px; }
+}
+.titleBlock { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.eyebrow { display: flex; align-items: center; min-width: 0; margin-left: 44px; }
+.eyebrowContent { min-width: 0; overflow: hidden; }
+.eyebrowBack, .eyebrowNarrowOnly { display: none; }
+@media (min-width: 1360px) { .eyebrow { margin-left: 0; } }
+@media (max-width: 639px) {
+  /* Narrow screens: the back link leads the line above the title, and the title uses the full width. */
+  .eyebrow, .eyebrowNarrowOnly { display: flex; margin-left: 0; }
+  .eyebrowBack { display: inline-flex; flex: none; }
+  .eyebrowBack :global(a) {
+    display: inline-flex; align-items: center; gap: 2px; height: 44px; margin: -11px 0 -11px -6px; padding-right: var(--ds-spacing-2);
+    color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); text-decoration: none;
+  }
+  .eyebrowBack :global(a:hover), .eyebrowBack :global(a:focus-visible) { color: var(--ds-color-action-primary-default); }
+  .eyebrowBack :global(a:focus-visible) { outline: 2px solid var(--ds-color-action-primary-default); outline-offset: -2px; }
+  .titleRowNarrowBack { display: block; }
+  .titleRowNarrowBack .titleBack { display: none; }
+  .detailintro :global(header) > :global([class*="metadata"]) { margin-left: 0; }
 }
 .small {
   display: flex;
