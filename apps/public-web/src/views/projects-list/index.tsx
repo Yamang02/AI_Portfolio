@@ -1,10 +1,10 @@
-import { Star, User, Users } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { listFeaturedProjectsOrEmpty, listProjectMetadata, listProjects } from '@/entities/project/api';
 import { projectOptionLabel } from '@/entities/project/labels';
 import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { IconText, ListLayout, Section } from '@/shared/ui';
+import { ListLayout, Section } from '@/shared/ui';
 import { FeaturedProjects, ProjectCard } from '@/widgets/project-card';
 import styles from './projects.module.css';
 
@@ -46,11 +46,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
       <Section title={<span className={styles.featuredTitle}>주요 프로젝트<Star size={20} aria-hidden="true" className={styles.featuredStar} /></span>}><FeaturedProjects projects={featured} /></Section>
     </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
-      overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}
-      legend={<ul aria-label="참여 형태 범례">
-        <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
-        <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li>
-      </ul>}>
+      overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
       <div className={styles.grid}>
         {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
           featured={featuredIds.has(item.publicId)} restoreList />)}
