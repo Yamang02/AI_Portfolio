@@ -6,7 +6,8 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   const legend = page.getByRole('list', { name: '참여 형태 범례' });
   const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
   const card = page.locator('main article').first();
-  await expect(legend.locator('li')).toHaveText(['팀', '개인']);
+  // Cards show participation as an icon and its label, so the list has no legend.
+  await expect(legend).toHaveCount(0);
   await expect(card.locator('[class*="meta"]').first()).toContainText('팀');
   const sort = page.getByRole('button', { name: /^정렬:/ });
   const filter = page.locator('main button[aria-controls]');
@@ -37,9 +38,6 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
     else await expect(label).toBeHidden();
   }
   if (testInfo.project.name === 'wide') {
-    const [l, c, grid] = await Promise.all([legend.boundingBox(), count.boundingBox(), card.locator('..').boundingBox()]);
-    expect(Math.abs(l!.x + l!.width - (grid!.x + grid!.width))).toBeLessThanOrEqual(1);
-    expect(Math.abs(l!.y + l!.height / 2 - (c!.y + c!.height / 2))).toBeLessThanOrEqual(1);
     const icon = sort.locator('svg');
     const before = await icon.evaluate((e) => getComputedStyle(e).color);
     await sort.hover();

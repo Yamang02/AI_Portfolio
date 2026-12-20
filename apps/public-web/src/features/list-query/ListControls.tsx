@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useState, useTransition, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, User, Users } from 'lucide-react';
-import { CategoryPanel, ControlBox, EmptyState, IconText, ListHeader, LoadingContent } from '@/shared/ui';
+import { CategoryPanel, ControlBox, EmptyState, ListHeader, LoadingContent } from '@/shared/ui';
 import type { CategoryCount } from '@/entities/common';
 import { serializeListQuery, type ListQuery, type QueryConfig } from './query';
 import { removeConditionById } from './remove-condition';
@@ -26,7 +26,7 @@ type Props = Readonly<{
   area: string;
   ending: Ending;
   viewControl?: ReactNode;
-  /** Shown to the right of the result count; replaces the default participation legend on project lists. */
+  /** Optional legend shown to the right of the result count. */
   legend?: ReactNode;
   children: ReactNode;
 }>;
@@ -164,9 +164,7 @@ export function ListControls({ query: serverQuery,
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)} />
       <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
-          onRemove={remove} onReset={reset} legend={viewControl ?? legend ?? (area === '프로젝트가' ? <ul aria-label="참여 형태 범례">
-            <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
-            <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li></ul> : undefined)} /></div>
+          onRemove={remove} onReset={reset} legend={viewControl ?? legend} /></div>
         <LoadingContent loading={pending}>
           {total ? children : <EmptyState message={query.search ? `“${query.search}”에 맞는 기록이 없습니다` :
             '조건에 맞는 기록이 없습니다'} action={<button type="button" onClick={query.search ? clearSearch : reset}>
