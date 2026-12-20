@@ -96,7 +96,7 @@ test('교육 표의 머리와 연도 간격', async ({ page }, testInfo) => {
     await expect(page.getByRole('radiogroup', { name: '보기' })).toBeHidden();
   }
   else {
-    await expect(header.getByRole('columnheader')).toHaveText(['과정', '기술·주제', '기관', '역할', '']);
+    await expect(header.getByRole('columnheader')).toHaveText(['기간', '과정', '기관', '역할', '']);
     const metrics = await table.evaluate((t) => {
       const header = t.querySelector('[role="row"]')!;
       const row = t.querySelector('[role="rowgroup"] [role="row"]')!;
