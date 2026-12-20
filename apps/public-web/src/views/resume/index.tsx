@@ -259,7 +259,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               <p className={styles.summary}>{data.summary}</p>
             </div>
           </div>
-          <ResumeContact links={data.links} />
+          <ResumeContact links={data.links} title="외부 링크" />
         </div></>
       }
       navigation={

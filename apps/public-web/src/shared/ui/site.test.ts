@@ -46,4 +46,7 @@ describe('getSiteFromUrl', () => {
   it.each(['mailto:hello@example.com', 'ftp://github.com/example'])('rejects non-HTTP scheme %s', (url) => {
     expect(getSiteFromUrl(url)).toBeNull();
   });
+  it.each(['https://www.threads.net/@example', 'https://www.threads.com/@example'])('recognizes Threads at %s', (url) => {
+    expect(getSiteFromUrl(url)).toBe('threads');
+  });
 });
