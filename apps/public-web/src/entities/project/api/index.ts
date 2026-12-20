@@ -159,10 +159,12 @@ export async function listFeaturedProjectsOrEmpty(): Promise<readonly Project[]>
   try {
     return await listFeaturedProjects();
   } catch (error) {
-    const detail = error instanceof Error
-      ? { name: error.name, kind: (error as { kind?: unknown }).kind, status: (error as { status?: unknown }).status }
-      : { name: typeof error };
-    console.error("Featured projects unavailable; hiding the section.", detail);
+    // One plain line: the dev overlay and server logs show an object of undefined fields as `{}`.
+    const fields = error instanceof Error ? error as Error & { kind?: unknown; status?: unknown; code?: unknown } : undefined;
+    const detail = fields
+      ? `${fields.name} kind=${String(fields.kind)} status=${String(fields.status)} code=${String(fields.code)}: ${fields.message}`
+      : `non-error ${typeof error}`;
+    console.error(`Featured projects unavailable; hiding the section. ${detail}`);
     return [];
   }
 }
