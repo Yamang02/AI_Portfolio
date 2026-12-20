@@ -841,7 +841,7 @@
             "type": "string"
           },
           "highlights": {
-            "description": "Career rows only: achievements first, then responsibilities, in Admin order.",
+            "description": "Career rows only: public bullets, achievements first, then responsibilities, in Admin order.",
             "items": {
               "type": "string"
             },
