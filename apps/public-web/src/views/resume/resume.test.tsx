@@ -118,4 +118,24 @@ describe('Resume rows', () => {
     expect(html).toContain('href="/events/public-event"');
     expect(html).toContain('공개 행사');
   });
+  it('heads an event group with its shared organization and lists its records oldest first', () => {
+    const day = (value: string) => ({ start: { value, precision: 'day' as const } });
+    const record = (title: string, role: string, date: string) => ({
+      title, kind: 'teaching' as const, role, organization: '대학', period: day(date), href: `/teaching/${role}`,
+    });
+    const data: ResumePage = {
+      page: 'timeline', name: '이름', headline: '기록', summary: '소개', links: [],
+      sections: [{ id: '2026', title: '2026', groups: [{
+        event: { publicId: 'hackathon', title: '해커톤', period: day('2026-11-14') },
+        rows: [record('해커톤 본선 멘토링', '멘토', '2026-11-14'), record('해커톤 예선 심사', '심사위원', '2026-11-10'),
+          record('해커톤 보조강사', '보조강사', '2026-11-14')],
+      }] }],
+    };
+    const html = renderToStaticMarkup(<Resume data={data} featuredProjects={[]} />);
+    expect(html.match(/>대학</g)).toHaveLength(1);
+    expect(html.indexOf('예선 심사')).toBeLessThan(html.indexOf('본선 멘토링'));
+    expect(html).toContain('>해커톤 보조강사<');
+    expect(html.match(/2026\.11\.14/g)).toHaveLength(1);
+    expect(html).toContain('2026.11.10');
+  });
 });

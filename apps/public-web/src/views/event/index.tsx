@@ -5,7 +5,7 @@ import { getDataMode } from '@/shared/config';
 import { getEvent } from '@/entities/event/api';
 import { EventLink, EventModal } from '@/features/event';
 import { Markdown } from '@/features/markdown';
-import { formatPeriod, titleWithinEvent } from '@/shared/lib/format';
+import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { ModalSection, SmallLayout, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import styles from './event.module.css';
@@ -20,11 +20,11 @@ export async function EventContent({ event, dismiss = 'back' }: Readonly<{
   const metaLine = <>행사 · {meta.join(' · ')}</>;
   const content = <SmallLayout>
     {event.activities.length > 0 && <ModalSection title="이 행사의 활동">
-      <TimelineList items={event.activities.map((item) => {
+      <TimelineList items={byStartAscending(event.activities).map((item) => {
         const kindLabel = item.kind === 'teaching' ? '교육' : '활동';
         const period = formatPeriod(item.period);
         const showPeriod = period !== formatPeriod(event.period);
-        const title = titleWithinEvent(item.title, event.title);
+        const title = titleWithinEvent(item.title, event.title, item.roles);
         return {
           href: `/${item.kind === 'teaching' ? 'teaching' : 'activities'}/${encodeURIComponent(item.publicId)}`,
           title,
