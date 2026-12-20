@@ -246,7 +246,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
     <ResumeLayout
       header={
         <><MotionTitle title="이력" animate={animateTitle} />
-        {/* On wide screens the links sit at a fixed place after the intro's widest width, on every tab. */}
+        {/* On wide screens the header shares the record table's columns: the links start on the 역할 column. */}
         <div className={styles.top}><div className={styles.header}>
           <div className={styles.profile}>
             {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
