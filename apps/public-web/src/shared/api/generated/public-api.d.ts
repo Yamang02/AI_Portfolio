@@ -376,6 +376,8 @@ export interface components {
             /** @enum {string} */
             status?: "in_progress" | "completed" | "on_hold";
             summary?: string;
+            /** @description Tags on the project; each opens the writing list filtered by it. */
+            tags: components["schemas"]["NamedReferenceDto"][];
             technologies: components["schemas"]["NamedReferenceDto"][];
             title: string;
         };

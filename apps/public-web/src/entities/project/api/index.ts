@@ -52,6 +52,8 @@ function mapProject(dto: ProjectSummaryDto | ProjectDetailDto): Project {
       ...(item.summary !== undefined ? { summary: item.summary } : {}),
       ...(item.excerpt !== undefined ? { excerpt: item.excerpt } : {}),
     })) : [],
+    tags: detail ? (dto.tags ?? []).map((tag) => tag.name) : [],
+    tagIds: detail ? (dto.tags ?? []).map((tag) => tag.id) : [],
     ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt } : {}),
     order: dto.order,
   };

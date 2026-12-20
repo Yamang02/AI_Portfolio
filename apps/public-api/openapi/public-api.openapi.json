@@ -426,6 +426,13 @@
           "summary": {
             "type": "string"
           },
+          "tags": {
+            "description": "Tags on the project; each opens the writing list filtered by it.",
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceDto"
+            },
+            "type": "array"
+          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceDto"
@@ -444,7 +451,8 @@
           "order",
           "links",
           "related",
-          "featuredWritings"
+          "featuredWritings",
+          "tags"
         ],
         "type": "object"
       },

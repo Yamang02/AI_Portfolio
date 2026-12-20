@@ -25,6 +25,8 @@ export type Project = {
   readonly links: readonly Link[];
   readonly related: readonly RelatedContent[];
   readonly featuredWritings: readonly ProjectFeaturedWriting[];
+  readonly tags: readonly string[];
+  readonly tagIds: readonly string[];
   readonly publishedAt?: string;
   readonly order: number
 };

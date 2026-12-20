@@ -24,4 +24,10 @@ describe('project detail', () => {
     expect(html).toContain('이 프로젝트 글 3개 보기');
     expect(renderToStaticMarkup(<ProjectDetail project={project} />)).not.toContain('이 프로젝트 글');
   });
+  it('lists project tags under the technologies, each opening the writing list filtered by it', () => {
+    const html = renderToStaticMarkup(<ProjectDetail project={{ ...projects[0]!, tags: ['Claude Code'], tagIds: ['12'] }} />);
+    expect(html).toContain('태그');
+    expect(html).toContain('href="/writing?tag=12"');
+    expect(html.indexOf('/projects?technology=')).toBeLessThan(html.indexOf('/writing?tag=12'));
+  });
 });

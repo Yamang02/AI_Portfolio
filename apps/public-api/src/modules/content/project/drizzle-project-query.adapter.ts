@@ -20,6 +20,8 @@ import {
   project,
   projectLink,
   relatedContent,
+  tag,
+  tagReference,
   technology,
   technologyReference,
   writing,
@@ -245,7 +247,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
     const ownerProject = alias(project, 'owner_project');
     const targetProject = alias(project, 'target_project');
     const targetWriting = alias(writing, 'target_writing');
-    const [links, techs, related, incoming, featuredWritings] = await Promise.all([
+    const [links, techs, related, incoming, featuredWritings, tags] = await Promise.all([
       this.db
         .select({ label: projectLink.label, url: projectLink.url })
         .from(projectLink)
@@ -311,6 +313,13 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         .innerJoin(writing, and(eq(writing.id, relatedContent.ownerWritingId), publishedPredicate(writing)))
         .where(eq(relatedContent.targetProjectId, row.id)),
       this.featuredWritings(row.id),
+      // Tags sit under the technologies on the detail and open the writing list filtered by the tag.
+      this.db
+        .select({ id: tag.id, name: tag.name })
+        .from(tagReference)
+        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .where(eq(tagReference.projectId, row.id))
+        .orderBy(asc(tag.name), asc(tag.id)),
     ]);
     const base = await this.summaryDetail(row, await this.cover(row.id), techs);
     const relatedItems: ProjectRelatedReadModel[] = [];
@@ -337,6 +346,9 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       related: relatedItems.filter((item, index) => relatedItems.findIndex((other) =>
         other.kind === item.kind && other.publicId === item.publicId) === index),
       featuredWritings,
+      tags: tags
+        .map((item) => mapNamedReference(item.id, item.name))
+        .filter((item): item is NamedReference => item !== undefined),
     };
   }
 
