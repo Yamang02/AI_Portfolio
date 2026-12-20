@@ -6,8 +6,8 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   const legend = page.getByRole('list', { name: '참여 형태 범례' });
   const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
   const card = page.locator('main article').first();
-  await expect(legend.locator('li')).toHaveText(['팀', '개인']);
-  await expect(card.getByRole('img', { name: '팀' })).toHaveCount(1);
+  await expect(legend.locator('li')).toHaveText(['팀', '개인', '주요 프로젝트']);
+  await expect(card.locator('[class*="meta"]').first()).toContainText('팀');
   const sort = page.getByRole('button', { name: /^정렬:/ });
   const filter = page.locator('main button[aria-controls]');
   const visibleGap = await page.evaluate(() => {

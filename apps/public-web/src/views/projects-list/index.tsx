@@ -4,7 +4,7 @@ import { projectOptionLabel } from '@/entities/project/labels';
 import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { Legend, ListLayout, Section } from '@/shared/ui';
+import { IconText, ListLayout, Section } from '@/shared/ui';
 import { FeaturedProjects, ProjectCard } from '@/widgets/project-card';
 import styles from './projects.module.css';
 
@@ -46,12 +46,12 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
       <Section title="주요 프로젝트"><FeaturedProjects projects={featured} /></Section>
     </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
-      overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
-      <Legend className={styles.legend} items={[
-        { key: 'individual', label: '개인', icon: <User aria-hidden="true" /> },
-        { key: 'team', label: '팀', icon: <Users aria-hidden="true" /> },
-        ...(featured.length ? [{ key: 'featured', label: '주요 프로젝트', icon: <Star aria-hidden="true" className={styles.legendStar} /> }] : []),
-      ]} />
+      overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}
+      legend={<ul aria-label="참여 형태 범례">
+        <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
+        <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li>
+        {featured.length > 0 && <li><IconText size="caption" icon={<Star aria-hidden="true" className={styles.legendStar} />}>주요 프로젝트</IconText></li>}
+      </ul>}>
       <div className={styles.grid}>
         {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
           featured={featuredIds.has(item.publicId)} restoreList />)}
