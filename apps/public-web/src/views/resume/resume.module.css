@@ -170,19 +170,18 @@
   .avatar { width: 120px; height: 120px; }
 }
 @media (min-width: 1024px) {
-  /* Wide screens: profile | links over tabs | legend in one grid. The right column is as wide as the wider of the two,
-     so the links start on the legend's left edge. */
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: var(--ds-spacing-8); row-gap: var(--ds-spacing-6); }
-  .header, .navigationLine { display: contents; }
-  .navigation { grid-column: 1; grid-row: 2; }
-  .legend { grid-column: 2; grid-row: 2; justify-self: start; }
+  /* Wide screens: the links sit a fixed gap after the widest the intro can get (photo column + intro max width), so
+     they stay put on every tab however long that tab's intro is. The tab line spans the full width below. */
+  .top { --resume-intro-max: 40rem; display: grid; grid-template-columns: minmax(0, calc(var(--resume-period-width) + var(--ds-spacing-3) + var(--resume-intro-max))) max-content; justify-content: start; column-gap: var(--ds-spacing-10); row-gap: var(--ds-spacing-6); }
+  .header { display: contents; }
+  .navigationLine { grid-column: 1 / -1; grid-row: 2; }
   .headerLinks { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
   /* One band on one top line: the photo, the small line above the name and the 외부 링크 title all start at the
      same height, and the name starts on the same line as the record titles below (period column + gap). */
   .profile { grid-column: 1; margin-top: -8px; grid-template-columns: calc(var(--resume-period-width) + var(--ds-spacing-3) - var(--ds-spacing-8)) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-row: 1; column-gap: var(--ds-spacing-8); }
   .avatar { width: 160px; height: 160px; grid-column: 1; grid-row: 1 / span 2; }
   .identity { grid-column: 2; grid-row: 1; }
-  .summary { grid-column: 2; grid-row: 2; align-self: start; max-width: 40rem; }
+  .summary { grid-column: 2; grid-row: 2; align-self: start; max-width: var(--resume-intro-max); }
 }
 
 @media (min-width: 640px) {
