@@ -1,14 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight,
-  BriefcaseBusiness,
-  CalendarCheck,
-  FolderKanban,
-  GraduationCap,
-  MessagesSquare,
-  Presentation,
-  Award,
-  School } from 'lucide-react';
-import { Ticket } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import type { ResumeGroup, ResumePage, ResumeRow, ResumeSection } from '@/entities/resume';
 import { EventLink } from '@/features/event';
@@ -17,7 +8,7 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
-import { Chip, DefaultThumbnail, IconText, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
@@ -37,15 +28,15 @@ const fixtureSectionIds: Record<Exclude<ResumePage['page'], 'timeline'>, readonl
 const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur: '사업가' } as const;
 
 const kinds = {
-  work: { label: '경력', Icon: BriefcaseBusiness },
-  teaching: { label: '강의', Icon: Presentation },
-  conversation: { label: '멘토링·코칭·심사', Icon: MessagesSquare },
-  activity: { label: '활동', Icon: CalendarCheck },
-  event: { label: '행사', Icon: Ticket },
-  project: { label: '프로젝트', Icon: FolderKanban },
-  course: { label: '과정', Icon: GraduationCap },
-  certification: { label: '자격', Icon: Award },
-  education: { label: '학력', Icon: School },
+  work: { label: '경력', Icon: KIND_ICONS.work },
+  teaching: { label: '강의', Icon: KIND_ICONS.teaching },
+  conversation: { label: '멘토링·코칭·심사', Icon: KIND_ICONS.conversation },
+  activity: { label: '활동', Icon: KIND_ICONS.activity },
+  event: { label: '행사', Icon: KIND_ICONS.event },
+  project: { label: '프로젝트', Icon: KIND_ICONS.project },
+  course: { label: '과정', Icon: KIND_ICONS.course },
+  certification: { label: '자격', Icon: KIND_ICONS.certification },
+  education: { label: '학력', Icon: KIND_ICONS.education },
 } as const;
 
 /** Mentoring, coaching and judging show a speech bubble instead of the class board; the data keeps its kind. */
@@ -200,7 +191,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
       {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
         const content = <>
           {row.coverUrl ? <LetterboxImage url={row.coverUrl} /> :
-            <DefaultThumbnail icon={<FolderKanban />} />}
+            <DefaultThumbnail icon={<KIND_ICONS.project />} />}
           <div className={styles.projectText}>
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
             <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>

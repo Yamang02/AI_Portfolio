@@ -1,10 +1,9 @@
-import { FileText } from 'lucide-react';
 import { MotionTitle } from '@/features/jamo-motion';
 import { listWriting } from '@/entities/writing/api';
 import type { WritingType } from '@/entities/writing';
 import { getSeries } from '@/entities/series/api';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { DefaultThumbnail, LetterboxImage, ListLayout, ListRow } from '@/shared/ui';
+import { DefaultThumbnail, KIND_ICONS, LetterboxImage, ListLayout, ListRow } from '@/shared/ui';
 import styles from './writing.module.css';
 
 const labels: Record<WritingType, string> = { article: '글', dev_log: '개발 일지', essay: '수필', note: '메모' };
@@ -35,7 +34,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
   ];
   return <ListLayout title={<MotionTitle title="글" />} band={series && <div className={styles.band}>
     {series.coverUrl ? <LetterboxImage url={series.coverUrl} className={styles.seriesImage} /> :
-      <DefaultThumbnail icon={<FileText />} />}
+      <DefaultThumbnail icon={<KIND_ICONS.writing />} />}
     <div><h2>{series.title}</h2>{series.summary
       && <p>{series.summary}</p>}<span>{series.writingCount}편</span></div>
   </div>}>
@@ -46,7 +45,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
           `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>
           <ListRow thumbnail={item.coverUrl ? <LetterboxImage url={item.coverUrl} className={styles.image}
             label={`${item.title ?? '메모'} 대표 이미지`} /> :
-            <DefaultThumbnail icon={<FileText />} />}
+            <DefaultThumbnail icon={<KIND_ICONS.writing />} />}
             caption={<>{labels[item.type]}{item.series.map((membership) =>
               ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}</>}
             title={item.title ?? ''}
