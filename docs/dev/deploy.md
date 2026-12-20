@@ -2,6 +2,8 @@
 
 2026-12-20 JJ 결정. Admin 쪽 순서와 DB는 Portfolio_Admin의 `docs/ops/deploy.md`를 따른다.
 
+처음부터 다시 배포하는 순서와 첫 운영 배포 기록은 [배포 과정](./deploy-process.md)에 있다.
+
 ## 방식
 
 - Railway가 이 저장소를 직접 연결해 빌드한다. 서비스마다 Dockerfile을 두고, 서비스 설정은 [Railway IaC](#railway-iac) 파일 `.railway/railway.ts`가 정한다.

@@ -16,6 +16,7 @@ Own durable technical responsibility, technical boundaries, contracts, conventio
 | Public API target / retired Spring reference | [backend/target-architecture.md](./backend/target-architecture.md) · [Public API conventions](./backend/public-api-conventions.md); legacy Java/Spring notes are historical only |
 | Commands, verification, runtime setup | [development.md](./development.md) |
 | Branches, PRs, merge methods | [branching.md](./branching.md) |
+| Deploy settings / first production deploy process | [deploy.md](./deploy.md) · [deploy-process.md](./deploy-process.md) |
 | Technical references and historical material | [technical/](../technical/README.md) |
 
 ## Reading and authority
