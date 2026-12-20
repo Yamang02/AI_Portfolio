@@ -125,3 +125,19 @@ variable "cloudfront_admin_function_name" {
   type        = string
   default     = ""
 }
+
+variable "directory_index_routes" {
+  description = "Exact hostname-to-directory routes that should serve their index.html object, e.g. www.example.com = ['/en']."
+  type        = map(list(string))
+  default     = {}
+}
+
+variable "extra_cache_behaviors" {
+  description = "기본 동작 뒤에 붙는 경로별 동작(순서 유지). 함수 연결 없이 같은 오리진을 쓴다. response_headers_policy_id는 null이면 붙이지 않는다."
+  type = list(object({
+    path_pattern               = string
+    cache_policy_id            = string
+    response_headers_policy_id = optional(string)
+  }))
+  default = []
+}

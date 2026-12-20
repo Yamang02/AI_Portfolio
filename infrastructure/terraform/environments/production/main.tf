@@ -38,9 +38,60 @@ module "dns" {
   environment         = var.environment
   domain_name         = var.domain_name
   hosted_zone_comment = var.route53_zone_comment
+
+  # 2026-12-20: 공개 사이트와 Admin을 Railway로 옮겼다. 예전 A Alias(프론트엔드 CloudFront)는 지웠고,
+  # Railway 주소로 가는 CNAME과 Railway 도메인 소유 확인 TXT를 둔다. 운영에 먼저 넣은 값과 같다.
+  records = {
+    portfolio_cname = {
+      name    = "portfolio.${var.domain_name}"
+      type    = "CNAME"
+      ttl     = 300
+      records = ["egktbmpu.up.railway.app"]
+    }
+    admin_cname = {
+      name    = "admin.${var.domain_name}"
+      type    = "CNAME"
+      ttl     = 300
+      records = ["gzd19ws4.up.railway.app"]
+    }
+    portfolio_railway_verify = {
+      name    = "_railway-verify.portfolio.${var.domain_name}"
+      type    = "TXT"
+      ttl     = 300
+      records = ["railway-verify=ff0ee94b933d26d6857c71da519dfb39c1681c283da35d239462764c80eb70c1"]
+    }
+    admin_railway_verify = {
+      name    = "_railway-verify.admin.${var.domain_name}"
+      type    = "TXT"
+      ttl     = 300
+      records = ["railway-verify=50068d17fd510183905c80aba6bb34b8776e81733466f58ddaa0d02fa99cb871"]
+    }
+  }
 }
 
-# AI Portfolio 앱 (admin.yamang02.com)
+# 위 레코드는 Terraform 밖(AWS API)에서 먼저 만들어졌으므로 state로 가져온다. 한 번 apply한 뒤에는 지워도 된다.
+import {
+  to = module.dns.aws_route53_record.records["portfolio_cname"]
+  id = "Z01437241DGHDFQHEDV82_portfolio.yamang02.com_CNAME"
+}
+
+import {
+  to = module.dns.aws_route53_record.records["admin_cname"]
+  id = "Z01437241DGHDFQHEDV82_admin.yamang02.com_CNAME"
+}
+
+import {
+  to = module.dns.aws_route53_record.records["portfolio_railway_verify"]
+  id = "Z01437241DGHDFQHEDV82__railway-verify.portfolio.yamang02.com_TXT"
+}
+
+import {
+  to = module.dns.aws_route53_record.records["admin_railway_verify"]
+  id = "Z01437241DGHDFQHEDV82__railway-verify.admin.yamang02.com_TXT"
+}
+
+# 예전 AI Portfolio 프론트엔드. 2026-12-20부터 portfolio·admin DNS는 Railway를 가리킨다.
+# aliases는 되돌릴 길로 잠시 남겨 둔다(정리는 Railway 운영이 안정된 뒤 별도 변경).
 module "frontend" {
   source = "../../modules/aws-frontend"
 
@@ -84,9 +135,9 @@ module "frontend_profile" {
     "www.${var.domain_name}",
   ]
 
-  origin_id            = var.profile_cloudfront_origin_id
-  price_class          = var.cloudfront_price_class
-  distribution_comment = "Profile production - www.${var.domain_name}"
+  origin_id             = var.profile_cloudfront_origin_id
+  price_class           = var.cloudfront_price_class
+  distribution_comment  = "Profile production - www.${var.domain_name}"
   distribution_name_tag = "ai-portfolio-profile-prod"
 
   create_origin_access_control      = false
@@ -94,6 +145,20 @@ module "frontend_profile" {
 
   default_root_object              = "index.html"
   enable_index_html_cache_behavior = false
+
+  # 리틱체 원본 OTF(라이선스상 저장소에 없음). portfolio.yamang02.com(Railway Public Web)이 rewrite로 불러 쓴다.
+  # 2026-12-20 콘솔 밖(AWS API)으로 먼저 만든 동작과 같게 맞춘 것이다.
+  extra_cache_behaviors = [
+    {
+      path_pattern               = "fonts/reatic/*"
+      cache_policy_id            = "658327ea-f89d-4fab-a63d-7e88639e58f6" # Managed-CachingOptimized
+      response_headers_policy_id = "60669652-455b-4ae9-85a4-c4c02393f86c" # Managed-SimpleCORS
+    },
+  ]
+  directory_index_routes = {
+    (var.domain_name)          = ["/en"]
+    ("www.${var.domain_name}") = ["/en"]
+  }
 }
 
 module "iam" {

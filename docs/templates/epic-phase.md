@@ -1,34 +1,37 @@
 # P## — <제목>
 
-> Status: draft
+> Status: 미착수
 > Epic: [E##](./Readme.md)
 
-## 목표와 범위
-- 결과:
-- 포함:
-- 제외:
-- 선행 Phase/Task:
+## 상태와 인계
+- Blocked by:
+- 후속:
+- Mode: parallel / conditional / sequential
+- 소유 파일:
+- 수정 금지(소유 Phase):
 
-## Ownership & Boundaries
-| 변경 책임 / 보장 | 소유자 | Authority / 계약 | 소비자 경계 |
+## 먼저 읽을 것
+- 최소한의 Product/Dev SSOT와 코드 위치
+
+## 입력 계약
+- 선행 Phase별로, 확인 가능한 형태로(타입 존재, 함수 export, 명령 성공). 결과는 그 Phase의 Handoff record에서 읽는다.
+
+## 목표와 Ownership & Boundaries
+결과:
+
+| Responsibility / guarantee | Owner (dimension) | Authority / public contract | Consumer / adapter boundary |
 |---|---|---|---|
 
-미검증 경계:
-
-## 승인된 설계
-결정된 접근, 예외, 이전·복구 계획(필요한 경우).
+Open ownership questions:
 
 ## Tasks
-- [ ] **T01** — 결과 / 영향 파일·책임 / 선행 조건 / 검증
-- [ ] **T02** — 결과 / 영향 파일·책임 / 선행 조건 / 검증
+- [ ] **T01** — 결과 / 범위 / 선행: / parallel·conditional·sequential
 
-## Acceptance
-- [ ] 명확히 확인 가능한 결과
-- [ ] 기존 계약 및 소비자 호환성
-- [ ] 해당 검증 결과 확보
+## 출력 계약
+- 후속 Phase가 믿어도 되는 것
 
-## 증거 / 사용자 검증 / 잔여 작업
-- 코드 및 결과:
-- 자동 검증:
-- 별도 실제 환경 확인:
-- 미완료·미검증 사항:
+## Handoff record
+(구현 에이전트가 끝날 때 채운다: 만든 것, 계획과 달라진 점, 남은 문제, 실행한 명령과 종료 코드.)
+
+## 사용자 검증
+- [ ] 실행 중인 화면 관찰(완료 조건 아님)

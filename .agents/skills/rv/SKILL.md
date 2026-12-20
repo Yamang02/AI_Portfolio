@@ -12,7 +12,7 @@ Review an epic as an adversarial pre-execution gate. The epic text is a proposal
 1. Use the supplied epic path or identifier. Infer only when exactly one active epic is an unambiguous target; otherwise ask.
 2. Read the epic `Readme.md` and all Phase documents in full.
 3. Inspect relevant current code, product SSOT, dev architecture, data/API boundaries, persistence, integrations, and tests. Do not treat stale As-Is documentation or prior agent reports as proof.
-4. For scope touching `frontend/src/**` or cross-stack contracts, trace affected frontend responsibilities, public interfaces, consumers, and integration points from current code and Product/Dev SSOT through the Epic goals and Phases; do not require retired capability ledgers.
+4. For scope touching `apps/*/src/**` or cross-stack contracts, trace affected frontend responsibilities, public interfaces, consumers, and integration points from current code and Product/Dev SSOT through the Epic goals and Phases; do not require retired capability ledgers.
 5. Load specialized lenses only when triggered, such as `database-schema-design`, `security-threat-assessment`, language stack skills, or `test-selection-and-verification`.
 
 ## Review lenses

@@ -1,0 +1,34 @@
+/* The selected marker spans the option label's 20px body-sm line box, centered, instead of the whole hit area. */
+.railOption {
+  --rail-marker-height: 20px;
+  position: relative;
+  background: linear-gradient(to right, var(--ds-color-border-default) 1px, transparent 1px);
+}
+.railOption[aria-current]::before,
+.railOption[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--rail-marker-height) / 2);
+  left: 0;
+  width: var(--ds-border-width-medium);
+  height: var(--rail-marker-height);
+  background: var(--ds-color-action-primary-default);
+}
+.underlineTab { position: relative; line-height: 1; }
+.underlineTab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--underline-tab-bottom, -6px);
+  border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
+}
+.underlineNavigation :global(a[aria-current='page']) { position: relative; }
+.underlineNavigation :global(a[aria-current='page'])::after {
+  content: '';
+  position: absolute;
+  left: var(--ds-spacing-3);
+  right: var(--ds-spacing-3);
+  bottom: var(--underline-tab-bottom, 4.5px);
+  border-bottom: var(--ds-border-width-medium) solid var(--ds-color-action-primary-default);
+}

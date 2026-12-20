@@ -1,0 +1,1461 @@
+{
+  "sourceFiles": 98,
+  "productDevUnits": 907,
+  "exactPolicyTextRetained": 897,
+  "reviewedScopeReplacements": [
+    {
+      "source": "docs/dev/README.md",
+      "lineStart": 11,
+      "classification": "SHARED_CONVENTION",
+      "reason": "Router를 저장소별 책임과 독립 계약 경로로 분리. current/target 구분 및 실제 명령 보존 의미 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/development.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/development.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/README.md",
+      "lineStart": 12,
+      "classification": "SHARED_CONVENTION",
+      "reason": "Router를 저장소별 책임과 독립 계약 경로로 분리. current/target 구분 및 실제 명령 보존 의미 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/development.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/development.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/README.md",
+      "lineStart": 13,
+      "classification": "SHARED_CONVENTION",
+      "reason": "Router를 저장소별 책임과 독립 계약 경로로 분리. current/target 구분 및 실제 명령 보존 의미 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/development.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/development.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/README.md",
+      "lineStart": 14,
+      "classification": "SHARED_CONVENTION",
+      "reason": "Router를 저장소별 책임과 독립 계약 경로로 분리. current/target 구분 및 실제 명령 보존 의미 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/development.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/development.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/README.md",
+      "lineStart": 22,
+      "classification": "SHARED_CONVENTION",
+      "reason": "Router를 저장소별 책임과 독립 계약 경로로 분리. current/target 구분 및 실제 명령 보존 의미 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/README.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/development.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/development.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/database-schema-contract.md",
+      "lineStart": 3,
+      "classification": "ADMIN",
+      "reason": "42개 검토 후보 상태는 유지. 과거 Private 생성 전 표현을 실제 Portfolio_Admin 소유로 정정. 최종 Schema/DDL 승인은 여전히 미완료.",
+      "destinations": [
+        {
+          "repository": "admin",
+          "path": "docs/dev/database-schema-contract.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/dev/database-table-status.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/dev/target-architecture.md",
+      "lineStart": 23,
+      "classification": "ADMIN",
+      "reason": "미확정 Repository 명칭만 사용자 지정 Portfolio_Admin으로 확정; 기술 책임은 원래대로 유지.",
+      "destinations": [
+        {
+          "repository": "admin",
+          "path": "docs/dev/target-architecture.md"
+        },
+        {
+          "repository": "public",
+          "path": "docs/dev/target-architecture.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/product/README.md",
+      "lineStart": 6,
+      "classification": "CONTRACT",
+      "reason": "통합 저장소 initial scope를 Public/Profile과 원본/Admin 제품 소유로 분리. 기존 운영 설계 원칙 전문은 Admin에 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/product/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/product/README.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/product/experience/README.md",
+      "lineStart": 3,
+      "classification": "CONTRACT",
+      "reason": "통합 Experience 상태 Router를 각 Repository의 IA/Flow/Surface 및 소비 계약으로 분리. 원래 상태 문장은 Historical 원문에 보존; Series 제안·Admin 후속 상태는 유지.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/product/experience/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/product/experience/README.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/contracts/public-surfaces.md"
+        }
+      ]
+    },
+    {
+      "source": "docs/product/experience/flow.md",
+      "lineStart": 7,
+      "classification": "SHARED_CONVENTION",
+      "reason": "공통 Navigation을 양쪽 저장소의 해당 UX에 각각 적용한다고 명시. 원래 Back/Forward/복귀·URL/scroll 상세 표와 문단은 보존.",
+      "destinations": [
+        {
+          "repository": "public",
+          "path": "docs/product/experience/flow.md"
+        },
+        {
+          "repository": "admin",
+          "path": "docs/product/experience/flow.md"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/backlog-triage-and-epic-promotion/SKILL.md",
+      "sourceSha256": "b216ff6753bb272f6edd3de9d85f9ca110cf8c42a28e2594672a948639cf632b",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/backlog-triage-and-epic-promotion/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/br/SKILL.md",
+      "sourceSha256": "d169628061f9107a7f4a77be4485223110bfd781ca6dc907e1a00a8712b641eb",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/br/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/branch-completion-options/SKILL.md",
+      "sourceSha256": "e6addbf02e8779bd0eae305909fc93dec0611435928bff33d180e6c0096b2ece",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/branch-completion-options/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/co/SKILL.md",
+      "sourceSha256": "435f927f698759896555ff744ae236182206f224447c9cec2ec937cad458ee83",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/co/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/creative-design-brainstorm/SKILL.md",
+      "sourceSha256": "55e29da882d3daf136e288583aa8514a2af355818c756bd583e0a5d853347f74",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/creative-design-brainstorm/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/database-schema-design/SKILL.md",
+      "sourceSha256": "b869f01b7f2c9feb098dd6ee0f80fc87845fb7eb924b5a5b4cdfb6357dfe0889",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/database-schema-design/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/dev-documentation-governance/SKILL.md",
+      "sourceSha256": "4e5c58a0bb1b58f3ba6078570f1578ebc7aa326808674cb50100dcfe3ce987cd",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/dev-documentation-governance/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/ep/SKILL.md",
+      "sourceSha256": "e7f9c20c0d70a204d0860cdbb4b984bc5f4b8232335a523f5ec989483b3a62f2",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/ep/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/epic-lifecycle/SKILL.md",
+      "sourceSha256": "2f4657745fdd2a31ba779e557a9991e8d106b5a759f1b20cc22044d94fbb79b3",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/epic-lifecycle/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/evidence-before-completion/SKILL.md",
+      "sourceSha256": "16de79274be3ddf984a387e74db40d0cf26a5ad0c4f13b8ef11dbfbc87b5504e",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/evidence-before-completion/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/gc/SKILL.md",
+      "sourceSha256": "50acea2bd519e75910a240776eb672618a1933ce0b43333b68b29c0fb9415d13",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/gc/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/gcws/SKILL.md",
+      "sourceSha256": "3bd0ee01f5c3786641c7e6f262d7f07c24991eac2ac2d0399be99cf4ca6829ef",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/gcws/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/git-commit-convention/SKILL.md",
+      "sourceSha256": "3f07c97be0108f312fc08248aa55da8f420a41d6e4931f2951c026486e8cca02",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/git-commit-convention/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/git-worktree-isolation/SKILL.md",
+      "sourceSha256": "77600b64f3556186481536a54dc0e3a63bf41d27916c87275df10249e9f2856a",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/git-worktree-isolation/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/imp/SKILL.md",
+      "sourceSha256": "b41c89ea78239117c68f55424c91ea26721c8e570a7208125f2d8edb859f6c58",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/imp/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/implementation-plan-authoring/SKILL.md",
+      "sourceSha256": "2fa24511842ec86edb053a3e109c56ad766cd2548905915bca4a76a868955590",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/implementation-plan-authoring/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/layered-tdd-workflow/SKILL.md",
+      "sourceSha256": "2002cf7fae7be5b5469095e6860fad9634d72e4233bfbb3a0289c1c8672bc470",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/layered-tdd-workflow/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/plan-execution-checkpoints/SKILL.md",
+      "sourceSha256": "8639fcaa35897db3954d8389a61dc1e01d4cc940d122f8e8721799a66451e440",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/plan-execution-checkpoints/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/react-stack/SKILL.md",
+      "sourceSha256": "0b6ab9a49b5cde552f1a4a330b122e5736f18afa807b32d645aef5eea93e4d97",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/react-stack/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/receive-code-review-rigor/SKILL.md",
+      "sourceSha256": "f26be4dd51d94e220151b66bf19d500755f591450e3a4aa2e9876d6dd3d00831",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/receive-code-review-rigor/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/refactoring-workflow/SKILL.md",
+      "sourceSha256": "b2c10e8a4399a1e3f9ec767ab787a8b0eeac4a0915ecf7c8f9d50e303e6f2d61",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/refactoring-workflow/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/request-code-review/SKILL.md",
+      "sourceSha256": "1f7caad03ea171f56d8b8b3f4eb13c10dd52743cfb2a430e1460a8f958ff6ea8",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/request-code-review/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/rv/SKILL.md",
+      "sourceSha256": "305a255972c4e0fa4a8435df7ea761c586c20c08553d0f803b210afa8525e527",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/rv/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/secure-coding-checklist/SKILL.md",
+      "sourceSha256": "cf155cca2c4ddffcd877583d879d8ce7a388b7c8ff4d0f46e927db6b87259301",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/secure-coding-checklist/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/security-review/SKILL.md",
+      "sourceSha256": "d61d63cc7bbacc7616e80f9ee901438d5feb61b68d72b1268964c2dd6f005b8f",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/security-review/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/security-threat-assessment/SKILL.md",
+      "sourceSha256": "08b68f8485df7b1951b53f53c1faa324a7ceab42ee7452f06971bd2e0ae3d9c1",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/security-threat-assessment/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/systematic-debugging/SKILL.md",
+      "sourceSha256": "7fe83856890e6fef2a5877fa7aa7497b4e0265b546e68e1d6bdfd5f559ce246f",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/systematic-debugging/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/test-selection-and-verification/SKILL.md",
+      "sourceSha256": "1fac0a3c547e1882171436fb3cf2d71f3bd4ef00be9e160a93e0f3e32609c27d",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/test-selection-and-verification/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": ".agents/skills/typescript-stack/SKILL.md",
+      "sourceSha256": "f03f7244a066387d487470d7c50a1e31f8281700e60892dcbf37a0d298489900",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        ".agents/skills/typescript-stack/SKILL.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "AGENTS.md",
+      "sourceSha256": "82a7336d523c067d63e9e13f0fbf25a84892e8915bff07d19daaac8e41c58e2e",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "AGENTS.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "README.md",
+      "sourceSha256": "cfa2a1c6b1a1f418dd01456767170292834c312c2c58cd2e6aa756d6cf5206cf",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/README.md",
+      "sourceSha256": "a3d4a8049fd6cbeff044b300d2610b42b2593a0065bcdc3c0287647f4366f10e",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/backlog.md",
+      "sourceSha256": "257b5730065c0a1d7dbba8c693f395dc8dee661acd33778a0532724d3a6f7928",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/backlog.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/backlog/README.md",
+      "sourceSha256": "bcf68fa53b0e496592150a7ba4a822dc1e0ae35ef3ebfbb4d6659a3320aa2dd6",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/backlog/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/README.md",
+      "sourceSha256": "d224c0e9d43c4158ad7f26fbafbb08f4c4f6b86713751da8a3bf2b9ddda61948",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/dev/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/backend/README.md",
+      "sourceSha256": "289f3b6a32f5d94d54f2119a967baae926c95b2d7a1373d4a18aae54f89d1c8b",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/dev/backend/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/backend/conventions.md",
+      "sourceSha256": "ee0a6aa88a9d1e4d278c643b5a3c39f2b1eeea257f7f0fe0f6728665e5538dbc",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/dev/backend/conventions.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/backend/target-architecture.md",
+      "sourceSha256": "7b1b80548048fd52b966cc084b0662a804f9cb3e414ed0abe69d3a33798cb9f9",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/dev/backend/target-architecture.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/conventions.md",
+      "sourceSha256": "c797b9dc2a6cb69204070550ac48d2978245626fbb9f013a182804e2917546f5",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/dev/conventions.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/database-migration-mapping.md",
+      "sourceSha256": "e25d2d19ff4690038dd3031dd0a5307e4c51c3c9d6fe94aa6880ee593e1082d0",
+      "classifications": [
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/dev/database-migration-mapping.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/database-schema-contract.md",
+      "sourceSha256": "97d336c7732ad391c09fa0b3f76a9300f46749f7f4d584393337c21a9656a4a0",
+      "classifications": [
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/dev/database-schema-contract.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/database-schema-conventions.md",
+      "sourceSha256": "88229c6e7af1e4c84a69c90bf71f639a582f09232d4d8cae8376c12d2cf95597",
+      "classifications": [
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/dev/database-schema-conventions.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/development.md",
+      "sourceSha256": "c84496f2a25a16922fb13994f6dbd72c5f22e512ea5095e746009a99784d873a",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/dev/development.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/frontend/README.md",
+      "sourceSha256": "da33accef7b5fea63fff8b343d9cead4d995e7ab35cc38735bcc8a9860184929",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/dev/frontend/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/frontend/conventions.md",
+      "sourceSha256": "71238b3c0c5152d7168f726755897cf515d1a2db172a03bae2d2e53dc959430a",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/dev/frontend/conventions.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/frontend/target-architecture.md",
+      "sourceSha256": "af00084fe646dfbc4221ea5a0a3ee5f7e78299e1d7bcb6cb447e896522878416",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/dev/frontend/target-architecture.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/dev/target-architecture.md",
+      "sourceSha256": "00323c01f09fb09fffd401e9aa492b315b686af2ab72c30e8699a1247c66dc59",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL"
+      ],
+      "localDestinations": [
+        "docs/dev/target-architecture.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/P01.schema-analysis-design.md",
+      "sourceSha256": "da7889d357cb7a06bc52490a8c0a49b1985f02b0ed2f19c357665811f7750347",
+      "classifications": [
+        "ADMIN",
+        "HISTORICAL",
+        "OBSOLETE"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/epic/E23.2026-11-05_portfolio-schema-admin-rebuild/Readme.md",
+      "sourceSha256": "a4afa20c43ea63de659d3ef6ab3a9f02ab44ec6850e532191778ae32ebdb9350",
+      "classifications": [
+        "ADMIN",
+        "HISTORICAL",
+        "OBSOLETE"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/epic/README.md",
+      "sourceSha256": "ed5d7fb8c394e2e8e5841da2f1952e33959432108ffbabc4e8e1e283b0396914",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/epic/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/README.md",
+      "sourceSha256": "f176e0b691773f222f8d0b1d232851425232081b5d2856d4043875700d68c204",
+      "classifications": [
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/product/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/behavior.md",
+      "sourceSha256": "6ef08d4093ffc9eba1db0284e5b126e60be26a3441973d5a69d6c8ff471ed34f",
+      "classifications": [
+        "ADMIN",
+        "CONTRACT",
+        "PUBLIC"
+      ],
+      "localDestinations": [
+        "docs/product/behavior.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/constraints.md",
+      "sourceSha256": "a6fb6eb483ff60d670637ba74c9c900c60b9655f3eb7d91860327acbb30c6424",
+      "classifications": [
+        "CONTRACT"
+      ],
+      "localDestinations": [
+        "docs/product/constraints.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/domain.md",
+      "sourceSha256": "84935650afca8facafb1eaf2b1aeac0717a2a4defdcdfb251c191974fc03199d",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL"
+      ],
+      "localDestinations": [
+        "docs/product/domain.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/experience/README.md",
+      "sourceSha256": "6a7fa6d106e2c24defa3c01df0f472f54c821c5bced85b44dda08cb5c7b2bf39",
+      "classifications": [
+        "PUBLIC",
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/product/experience/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/experience/admin-surfaces.md",
+      "sourceSha256": "9ab1755f61e360b19442a08b5929dff153912cd0cd855aeff7506c3d872d5b43",
+      "classifications": [
+        "ADMIN"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/experience/flow.md",
+      "sourceSha256": "73133047dc5066caa9589ee867996bb027d099d92404ca945a7e5ed698f1bc2b",
+      "classifications": [
+        "ADMIN",
+        "SHARED_CONVENTION",
+        "PUBLIC"
+      ],
+      "localDestinations": [
+        "docs/product/experience/flow.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/experience/ia.md",
+      "sourceSha256": "47c7e20456cd664ec1dd9c77626e7fb7fa3dba18c8a2016bed30194a248aaf4e",
+      "classifications": [
+        "PUBLIC",
+        "ADMIN"
+      ],
+      "localDestinations": [
+        "docs/product/experience/ia.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/product/experience/public-surfaces.md",
+      "sourceSha256": "68a214cc2228c90f9f1263f9e505201fc8d5719603ffefb7cf3faeb8fc6ef97a",
+      "classifications": [
+        "PUBLIC"
+      ],
+      "localDestinations": [
+        "docs/product/experience/public-surfaces.md"
+      ],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/README.md",
+      "sourceSha256": "47cf6f505cb36b2d3277fef33e6e660e3a1bf050f32980b9cd47bfcea8931840",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/architecture/portfolio-schema-admin-current-state.md",
+      "sourceSha256": "2863dbea244bddc09cdd6e6b571ee592edbb00d06de80a88963f8814b310218a",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/README.md",
+      "sourceSha256": "7011e8e75945c2eef95aa099d33c058ad1f1bae9f6a3601e7dfec2c1177daff5",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/01-infrastructure-inventory.md",
+      "sourceSha256": "690b42f2355d2a13e4c3c19825e560c3b7097776b77245dfd34ca23ea88f787b",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/02-billing-report.md",
+      "sourceSha256": "f51ed402a6613b831ab42214fb3f1d9c90a64735d67db8311a2ce99ca2c08dfc",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/03-workload-report.md",
+      "sourceSha256": "f2e97d773e1fea70682a014ffca3c2c3d2fc807e6f345e5e129f111168082487",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/04-application-dependency-report.md",
+      "sourceSha256": "655e69f234e18f9882179e6c8c7d35cb806516c83aae4f76dac232161f027931",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/05-migration-feasibility-report.md",
+      "sourceSha256": "ae6f205e7ccf744aa00bf33e41448196c30738fbb5ad7479428a25fd448039a8",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/06-performance-benchmark-plan.md",
+      "sourceSha256": "f80c5e9a28615b4deb7e8832e02c5a4b418fca1cf461ed309906e583396dd57f",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/07-open-issues-and-decision-points.md",
+      "sourceSha256": "205c7c3aba1459fe6d422de40b1f9e36087257ab9c200929495ac3bdf7e0b5df",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/README.md",
+      "sourceSha256": "c4a4b0b78b940f93cf750a5d18b4a8ad411513c78d3a05ea986b79402eeecbd1",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/README.md",
+      "sourceSha256": "59842bd437579f657b1f9368d3cecc8e5653629a5224694231f8ac7796df755f",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/aws-billing-daily-30d.csv",
+      "sourceSha256": "c0e5097af1f178127a6dcc9817e9e773b69b1528015298466a023756e8c90243",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/billing-service-sku.csv",
+      "sourceSha256": "5c1e3d06de4e3370e7457acce23d31d88f20003f7e1c22cd05a0105de4da258b",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-endpoint-top30d.csv",
+      "sourceSha256": "4c23fdc995e295e37b473d8904aff36fc09c85efd320a5f304c741f1afc14f3b",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-request-hourly-30d.csv",
+      "sourceSha256": "25bdfcca0a43728d59e1842f93618bf69d5e1a7c0c59066ad2d93170a589d27b",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/cloud-run-workload-summary-30d.json",
+      "sourceSha256": "1c56b141a76f2af86b043fa74b14eb618007c74e326d8607c05834e36a66fa63",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-daily-90d.csv",
+      "sourceSha256": "0802126e5278aff0b5917345d3507e08bb44dad934bff1ea64c48a6d2f7fee99",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-27/data/gcp-billing-invoice-month.csv",
+      "sourceSha256": "c66ce7b7909dd12f1fdbaa41961c5bae4b6d6b385ed90609a91e12d05e1ac57c",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/01-production-schema.md",
+      "sourceSha256": "f4790a54f0553d5e973b48ec014c3ff70ac314879d7cbf9305749ff081f95fa9",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/02-domain-data-inventory.md",
+      "sourceSha256": "fc300971a62cecff3f0b4d43ce9a2e065f0c1f5787370d44c700575c20dca62b",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/03-content-and-asset-integrity.md",
+      "sourceSha256": "e01625e096037bb8d9959b81d9adb57581c75d89f11ee3af833f957a821bd5f6",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/04-public-identity-and-urls.md",
+      "sourceSha256": "a719ae2f0836736f357441a37b6d6f2a26f9a39449a2fb89961f240684f2b453",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [
+        "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/04-public-identity-and-urls.md"
+      ],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/05-migration-readiness.md",
+      "sourceSha256": "fdd054b1ed7c25ad1e7c14ce30ab7a8adc718c8a666cad8715adfcb3e702412d",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/06-product-domain-validation.md",
+      "sourceSha256": "1b1f8799788cd4b8928006372aa4c30ab4e2c835c42ef82e8e80094c6c99495f",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/technical/infrastructure/audits/2026-11-28-portfolio-data/README.md",
+      "sourceSha256": "dfd41aa09245b953a0fd873ea357880c3befcd7d04dee1d475826e8ebd6e40fa",
+      "classifications": [
+        "HISTORICAL"
+      ],
+      "localDestinations": [],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/README.md",
+      "sourceSha256": "2167212b8f222ea74ba6f2597b86769f707b92eaeaee2b7b884351f2491590a9",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/basic_issue.md",
+      "sourceSha256": "d838df8a479a1f4a707fa09679ad4353f6f0fc9eebeb82f2fdbade2a2885c744",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/basic_issue.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/brief.md",
+      "sourceSha256": "16eb6392b2a245b8c88b0e0b72f79f25a0031cbe7816239fac1164d130bd8cee",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/brief.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/bug_report.md",
+      "sourceSha256": "ca8d83276478dec59e9b43c3d9f178a5f17063a99cd6e4d2eaa3610a1b120bd3",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/bug_report.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/documentation-changelog-template.md",
+      "sourceSha256": "0b1f3bb9b98617498c99e6bdc922e9b6ab62f522c1b5fbd5592759c771c10643",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/documentation-changelog-template.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/epic-phase.md",
+      "sourceSha256": "98f4c39a610d548621bee6b64c6ddb3ae986dca3fe86d1b667ebcd68b2d111dc",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/epic-phase.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/epic-readme.md",
+      "sourceSha256": "7073a56fcc6032de9d56f56f710648ff967f4f19c244edef6babb7182387d14f",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/epic-readme.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/epic-retrospective-template.md",
+      "sourceSha256": "5d0a9d3bff530c623ab5df0fef328498e72aa038bdd766f8542f5b124e37ab52",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/epic-retrospective-template.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/templates/feature_request.md",
+      "sourceSha256": "54dd3c15270b29b4518c8e998a047c79fd146936fc3dd5cb4baf753b7c7d2b05",
+      "classifications": [
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/templates/feature_request.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/workflow/README.md",
+      "sourceSha256": "e6d3c118b5156922e53ff2819a9491fa0bdfa84d6bc57425e38e916a79bc7c37",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/workflow/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/workflow/briefs/2026-11-05-profile-i18n.md",
+      "sourceSha256": "ab508dcf9d6fa52a1552707fabbece95a7c3f166afaee8c9aa9a68c1b9185a88",
+      "classifications": [
+        "PUBLIC"
+      ],
+      "localDestinations": [
+        "docs/workflow/briefs/2026-11-05-profile-i18n.md"
+      ],
+      "action": "retain or transfer"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/workflow/briefs/README.md",
+      "sourceSha256": "23e17a75315e7aeeabac435deb06bf743c014d43fc5bdc501b36dd8b9f549043",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/workflow/briefs/README.md"
+      ],
+      "action": "split / scoped copy"
+    },
+    {
+      "sourceRepository": "Yamang02/AI_Portfolio",
+      "sourceCommit": "746faa78d1dcd642a450b065363871cd43ce639e",
+      "sourcePath": "docs/workflow/product-review.md",
+      "sourceSha256": "6111a586fb83d032aeadb5bbf836b9a4132e021c7eeedce313711c4e6a7361e2",
+      "classifications": [
+        "CONTRACT",
+        "HISTORICAL",
+        "SHARED_CONVENTION"
+      ],
+      "localDestinations": [
+        "docs/workflow/product-review.md"
+      ],
+      "action": "split / scoped copy"
+    }
+  ]
+}

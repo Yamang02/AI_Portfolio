@@ -1,0 +1,3 @@
+.year h2 { margin: 0; font-family: var(--ds-font-sans); font-variant-numeric: tabular-nums; font-size: var(--ds-text-heading-1-size); line-height: var(--ds-text-heading-1-leading); font-weight: var(--ds-text-heading-1-weight); color: var(--ds-color-action-primary-default); border-top: 0; }
+.year + .year { margin-top: 21px; }
+.header { height: var(--ds-spacing-8); align-items: center; color: var(--ds-color-text-secondary); font-family: var(--ds-font-sans); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); font-weight: var(--ds-text-caption-weight); border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-strong); }

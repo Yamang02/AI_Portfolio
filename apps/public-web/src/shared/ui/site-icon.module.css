@@ -1,0 +1,20 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-spacing-11);
+  height: var(--ds-spacing-11);
+  color: var(--ds-color-text-secondary);
+}
+.link:hover { color: var(--ds-color-text-primary); }
+.link:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: 2px; }
+.textLink { width: auto; min-height: 32px; height: auto; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); text-decoration: none; }
+.textLink:hover, .textLink:focus-visible { color: var(--ds-color-action-primary-default); }
+.button { justify-content: flex-start; width: 100%; min-width: 0; height: 36px; padding: 0 var(--ds-spacing-2); border: var(--ds-border-width-thin) solid var(--ds-color-border-default); color: var(--ds-color-text-primary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); text-decoration: none; }
+.button:hover, .button:focus-visible { border-color: var(--ds-color-action-primary-default); color: var(--ds-color-action-primary-default); }
+.pair { min-width: 0; }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.printAddress { display: none; }
+@media (hover: none) { .textLink { min-height: 44px; } }
+@media (hover: none) { .button { min-height: 44px; height: auto; } }
+@media print { .link > svg, .pair > :first-child { display: none; } .printAddress { display: inline; color: inherit; text-decoration: none !important; } }

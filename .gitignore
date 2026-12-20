@@ -4,6 +4,7 @@ node_modules/
 
 # Build outputs
 dist/
+.test-dist/
 */dist/
 build/
 */build/
@@ -75,49 +76,32 @@ jspm_packages/
 
 # Gatsby files
 .cache/
-# Exclude all public folders except frontend/public and profile/public
+# Exclude all public folders except apps/profile/public and apps/public-web/public
 public/
-!frontend/public/
-frontend/public/*
-!profile/public/
-profile/public/*
-!profile/public/img/
-!profile/public/img/**
-!profile/public/video/
-!profile/public/video/**
-!profile/public/fonts/
-!profile/public/fonts/**
-!profile/public/favicons/
-!profile/public/favicons/**
-!profile/public/*.ttf
-!profile/public/*.woff
-!profile/public/*.woff2
-!profile/public/*.otf
-!profile/public/sitemap.xml
-!profile/public/robots.txt
-!frontend/public/sitemap.xml
-!frontend/public/robots.txt
-!frontend/public/favicons/
-!frontend/public/favicons/**
-!frontend/public/favicons/*.ico
-!frontend/public/favicons/*.png
-!frontend/public/favicons/*.json
-!frontend/public/favicons/*.xml
-!frontend/public/easter-eggs/
-!frontend/public/easter-eggs/**
-!frontend/public/landing/
-!frontend/public/landing/**
-!frontend/public/placeholder/
-!frontend/public/placeholder/**
-!frontend/public/images/
-!frontend/public/images/projects/
-!frontend/public/images/projects/**
-
-# frontend/public 폰트 파일 (브랜드 폰트 등)
-!frontend/public/*.ttf
-!frontend/public/*.woff
-!frontend/public/*.woff2
-!frontend/public/*.otf
+!apps/profile/public/
+apps/profile/public/*
+!apps/profile/public/img/
+!apps/profile/public/img/**
+!apps/profile/public/video/
+!apps/profile/public/video/**
+!apps/profile/public/fonts/
+!apps/profile/public/fonts/**
+!apps/profile/public/favicons/
+!apps/profile/public/favicons/**
+!apps/profile/public/*.ttf
+# apps/public-web: committed fixtures only (licensed REATIC stays ignored)
+!apps/public-web/public/
+apps/public-web/public/*
+!apps/public-web/public/fixtures/
+!apps/public-web/public/fixtures/**
+!apps/profile/public/*.woff
+!apps/profile/public/*.woff2
+!apps/profile/public/*.otf
+!apps/profile/public/sitemap.xml
+!apps/profile/public/renewal.html
+!apps/profile/public/renewal/
+!apps/profile/public/renewal/**
+!apps/profile/public/robots.txt
 
 # Storybook build outputs
 .out
@@ -204,20 +188,12 @@ buildNumber.properties
 .mvn/timing.properties
 .vite/
 
-# 환경설정 파일 무시
-backend/src/main/resources/application.properties
-
-# 테스트파일 모두 무시
-backend/src/test/*
-
-# 빌드 결과물 모두 무시
-backend/target/*
-
 # Claude Code
 .claude/
 
 # Database files
 database/
+!apps/public-api/src/database/
 
 # Railway environment (actual config)
 .env.railway
@@ -296,7 +272,7 @@ ai-service/run_dev.py
 
 
 .env.*
-!backend/.env.example
+!apps/*/.env.example
 
 # IDE and Editor files
 .cursor/
@@ -310,12 +286,6 @@ ai-service/demo/tests/e2e/reports/
 
 *storybook.log
 storybook-static
-
-# SonarQube / SonarScanner
-.scannerwork/
-**/.scannerwork/
-.sonar/
-**/.sonar/
 
 # Infrastructure as Code - Sensitive Files
 # Terraform state files (contains sensitive data)
@@ -360,5 +330,5 @@ docs/agent/codesight-context.txt
 # Local master assets (originals, upscales, video masters) — never commit
 /asset/
 
-# Generated profile visual QA captures (not runtime assets)
-/profile/artifacts/
+# Generated Profile visual QA captures (not runtime assets)
+/apps/profile/artifacts/

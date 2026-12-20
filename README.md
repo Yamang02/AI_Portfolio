@@ -1,35 +1,40 @@
 # AI Portfolio
 
-Google Gemini API를 활용한 개발자 포트폴리오 AI 챗봇
+Profile, 공개 Portfolio Web 경험과 읽기 전용 공개 API 계약을 소유하는 Public Repository입니다.
 
-- **프로필 랜딩**: https://www.yamang02.com
-- **포트폴리오(SPA)**: https://portfolio.yamang02.com
-- **어드민**: https://admin.yamang02.com
+## 앱
 
-## 클라우드 아키텍처
-
-![Cloud Architecture](docs/assets/cloudarchitecture_diagram.png)
+- `apps/profile`: React, TypeScript, Vite 기반 Profile 사이트
+- `apps/public-web`: Next.js 기반 공개 포트폴리오
+- `apps/public-api`: Admin DB의 공개 계약을 읽는 NestJS API
 
 ## 로컬 개발
 
-프론트엔드는 Vite 로컬 서버로 실행하고, 백엔드와 PostgreSQL·Redis는 `backend/`의 Compose 설정으로 실행합니다.
+Node.js >=24와 pnpm 12.17.0이 필요합니다. 저장소 루트에서 `pnpm install`로 설치합니다.
 
 ```bash
-# backend/.env.example을 backend/.env로 복사하고 필요한 값을 설정
-cd backend
+npm run dev:profile
+npm run typecheck:profile
+npm run test:profile
+npm run build:profile
 
-# 백엔드·PostgreSQL·Redis 시작
-docker compose up -d postgres redis backend
-
-# 별도 터미널에서 프론트엔드 실행
-cd frontend
-pnpm install
-pnpm run dev
+npm run dev:frontend
+npm run dev:mock
+npm run dev:api
+npm run check:frontend
+npm run test:frontend
+npm run build:frontend
+npm run test:e2e:frontend
 ```
 
-접속 정보: 프론트엔드 `localhost:3000` / 백엔드 API `localhost:8080`
+`pnpm dev:frontend`는 API 모드로 `http://127.0.0.1:43100`에서 실행됩니다. 먼저 Portfolio_Admin에서 `pnpm dev:up`, `pnpm db:migrate`를 실행하고, [Public API 환경 예제](./apps/public-api/.env.example)를 `apps/public-api/.env`로 복사해 DB 비밀번호를 설정합니다. 연결 대상은 `127.0.0.1:55432/portfolio`, 계정은 `portfolio_public_api`, 비밀번호는 Admin `.env`의 `PORTFOLIO_PUBLIC_API_PASSWORD`입니다. 비밀번호는 URL 인코딩하고 `.env`는 커밋하지 않습니다.
 
-## 연락처
+별도 터미널에서 `pnpm dev:api`를 실행하면 API는 `http://127.0.0.1:43101`에서 동작합니다. `GET /api/v1/health/ready`의 HTTP 200을 확인한 뒤 `pnpm dev:frontend`를 실행합니다. Web 설정을 바꾸려면 [Web 환경 예제](./apps/public-web/.env.example)를 `apps/public-web/.env`로 복사합니다.
 
-- **이메일**: ljj0210@gmail.com
-- **GitHub**: https://github.com/Yamang02
+`pnpm dev:mock`은 API·DB 없이 fixture를 표시합니다. `dev:frontend`와 같은 포트를 사용하므로 한 번에 하나만 실행합니다. Admin의 로컬 `.env` 포트는 Web `ADMIN_WEB_PORT=43200`, API `PORT=43201`로 지정합니다. 기본값·재시작·검증용 포트는 [개발 안내](./docs/dev/development.md#local-runtime-boundaries)를 따릅니다.
+
+Public Web E2E 첫 실행 전 Chromium을 설치합니다: `pnpm --filter public-web exec playwright install chromium`.
+
+구 Spring backend와 Vite frontend는 E24(2026-12-18)에 제거했습니다.
+
+[개발·검증 안내](./docs/dev/development.md)

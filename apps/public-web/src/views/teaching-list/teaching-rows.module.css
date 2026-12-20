@@ -1,0 +1,73 @@
+/* The top inset is the measured first title ink. */
+.list { --year-row-ink-top-inset: 16.5px; min-width: 0; }
+/* The table's first cell ink top inset is 16px. */
+.table { --year-row-ink-top-inset: 16px; min-width: 0; }
+.item { min-width: 0; }
+.item + .item { border-top: 1px solid var(--ds-color-border-default); }
+.listTrigger { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.listTrigger:hover .titleText, .listTrigger:focus-visible .titleText { color: var(--ds-color-action-primary-default); }
+/* The resume's grid: period | icon and title, organization under it | role | chevron. */
+.row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) minmax(0, 160px) 16px;
+  gap: var(--ds-spacing-3);
+  align-items: start;
+  padding: var(--ds-spacing-3) 0;
+}
+.period, .role {
+  padding-top: 2px;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.rowBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rowTitle { display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; font-size: var(--ds-text-body-md-size); line-height: 24px; font-weight: 600; color: var(--ds-color-text-primary); }
+.rowTitle svg { flex: none; color: var(--ds-color-text-secondary); }
+.titleText { min-width: 0; overflow-wrap: anywhere; }
+/* The organization starts where the title text starts: 16px icon + 8px gap. */
+.rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chevron { transition: transform 160ms ease; }
+.item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
+/* The 24px title line centers a 16px chevron. */
+.row .chevron { margin-top: 4px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
+.panel.withCover { grid-template-columns: 240px minmax(0, 1fr); }
+.panelCover { width: 240px; aspect-ratio: 16 / 9; }
+.panelContent { min-width: 0; }
+.description { display: -webkit-box; max-width: 720px; overflow: hidden; margin: 0 0 16px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.metadata { display: grid; gap: 8px; margin: 0; }
+.metadataRow { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.metadataRow dt { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: 20px; font-weight: 400; }
+.metadataRow dd { min-width: 0; margin: 0; color: var(--ds-color-text-primary); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.detail { display: flex; width: fit-content; min-height: 32px; align-items: center; justify-content: flex-end; gap: 4px; margin: 16px 0 0 auto; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
+.tableHeader, .tableRow { display: grid; grid-template-columns: 190px minmax(0, 2fr) minmax(0, 1fr) minmax(0, .8fr) 24px; gap: var(--ds-spacing-3); align-items: center; }
+.tableHeader { margin-bottom: 24px; }
+.tableHeader > :nth-child(2), .tableHeader > :nth-child(3), .tableHeader > :nth-child(4) { text-align: left; }
+.tableRow { position: relative; min-height: 44px; padding: 12px 0; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.tableRow:hover .tableTitle, .tableRow:focus-within .tableTitle { color: var(--ds-color-action-primary-default); }
+.tableTitle { display: flex; align-items: center; gap: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableTitle svg { flex: none; margin-right: 8px; }
+/* Title is the row's primary text: body-md 600 on the row's 20px line so every cell shares one line box. */
+.tableName { min-width: 0; overflow: hidden; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); font-weight: 600; text-overflow: ellipsis; }
+.tableRow:hover .tableName, .tableRow:focus-within .tableName { color: var(--ds-color-action-primary-default); }
+.tableSecondary { color: var(--ds-color-text-secondary); }
+.tableRow .skills { margin: 0; }
+.tableHit { position: absolute; inset: 0 -4px; z-index: 1; width: calc(100% + 8px); height: 100%; padding: 0; border: 0; color: inherit; background: transparent; cursor: pointer; }
+.tableChevron { position: absolute; top: 12px; right: 4px; display: flex; height: 20px; align-items: center; }
+.tableHit:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: -2px; }
+.tableOrganization { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tablePeriod { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+@media (max-width: 639px) {
+  .row { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--ds-spacing-3); }
+  .row .period, .row .role { grid-column: 1; padding-top: 0; }
+  .row .rowBody { grid-column: 1; grid-row: 2; }
+  .row .role { grid-row: 3; }
+  .row .chevron { grid-column: 2; grid-row: 1 / span 3; }
+  .panel.withCover { grid-template-columns: minmax(0, 1fr); }
+  .panelCover { width: 100%; }
+}
