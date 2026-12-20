@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { BookOpen, CalendarCheck, Code2, GraduationCap, FileText, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarCheck, Code2, FileText, Presentation, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { IconText } from './IconText';
 import styles from './timeline-list.module.css';
 
 const ICONS: Readonly<Record<string, LucideIcon>> = {
-  project: Code2, teaching: GraduationCap, activity: CalendarCheck, writing: FileText,
+  project: Code2, teaching: Presentation, activity: CalendarCheck, writing: FileText,
 };
 
 export type TimelineItem = Readonly<{ href: string; title: string; kind?: string; date?: string; meta?: string; direction?: '이전' | '다음'; icon?: ReactNode; content?: ReactNode }>;

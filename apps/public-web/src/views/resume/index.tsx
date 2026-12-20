@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { ArrowUpRight,
-  BookOpen,
   BriefcaseBusiness,
   CalendarCheck,
   FolderKanban,
   GraduationCap,
+  MessagesSquare,
+  Presentation,
   Award,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
@@ -15,6 +16,7 @@ import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
+import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
 import { Chip, DefaultThumbnail, IconText, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
@@ -36,14 +38,20 @@ const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur
 
 const kinds = {
   work: { label: '경력', Icon: BriefcaseBusiness },
-  teaching: { label: '강의', Icon: GraduationCap },
+  teaching: { label: '강의', Icon: Presentation },
+  conversation: { label: '멘토링·코칭·심사', Icon: MessagesSquare },
   activity: { label: '활동', Icon: CalendarCheck },
   event: { label: '행사', Icon: Ticket },
   project: { label: '프로젝트', Icon: FolderKanban },
-  course: { label: '과정', Icon: BookOpen },
+  course: { label: '과정', Icon: GraduationCap },
   certification: { label: '자격', Icon: Award },
   education: { label: '학력', Icon: School },
 } as const;
+
+/** Mentoring, coaching and judging show a speech bubble instead of the class board; the data keeps its kind. */
+function iconKind(row: ResumeRow): keyof typeof kinds {
+  return row.kind === 'teaching' && isConversationTeaching(splitRoles(row.role)) ? 'conversation' : row.kind;
+}
 
 function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
   const { label, Icon } = kinds[kind];
@@ -113,7 +121,7 @@ function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<
       <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
       <div className={styles.rowBody}>
         <div className={styles.rowTitle}>
-          <span className={styles.mobileLabel}>기록: </span><Kind kind={row.kind} />
+          <span className={styles.mobileLabel}>기록: </span><Kind kind={iconKind(row)} />
           <RowTitle row={title} />
         </div>
         {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
@@ -138,8 +146,6 @@ function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
     .filter((group) => group.rows.length > 0) }))
     .filter((section) => section.groups.length > 0);
 }
-
-const splitRoles = (role?: string): string[] => role?.split(/\s*[,·]\s*/u).filter(Boolean) ?? [];
 
 /** The organization every record of an event shares, shown once under the event. */
 function sharedOrganization(rows: readonly ResumeRow[]): string | undefined {
@@ -243,7 +249,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
   const displayedSections = data.page === 'timeline' ? fullHistorySections : showTimeline ? visibleTimelineSections : visibleSections;
   const presentKinds = new Set(displayedSections.flatMap((section) => section.groups.flatMap((group) => [
     ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.flatMap((row) =>
-      row.projects?.length ? [row.kind, 'project' as const] : [row.kind]),
+      row.projects?.length ? [iconKind(row), 'project' as const] : [iconKind(row)]),
   ])));
   return (
     <ResumeLayout
