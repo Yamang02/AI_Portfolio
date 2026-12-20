@@ -51,8 +51,9 @@ function Kind({ kind }: Readonly<{ kind: keyof typeof kinds }>) {
     icon={<Icon aria-hidden="true" />}><span className={styles.srOnly}>{label}</span></IconText></span>;
 }
 
-function ColumnHeader() {
-  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>내용</span><span>역할</span></div>;
+function ColumnHeader({ labels = ['기간', '내용', '역할'] }: Readonly<{ labels?: readonly [string, string, string] }>) {
+  return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true">{labels.map((label) =>
+    <span key={label}>{label}</span>)}</div>;
 }
 
 function sortByStartDate(rows: readonly ResumeRow[]): ResumeRow[] {
@@ -96,10 +97,15 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
 
 /** Like the 경력 table: period, the title with its organization on a faint line below, and the role alone on the
  * right. Career rows lead with the company, so they have no organization line. */
-function Row({ row }: Readonly<{ row: ResumeRow }>) {
+function Row({ row, organizationColumn = false }: Readonly<{
+  row: ResumeRow;
+  /** Puts the organization in the right column instead of under the title (자격: 발급기관). */
+  organizationColumn?: boolean;
+}>) {
   const career = row.kind === 'work' && Boolean(row.organization);
   const title = career ? { ...row, title: row.organization! } : row;
-  const organization = career ? undefined : row.organization;
+  const organization = career || organizationColumn ? undefined : row.organization;
+  const right = organizationColumn ? row.organization : row.role;
   return (
     <div className={styles.row}>
       <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
@@ -110,7 +116,7 @@ function Row({ row }: Readonly<{ row: ResumeRow }>) {
         </div>
         {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
       </div>
-      {row.role && <span className={styles.meta}><span className={styles.mobileLabel}>역할: </span>{row.role}</span>}
+      {right && <span className={styles.meta}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '역할: '}</span>{right}</span>}
       {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
         {row.projects.map((project) => <li key={project.href}>
           <span className={styles.period}>{formatPeriod(project.period)}</span>
@@ -246,7 +252,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
       {data.page === 'timeline' && <>
         <Section title="경력"><CareerHeader />{workRows.map((row, i) => <CareerRow key={`${row.title}-${i}`} row={row} />)}</Section>
         {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
-        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
+        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader labels={['기간', '자격', '발급기관']} />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} organizationColumn />)}</Section>}
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}

@@ -68,6 +68,16 @@ export const resumePublicSectionItem = pgTable('resume_public_section_item', {
   showDuration: boolean('show_duration'),
 });
 
+/** Career bullets (2026-12-20). Only rows marked public reach the resume. */
+export const workExperiencePoint = pgTable('work_experience_point', {
+  id: integer('id').notNull(),
+  workExperienceId: integer('work_experience_id').notNull(),
+  kind: text('kind').notNull(),
+  sortOrder: integer('sort_order').notNull(),
+  isPublic: boolean('is_public').notNull(),
+  content: text('content').notNull(),
+});
+
 export const workExperience = pgTable('work_experience', {
   id: integer('id').notNull(),
   publicId: text('public_id').notNull(),

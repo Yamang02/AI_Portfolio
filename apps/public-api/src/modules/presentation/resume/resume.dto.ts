@@ -106,7 +106,7 @@ export class ResumeRowDto {
 
   @ApiPropertyOptional({
     type: [String],
-    description: 'Career rows only: achievements first, then responsibilities, in Admin order.',
+    description: 'Career rows only: public bullets, achievements first, then responsibilities, in Admin order.',
   })
   highlights?: string[];
 
