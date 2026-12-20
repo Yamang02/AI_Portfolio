@@ -125,4 +125,5 @@ export const resumeTechnologyReference = pgTable('technology_reference', {
   teachingId: integer('teaching_id'),
   activityId: integer('activity_id'),
   certificationId: integer('certification_id'),
+  sortOrder: integer('sort_order'),
 });

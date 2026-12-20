@@ -36,6 +36,7 @@ import type { ResumeReadModel, ResumeRow, ResumeSection } from './resume.read-mo
 import type { ResumeReadPort } from './resume.read-port';
 import { mapPublicLinks, mapRoleIntros } from './resume-projection';
 import { isPublicTeachingOrganization } from '../../activities/shared/organization-visibility';
+import { technologyDisplayOrder } from '../../../shared/application/query/technology-order';
 
 type Database = NodePgDatabase<typeof publicReadSchema>;
 
@@ -513,7 +514,8 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         technologyId: resumeTechnologyReference.technologyId,
         name: technology.name,
       }).from(resumeTechnologyReference).innerJoin(technology,
-        eq(technology.id, resumeTechnologyReference.technologyId)),
+        eq(technology.id, resumeTechnologyReference.technologyId))
+        .orderBy(...technologyDisplayOrder(resumeTechnologyReference.sortOrder, technology.id, technology.name)),
     ]);
     return entries.map((entry) => {
       const { row } = entry;

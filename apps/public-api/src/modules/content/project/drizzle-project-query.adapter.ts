@@ -38,6 +38,7 @@ import type {
   ProjectRelatedReadModel,
   ProjectReadPort,
 } from './project.read-port';
+import { technologyDisplayOrder } from '../../../shared/application/query/technology-order';
 
 interface ProjectSummaryRow {
   readonly id: number;
@@ -175,7 +176,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         )
         .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
         .where(inArray(technologyReference.projectId, ids))
-        .orderBy(asc(technology.name), asc(technology.id))
+        .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name))
       : [];
     const techByProject = group(techRows, (row) => row.projectId);
     return rootRows.map((row) => this.toSummary(row, techByProject));
@@ -260,7 +261,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         )
         .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
         .where(eq(technologyReference.projectId, row.id))
-        .orderBy(asc(technology.name), asc(technology.id)),
+        .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name)),
       this.db
         .select({
           projectId: targetProject.publicId,
