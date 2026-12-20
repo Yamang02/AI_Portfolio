@@ -1,0 +1,5 @@
+.frame { position: relative; overflow: hidden; }
+.backdrop, .picture { position: absolute; inset: 0; background-position: center; }
+/* Same URL as the picture, so the browser downloads it once. Scaled up so the blur has no soft edge. */
+.backdrop { background-size: cover; filter: blur(20px) brightness(0.85) saturate(1.1); transform: scale(1.15); }
+.picture { background-repeat: no-repeat; background-size: contain; }

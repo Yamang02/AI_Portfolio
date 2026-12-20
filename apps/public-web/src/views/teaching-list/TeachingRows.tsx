@@ -6,7 +6,7 @@ import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chevron, Chip, IconText, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
+import { Chevron, Chip, IconText, LetterboxImage, ListRow, SiteIconLink, YearGroup } from '@/shared/ui';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
@@ -51,8 +51,8 @@ function DisclosurePanel({ teaching }: Readonly<{
       <SiteIconLink key={resource.url} label={resource.label} url={resource.url} variant="button" />)}</div> : null },
   ].filter((row) => row.content);
   return <div className={`${styles.panel}${teaching.coverUrl ? ` ${styles.withCover}` : ''}`}>
-    {teaching.coverUrl && <div className={styles.panelCover}
-      style={{ backgroundImage: `url(${teaching.coverUrl})` }} role="img" aria-label={`${teaching.title} 대표 이미지`} />}
+    {teaching.coverUrl && <LetterboxImage url={teaching.coverUrl} className={styles.panelCover}
+      label={`${teaching.title} 대표 이미지`} />}
     <div className={styles.panelContent}>
       {teaching.description && <p className={styles.description}>{teaching.description}</p>}
       <dl className={styles.metadata}>

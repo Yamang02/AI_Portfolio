@@ -5,7 +5,7 @@ import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, LetterboxImage } from '@/shared/ui';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
 
@@ -32,13 +32,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
-        {project.coverUrl ? (featured
-          // Featured covers show the whole picture; the same image, blurred, fills the letterbox.
-          ? <>
-            <div className={styles.imageBackdrop} aria-hidden="true" style={{ backgroundImage: `url(${project.coverUrl})` }} />
-            <div className={styles.imageContain} style={{ backgroundImage: `url(${project.coverUrl})` }} />
-          </>
-          : <div className={styles.image} style={{ backgroundImage: `url(${project.coverUrl})` }} />) :
+        {project.coverUrl ? <LetterboxImage url={project.coverUrl} /> :
           <DefaultThumbnail icon={<FolderKanban />} />}
         {featured && <span className={styles.featuredMark} role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
           <Star size={20} aria-hidden="true" />

@@ -4,7 +4,7 @@ import type { Series } from '@/entities/series';
 import { getWriting } from '@/entities/writing/api';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, Section, TimelineList } from '@/shared/ui';
+import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, LetterboxImage, Section, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 import styles from './detail.module.css';
@@ -35,7 +35,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
       <DetailTitle back={back} narrowBack={seriesLine ? backLink : labeledBack} eyebrow={seriesLine}><h1>{writing.title || '메모'}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{labels[writing.type]}{writing.publishedAt && ` · ${writing.publishedAt.replaceAll('-', '.')}`}</p>
     </header>}>
-      {writing.coverUrl && <div className={styles.cover} style={{ backgroundImage: `url(${writing.coverUrl})` }} role="img" aria-label="글 대표 이미지" />}
+      {writing.coverUrl && <LetterboxImage url={writing.coverUrl} className={styles.cover} label="글 대표 이미지" />}
       {writing.summary && <p className={detailStyles.summary}>{writing.summary}</p>}
       {writing.body && <div className={styles.body}><Markdown>{writing.body}</Markdown></div>}
       {series && index >= 0 ? <Section id="series" title="연재">

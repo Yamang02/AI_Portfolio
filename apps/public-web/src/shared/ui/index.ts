@@ -7,6 +7,7 @@ export { InfoGroups } from './InfoGroups';
 export type { InfoGroupItem } from './InfoGroups';
 export { DetailInfoPanel } from './DetailInfoPanel';
 export { CoverImage } from './CoverImage';
+export { LetterboxImage } from './LetterboxImage';
 export { ListRow } from './ListRow';
 export { YearGroup } from './YearGroup';
 export { ViewSegment } from './ViewSegment';
