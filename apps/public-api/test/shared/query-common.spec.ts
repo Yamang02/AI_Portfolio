@@ -25,11 +25,12 @@ import {
 describe('shared query predicates', () => {
   const dialect = new PgDialect();
 
-  it('requires published status without excluding legacy unknown publication dates', () => {
+  it('requires published status, keeps legacy unknown publication dates and excludes future ones', () => {
     const query = dialect.sqlToQuery(publishedPredicate(project));
 
     expect(query.sql).toContain('publication_status');
-    expect(query.sql).not.toContain('published_at');
+    expect(query.sql).toContain('"published_at" IS NULL OR');
+    expect(query.sql).toContain('"published_at" <= now()');
     expect(query.params).toEqual(['published']);
   });
 
@@ -47,7 +48,7 @@ describe('shared query predicates', () => {
 
     expect(query.sql).toContain('is_public');
     expect(query.sql).toContain('publication_status');
-    expect(query.sql).not.toContain('published_at');
+    expect(query.sql).toContain('"published_at" <= now()');
     expect(query.params).toEqual([true, 'published']);
   });
 

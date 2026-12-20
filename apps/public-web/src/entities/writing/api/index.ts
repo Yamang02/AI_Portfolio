@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
@@ -126,7 +127,7 @@ export async function listWriting(query: WritingQuery = {}): Promise<WritingList
   return listWritingFixture(query);
 }
 
-export async function getWriting(publicId: string): Promise<Writing | null> {
+async function loadWriting(publicId: string): Promise<Writing | null> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();
     return writings.find((writing) => writing.publicId === publicId) ?? null;
@@ -143,3 +144,6 @@ export async function getWriting(publicId: string): Promise<Writing | null> {
     throw error;
   }
 }
+
+/** Cached per request, so a detail page's metadata and body share one API call. */
+export const getWriting = cache(loadWriting);

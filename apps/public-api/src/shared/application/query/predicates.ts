@@ -2,6 +2,7 @@ import { sql, type SQL, type SQLWrapper } from 'drizzle-orm';
 
 export interface PublicationColumns {
   readonly publicationStatus: SQLWrapper;
+  readonly publishedAt: SQLWrapper;
 }
 
 export interface AssetReferenceColumns {
@@ -17,8 +18,12 @@ export interface SessionVisibilityColumns {
   readonly isPublic: SQLWrapper;
 }
 
+/**
+ * Published and not scheduled for later: a future published_at stays out until that time.
+ * Legacy published rows with no date stay visible until the base migration requires published_at.
+ */
 export function publishedPredicate(columns: PublicationColumns): SQL {
-  return sql`${columns.publicationStatus} = ${'published'}`;
+  return sql`(${columns.publicationStatus} = ${'published'} AND (${columns.publishedAt} IS NULL OR ${columns.publishedAt} <= now()))`;
 }
 
 export function publicAssetPredicate(
