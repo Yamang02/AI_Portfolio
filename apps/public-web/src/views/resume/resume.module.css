@@ -14,13 +14,6 @@
 .identity .headline { margin-top: 2px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); }
 /* Line breaks typed in Admin stay as line breaks; nothing in the text is read as markup. */
 .summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); white-space: pre-line; }
-.allLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-spacing-11);
-  height: var(--ds-spacing-11);
-}
 .navigation { composes: underlineNavigation from '../../shared/ui/selection.module.css'; display: flex; align-items: center; gap: var(--ds-spacing-6); --underline-tab-bottom: 4.5px; }
 .top { display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
 .navigationLine { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-spacing-3); }
