@@ -12,7 +12,7 @@
 | 서비스 | Dockerfile / 설정 | 공개 | Health check |
 |---|---|---|---|
 | Public API | `apps/public-api/Dockerfile`, `apps/public-api/railway.json` | 외부에 열지 않는다. Public Web만 Railway 내부 주소로 부른다 | `/api/v1/health/ready` |
-| Public Web | `apps/public-web/Dockerfile`, `apps/public-web/railway.json` | `https://portfolio.yamang02.com` | `/robots.txt` |
+| Public Web | `apps/public-web/Dockerfile`, `apps/public-web/railway.json` | `https://portfolio.yamang02.com` | `/health` |
 
 ## 변수
 
