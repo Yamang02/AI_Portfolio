@@ -1509,6 +1509,13 @@
       },
       "WritingFacetsDto": {
         "properties": {
+          "project": {
+            "description": "Projects the listed posts link to, in either direction.",
+            "items": {
+              "$ref": "#/components/schemas/CategoryCountDto"
+            },
+            "type": "array"
+          },
           "series": {
             "items": {
               "$ref": "#/components/schemas/CategoryCountDto"
@@ -1545,7 +1552,8 @@
           "series",
           "year",
           "technology",
-          "tag"
+          "tag",
+          "project"
         ],
         "type": "object"
       },
@@ -1561,6 +1569,13 @@
             "default": 0,
             "minimum": 0,
             "type": "object"
+          },
+          "projectIds": {
+            "description": "Project public IDs; a post matches when it links to the project in either direction.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "search": {
             "maxLength": 200,
@@ -4602,6 +4617,20 @@
             "schema": {
               "items": {
                 "pattern": "^\\d+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "projectIds",
+            "required": false,
+            "schema": {
+              "description": "Project public IDs; a post matches when it links to the project in either direction.",
+              "items": {
                 "type": "string"
               },
               "type": "array"

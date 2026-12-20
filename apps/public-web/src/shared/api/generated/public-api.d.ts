@@ -658,6 +658,8 @@ export interface components {
             type: "article" | "dev_log" | "essay" | "note";
         };
         WritingFacetsDto: {
+            /** @description Projects the listed posts link to, in either direction. */
+            project: components["schemas"]["CategoryCountDto"][];
             series: components["schemas"]["CategoryCountDto"][];
             tag: components["schemas"]["CategoryCountDto"][];
             technology: components["schemas"]["CategoryCountDto"][];
@@ -669,6 +671,8 @@ export interface components {
             limit: Record<string, never>;
             /** @default 0 */
             offset: Record<string, never>;
+            /** @description Project public IDs; a post matches when it links to the project in either direction. */
+            projectIds?: string[];
             search?: string;
             seriesId?: string;
             /**
@@ -2125,6 +2129,7 @@ export interface operations {
                 years?: string[];
                 technologyIds?: string[];
                 tagIds?: string[];
+                projectIds?: string[];
                 offset?: number;
                 limit?: number;
                 sortBy?: "publishedAt";

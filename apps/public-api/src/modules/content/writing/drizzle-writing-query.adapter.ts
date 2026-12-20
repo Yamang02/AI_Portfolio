@@ -242,7 +242,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
 
   private filters(
     input: WritingListQuery,
-    excluded?: 'type' | 'series' | 'year' | 'technology' | 'tag',
+    excluded?: 'type' | 'series' | 'year' | 'technology' | 'tag' | 'project',
   ) {
     const conditions = [publishedPredicate(writing)];
     if (input.search) {
@@ -298,6 +298,25 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           .where(and(
             eq(tagReference.writingId, writing.id),
             inArray(tagReference.tagId, input.tagIds.map(Number)),
+          )),
+      ));
+    }
+    if (excluded !== 'project' && input.projectIds?.length) {
+      const linkedProject = alias(project, 'filter_project');
+      conditions.push(exists(
+        this.db.select({ id: relatedContent.id })
+          .from(relatedContent)
+          .innerJoin(linkedProject, and(
+            or(
+              eq(linkedProject.id, relatedContent.targetProjectId),
+              eq(linkedProject.id, relatedContent.ownerProjectId),
+            ),
+            inArray(linkedProject.publicId, [...input.projectIds]),
+            publishedPredicate(linkedProject),
+          ))
+          .where(or(
+            and(eq(relatedContent.ownerWritingId, writing.id), eq(relatedContent.targetProjectId, linkedProject.id)),
+            and(eq(relatedContent.targetWritingId, writing.id), eq(relatedContent.ownerProjectId, linkedProject.id)),
           )),
       ));
     }
@@ -467,7 +486,8 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
     return related;
   }
   private async facets(input: WritingListQuery) {
-    const [types, years, technologies, tags, seriesRows] = await Promise.all([
+    const facetProject = alias(project, 'facet_project');
+    const [types, years, technologies, tags, seriesRows, projects] = await Promise.all([
       this.db.select({ id: writing.type, count: sql<number>`count(distinct ${writing.id})::int` })
         .from(writing)
         .where(and(...this.filters(input, 'type')))
@@ -513,6 +533,27 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .where(and(...this.filters(input, 'series')))
         .groupBy(series.id, series.publicId, series.title)
         .orderBy(asc(series.title), asc(series.id)),
+      // Posts link to projects mostly from the post side; both directions count.
+      this.db.select({
+        id: facetProject.publicId,
+        name: facetProject.title,
+        count: sql<number>`count(distinct ${writing.id})::int`,
+      })
+        .from(writing)
+        .innerJoin(relatedContent, or(
+          eq(relatedContent.ownerWritingId, writing.id),
+          eq(relatedContent.targetWritingId, writing.id),
+        ))
+        .innerJoin(facetProject, and(
+          or(
+            and(eq(relatedContent.ownerWritingId, writing.id), eq(facetProject.id, relatedContent.targetProjectId)),
+            and(eq(relatedContent.targetWritingId, writing.id), eq(facetProject.id, relatedContent.ownerProjectId)),
+          ),
+          publishedPredicate(facetProject),
+        ))
+        .where(and(...this.filters(input, 'project')))
+        .groupBy(facetProject.id, facetProject.publicId, facetProject.title)
+        .orderBy(asc(facetProject.title), asc(facetProject.id)),
     ]);
     const typeValues = ['article', 'dev_log', 'essay', 'note'] as const;
     const typeCounts = new Map(types.map((row) => [row.id, Number(row.count)]));
@@ -539,6 +580,11 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       })),
       tag: tags.map((row) => ({
         id: String(row.id),
+        name: row.name,
+        count: Number(row.count),
+      })),
+      project: projects.map((row) => ({
+        id: row.id,
         name: row.name,
         count: Number(row.count),
       })),

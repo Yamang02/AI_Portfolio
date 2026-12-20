@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getProject } from '@/entities/project/api';
+import { listWriting } from '@/entities/writing/api';
 import { ProjectDetail } from '@/views/project-detail';
 import { breadcrumbList, JsonLd, shareMetadata } from '@/shared/seo';
 import { visibleRelations } from '../../related';
@@ -20,8 +21,10 @@ export default async function Page({ params }: Readonly<{ params: Promise<{ publ
   const project = await getProject((await params).publicId);
   if (!project) notFound();
   const path = `/projects/${encodeURIComponent(project.publicId)}`;
+  // Only the count is needed: the link opens the writing list filtered to this project.
+  const writings = await listWriting({ project: [project.publicId] });
   return <>
     <JsonLd data={breadcrumbList([{ name: '프로젝트', path: '/projects' }, { name: project.title, path }])} />
-    <ProjectDetail project={{ ...project, related: await visibleRelations(project.related) }} />
+    <ProjectDetail project={{ ...project, related: await visibleRelations(project.related) }} writingCount={writings.total} />
   </>;
 }

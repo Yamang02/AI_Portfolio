@@ -11,8 +11,9 @@ import styles from './detail.module.css';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
 const writingHref = (publicId: string) => `/writing/${encodeURIComponent(publicId)}`;
+const projectWritingsHref = (publicId: string) => `/writing?project=${encodeURIComponent(publicId)}`;
 
-export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
+export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project: Project; writingCount?: number }>) {
   const back = <div className={styles.back}><ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} /></div>;
   const headings = [
     ...(project.summary || project.overview ? [{ id: 'overview', label: '개요' }] : []),
@@ -60,5 +61,8 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
               </Link>
             </article>)}</div>
         </Section>}
+        {/* Every post linked to this project, featured or not, sits one tap away in the filtered writing list. */}
+        {writingCount > 0 && <p className={styles.allWritings}>
+          <Link href={projectWritingsHref(project.publicId)}>이 프로젝트 글 {writingCount}개 보기</Link></p>}
   </DetailLayout>;
 }

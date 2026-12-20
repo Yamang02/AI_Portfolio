@@ -171,6 +171,12 @@ const options = {
       id: "개발",
       name: "개발"
     }
+  ],
+  project: [
+    {
+      id: "archive",
+      name: "기록 아카이브"
+    }
   ]
 };
 
@@ -180,7 +186,8 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
     series: (w: Writing) => w.series.map(s => s.publicId),
     year: (w: Writing) => w.publishedAt ? [w.publishedAt.slice(0, 4)] : [],
     technology: (w: Writing) => w.technologies,
-    tag: (w: Writing) => w.tags
+    tag: (w: Writing) => w.tags,
+    project: (w: Writing) => w.related.filter((item) => item.kind === "project").map((item) => item.publicId)
   };
   const filter = (omit?: keyof typeof options) => writings.filter((writing) =>
     searchMatches(q.search, [writing.title, writing.body]) &&
@@ -209,7 +216,8 @@ export function listWritingFixture(q: WritingQuery = {}): WritingList {
       series: counts(options.series, filter("series"), values.series),
       year: counts(options.year, filter("year"), values.year),
       technology: counts(options.technology, filter("technology"), values.technology),
-      tag: counts(options.tag, filter("tag"), values.tag)
+      tag: counts(options.tag, filter("tag"), values.tag),
+      project: counts(options.project, filter("project"), values.project)
     }
   };
 }
