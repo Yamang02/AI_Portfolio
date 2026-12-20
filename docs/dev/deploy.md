@@ -4,15 +4,23 @@
 
 ## 방식
 
-- Railway가 이 저장소를 직접 연결해 빌드한다. 서비스마다 Dockerfile과 `railway.json`을 둔다.
+- Railway가 이 저장소를 직접 연결해 빌드한다. 서비스마다 Dockerfile을 두고, 서비스 설정은 [Railway IaC](#railway-iac) 파일 `.railway/railway.ts`가 정한다.
 - 환경별 Branch: Staging 환경은 `staging`, Production 환경은 `main`([Branch 정책](./branching.md)). `staging` → `main` 승격 PR 머지가 Production 배포다.
 - 빌드 맥락은 저장소 Root다(`docker build -f apps/<app>/Dockerfile .`). `watchPatterns`로 다른 앱만 바뀐 커밋은 다시 빌드하지 않는다.
 - Profile은 지금처럼 AWS(S3·CloudFront)로 배포한다.
 
 | 서비스 | Dockerfile / 설정 | 공개 | Health check |
 |---|---|---|---|
-| Public API | `apps/public-api/Dockerfile`, `apps/public-api/railway.json` | 외부에 열지 않는다. Public Web만 Railway 내부 주소로 부른다 | `/api/v1/health/ready` |
-| Public Web | `apps/public-web/Dockerfile`, `apps/public-web/railway.json` | `https://portfolio.yamang02.com` | `/health` |
+| Public API | `apps/public-api/Dockerfile`, `.railway/railway.ts` | 외부에 열지 않는다. Public Web만 Railway 내부 주소로 부른다 | `/api/v1/health/ready` |
+| Public Web | `apps/public-web/Dockerfile`, `.railway/railway.ts` | `https://portfolio.yamang02.com` | `/health` |
+
+## Railway IaC
+
+Railway Config as Code(`railway.json`)는 2027-01-01에 끝나서 Railway IaC로 옮겼다(2026-12-20 JJ). 한 Railway 프로젝트(`Yamang_Portfolio`)를 두 저장소가 나눠 쓰므로 이 저장소의 [.railway/railway.ts](../../.railway/railway.ts)는 partial `public`으로 `public-api`, `public-web`만 관리한다. `admin`, `backup`은 Portfolio_Admin의 partial `admin`이 관리하고, Postgres는 어느 쪽도 관리하지 않는다.
+
+- 변수는 IaC가 관리하지 않는다(`variables: { managed: false }`). 값은 Railway 서비스 변수에만 둔다.
+- 파일은 production에서만 동작한다. 서비스 설정은 Railway 화면 대신 이 파일을 고치고 plan → apply 한다.
+- 실행 절차(Windows cmd, Railway CLI 5.91 이상)는 Portfolio_Admin `docs/ops/deploy.md`의 "Railway IaC"와 같다. 이 저장소 폴더에서 `railway link`(프로젝트 `Yamang_Portfolio`, 환경 `production`) → `railway config migrate status` → `railway config plan` → `railway config apply`. **plan에 삭제, 다시 만들기, 도메인 제거가 보이면 apply하지 않는다.**
 
 ## 변수
 
