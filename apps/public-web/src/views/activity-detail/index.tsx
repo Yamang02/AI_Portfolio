@@ -16,7 +16,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
   const sections = activitySections(activity);
   const back = <div className={styles.back}><ActivityBack publicId={activity.publicId} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoInline}>
+    { label: '속성', content: <div className={detailStyles.infoLines}>
       {activity.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
       {activity.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
     </div> },

@@ -13,12 +13,11 @@ import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
 export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
   const sections = teachingSections(teaching);
-  // The detail is where every organization is listed; list rows show "첫 기관 외 N곳".
-  const organizationLabel = teaching.organizations.map(({ name }) => name).join(' · ');
   const back = <div className={styles.back}><ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoInline}>
-      {organizationLabel && <IconText icon={<Building2 aria-hidden="true" />} size="body-sm">{organizationLabel}</IconText>}
+    { label: '속성', content: <div className={detailStyles.infoLines}>
+      {/* The detail is where every organization is listed; list rows show "첫 기관 외 N곳". */}
+      {teaching.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
       {teaching.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
     </div> },
     { label: '행사', content: teaching.events.map((item) => <EventLink key={item.id} publicId={item.id}>{item.name}</EventLink>) },
