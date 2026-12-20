@@ -33,6 +33,7 @@ export const resumePublicIdentity = pgTable('resume_public_identity', {
   name: text('name').notNull(),
   characterAssetId: integer('character_asset_id'),
   links: jsonb('links').$type<readonly PublicResumeLink[]>(),
+  nickname: text('nickname'),
 });
 
 export const resumePublicSection = pgTable('resume_public_section', {

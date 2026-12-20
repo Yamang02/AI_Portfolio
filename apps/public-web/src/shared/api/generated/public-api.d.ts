@@ -474,6 +474,8 @@ export interface components {
             headline?: string;
             links: components["schemas"]["ResumeLinkDto"][];
             name: string;
+            /** @description Nickname shown above the name on the timeline tab. */
+            nickname?: string;
             roleIntros?: components["schemas"]["ResumeRoleIntrosDto"];
             sections: components["schemas"]["ResumeSectionDto"][];
             summary?: string;

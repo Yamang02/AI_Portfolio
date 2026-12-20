@@ -48,6 +48,8 @@ export type ResumePage = {
   readonly source?: "fixture" | "api";
   readonly name: string;
   readonly imageUrl?: string;
+  /** Shown above the name on the timeline tab, where no role title applies. */
+  readonly nickname?: string;
   readonly headline: string;
   readonly summary: string;
   readonly links: readonly Link[];

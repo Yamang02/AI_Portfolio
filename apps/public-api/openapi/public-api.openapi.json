@@ -794,6 +794,10 @@
           "name": {
             "type": "string"
           },
+          "nickname": {
+            "description": "Nickname shown above the name on the timeline tab.",
+            "type": "string"
+          },
           "roleIntros": {
             "$ref": "#/components/schemas/ResumeRoleIntrosDto"
           },
