@@ -63,30 +63,34 @@
 /* The organization sits under the title, aligned with the title text after the 16px icon and 8px gap. */
 .rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .eventRows .rowBody > .rowTitle { font-weight: 400; }
-.eventRows .rowOrganization { margin-left: 40px; }
+.eventRows .rowOrganization { margin-left: 48px; }
 .rowTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 .highlights { margin: 0; padding-left: 1.1em; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .highlights li::marker { color: var(--ds-color-text-muted); }
+/* The kind icon's label is visually hidden, so its box must not sit on a text baseline: center it as a flex box. */
 .kind {
+  display: inline-flex;
+  align-items: center;
   color: var(--ds-color-text-secondary);
 }
 .rowTitle a, .projectText a { text-decoration: none; }
 .rowTitle a:hover, .rowTitle a:focus-visible, .projectText a:hover, .projectText a:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
-/* An event tints only its content column, lightly, instead of the whole row. */
-.event { position: relative; isolation: isolate; border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+/* An event joins its records with a thin brand-colored line, like a table of contents: the line drops from the
+   event icon (16px wide, so its center is 8px into the content column) and the records sit to its right. */
+.event { position: relative; border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .event::before {
   content: '';
   position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  left: calc(190px + var(--ds-spacing-3) - 8px);
-  width: calc((100% - 190px - 2 * var(--ds-spacing-3)) / 2 + 16px);
-  background: var(--ds-color-bg-subtle);
+  top: 38px;
+  bottom: 18px;
+  left: calc(190px + var(--ds-spacing-3) + 7px);
+  width: 2px;
+  background: var(--ds-color-action-primary-default);
 }
 .eventRows {
   padding: 0;
 }
-.eventRows .rowTitle { margin-left: 16px; }
+.eventRows .rowTitle { margin-left: 24px; }
 .event .row { border-bottom: 0; }
 /* First row period ink top is 22.5px. */
 .year { --year-row-ink-top-inset: 22.5px; }
@@ -140,10 +144,9 @@
   .rowProjects li { grid-template-columns: 1fr; gap: 0; }
   .rowProjectTitle { margin-left: 0; }
   .cards { grid-template-columns: 1fr; }
-  .event { padding: 12px; }
-  .event::before { left: 0; width: 100%; }
+  .event::before { display: none; }
   .rowOrganization, .eventRows .rowOrganization { margin-left: 0; }
-  .eventRows { border-left: var(--ds-border-width-thin) solid var(--ds-color-border-strong); padding-left: 12px; }
+  .eventRows { border-left: 2px solid var(--ds-color-action-primary-default); padding-left: 12px; }
   .eventRows .rowTitle { margin-left: 0; }
   .projectLink { grid-template-columns: 100px minmax(0, 1fr); gap: var(--ds-spacing-3); }
 }
