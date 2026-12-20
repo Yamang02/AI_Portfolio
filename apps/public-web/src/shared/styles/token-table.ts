@@ -13,7 +13,8 @@ export const colors = {
   'border-default': ['#E3E8EA', '#2C3337'],
   'border-focus': ['#38684B', '#6FA884'],
   attention: ['#C2553F', '#E07A63'],
-  featured: ['#C9971E', '#D9B04A'],
+  featured: ['#F5B700', '#FFC933'],
+  'featured-edge': ['#A87A00', '#7A5A00'],
   'on-featured': ['#1E2427', '#15191B'],
 } as const satisfies Record<string, readonly [string, string]>;
 

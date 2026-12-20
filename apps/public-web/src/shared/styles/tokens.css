@@ -45,10 +45,13 @@
   --ds-global-attention-light: #C2553F;
   --ds-global-attention-dark: #E07A63;
   --ds-color-attention: var(--ds-global-attention-light);
-  /* Featured marker: a muted mustard that sits with the green brand and terracotta attention hues. */
-  --ds-global-featured-light: #C9971E;
-  --ds-global-featured-dark: #D9B04A;
+  /* Featured marker: a clear yellow star with a darker edge so it reads on white, photos and dark mode. */
+  --ds-global-featured-light: #F5B700;
+  --ds-global-featured-dark: #FFC933;
   --ds-color-featured: var(--ds-global-featured-light);
+  --ds-global-featured-edge-light: #A87A00;
+  --ds-global-featured-edge-dark: #7A5A00;
+  --ds-color-featured-edge: var(--ds-global-featured-edge-light);
   --ds-global-on-featured-light: #1E2427;
   --ds-global-on-featured-dark: #15191B;
   --ds-color-on-featured: var(--ds-global-on-featured-light);
@@ -110,6 +113,7 @@
     --ds-color-border-focus: var(--ds-global-border-focus-dark);
     --ds-color-attention: var(--ds-global-attention-dark);
     --ds-color-featured: var(--ds-global-featured-dark);
+    --ds-color-featured-edge: var(--ds-global-featured-edge-dark);
     --ds-color-on-featured: var(--ds-global-on-featured-dark);
   }
 }
