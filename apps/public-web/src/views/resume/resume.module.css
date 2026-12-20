@@ -8,10 +8,12 @@
 .identity { grid-column: 2; grid-row: 1; align-self: start; min-width: 0; }
 .identity h2 { margin: 0; font-size: var(--ds-text-heading-1-size); line-height: var(--ds-text-heading-1-leading); font-weight: var(--ds-text-heading-1-weight); }
 .identity p, .summary { margin: 0; }
-/* On a role tab the role sits small and faint above the name. */
-.identity .roleTitle { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+/* Header hierarchy, all on one left line: a small faint line (nickname or role), the bold name, the headline at body size,
+   then the summary or role intro one step smaller and fainter. */
+.identity .roleTitle { min-height: 1lh; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.identity .headline { margin-top: 2px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); }
 /* Line breaks typed in Admin stay as line breaks; nothing in the text is read as markup. */
-.summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-secondary); white-space: pre-line; }
+.summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); white-space: pre-line; }
 .allLink {
   display: inline-flex;
   align-items: center;

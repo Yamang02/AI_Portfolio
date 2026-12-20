@@ -238,6 +238,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
   const visibleTimelineSections = timelineSections.filter((section) => section.groups.some((group) => group.rows.length > 0));
   const fullHistorySections = fullHistory(timelineSections);
   const displayedSections = data.page === 'timeline' ? fullHistorySections : showTimeline ? visibleTimelineSections : visibleSections;
+  const topLine = data.page === 'timeline' ? data.nickname : roleTitles[data.page];
   const presentKinds = new Set(displayedSections.flatMap((section) => section.groups.flatMap((group) => [
     ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.flatMap((row) =>
       row.projects?.length ? [iconKind(row), 'project' as const] : [iconKind(row)]),
@@ -250,11 +251,10 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
             {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
             <div className={styles.bio}>
               <div className={styles.identity}>
-                {/* The small line above the name keeps its place on every tab: the role on a role tab, the nickname on the
-                    timeline, so switching tabs does not move the name. */}
-                {(data.page !== 'timeline' || data.nickname) && <p className={styles.roleTitle}>
-                  {data.page === 'timeline' ? data.nickname : roleTitles[data.page]}</p>}
-                <h2>{data.name}</h2>{data.page === 'timeline' && <p>{data.headline}</p>}
+                {/* The small line above the name is always there, the nickname on the timeline and the role on a role tab,
+                    and keeps its height when empty, so switching tabs never moves the name. */}
+                <p className={styles.roleTitle} aria-hidden={topLine ? undefined : true}>{topLine || '\u00a0'}</p>
+                <h2>{data.name}</h2>{data.page === 'timeline' && <p className={styles.headline}>{data.headline}</p>}
               </div>
               <p className={styles.summary}>{data.summary}</p>
             </div>

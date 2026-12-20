@@ -146,4 +146,9 @@ describe('Resume rows', () => {
     expect(html).toMatch(/<p class="[^"]*roleTitle[^"]*">\s*닉네임<\/p><h2>이름<\/h2>/);
     expect(html).toContain('첫 줄\n- 둘째 줄');
   });
+  it('keeps the line above the name in place on the timeline when no nickname is set', () => {
+    const data: ResumePage = { page: 'timeline', name: '이름', headline: '', summary: '', links: [], sections: [] };
+    const html = renderToStaticMarkup(<Resume data={data} featuredProjects={[]} />);
+    expect(html).toMatch(/<p class="[^"]*roleTitle[^"]*" aria-hidden="true">\u00a0<\/p><h2>이름<\/h2>/);
+  });
 });
