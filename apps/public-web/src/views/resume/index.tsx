@@ -15,7 +15,7 @@ import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { formatPeriod, titleWithinEvent } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
@@ -165,7 +165,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
     <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
       {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
         const content = <>
-          {row.coverUrl ? <div className={styles.cover} style={{ backgroundImage: `url(${row.coverUrl})` }} /> :
+          {row.coverUrl ? <LetterboxImage url={row.coverUrl} /> :
             <DefaultThumbnail icon={<FolderKanban />} />}
           <div className={styles.projectText}>
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}

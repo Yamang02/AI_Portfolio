@@ -27,7 +27,7 @@
 .listTrigger .chevron { position: absolute; top: 3px; right: 0; }
 .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
 .panel.withCover { grid-template-columns: 240px minmax(0, 1fr); }
-.panelCover { width: 240px; aspect-ratio: 16 / 9; background-position: center; background-size: cover; }
+.panelCover { width: 240px; aspect-ratio: 16 / 9; }
 .panelContent { min-width: 0; }
 .description { display: -webkit-box; max-width: 720px; overflow: hidden; margin: 0 0 16px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .metadata { display: grid; gap: 8px; margin: 0; }
