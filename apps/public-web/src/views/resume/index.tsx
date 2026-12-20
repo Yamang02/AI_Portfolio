@@ -9,7 +9,7 @@ import { ArrowUpRight,
   School } from 'lucide-react';
 import { Ticket } from 'lucide-react';
 import type { Project } from '@/entities/project';
-import type { ResumeGroup, ResumePage, ResumeRow } from '@/entities/resume';
+import type { ResumeGroup, ResumePage, ResumeRow, ResumeSection } from '@/entities/resume';
 import { EventLink } from '@/features/event';
 import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
@@ -107,8 +107,25 @@ function Row({ row }: Readonly<{ row: ResumeRow }>) {
         <RowTitle row={title} />
       </div>
       {meta && <span className={styles.meta}><span className={styles.mobileLabel}>기관·역할: </span>{meta}</span>}
+      {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
+        {row.projects.map((project) => <li key={project.href}>
+          <span className={styles.period}>{formatPeriod(project.period)}</span>
+          <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>
+        </li>)}
+      </ul> : null}
     </div>
   );
+}
+
+/** The 활동 이력 page's full history keeps careers, education, teaching and activities. Certifications have their own
+ * section above, and projects show only under the career or education row they belong to. */
+const FULL_HISTORY_EXCLUDED_KINDS: ReadonlySet<ResumeRow['kind']> = new Set(['certification', 'project']);
+
+function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
+  return sections.map((section) => ({ ...section, groups: section.groups
+    .map((group) => ({ ...group, rows: group.rows.filter((row) => !FULL_HISTORY_EXCLUDED_KINDS.has(row.kind)) }))
+    .filter((group) => group.rows.length > 0) }))
+    .filter((section) => section.groups.length > 0);
 }
 
 function Group({ group }: Readonly<{ group: ResumeGroup }>) {
@@ -184,9 +201,11 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
   const visibleSections = sections.filter((section) => section.title && section.groups.some((group) => group.rows.length > 0));
   const showTimeline = data.page === 'timeline' || data.showTimelineFallback === true;
   const visibleTimelineSections = timelineSections.filter((section) => section.groups.some((group) => group.rows.length > 0));
-  const displayedSections = showTimeline ? visibleTimelineSections : visibleSections;
+  const fullHistorySections = fullHistory(timelineSections);
+  const displayedSections = data.page === 'timeline' ? fullHistorySections : showTimeline ? visibleTimelineSections : visibleSections;
   const presentKinds = new Set(displayedSections.flatMap((section) => section.groups.flatMap((group) => [
-    ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.map((row) => row.kind),
+    ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.flatMap((row) =>
+      row.projects?.length ? [row.kind, 'project' as const] : [row.kind]),
   ])));
   return (
     <ResumeLayout
@@ -227,7 +246,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력">{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+        <Section title="전체 이력">{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
           className={[styles.year, section.groups.at(0)?.event && styles.yearStartingEvent,
             section.groups.at(-1)?.event && styles.yearEndingEvent].filter(Boolean).join(' ')} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}

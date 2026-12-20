@@ -41,6 +41,8 @@ export const relatedContent = pgTable('related_content', {
   ownerWritingId: integer('owner_writing_id'),
   ownerTeachingId: integer('owner_teaching_id'),
   ownerActivityId: integer('owner_activity_id'),
+  ownerWorkExperienceId: integer('owner_work_experience_id'),
+  ownerEducationId: integer('owner_education_id'),
   targetProjectId: integer('target_project_id'),
   targetWritingId: integer('target_writing_id'),
   description: text('description'),

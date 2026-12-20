@@ -65,6 +65,17 @@ export class ResumeEventReferenceDto {
   period?: ResumePeriodDto;
 }
 
+export class ResumeRowProjectDto {
+  @ApiProperty()
+  publicId!: string;
+
+  @ApiProperty()
+  title!: string;
+
+  @ApiPropertyOptional({ type: ResumePeriodDto })
+  period?: ResumePeriodDto;
+}
+
 export class ResumeRowDto {
   @ApiProperty()
   kind!: string;
@@ -101,6 +112,12 @@ export class ResumeRowDto {
 
   @ApiPropertyOptional()
   coverUrl?: string;
+
+  @ApiPropertyOptional({
+    type: [ResumeRowProjectDto],
+    description: 'Timeline career and education rows only: projects linked from the row, newest first.',
+  })
+  projects?: ResumeRowProjectDto[];
 
   @ApiPropertyOptional({ type: [ResumeNamedReferenceDto] })
   technologies?: ResumeNamedReferenceDto[];

@@ -493,6 +493,8 @@ export interface components {
             organizations?: components["schemas"]["ResumeNamedReferenceDto"][];
             performance?: components["schemas"]["ResumePerformanceDto"];
             period?: components["schemas"]["ResumePeriodDto"];
+            /** @description Timeline career and education rows only: projects linked from the row, newest first. */
+            projects?: components["schemas"]["ResumeRowProjectDto"][];
             publicId?: string;
             publishedAt?: string;
             reference?: components["schemas"]["ResumeNamedReferenceDto"];
@@ -502,6 +504,11 @@ export interface components {
             showPeriod?: boolean;
             summary?: string;
             technologies?: components["schemas"]["ResumeNamedReferenceDto"][];
+            title: string;
+        };
+        ResumeRowProjectDto: {
+            period?: components["schemas"]["ResumePeriodDto"];
+            publicId: string;
             title: string;
         };
         ResumeSectionDto: {

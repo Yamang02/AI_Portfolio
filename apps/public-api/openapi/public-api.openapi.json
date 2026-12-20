@@ -865,6 +865,13 @@
           "period": {
             "$ref": "#/components/schemas/ResumePeriodDto"
           },
+          "projects": {
+            "description": "Timeline career and education rows only: projects linked from the row, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/ResumeRowProjectDto"
+            },
+            "type": "array"
+          },
           "publicId": {
             "type": "string"
           },
@@ -904,6 +911,24 @@
         },
         "required": [
           "kind",
+          "title"
+        ],
+        "type": "object"
+      },
+      "ResumeRowProjectDto": {
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/ResumePeriodDto"
+          },
+          "publicId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicId",
           "title"
         ],
         "type": "object"
