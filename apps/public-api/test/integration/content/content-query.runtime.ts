@@ -180,6 +180,19 @@ async function run(): Promise<void> {
     assertNoInternalIds(allWritings);
 
     queryCount = 0;
+    const projectWritings = await writings.list({
+      offset: 0,
+      limit: 100,
+      sortBy: 'publishedAt',
+      sortOrder: 'desc',
+      projectIds: [fixtures.projectPublic],
+    });
+    assertContains(projectWritings.items, fixtures.writingArticle, 'writings filtered by project (post-owned link)');
+    assertAbsent(projectWritings.items, fixtures.writingHiddenTarget, 'writings filtered by project');
+    assert(
+      projectWritings.categoryCounts.project.some((item) => item.id === fixtures.projectPublic && item.count >= 1),
+      'project facet did not count the post-owned link',
+    );
     const articleDetail = await writings.detail(fixtures.writingArticle);
     const articleDetailQueries = queryCount;
     assert(articleDetail.coverUrl !== undefined, 'deliverable Writing cover was omitted');

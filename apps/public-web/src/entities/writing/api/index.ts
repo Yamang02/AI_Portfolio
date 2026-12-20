@@ -67,6 +67,7 @@ function writingBaseParams(query: WritingQuery) {
       year: query.year ?? [],
       technology: query.technology ?? [],
       tag: query.tag ?? [],
+      project: query.project ?? [],
     },
   }, {
     selectionParameters: {
@@ -74,6 +75,7 @@ function writingBaseParams(query: WritingQuery) {
       year: "years",
       technology: "technologyIds",
       tag: "tagIds",
+      project: "projectIds",
     },
     searchParameter: "search",
     sortByParameter: "sortBy",
@@ -87,6 +89,7 @@ function writingBaseParams(query: WritingQuery) {
     ...(params.getAll("years").length ? { years: params.getAll("years") } : {}),
     ...(params.getAll("technologyIds").length ? { technologyIds: params.getAll("technologyIds") } : {}),
     ...(params.getAll("tagIds").length ? { tagIds: params.getAll("tagIds") } : {}),
+    ...(params.getAll("projectIds").length ? { projectIds: params.getAll("projectIds") } : {}),
     sortBy: "publishedAt" as const,
     sortOrder: (params.get("sortOrder") ?? "desc") as "asc" | "desc",
   };

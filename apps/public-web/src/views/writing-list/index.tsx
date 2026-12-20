@@ -32,6 +32,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     { key: 'year', label: '발행 연도', options: result.categoryCounts.year ?? [] },
     { key: 'technology', label: '기술', options: result.categoryCounts.technology ?? [] },
     { key: 'tag', label: '태그', options: result.categoryCounts.tag ?? [] },
+    { key: 'project', label: '프로젝트', options: result.categoryCounts.project ?? [] },
   ];
   return <ListLayout title={<MotionTitle title="글" />} band={series && <div className={styles.band}>
     {series.coverUrl ? <LetterboxImage url={series.coverUrl} className={styles.seriesImage} /> :
