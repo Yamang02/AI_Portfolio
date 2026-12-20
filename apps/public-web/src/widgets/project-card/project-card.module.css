@@ -8,9 +8,9 @@
 .link > .thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .thumbnail > :not(.featuredMark) { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
 .image { background-position: center; background-size: cover; }
-/* Featured: a yellow star with no box behind it. A thin dark edge and soft shadow keep it readable on bright and dark covers. */
+/* Featured: a plain yellow star, no box, edge or shadow. */
 .featuredMark { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; }
-.featuredMark svg { fill: var(--ds-color-featured); stroke: var(--ds-color-featured-edge); stroke-width: 1.5; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+.featuredMark svg { fill: var(--ds-color-featured); stroke: var(--ds-color-featured); }
 /* Above the title: participation on the left, period on the right. Then the title and a fixed two-line summary so cards in a row line up. */
 .text { display: flex; flex-direction: column; padding-top: var(--ds-spacing-3); }
 .meta { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-spacing-3); min-width: 0; margin-bottom: 4px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
