@@ -57,6 +57,19 @@ describe("Resume API projection", () => {
     expect(JSON.stringify(page)).not.toContain("email");
   });
 
+  it("shows the first organization and how many more on a row", () => {
+    const page = mapApiResume({
+      ...readModel,
+      timeline: [{ rows: [{ kind: "teaching", title: "Shared", publicId: "teaching-shared", organizations: [
+        { id: "org-1", name: "First Org" }, { id: "org-2", name: "Second Org" }, { id: "org-3", name: "Third Org" },
+      ] }] }],
+    }, "timeline");
+
+    expect(page.sections.flatMap((section) => section.groups.flatMap((group) => group.rows))).toEqual([
+      expect.objectContaining({ title: "Shared", organization: "First Org 외 2곳" }),
+    ]);
+  });
+
   it("keeps role selection unconfigured as a safe full timeline fallback", () => {
     const page = mapApiResume(readModel, "developer");
 

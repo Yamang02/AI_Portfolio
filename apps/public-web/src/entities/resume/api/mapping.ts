@@ -29,7 +29,10 @@ function mapResumeRow(dto: ResumeRowDto): ResumeRow | undefined {
   const kind = mapResumeRowKind(dto.kind);
   if (!kind) return undefined;
   const period = mapApiPeriod(dto.period) ?? {};
-  const organization = dto.organizations?.map(({ name }) => name).join(" · ") || dto.organization;
+  const [firstOrganization, ...otherOrganizations] = dto.organizations ?? [];
+  const organization = firstOrganization
+    ? `${firstOrganization.name}${otherOrganizations.length ? ` 외 ${otherOrganizations.length}곳` : ""}`
+    : dto.organization;
   const role = dto.roles?.join(" · ");
   const href = dto.publicId && (kind === "project" || kind === "teaching" || kind === "activity")
     ? `/${RESUME_PATH_BY_KIND[kind]}/${encodeURIComponent(dto.publicId)}`

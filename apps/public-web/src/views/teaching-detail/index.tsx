@@ -13,10 +13,8 @@ import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
 export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
   const sections = teachingSections(teaching);
-  const organization = teaching.organizations[0]?.name;
-  const organizationLabel = teaching.organizations.length > 1
-    ? `${organization} 외 ${teaching.organizations.length - 1}곳`
-    : organization;
+  // The detail is where every organization is listed; list rows show "첫 기관 외 N곳".
+  const organizationLabel = teaching.organizations.map(({ name }) => name).join(' · ');
   const back = <div className={styles.back}><ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} /></div>;
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoInline}>
