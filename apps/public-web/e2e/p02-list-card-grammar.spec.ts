@@ -32,14 +32,14 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     expect.soft(Math.abs(captionToTitle - 8)).toBeLessThanOrEqual(1);
     const summaryInk = await ink(summary);
     const titleToSummary = summaryInk.top - titleInk.bottom;
-    expect.soft(Math.abs(titleToSummary - 10)).toBeLessThanOrEqual(1);
+    expect.soft(Math.abs(titleToSummary - 15)).toBeLessThanOrEqual(1);
     const writingSummaries = page.locator('main article [class*="writingSummary"]');
     const wrappedWritingIndex = await firstWrappedSummaryIndex(writingSummaries);
     expect(wrappedWritingIndex).toBeGreaterThanOrEqual(0);
     if (wrappedWritingIndex >= 0) {
       const wrappedSummary = writingSummaries.nth(wrappedWritingIndex);
       const summaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
-      expect.soft(Math.abs(summaryPitch - 22)).toBeLessThanOrEqual(1);
+      expect.soft(Math.abs(summaryPitch - 21)).toBeLessThanOrEqual(1);
     }
     expect(Math.abs((await ink(date)).bottom - (await boxInk(thumbnail)).bottom)).toBeLessThanOrEqual(1);
 

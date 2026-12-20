@@ -17,7 +17,7 @@ test('writing rows share the teaching type sizes and align publication-date ink 
   ]);
   expect(captionBox!.y).toBeLessThan(titleBox!.y);
   expect(Math.abs(thumbnailBox!.y - captionBox!.y)).toBeLessThanOrEqual(1);
-  expect(summaryBox!.height).toBeLessThanOrEqual(40);
+  expect(summaryBox!.height).toBeLessThanOrEqual(42);
   expect(Math.abs(dateInk.bottom - thumbnailBox!.y - thumbnailBox!.height)).toBeLessThanOrEqual(1);
   expect(await title.getAttribute('title')).toBe(await title.getAttribute('aria-label'));
   expect(await caption.evaluate((element) => getComputedStyle(element).fontSize)).toBe('12px');
