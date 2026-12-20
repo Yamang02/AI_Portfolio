@@ -29,7 +29,8 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
     header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} showLabel />}><h1>{teaching.title}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{teaching.type.name} · {formatPeriod(teaching.period)}</p>
     </header>{teaching.coverUrl && <div className={styles.coverHeader}><CoverImage url={teaching.coverUrl} title={teaching.title} /></div>}</>}>
-      {teaching.description && <div className={detailStyles.summary}><Markdown headingPrefix="overview-">{teaching.description}</Markdown></div>}
+      {teaching.description && <Section id="overview" title="개요"><div className={detailStyles.overview}>
+        <Markdown headingPrefix="overview-">{teaching.description}</Markdown></div></Section>}
       {(teaching.performance.count != null || teaching.performance.hours != null)
         && <TeachingPerformanceBand count={teaching.performance.count} hours={teaching.performance.hours} size="small"
           className={styles.performanceBand} />}

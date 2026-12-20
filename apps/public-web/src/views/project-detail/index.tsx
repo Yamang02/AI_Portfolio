@@ -12,6 +12,7 @@ import detailStyles from '@/shared/ui/detail-grammar.module.css';
 export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
   const back = <div className={styles.back}><ListBackLink listPath="/projects" detailPath={`/projects/${project.publicId}`} /></div>;
   const headings = [
+    ...(project.summary || project.overview ? [{ id: 'overview', label: '개요' }] : []),
     ...(project.overview ? extractHeadings(project.overview, 'overview-') : []),
     ...(project.contributions ? [{ id: 'contributions', label: '핵심 성과' }] : []),
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
@@ -33,8 +34,10 @@ export function ProjectDetail({ project }: Readonly<{ project: Project }>) {
       <p className={detailStyles.metadata}>{formatPeriod(project.period)}</p>
     </header>}>
       {project.coverUrl && <CoverImage url={project.coverUrl} title={project.title} />}
-      {project.summary && <p className={detailStyles.summary}>{project.summary}</p>}
-      {project.overview && <div className={styles.body}><Markdown headingPrefix="overview-">{project.overview}</Markdown></div>}
+      {(project.summary || project.overview) && <Section id="overview" title="개요">
+        {project.summary && <p className={detailStyles.lead}>{project.summary}</p>}
+        {project.overview && <div className={detailStyles.overview}><Markdown headingPrefix="overview-">{project.overview}</Markdown></div>}
+      </Section>}
         {project.contributions
           && <Section
           id="contributions" title="핵심 성과"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
