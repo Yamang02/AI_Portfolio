@@ -50,6 +50,7 @@ export interface ProjectDetailReadModel extends ProjectSummaryReadModel {
   readonly links: readonly { readonly label: string; readonly url: string }[];
   readonly related: readonly ProjectRelatedReadModel[];
   readonly featuredWritings: readonly ProjectFeaturedWritingReadModel[];
+  readonly tags: readonly NamedReference[];
 }
 
 export interface ProjectCategoryCounts {

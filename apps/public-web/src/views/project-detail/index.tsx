@@ -35,6 +35,8 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
       <InternalLinkButton key={item.publicId} href={writingHref(item.publicId)} label={item.title ?? writingTypeLabels[item.type]}
         icon={<KIND_ICONS.writing aria-hidden="true" />} />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
+    // Tags (AI coding tools, concepts) open the writing list filtered by the tag.
+    { label: '태그', content: project.tags.length > 0 && <div className={detailStyles.infoChips}>{project.tags.map((item, index) => <Chip key={`tag-${project.tagIds[index] ?? item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(project.tagIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
     header={<header className={detailStyles.header}>

@@ -175,4 +175,7 @@ export class ProjectDetailDto extends ProjectSummaryDto {
 
   @ApiProperty({ type: [ProjectFeaturedWritingDto], description: 'Featured posts in their set order.' })
   featuredWritings!: ProjectFeaturedWritingDto[];
+
+  @ApiProperty({ type: [NamedReferenceDto], description: 'Tags on the project; each opens the writing list filtered by it.' })
+  tags!: NamedReferenceDto[];
 }

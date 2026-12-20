@@ -28,6 +28,8 @@ export const projects: readonly Project[] = [
     technologyIds: ["TypeScript", "React"],
     coverUrl: "/fixtures/archive-cover.svg",
     links: [{ label: "Repository", url: "https://github.com/example/archive" }],
+    tags: ["기록"],
+    tagIds: ["기록"],
     featuredWritings: [{
       publicId: "archive-story",
       type: "article",
@@ -74,6 +76,8 @@ export const projects: readonly Project[] = [
     links: [],
     related: [],
     featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: "2023-01-01",
     order: 2
   },
@@ -93,6 +97,8 @@ export const projects: readonly Project[] = [
     links: [],
     related: [],
     featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: "2021-01-01",
     order: 3
   },
@@ -112,6 +118,8 @@ export const projects: readonly Project[] = [
     links: [],
     related: [],
     featuredWritings: [],
+    tags: [],
+    tagIds: [],
     publishedAt: `${2010 + index}-07-01`,
     order: index + 4,
   })),

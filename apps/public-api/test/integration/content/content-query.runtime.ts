@@ -95,6 +95,10 @@ async function run(): Promise<void> {
     );
     assertContains(projectDetail.related, fixtures.writingArticle, 'Project related content (post-owned link)');
     assertAbsent(projectDetail.featuredWritings, fixtures.writingHiddenTarget, 'Project featured posts');
+    assert(
+      projectDetail.tags.length === 1 && projectDetail.tags[0]?.name === 'Contract Tag Used',
+      'project tag was not projected',
+    );
     assertNoInternalIds(projectDetail);
     const projectAssetReferences = await database
       .select({
