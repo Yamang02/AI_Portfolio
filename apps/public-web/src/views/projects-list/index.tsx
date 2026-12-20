@@ -38,7 +38,7 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
   const filters = [
     { key: 'participation', label: '참여 형태', options: labelled('participation', result.categoryCounts.participation ?? []) },
     { key: 'status', label: '진행 상태', options: labelled('status', result.categoryCounts.status ?? []) },
-    { key: 'technology', label: 'Technology', options: byUsage(result.categoryCounts.technology ?? []) },
+    { key: 'technology', label: '기술', options: byUsage(result.categoryCounts.technology ?? []) },
   ];
   const featuredIds = new Set(featured.map((project) => project.publicId));
   return <ListLayout title={<MotionTitle title="프로젝트" />}

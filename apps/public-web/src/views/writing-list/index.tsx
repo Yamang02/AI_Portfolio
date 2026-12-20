@@ -30,7 +30,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
   ];
   const filters = [
     { key: 'year', label: '발행 연도', options: result.categoryCounts.year ?? [] },
-    { key: 'technology', label: 'Technology', options: result.categoryCounts.technology ?? [] },
+    { key: 'technology', label: '기술', options: result.categoryCounts.technology ?? [] },
     { key: 'tag', label: '태그', options: result.categoryCounts.tag ?? [] },
   ];
   return <ListLayout title={<MotionTitle title="글" />} band={series && <div className={styles.band}>

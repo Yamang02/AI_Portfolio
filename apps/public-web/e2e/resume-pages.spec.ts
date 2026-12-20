@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['경력', '교육', '활동', '행사', '프로젝트', '자격', '학력'], headers: 4 },
+    { path: '/resume', kinds: ['경력', '강의', '활동', '행사', '프로젝트', '자격', '학력'], headers: 5 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
-    { path: '/resume/educator', kinds: ['교육', '행사', '학력'], headers: 3 },
+    { path: '/resume/educator', kinds: ['강의', '행사', '학력'], headers: 3 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
   ];
   for (const item of cases) {

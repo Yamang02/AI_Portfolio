@@ -36,7 +36,7 @@ const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur
 
 const kinds = {
   work: { label: '경력', Icon: BriefcaseBusiness },
-  teaching: { label: '교육', Icon: GraduationCap },
+  teaching: { label: '강의', Icon: GraduationCap },
   activity: { label: '활동', Icon: CalendarCheck },
   event: { label: '행사', Icon: Ticket },
   project: { label: '프로젝트', Icon: FolderKanban },
@@ -225,7 +225,8 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
             {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
             <div className={styles.bio}>
               <div className={styles.identity}>
-                <h2>{data.name}</h2><p>{data.page === 'timeline' ? data.headline : roleTitles[data.page]}</p>
+                {data.page !== 'timeline' && <p className={styles.roleTitle}>{roleTitles[data.page]}</p>}
+                <h2>{data.name}</h2>{data.page === 'timeline' && <p>{data.headline}</p>}
               </div>
               <p className={styles.summary}>{data.summary}</p>
             </div>
@@ -283,6 +284,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
           </Section>
         );
       })}
+      {data.page === 'entrepreneur' && <Section title="연락하기"><ResumeContact links={data.links} /></Section>}
       </div>
     </ResumeLayout>
   );

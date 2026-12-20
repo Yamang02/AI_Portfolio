@@ -8,6 +8,8 @@
 .identity { grid-column: 2; grid-row: 1; align-self: start; min-width: 0; }
 .identity h2 { margin: 0; font-size: var(--ds-text-heading-1-size); line-height: var(--ds-text-heading-1-leading); font-weight: var(--ds-text-heading-1-weight); }
 .identity p, .summary { margin: 0; }
+/* On a role tab the role sits small and faint above the name. */
+.identity .roleTitle { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-secondary); }
 .allLink {
   display: inline-flex;
