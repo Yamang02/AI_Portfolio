@@ -34,7 +34,7 @@ export interface TeachingSummary {
   readonly performance: Performance;
   readonly coverUrl?: string;
   readonly descriptionExcerpt?: string;
-  readonly skills: readonly NamedReference[];
+  readonly topics: readonly NamedReference[];
   readonly technologies: readonly NamedReference[];
   readonly events: readonly ContentReference[];
   readonly resources: readonly Link[];

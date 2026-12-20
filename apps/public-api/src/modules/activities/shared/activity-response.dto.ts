@@ -58,7 +58,7 @@ export class TeachingSummaryResponseDto {
   @ApiProperty({ type: PerformanceResponseDto }) readonly performance!: PerformanceResponseDto;
   @ApiPropertyOptional() readonly coverUrl?: string;
   @ApiPropertyOptional() readonly descriptionExcerpt?: string;
-  @ApiProperty({ type: [NamedReferenceResponseDto] }) readonly skills!: readonly NamedReferenceResponseDto[];
+  @ApiProperty({ type: [NamedReferenceResponseDto] }) readonly topics!: readonly NamedReferenceResponseDto[];
   @ApiProperty({ type: [NamedReferenceResponseDto] }) readonly technologies!: readonly NamedReferenceResponseDto[];
   @ApiProperty({ type: [ContentReferenceResponseDto] }) readonly events!: readonly ContentReferenceResponseDto[];
   @ApiProperty({ type: [LinkResponseDto] }) readonly resources!: readonly LinkResponseDto[];

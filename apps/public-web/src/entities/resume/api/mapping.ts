@@ -118,7 +118,7 @@ export function mapApiResume(
   sectionKeysByRole?: ResumeRoleSectionKeyMap,
 ): ResumePage {
   const sections = dto.sections
-    .filter((section) => section.type !== "skill" && section.type !== "technology")
+    .filter((section) => section.type !== "technology")
     .map(mapResumeSection);
   const timelineSections = mapTimeline(dto.timeline);
   let selectedSections: readonly ResumeSection[];

@@ -134,7 +134,7 @@ async function run(): Promise<void> {
       queryCount = 0;
       const detail = await activityQueries.detail(activityId);
       assert.equal(detail?.publicId, activityId);
-      assert.equal('skills' in (detail ?? {}), false);
+      assert.equal('topics' in (detail ?? {}), false);
       assert.ok(queryCount <= 10, `Activity detail made ${queryCount} fixed/batched queries.`);
     }
     if (eventId) {

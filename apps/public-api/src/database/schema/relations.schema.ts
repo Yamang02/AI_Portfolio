@@ -23,18 +23,6 @@ export const assetReference = pgTable('asset_reference', {
   isPublic: boolean('is_public').notNull(),
 });
 
-export const skill = pgTable('skill', {
-  id: integer('id').notNull(),
-  name: text('name').notNull(),
-  description: text('description'),
-});
-
-export const skillReference = pgTable('skill_reference', {
-  id: integer('id').notNull(),
-  skillId: integer('skill_id').notNull(),
-  teachingId: integer('teaching_id'),
-});
-
 export const relatedContent = pgTable('related_content', {
   id: integer('id').notNull(),
   ownerProjectId: integer('owner_project_id'),

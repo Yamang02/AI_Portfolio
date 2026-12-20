@@ -29,8 +29,6 @@ import {
   eventRelation,
   organizationRelation,
   relatedContent,
-  skill,
-  skillReference,
 } from './relations.schema';
 import {
   certification,
@@ -63,8 +61,6 @@ export const publicReadTables = {
   activityType,
   asset,
   assetReference,
-  skill,
-  skillReference,
   relatedContent,
   organizationRelation,
   eventActivity,
@@ -150,8 +146,6 @@ export {
   relatedContent,
   series,
   seriesWriting,
-  skill,
-  skillReference,
   tag,
   tagReference,
   teaching,

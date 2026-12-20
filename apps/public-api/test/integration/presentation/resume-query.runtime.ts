@@ -58,7 +58,7 @@ const INDIVIDUAL_RESUME_SOURCE_IDS = [
 const RESUME_EVENT_GROUP_PUBLIC_ID = 'contract-resume-event-teaching-group';
 const HIDDEN_RESUME_EVENT_PUBLIC_ID = 'contract-resume-event-private';
 // Contract DB manifest entries: work, education, certifications, projects,
-// teaching, activities, teaching-organizations; the skill section has no key.
+// teaching, activities, teaching-organizations; the technology section has no key.
 const EXPECTED_RESUME_SECTION_KEYS = [
   'work', 'education', 'certifications', 'projects', 'teaching', 'activities', 'teaching-organizations',
 ] as const;
@@ -70,7 +70,7 @@ const EXPECTED_RESUME_SECTION_KEY_BY_TYPE = {
   teaching: 'teaching',
   activity: 'activities',
   organization: 'teaching-organizations',
-  skill: null,
+  technology: null,
 } as const;
 
 async function run(): Promise<void> {
@@ -244,8 +244,8 @@ async function run(): Promise<void> {
     const manifestSections = await database.select({ type: resumePublicSection.type,
       key: resumePublicSection.sectionKey }).from(resumePublicSection)
       .orderBy(asc(resumePublicSection.sortOrder), asc(resumePublicSection.id));
-    assert.equal(manifestSections.find(({ type }) => type === 'skill')?.key, null,
-      'The manifest skill section has no stable section key.');
+    assert.equal(manifestSections.find(({ type }) => type === 'technology')?.key, null,
+      'The manifest technology section has no stable section key.');
     assert.deepEqual(manifestSections.map(({ key }) => key).filter((key): key is string => key !== null).sort(),
       [...EXPECTED_RESUME_SECTION_KEYS].sort(), 'All contract DB manifest sections must expose the expected stable keys.');
     assert.deepEqual(Object.fromEntries(manifestSections.map(({ type, key }) => [type, key])),

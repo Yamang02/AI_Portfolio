@@ -106,4 +106,5 @@ export const tagReference = pgTable('tag_reference', {
   id: integer('id').notNull(),
   tagId: integer('tag_id').notNull(),
   writingId: integer('writing_id'),
+  teachingId: integer('teaching_id'),
 });

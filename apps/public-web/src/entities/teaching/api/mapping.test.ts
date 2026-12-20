@@ -15,7 +15,7 @@ describe("Teaching API projections", () => {
       roles: ["강사"],
       performance: { count: 0 },
       descriptionExcerpt: "목록 소개",
-      skills: [reference],
+      topics: [reference],
       technologies: [],
       events: [{ publicId: "event-public", title: "공개 행사" }],
       resources: [{ url: "https://example.org/guide" }],
@@ -28,7 +28,7 @@ describe("Teaching API projections", () => {
       roles: ["강사"],
       performance: { count: 0 },
       description: "목록 소개",
-      skills: ["공개 기관"],
+      topics: ["공개 기관"],
       technologies: [],
       events: [{ id: "event-public", name: "공개 행사" }],
       resources: [{ label: "example.org", url: "https://example.org/guide" }],
@@ -40,7 +40,7 @@ describe("Teaching API projections", () => {
       publicId: "teaching-public", title: "공개 교육", type: reference,
       period: {}, organizations: [reference], roles: [], performance: { count: 0, hours: 0 },
       sessions: [{ date: { value: "2024", precision: "year" }, topic: "주제", resources: [] }],
-      resources: [], skills: [], technologies: [], events: [], related: [],
+      resources: [], topics: [], technologies: [], events: [], related: [],
     });
     expect(detail.period).toEqual({});
     expect(detail.sessions).toHaveLength(1);

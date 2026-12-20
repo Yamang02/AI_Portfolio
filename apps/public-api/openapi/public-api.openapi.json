@@ -1208,12 +1208,6 @@
             },
             "type": "array"
           },
-          "skills": {
-            "items": {
-              "$ref": "#/components/schemas/NamedReferenceResponseDto"
-            },
-            "type": "array"
-          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1222,6 +1216,12 @@
           },
           "title": {
             "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceResponseDto"
+            },
+            "type": "array"
           },
           "type": {
             "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1234,7 +1234,7 @@
           "organizations",
           "roles",
           "performance",
-          "skills",
+          "topics",
           "technologies",
           "events",
           "resources",
@@ -1360,12 +1360,6 @@
             },
             "type": "array"
           },
-          "skills": {
-            "items": {
-              "$ref": "#/components/schemas/NamedReferenceResponseDto"
-            },
-            "type": "array"
-          },
           "technologies": {
             "items": {
               "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1374,6 +1368,12 @@
           },
           "title": {
             "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/NamedReferenceResponseDto"
+            },
+            "type": "array"
           },
           "type": {
             "$ref": "#/components/schemas/NamedReferenceResponseDto"
@@ -1386,7 +1386,7 @@
           "organizations",
           "roles",
           "performance",
-          "skills",
+          "topics",
           "technologies",
           "events",
           "resources"
