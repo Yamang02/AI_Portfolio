@@ -43,14 +43,13 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
   const featuredIds = new Set(featured.map((project) => project.publicId));
   return <ListLayout title={<MotionTitle title="프로젝트" />}
     band={!hasConditions && featured.length > 0 && <div className={styles.featured}>
-      <Section title="주요 프로젝트"><FeaturedProjects projects={featured} /></Section>
+      <Section title={<span className={styles.featuredTitle}>주요 프로젝트<Star size={20} aria-hidden="true" className={styles.featuredStar} /></span>}><FeaturedProjects projects={featured} /></Section>
     </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
       overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}
       legend={<ul aria-label="참여 형태 범례">
         <li><IconText size="caption" icon={<Users aria-hidden="true" />}>팀</IconText></li>
         <li><IconText size="caption" icon={<User aria-hidden="true" />}>개인</IconText></li>
-        {featured.length > 0 && <li><IconText size="caption" icon={<Star aria-hidden="true" className={styles.legendStar} />}>주요 프로젝트</IconText></li>}
       </ul>}>
       <div className={styles.grid}>
         {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
