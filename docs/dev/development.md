@@ -73,9 +73,9 @@ These are declared commands, not evidence that they passed. A passing build does
 - Prefer targeted checks for changed files, then affected module build/test, then broader integration checks as appropriate.
 - A task may claim only the checks actually executed. Never treat tests as equivalent to actual browser and deployed behavior.
 - The policy inherited from ClipTagger to author all tests only at merge-hardening is **not adopted** for AI_Portfolio. Add regression tests during implementation where behavior risk warrants it; do not impose universal TDD.
-- A change affecting frontend or profile presentation may require browser-level user-facing validation; record it separately from static/build evidence.
+- Running-app observation: agents may run the declared Playwright E2E commands and local HTTP checks when the environment is available, and record an unavailable environment as unverified. Visual judgment in the running app (design comparison, theme, motion, viewport appearance) belongs to the user under the document's `## 사용자 검증` section. It does not gate completion.
 - Store secrets outside tracked files and confirm CI/deployment contracts before infrastructure changes.
 
 ## Agent rules
 
-See [AGENTS.md](../../AGENTS.md) and the task-specific `.agents/skills/` files. If an imported skill conflicts with this repository contract, this document governs repository-specific commands and verification policy while the skill is corrected.
+See [AGENTS.md](../../AGENTS.md) and the task-specific skills. If an installed skill conflicts with this repository contract, this document governs repository-specific commands and verification policy; correct the skill in its source repository, not in the installed copy.

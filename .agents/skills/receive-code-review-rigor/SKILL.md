@@ -14,12 +14,12 @@ description: Use when processing code review feedback — verify each point agai
 3. **Verify** against repo reality (tests, callers, constraints).
 4. **Evaluate** — correct for this codebase? YAGNI? Conflicts with earlier decisions?
 5. **Respond** — concise technical reply or reasoned pushback.
-6. **Implement** — one item at a time; run check/build after each; no batching unclear items.
+6. **Implement** — one item at a time; run the affected checks after each; no batching unclear items.
 
 ## Forbidden
 
-- Empty praise: “You’re absolutely right”, “Great point”, “Thanks!”
-- “Implementing now” before understanding
+- Empty praise: "You're absolutely right", "Great point", "Thanks!"
+- "Implementing now" before understanding
 - Implementing items 1–3 while 4–5 are still unclear
 
 ## Unclear feedback
@@ -35,19 +35,19 @@ Before implementing:
 - Reason the current code exists?
 - If wrong: push back with evidence.
 
-If suggestion adds “proper” features: **grep for usage** — unused → propose delete (YAGNI).
+If a suggestion adds "proper" features: **search for usage** — unused → propose delete (YAGNI).
 
 ## Push back when
 
 - Breaks behavior or contracts
 - Reviewer lacks context
 - Violates YAGNI
-- Conflicts with maintainer’s prior architecture call
+- Conflicts with maintainer's prior architecture call
 
 ## Good acknowledgments
 
-- “Fixed: [what changed] in [where].”
-- “Verified: you were correct about X; implementing.”
+- "Fixed: [what changed] in [where]."
+- "Verified: you were correct about X; implementing."
 - Or **just the fix** in code without praise.
 
 ## Order for many items
@@ -55,13 +55,12 @@ If suggestion adds “proper” features: **grep for usage** — unused → prop
 1. Clarify all
 2. Blocking / security
 3. Simple fixes
-4. Larger refactors  
-Test each.
+4. Larger refactors
+
+Verify each.
 
 ## Done when
 
 - Each item is resolved, deferred with reason, or pushed back with technical justification.
 
-**Rigid** on “verify before implement” and “no performative agreement.”
-
-Aligned with basis as of 2026-03 — prior receiving-code-review (distilled).
+**Rigid** on "verify before implement" and "no performative agreement."

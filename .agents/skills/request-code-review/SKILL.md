@@ -16,13 +16,13 @@ Provide:
 - known constraints and explicit non-goals
 - verification facts already available
 
-Use a separate reviewer pass or bounded review worker when the host supports it. A review worker must receive the raw diff and requirements, not the implementer’s conclusion.
+Use a separate reviewer pass or bounded review worker when the host supports it. A review worker must receive the raw diff and requirements, not the implementer's conclusion.
 
 ## Review order
 
 1. Compare the diff to required outcomes: missing behavior and unrequested scope.
 2. Inspect correctness, error paths, boundaries, tests, maintainability, and project conventions.
-3. For React/TypeScript diffs apply `docs/dev/frontend/conventions.md`; for Public API design use `docs/dev/backend/target-architecture.md`. The Java/Spring rules in `docs/dev/backend/` are historical since E24 removed the legacy backend.
+3. Apply the matching stack skill (`typescript-stack`, `react-stack`, `rust-stack`, …) and the project's stack conventions from its Dev SSOT.
 4. Classify findings as Critical, Important, or Minor and cite files/symbols.
 5. Fix or explicitly disposition findings; rerun the review when material changes follow.
 
@@ -31,7 +31,7 @@ Security-specific assessment belongs to `security-review`; it may run as an orth
 ## Boundaries
 
 - Review approval is not test evidence.
-- No “all good” claim without `evidence-before-completion`.
+- No "all good" claim without `evidence-before-completion`.
 - Do not require a review after every tiny Task; use it for meaningful slices and risk boundaries.
 
 ## Done when
