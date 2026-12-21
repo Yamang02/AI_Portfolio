@@ -13,11 +13,11 @@
 - Never push, force-push or rewrite history on `main`, `staging` or `dev`. Deliver changes only as a PR from a work branch with `dev` as the base.
 - Squash-merge work-branch PRs; merge `dev` → `staging` → `main` promotions and hotfix back-merges with a merge commit.
 
-## Skill authority
-- `agent-workflow/` and the copies in `.agents/skills/` and `.claude/skills/` are installed from the private YamangAgentSkill repository. `yamang-agent-skill.json` in each folder records the source revision and the installed skills. Never edit the installed copies; change the source and reinstall. `node agent-workflow/scripts/install-skills.mjs --check` detects edits.
+## Agent skills
+- `agent-workflow/` and the copies in `.agents/skills/` and `.claude/skills/` are installed from the private YamangAgentSkill repository. `yamang-agent-skill.json` in each folder records the source revision and the installed skills. Never edit the installed copies; change the source and reinstall. Skills not listed there are project-specific and are edited here. `node agent-workflow/scripts/install-skills.mjs --check` detects edits.
 - `ep`, `br`, `rv`, `imp`, `pm` and `co` come from `agent-workflow/` and run only on explicit invocation. `agent-workflow.config.json` owns this project's paths, check commands, policies and role skills for them.
 - An explicit `/imp` request includes committing its verified changes through `gc`. Push, merge and branch creation still need separate authorization.
-- Skills own when and how to work. Project paths, stages, commands and coding rules come from `docs/dev/`, which takes precedence. Unknown policy is unresolved, not implied.
+- Skills own when and how to work. Project paths, stages, commands and coding rules come from `docs/dev/`, which takes precedence. When a skill's workflow conflicts with this document, report it instead of choosing silently. Unknown policy is unresolved, not implied.
 - Verification policy (test authoring timing, running-app observation): [Development](docs/dev/development.md#verification-policy).
 
 ## Documentation authority
