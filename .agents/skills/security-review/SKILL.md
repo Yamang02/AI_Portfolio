@@ -1,31 +1,53 @@
 ---
 name: security-review
-description: Use for review of diffs affecting web/API security, authentication, authorization, database, sessions/cache, integrations, secrets, cloud deployment, or dependencies. Produce scoped findings and a security verdict; not functional completion evidence.
+description: Use after a meaningful implementation slice or before merge when the diff touches untrusted input, authentication or authorization, filesystem operations, persistence, external processes or services, secrets, sensitive logging, deployment, or dependencies. Produces a security verdict; does not replace functional verification or completion evidence.
 ---
 
 # Security Review
 
-Review the actual diff, its callers, consumers, configuration, and relevant current contracts. Do not treat old examples as adopted policy.
+Own a security-focused verdict on the actual diff.
 
-## Review sequence
+## Review
 
-1. Read the approved security acceptance requirements or establish the actual affected trust boundaries.
-2. Inspect applicable risks:
-   - HTTP input validation, injection, authN/authZ, IDOR, CSRF, XSS and session handling
-   - API DTO/error/log disclosures, cookies, CORS and rate/resource limits
-   - PostgreSQL/Flyway compatibility, transaction integrity, Redis/session/cache isolation
-   - outbound request constraints, secrets, webhook authenticity and SSRF (when relevant)
-   - CI/CD identity boundaries, environment separation, cloud permissions and exposed artifacts
-   - dependency necessity, provenance, pinned manifests and severe known vulnerabilities
-3. Trace security requirements to code and verification evidence.
-4. Run only available applicable checks or report why they were not available.
-5. Classify findings with precise affected paths and actionable remediation.
+1. Read the authoritative design security requirements (from `security-threat-assessment`) when they exist, and the project's security conventions.
+2. Inspect the diff and callers, not only changed lines.
+3. Review applicable boundaries:
+   - runtime validation at HTTP/API, IPC, CLI, and file input
+   - authentication, per-resource authorization, session, CSRF/CORS, and output encoding
+   - path root, traversal, symlink/junction, collision, and destructive-operation safety
+   - query parameterization, transaction ordering, and recovery consistency
+   - external command argument construction and resource bounds
+   - outbound requests: SSRF, timeouts, response validation
+   - remote data minimization, TLS, credentials, logs, and error disclosure
+   - deployment identity, environment protection, and CI exposure
+   - new dependency necessity, lockfile, maintenance, and severe vulnerabilities
+4. Run available security/static scans relevant to the changed stack. Report unavailable tools rather than fabricating a pass.
+5. Trace every threat-assessment requirement to code and evidence; flag silent omissions.
 
 ## Report
 
-| Severity | Finding / boundary | Evidence | Required action or accepted risk |
-|---|---|---|---|
+```markdown
+## Security Review — [slice]
 
-Verdict: **block**, **proceed after fixes**, or **proceed**, explicitly scoped to reviewed changes. Missing scans or unverified endpoints remain disclosed.
+### Scope
+[paths and boundaries]
 
-Use `receive-code-review-rigor` to process contested findings and `evidence-before-completion` for completion claims. A security verdict never substitutes for tests or behavior verification.
+### Findings
+- Critical: exploitable loss, exposure, arbitrary access/execution, or recovery break
+- Important: missing required defense or meaningful weakening
+- Observation: non-blocking defense-in-depth
+
+### Requirement trace
+[requirement → implementation/evidence]
+
+### Verdict
+block | proceed after fixes | proceed
+```
+
+Use `receive-code-review-rigor` to process disputed findings. A security verdict is not proof that functional requirements or test suites pass; use `evidence-before-completion` for those claims.
+
+## Done when
+
+- Every security-relevant changed boundary was inspected.
+- Findings cite concrete paths or symbols and have a disposition.
+- The verdict scope and any unavailable scan are explicit.

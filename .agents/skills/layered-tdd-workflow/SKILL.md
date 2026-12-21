@@ -1,19 +1,17 @@
 ---
 name: layered-tdd-workflow
-description: Use when the user explicitly requests a fail-first TDD workflow. TDD is optional; ordinary regression tests may be written during implementation without invoking this skill.
+description: Use only when the user explicitly requests TDD or fail-first tests for a change. Do not trigger by risk level, Brief/Phase assurance, or bug fixes alone; ordinary test authoring follows project policy through test-selection-and-verification.
 ---
 
 # Layered TDD Workflow
 
-Own the fail-first loop when the user **explicitly requests TDD**. General test authoring can happen during implementation when useful; this skill does not control that timing.
+Own the fail-first loop when the user **explicitly requests TDD**. Ordinary test authoring timing is project policy (`test-selection-and-verification` § Project verification policy); this skill does not control it.
 
 ## Applicability
 
-Use fail-first only when:
+Use fail-first only when the user explicitly requests TDD or fail-first tests for this change.
 
-- The user explicitly requests TDD or fail-first tests for this change.
-
-Risk level, Domain/Application scope, persistence/recovery/concurrency/security contracts, and bug fixes do not trigger this skill by themselves. Select tests matching the changed contract with `test-selection-and-verification`; no universal TDD rule applies. Unit tests are not mandatory merely because a function is pure; fail-first is not required there.
+Risk level, Domain/Application scope, persistence/recovery/concurrency/security contracts, and bug fixes do not trigger this skill by themselves. Select ordinary tests matching the changed contract with `test-selection-and-verification`. Unit tests are not mandatory merely because a function is pure.
 
 For behavior-preserving refactors, use existing safety nets through `refactoring-workflow`.
 
@@ -25,13 +23,13 @@ For behavior-preserving refactors, use existing safety nets through `refactoring
 4. Make the smallest production change that satisfies the behavior.
 5. Run the target and confirm it passes.
 6. Refactor while keeping the target green.
-7. Use `test-selection-and-verification` for appropriate tests, builds, integrations and browser checks.
+7. Use `test-selection-and-verification` for the work-stage checks and any broader suite the user requested.
 
 Test behavior, not private implementation details:
 
 - Domain: pure unit tests.
 - Application: fake ports and observable use-case results.
-- Infrastructure/PostgreSQL/Redis/HTTP: integration tests at relevant adapter boundaries.
+- Infrastructure/filesystem/database: integration tests at real adapter boundaries.
 - UI logical behavior: component tests for DOM semantics, accessibility, keyboard/focus transitions, and state outcomes; use E2E only when the logical behavior requires a real browser or built application.
 
 Visual appearance is not a TDD target. Do not create fail-first tests for screenshots, pixel diffs, computed styles, actual layout geometry, paint order, stacking, cascade, or hover/focus appearance.

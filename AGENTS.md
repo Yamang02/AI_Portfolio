@@ -14,14 +14,11 @@
 - Squash-merge work-branch PRs; merge `dev` → `staging` → `main` promotions and hotfix back-merges with a merge commit.
 
 ## Skill authority
-- `.agents/skills/` is the canonical skill location. Do not use retired `.cursor/skills/` routing.
-- Review: `request-code-review`, `receive-code-review-rigor`.
-- Design/plan: `creative-design-brainstorm`, `implementation-plan-authoring`, `epic-lifecycle`.
-- Execution: `plan-execution-checkpoints`, `evidence-before-completion`.
-- Language: `react-stack`, `typescript-stack` where applicable.
-- Debugging/refactoring: `systematic-debugging`, `refactoring-workflow`.
-- SQL schema: `database-schema-design`.
-- Apply project-specific paths, stages, commands, and runtime constraints from `docs/dev/development.md` over stale ClipTagger examples in imported skills. Unknown policy is unresolved, not implied.
+- `agent-workflow/` and the copies in `.agents/skills/` and `.claude/skills/` are installed from the private YamangAgentSkill repository. `yamang-agent-skill.json` in each folder records the source revision and the installed skills. Never edit the installed copies; change the source and reinstall. `node agent-workflow/scripts/install-skills.mjs --check` detects edits.
+- `ep`, `br`, `rv`, `imp`, `pm` and `co` come from `agent-workflow/` and run only on explicit invocation. `agent-workflow.config.json` owns this project's paths, check commands, policies and role skills for them.
+- An explicit `/imp` request includes committing its verified changes through `gc`. Push, merge and branch creation still need separate authorization.
+- Skills own when and how to work. Project paths, stages, commands and coding rules come from `docs/dev/`, which takes precedence. Unknown policy is unresolved, not implied.
+- Verification policy (test authoring timing, running-app observation): [Development](docs/dev/development.md#verification-policy).
 
 ## Documentation authority
 - `docs/README.md` routes active product, development, and workflow documents.
@@ -30,7 +27,7 @@
 - `docs/workflow/` and `docs/epic/`: active planning/execution context.
 - `docs/dev/conventions.md`: cross-stack conventions; `docs/dev/frontend/` and `docs/dev/backend/` own stack-specific conventions. Skills govern when/how to work, not the coding rules themselves.
 - Code is authoritative for current implementation; historic epics are not present-day technical authority.
-- Active work discovery: enumerate files in `docs/workflow/briefs/` and top-level `E##.*` folders in `docs/epic/`. Root `README.md` files contain writing rules, never manually maintained status indexes.
+- Active work discovery: enumerate Brief files and directories in `docs/workflow/briefs/` and top-level `E##.*` folders in `docs/epic/`. Root `README.md` files contain writing rules, never manually maintained status indexes.
 - Do not search or read `docs/epic/archive/` unless the user explicitly requests past records, recovery, comparison, or archival. Archived work is not current execution context.
 - `docs/technical/` remains a reference library, not an automatic migration target. Legacy issues and backlog archives are historical, not default work context.
 

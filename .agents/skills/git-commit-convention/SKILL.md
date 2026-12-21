@@ -5,7 +5,7 @@ description: Use when creating a git commit — enforces Conventional Commits fo
 
 # Git Commit Convention
 
-Enforce consistent, machine-parseable, human-readable commit messages. Distilled from GC-01 (rules 03–05, 07).
+Enforce consistent, machine-parseable, human-readable commit messages. A project commit policy (in the consumer `AGENTS.md` or Dev SSOT) may specialize body content, language, or scope vocabulary; it does not relax the commit unit or branch safety rules.
 
 ## Instructions
 
@@ -65,6 +65,7 @@ BREAKING CHANGE: {description}
 | `Refs: E##/P##` | When the commit belongs to an epic/phase. |
 | `Refs: #{issue}` | When linked to a tracked issue. |
 | `BREAKING CHANGE` | When backward compatibility breaks. |
+| Agent attribution | When the host or project requires an attribution trailer, add exactly the one it specifies. |
 
 ### 6. Full example
 
@@ -94,22 +95,22 @@ Trivial change — header only:
 style(ui): fix button padding inconsistency
 ```
 
-### 7. Encoding (Windows / non-ASCII bodies)
+### 7. Encoding (non-ASCII messages)
 
-The console here runs codepage 949, so a Korean body passed inline via `git commit -m` can be encoded as CP949 and then read back as UTF-8. Invalid sequences become U+FFFD and **the original text is unrecoverable from the commit object** (this destroyed the body of `c1f63467`).
+On consoles with a legacy codepage (for example Windows CP949), a non-ASCII body passed inline via `git commit -m` can be encoded in that codepage and then read back as UTF-8. Invalid sequences become U+FFFD and the original text is unrecoverable from the commit object.
 
 Whenever the message contains non-ASCII characters:
 
-1. Write the full message to a UTF-8 file with a file-writing tool — not `echo`, not a heredoc.
-2. Commit with `git commit -F <file>`.
-3. Verify before moving on: `git log -1 --format=%B` should show intact text, and the message must contain no `U+FFFD`.
+1. Write the full message to a UTF-8 file with a file-writing tool, or pass it through a UTF-8 stdin/heredoc that the shell is known to preserve.
+2. Commit with `git commit -F <file>` (or `-F -`).
+3. Verify before moving on: `git log -1 --format=%B` shows intact text, and the message contains no U+FFFD.
 
-Repo-local `i18n.commitEncoding` / `i18n.logOutputEncoding` are set to `utf-8`, but that only labels and displays — it does not repair bytes that were already mangled on the way in.
+`i18n.commitEncoding` / `i18n.logOutputEncoding` only label and display; they do not repair bytes that were already mangled on the way in.
 
 ## Red flags
 
 - Creating or switching branches without an explicit user request in the current turn.
-- Passing a non-ASCII commit body inline with `-m` on Windows.
+- Passing a non-ASCII commit body inline with `-m` on a legacy-codepage console.
 - Mixing unrelated changes in one commit.
 - Subject describes activity ("worked on", "changed") instead of outcome.
 - Body restates the diff instead of explaining why.
@@ -122,6 +123,4 @@ Repo-local `i18n.commitEncoding` / `i18n.logOutputEncoding` are set to `utf-8`, 
 - Header follows `{type}({scope}): {subject}` within 50 chars.
 - Body (if present) explains why in natural language — self-contained, no rule IDs.
 - Required trailers are present.
-- Non-ASCII messages were passed via `git commit -F` and verified free of U+FFFD.
-
-<!-- Aligned with basis as of 2026-03 -->
+- Non-ASCII messages were passed via a file or verified stdin and are free of U+FFFD.
