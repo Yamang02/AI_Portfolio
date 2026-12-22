@@ -113,6 +113,9 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         content: writing.content,
         publishedAt: writing.publishedAt,
         coverAssetId: writing.coverAssetId,
+        kdcCode: writing.kdcCode,
+        createdAt: writing.createdAt,
+        updatedAt: writing.updatedAt,
       })
       .from(writing)
       .where(and(eq(writing.publicId, publicId), publishedPredicate(writing)))
@@ -195,6 +198,9 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .map((item) => mapNamedReference(item.id, item.name))
         .filter((item): item is NamedReference => item !== undefined),
       series: memberships,
+      ...(root.kdcCode !== null ? { kdcCode: root.kdcCode } : {}),
+      ...(root.createdAt !== null ? { createdAt: root.createdAt.toISOString() } : {}),
+      ...(root.updatedAt !== null ? { updatedAt: root.updatedAt.toISOString() } : {}),
       ...(safeContent !== null ? { body: safeContent } : {}),
       related,
     };

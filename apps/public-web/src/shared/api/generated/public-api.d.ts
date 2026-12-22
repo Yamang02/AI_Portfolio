@@ -643,7 +643,11 @@ export interface components {
             /** @description Markdown text. */
             body?: string;
             coverUrl?: string;
+            /** Format: date-time */
+            createdAt?: string;
             excerpt?: string;
+            /** @description KDC three-digit class code. */
+            kdcCode?: string;
             publicId: string;
             /**
              * Format: date-time
@@ -658,6 +662,8 @@ export interface components {
             title?: string;
             /** @enum {string} */
             type: "article" | "dev_log" | "essay" | "note";
+            /** Format: date-time */
+            updatedAt?: string;
         };
         WritingFacetsDto: {
             /** @description Projects the listed posts link to, in either direction. */

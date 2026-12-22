@@ -63,6 +63,9 @@ export const writing = pgTable('writing', {
   coverAssetId: integer('cover_asset_id'),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  kdcCode: text('kdc_code'),
+  createdAt: timestamp('created_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  updatedAt: timestamp('updated_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const series = pgTable('series', {

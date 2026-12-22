@@ -14,6 +14,9 @@ export type Writing = {
   readonly excerpt?: string;
   readonly coverUrl?: string;
   readonly publishedAt?: string;
+  readonly kdcCode?: string;
+  readonly createdAt?: string;
+  readonly updatedAt?: string;
   readonly technologies: readonly string[];
   readonly technologyIds: readonly string[];
   readonly tags: readonly string[];
