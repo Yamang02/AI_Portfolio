@@ -3,6 +3,7 @@ import { getProject } from '@/entities/project/api';
 import { listWriting } from '@/entities/writing/api';
 import { ProjectDetail } from '@/views/project-detail';
 import { breadcrumbList, JsonLd, metaDescription, shareMetadata } from '@/shared/seo';
+import { ContentViewEvent } from '@/shared/analytics';
 import { visibleRelations } from '../../related';
 
 export async function generateMetadata({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
@@ -25,6 +26,7 @@ export default async function Page({ params }: Readonly<{ params: Promise<{ publ
   const writings = await listWriting({ project: [project.publicId] });
   return <>
     <JsonLd data={breadcrumbList([{ name: '프로젝트', path: '/projects' }, { name: project.title, path }])} />
+    <ContentViewEvent kind="project" publicId={project.publicId} title={project.title} />
     <ProjectDetail project={{ ...project, related: await visibleRelations(project.related) }} writingCount={writings.total} />
   </>;
 }

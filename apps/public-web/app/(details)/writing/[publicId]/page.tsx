@@ -4,6 +4,7 @@ import { getSeries } from '@/entities/series/api';
 import { WritingDetail } from '@/views/writing-detail';
 import { getResumePage } from '@/entities/resume/api';
 import { articleData, breadcrumbList, JsonLd, metaDescription, shareMetadata } from '@/shared/seo';
+import { ContentViewEvent } from '@/shared/analytics';
 import { visibleRelations } from '../../related';
 
 export async function generateMetadata({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
@@ -35,6 +36,7 @@ export default async function Page({ params, searchParams }: Readonly<{
       articleData({ path, title, description: writing.summary, image: writing.coverUrl, publishedAt: writing.publishedAt, authorName: resume?.name }),
       breadcrumbList([{ name: '글', path: '/writing' }, { name: title, path }]),
     ]} />
+    <ContentViewEvent kind="writing" publicId={writing.publicId} title={title} />
     <WritingDetail writing={{ ...writing, related }} series={series} />
   </>;
 }
