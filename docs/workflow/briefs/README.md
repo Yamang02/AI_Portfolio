@@ -1,12 +1,12 @@
 # Brief 작성 규칙
 
-단일 범위에서 독립적으로 구현·검증할 수 있는 **활성 Brief 파일**만 이 디렉터리에 둔다. 별도의 수동 목록은 관리하지 않는다.
+단일 범위에서 독립적으로 구현·검증할 수 있는 **활성 Brief**만 이 디렉터리에 둔다. 별도의 수동 목록은 관리하지 않는다.
 
 ## 파일
 
-- 경로: `docs/workflow/briefs/YYYY-MM-DD-<topic>.md`
-- 새 Brief는 [템플릿](../../templates/brief.md)을 기본 출발점으로 사용한다.
-- 하나의 파일이 배경·승인된 설계·영향 경계·Tasks·Acceptance·검증 증거·상태를 소유한다.
+- 새 Brief 경로: `docs/workflow/briefs/YYYY-MM-DD-<topic>/` 아래 `Readme.md`, `plan.json`, `report.json` ([agent-workflow](../../../agent-workflow/README.md#layout-it-expects), `br` 스킬).
+- 기존 단일 파일 Brief(`YYYY-MM-DD-<topic>.md`)는 기존 형식으로 유지·수정한다.
+- 하나의 Brief가 배경·승인된 설계·영향 경계·Tasks·Acceptance·검증 증거·상태를 소유한다.
 - 이미 활성 Epic Phase가 소유하는 일을 중복 Brief로 만들지 않는다.
 - 여러 영역의 단계적 변경이나 독립 Phase가 필요하면 Epic으로 분류한다.
 - 확정된 Product/Dev 규칙은 해당 SSOT로 이관하고 Brief에만 남기지 않는다.

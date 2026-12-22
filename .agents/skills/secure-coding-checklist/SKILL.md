@@ -1,36 +1,62 @@
 ---
 name: secure-coding-checklist
-description: Use while implementing code that touches API inputs, authentication, authorization, persistence, external services, secrets, sensitive data, deployment, or dependencies. Apply design-time security controls; does not replace final security review.
+description: Use during implementation when code handles untrusted input (HTTP/API, IPC, files, media), authentication or authorization, filesystem paths or destructive operations, persistence, external processes or services, secrets, sensitive logs, deployment, or new dependencies. Applies coding-time controls; does not perform final security review.
 ---
 
 # Secure Coding Checklist
 
-Apply only to the changed threat boundaries. Ground controls in current source and applicable requirements.
+Apply only sections touched by the change. Ground controls in current source, the approved design's security requirements, and the project's security conventions.
+
+## Boundary input
+
+- Validate type, length, range, identifiers, enum membership, payload shape, and required relationships at the system boundary (HTTP/API, IPC, CLI, file import).
+- Treat static types as compile-time help, not runtime validation of external data.
+- Return stable errors without internal paths, SQL details, secrets, or stack traces.
 
 ## HTTP/API and browser
 
-- Validate untrusted input types, bounds, identifiers, query parameters, and payload shape at runtime.
-- Enforce authentication and per-resource authorization server-side; the UI hiding an action is not authorization.
-- Check CSRF, CORS, session cookies, XSS/HTML rendering, upload bounds and error disclosure where applicable.
-- Do not expose internal IDs, stack traces, sensitive payloads, or secrets through public DTOs, logs, or client bundles.
-- Confirm rate/resource limits when an endpoint triggers expensive external or AI calls.
+- Enforce authentication and per-resource authorization server-side; hiding an action in the UI is not authorization.
+- Check CSRF, CORS, session cookies, XSS/HTML rendering, and upload bounds where applicable.
+- Do not expose internal IDs, sensitive payloads, or secrets through public DTOs, logs, or client bundles.
+- Apply rate/resource limits when an endpoint triggers expensive external or AI calls.
 
-## Persistence, cache, integrations
+## Filesystem and media
+
+- Resolve and validate paths against the intended root before move, delete, overwrite, or import.
+- Account for symlinks/junctions, name collisions, partial copies, and cross-volume moves.
+- Use recoverable or staged operations where the product contract requires recovery.
+- Validate media size/type before expensive parsing; never trust an extension alone for security decisions.
+
+## Persistence and cache
 
 - Use parameterized queries and domain validation; retain transactional and relational invariants.
-- Plan Flyway changes for existing data, compatibility, and rollback/recovery. Avoid accidental destructive updates.
-- Preserve explicit Port/Adapter boundaries for Redis and external integrations as established in the repository. Do not reintroduce framework cache annotations based on old examples.
-- Use timeouts, response validation and bounded retries for outbound requests; review SSRF and webhook authenticity where applicable.
+- Keep filesystem and database ordering consistent with the documented transaction/recovery contract.
+- Plan schema changes for existing data, compatibility, and rollback/recovery (`database-schema-design`); do not silently discard data.
+- Preserve the project's established port/adapter boundaries for caches and integrations.
 
-## Deployment and secrets
+## External process and network
 
-- Keep secrets in approved runtime/CI secret stores, never tracked files or application logs.
-- Scope AWS/GCP identity privileges and confirm protected environment/branch boundaries for release changes.
-- Restrict sensitive CI outputs, artifacts and failure messages.
-- Inspect dependency provenance and vulnerabilities before adding packages; update matching manifests and lockfiles.
+- Pass process arguments as an argument array; do not construct shell command strings from input.
+- Bound time, output, retries, and resource consumption where malformed input can hang work.
+- Validate outbound responses; review SSRF and webhook authenticity where applicable.
+- Minimize data sent to remote services and use TLS.
 
-## Verification and handoff
+## Secrets and deployment
 
-- Use the targeted tests, static analysis and runtime checks warranted by the change.
-- Document controls that cannot be exercised and any explicit accepted risks.
-- `security-review` owns the diff-level security verdict; `evidence-before-completion` owns completion claims.
+- Keep credentials in approved runtime/CI secret stores, never tracked files; redact them from logs and errors.
+- Scope provider identities to least privilege and confirm protected environment/branch boundaries for release changes.
+- Restrict sensitive CI outputs, artifacts, and failure messages.
+
+## Dependencies
+
+- Prefer existing capability.
+- Inspect provenance, maintenance, and known severe vulnerabilities before adding a dependency.
+- Update and preserve matching manifests and lockfiles.
+- Use established libraries for security-sensitive parsing or cryptography.
+
+## Done when
+
+- Every applicable design-time security requirement is implemented or explicitly risk-accepted.
+- Controls that cannot be exercised are documented.
+- No introduced input, path, command, persistence, secret, or dependency hazard remains hidden.
+- Final diff assessment is left to `security-review`; completion claims to `evidence-before-completion`.

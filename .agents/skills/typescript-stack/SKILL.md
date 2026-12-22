@@ -1,19 +1,19 @@
 ---
 name: typescript-stack
-description: Use when writing or reviewing TypeScript for AI_Portfolio naming, type safety, immutability, error modeling, and module boundaries. React component and hook conventions belong to react-stack; verification lane selection and completion claims belong elsewhere.
+description: Use when writing or reviewing TypeScript for naming, type safety, immutability, error modeling, and module boundaries. React component and hook conventions belong to react-stack; verification lane selection and completion claims belong elsewhere.
 ---
 
 # TypeScript Stack
 
-Own TypeScript-specific code decisions.
+Own TypeScript-specific code decisions. The project's frontend/backend conventions (Dev SSOT) and enforced lint rules take precedence where they are more specific.
 
 ## Naming and files
 
 - Values and functions: `camelCase`.
 - Types, interfaces, classes, enums: `PascalCase`.
 - True module constants: `UPPER_SNAKE_CASE`.
-- Directories: project-local `kebab-case`.
-- Follow the role naming already enforced by the active frontend conventions; do not invent a second filename taxonomy.
+- Directories: the project's existing convention (commonly `kebab-case`).
+- Follow the role naming already enforced by the project's conventions; do not invent a second filename taxonomy.
 - Keep snake_case at external serialization/DB boundaries and map it before domain/application use.
 
 ## Type safety
@@ -33,9 +33,9 @@ Own TypeScript-specific code decisions.
 
 ## Composition
 
-- Load `react-stack` for React components, hooks, accessibility, and FSD placement.
-- Use `layered-tdd-workflow` only when the user explicitly requests TDD; write relevant regression tests during implementation when justified by the behavior or risk.
-- Use `test-selection-and-verification` for target/fast/full lane selection.
+- Load `react-stack` for React components, hooks, accessibility, and UI placement.
+- Use `layered-tdd-workflow` only when the user explicitly requests TDD; otherwise test authoring follows project policy.
+- Use `test-selection-and-verification` for lane selection.
 - Use `evidence-before-completion` for success claims.
 
 ## Done when

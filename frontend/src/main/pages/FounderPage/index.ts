@@ -1,1 +1,0 @@
-export { FounderPage } from './FounderPage';

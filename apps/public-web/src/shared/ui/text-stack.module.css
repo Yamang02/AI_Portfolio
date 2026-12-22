@@ -1,0 +1,25 @@
+.captionLine { line-height: 16px; }
+.bodySmLine { line-height: 20px; }
+.bodySmSummaryLine { line-height: 22px; }
+.heading3Line { line-height: 24px; font-weight: 600; }
+.bodyMdLine { line-height: 24px; }
+/* 8px ink gap - 2px caption bottom inset - 4.5px heading3 top inset = 1.5px. */
+.captionToHeading3 { margin-top: 1.5px; }
+/* 8px ink gap - 2.5px body-sm bottom inset - 4.5px heading3 top inset = 1px. */
+.bodySmToHeading3 { margin-top: 1px; }
+/* 10px ink gap - 2.5px heading3 bottom inset - 6px body-sm top inset = 1.5px. */
+.bodySmAfterHeading3 { margin-top: 1.5px; }
+/* A body-sm line led by a 16px icon: its top ink is the icon, centered in the 20px line box. */
+.iconLineAfterHeading3 { --icon-line-ink-top-inset: 3px; margin-top: calc(10px - 2.5px - var(--icon-line-ink-top-inset)); }
+/* 10px ink gap - 2.5px heading3 bottom inset - 7px body-sm summary top inset = 0.5px. */
+.bodySmSummaryAfterHeading3 { margin-top: 0.5px; }
+/* 10px ink gap - 2.5px heading3 bottom inset - 6.5px body-md top inset = 1px. */
+.bodyMdAfterHeading3 { margin-top: 1px; }
+/* 12px metadata-ink-to-chip-box gap - 1px metadata bottom inset = 11px. */
+.bodySmAfterMetadata { margin-top: 11px; }
+/* 16px thumbnail-to-ink target - variable body-sm first-ink top inset. */
+.bodySmCardTop { margin-top: calc(16px - var(--body-sm-card-top-ink-inset, 7.5px)); }
+/* 16px summary-ink-to-chip-box gap - 1px summary bottom inset = 15px. */
+.bodySmAfterCardSummary { margin-top: 15px; }
+/* 16px title-ink-to-chip-box gap - 2.5px measured heading bottom inset = 13.5px. */
+.chipAfterCardTitle { margin-top: 13.5px; }

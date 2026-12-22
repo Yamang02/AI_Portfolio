@@ -1,0 +1,8 @@
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-spacing-3); height: 44px; }
+.row + .row { border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
+.row > a { font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); font-weight: var(--ds-text-body-md-weight); text-decoration: none; }
+.relatedRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.relatedRow > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.relatedRow.noPeriod { grid-template-columns: minmax(0, 1fr); }
+.row > a:hover, .row > a:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
+.row .period { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-variant-numeric: tabular-nums; white-space: nowrap; }

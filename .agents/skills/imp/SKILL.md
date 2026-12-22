@@ -5,19 +5,43 @@ description: Use only when the user explicitly invokes IMP or imp to implement a
 
 # IMP — Plan Implementation
 
-Execute an approved Brief, Epic Phase, or explicitly selected Tasks. This skill is the user-facing entrypoint; `plan-execution-checkpoints` owns the execution procedure, verification checkpoints, and status updates.
+Execute one existing plan unit: an Epic Phase, a Brief, or explicitly selected Tasks of one. `/br` and `/ep` author plans, `/rv` reviews them, `/imp` executes, `/pm` orchestrates and reviews, `/co` closes out.
 
-## Workflow
+Read `agent-workflow.config.json` at the project root first. `config.*` below means its keys. A role in `config.skills` that is absent means that step is skipped.
 
-1. Resolve the explicitly supplied Brief, Epic Phase, or Task IDs. Use an unambiguous active artifact from the current conversation when no path is supplied; do not invent a target.
-2. Load and follow `plan-execution-checkpoints`. Read the owning artifact, relevant Product/Dev SSOT, and current implementation. Honor existing dependencies and implementation scope.
-3. Before implementing changed responsibilities, verify the artifact's **Ownership & Boundaries** against current SSOT, actual owners, public contracts, and native/library APIs. For a missing or contradicted owner, repair a minor Plan drift with evidence or surface a blocking decision; never silently introduce a competing owner.
-4. Implement only the selected scope. Load language, debugging, refactoring, or security skills only when their descriptions directly apply. Do not create a duplicate Brief, Epic, or architecture authority.
-5. Inspect the diff against acceptance, dependencies and ownership. Use `test-selection-and-verification` for appropriate tests, builds, integrations and actual browser behavior where relevant; use `evidence-before-completion` before claiming completion. Record unavailable verification as unverified.
-6. Update Task/Phase status only where the inspected evidence supports it. Summarize implemented scope, verification results, unfinished conditions, and any corrected ownership claim. Update the Product/Dev SSOT required by the implemented change alongside its code; leave final reconciliation, archive-oriented documentation cleanup, and archival to an explicit `/co` request. Do not commit, push, merge, create or switch branches, or open a worktree without separate authorization.
+## Resolve the target
+
+Accept a plan path, a unit id (`E271/P03`), an Epic Phase directory entry, or a Brief directory. Use an unambiguous active artifact from the conversation when none is given. Never invent a target. If the user asks for implementation without any plan, do not fabricate one; work normally or ask for `/br`.
+
+- `phases/P##.plan.json` or a Brief `plan.json` → **JSON mode**.
+- A Markdown Phase (`P##.<name>.md`) or a single-file Markdown Brief → **Markdown mode**.
+
+## JSON mode
+
+Follow `config.paths.workerContract` (the worker contract) exactly. In short:
+
+1. Read the plan, the contract, `config.paths.projectRules`, and only the anchors the plan names.
+2. Verify `after`, `gates`, and the plan's premises against the code before editing. Verify `owners` against current authority, public contracts, and native or library APIs.
+3. Implement only the plan's tasks inside its file reservation. Load language, debugging, or security skills only when their descriptions directly apply.
+4. Inspect your actual diff against every `accept` item. Run the plan's `checks` (selection rules: `config.skills.verification`). Apply `config.skills.completion` before claiming any item `met`.
+5. Update the SSOT the change requires in the same change.
+6. Write the report, run `check-reports` on the unit, then commit through `config.skills.commit` only if checks passed.
+7. Reply with one line: `<STATE> <report path>`.
+
+When the user selected only some Tasks, report the others as `unverified` with note `not selected` and use `state: "partial"`.
+
+## Markdown mode (existing Markdown plans)
+
+1. Read the whole Phase or Brief. For an Epic Phase read its header, Input contract, and the Handoff record of each predecessor; verify the Input contract against the code. Stay inside its owned files.
+2. Confirm each Task has outcome, scope, acceptance, verification, and dependencies; repair small drift in the owning document before continuing.
+3. Before a Task that adds or moves responsibility, compare its Ownership & Boundaries with current authority, public contracts, native or library capability, and code. A missing or contradicted owner stops that slice for a decision.
+4. Per Task: implement within scope, run the work-stage checks, inspect the diff against every acceptance item, apply `config.skills.completion`, and only then mark the Task complete.
+5. Finalize: remove temporary code and logs; classify leftovers as fix-now, defer-with-risk, or backlog (`config.paths.backlog`); update required SSOT alongside code; fill the Phase Handoff record (built, deviations, open issues, commands with exit codes) even if you remember the work; correct the Output contract and mark affected successors when reality differs.
+6. Commit through `config.skills.commit` after checks pass.
 
 ## Boundaries
 
-- `/br` and `/ep` author plans; `/rv` performs a read-only pre-execution review; `/imp` executes an existing plan; `/co` performs explicit closeout and archival. Keep these responsibilities separate.
-- This skill does not replace `plan-execution-checkpoints`, `evidence-before-completion`, or stack-specific skills.
-- If a user requests implementation without a written Brief/Phase, do not fabricate one solely to satisfy this skill. Use the ordinary implementation workflow or ask for an explicit planning request only when the work genuinely needs a plan.
+- Never expand scope silently or create a competing plan or owner.
+- Do not push, merge, move bookmarks, create or switch branches, or open a worktree without separate authorization.
+- Leave final reconciliation and archival to an explicit `/co`.
+- Running-app observation stays in the user verification lane unless `config.policies` say otherwise.

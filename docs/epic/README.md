@@ -1,4 +1,4 @@
-﻿# 에픽 (Epic)
+# 에픽 (Epic)
 
 에픽·Phase 마크다운은 **의도한 현재 상태**를 담는다. 변경 이력은 Git에만 둔다 (`epic-lifecycle`, DC-05).
 
@@ -17,10 +17,12 @@ docs/epic/archive/
   legacy-epics/                 # 과거 E## 규칙 이전 문서
 ```
 
+새 에픽은 [agent-workflow](../../agent-workflow/README.md#layout-it-expects) 레이아웃(`Readme.md`, `phases/P##.plan.json`, `reports/P##.json`)으로 작성한다. 기존 Markdown Phase 에픽은 위의 기존 형식을 유지한다.
+
 ## E## 번호 부여
 
 1. `docs/epic/`와 `docs/epic/archive/`의 **디렉터리명**에서 `E##` 정수를 모은다.
-2. 새 에픽 id = **전체 최댓값 + 1** (2026-04-03 기준 다음 신규 에픽은 **E07**).
+2. 새 에픽 id = **전체 최댓값 + 1**.
 
 **번호 충돌:** 활성 `E02.2026-04-02_infrastructure-as-code`와 아카이브 `E02.2026-03-30_backend-sonarqube-resolution`처럼 **같은 `E##` 접두가 날짜·주제별로 공존**할 수 있다. 식별은 항상 **`E##.YYYY-MM-DD_{이름}` 전체 경로**로 한다.
 
@@ -37,13 +39,13 @@ docs/epic/archive/
 ### 새 에픽 (CREATE_EPIC)
 
 1. 다음 `E##` 계산 (위 번호 규칙).
-2. `docs/epic/E##.YYYY-MM-DD_{epic-name}/` 생성, `Readme.md`에 목표·배경·특이점·Phase 목록·상태 체크리스트.
-3. 팀 규칙에 맞게 브랜치: 예 `epic/E##-{scope}`.
+2. `docs/epic/E##.YYYY-MM-DD_{epic-name}/` 생성, `Readme.md`와 Phase plan을 [ep 스킬](../../.agents/skills/ep/SKILL.md)에 따라 작성한다. Phase는 에이전트 하나가 한 번에 끝내는 인계 단위다.
+3. 브랜치/Worktree는 사용자 명시 승인 때만 생성한다. 문서 작성은 현재 브랜치에서 수행한다.
 
 ### 새 Phase (CREATE_PHASE)
 
-1. 동일 에픽 폴더에서 `P##.{phase-name}.md` 추가 (목표·구현 상세·체크리스트).
-2. 에픽 `Readme.md`에 링크·체크박스 갱신.
+1. 새 형식 에픽은 `phases/P##.plan.json`을 추가한다. 기존 Markdown 에픽은 같은 폴더에 `P##.{phase-name}.md`를 추가한다 (상태와 인계, 먼저 읽을 것, 입력 계약, 목표와 소유 경계, Tasks, 출력 계약, Handoff record, 사용자 검증).
+2. 에픽 `Readme.md`를 갱신한다. 새 형식의 진행 표는 `node agent-workflow/scripts/render-reports.mjs <에픽 폴더> --write`로 만들고, 기존 형식은 링크·체크박스를 고친다.
 
 ### 아카이브 (ARCHIVE_EPIC)
 

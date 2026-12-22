@@ -1,0 +1,116 @@
+{
+  "$schema": "./agent-workflow/config.schema.json",
+  "schema": "agent-workflow.config/v1",
+  "project": "ai-portfolio",
+  "language": "ko",
+  "paths": {
+    "epics": "docs/epic",
+    "briefs": "docs/workflow/briefs",
+    "epicIndex": null,
+    "briefIndex": null,
+    "archive": {
+      "epic": "docs/epic/archive",
+      "brief": "docs/epic/archive/brief"
+    },
+    "backlog": "docs/backlog.md",
+    "projectRules": [
+      "AGENTS.md"
+    ],
+    "workerContract": "agent-workflow/worker-contract.md"
+  },
+  "naming": {
+    "epicPrefix": "E"
+  },
+  "authority": {
+    "roots": [
+      "docs/product",
+      "docs/dev",
+      "docs/contracts"
+    ],
+    "routing": [
+      "docs/README.md",
+      "docs/dev/README.md#find-the-owner",
+      "AGENTS.md#documentation-authority"
+    ]
+  },
+  "vcs": {
+    "tool": "git",
+    "changedFiles": "git diff --name-only {base} {result}"
+  },
+  "checks": [
+    {
+      "id": "public-web",
+      "paths": [
+        "apps/public-web/**"
+      ],
+      "commands": [
+        "npm run check:frontend",
+        "npm run test:frontend",
+        "npm run build:frontend"
+      ]
+    },
+    {
+      "id": "public-api",
+      "paths": [
+        "apps/public-api/**"
+      ],
+      "commands": [
+        "npm run check:api",
+        "npm run test:api",
+        "npm run build:api"
+      ]
+    },
+    {
+      "id": "profile",
+      "paths": [
+        "apps/profile/**"
+      ],
+      "commands": [
+        "npm run typecheck:profile",
+        "npm run test:profile",
+        "npm run build:profile"
+      ]
+    },
+    {
+      "id": "agent-workflow",
+      "paths": [
+        "agent-workflow.config.json",
+        "docs/epic/**",
+        "docs/workflow/briefs/**"
+      ],
+      "commands": [
+        "node agent-workflow/scripts/check-reports.mjs",
+        "node agent-workflow/scripts/install-skills.mjs --check"
+      ]
+    }
+  ],
+  "humanLanes": {
+    "userVerificationHeading": "## 사용자 검증"
+  },
+  "policies": [
+    "테스트는 동작이나 위험이 근거가 될 때 구현 중에 작성한다. TDD는 명시 요청에만 적용한다.",
+    "Agent는 선언된 Playwright E2E와 로컬 HTTP 확인을 실행할 수 있다. 실행 중 화면의 시각 판단은 사용자 검증 lane에 두며 완료를 막지 않는다.",
+    "test:api:integration과 test:e2e:frontend:api는 일회용 로컬 contract DB에서만 실행하고 운영 DB에 연결하지 않는다.",
+    "전체 Schema·Migration·Role·GRANT·View는 Portfolio_Admin 소유다. 이 저장소는 읽기 전용 계약만 다룬다.",
+    "docs/epic/archive는 명시적으로 요청된 경우가 아니면 읽지 않는다."
+  ],
+  "skills": {
+    "commit": "gc",
+    "planAuthoring": "implementation-plan-authoring",
+    "verification": "test-selection-and-verification",
+    "completion": "evidence-before-completion",
+    "docsGovernance": "dev-documentation-governance",
+    "backlogTriage": "backlog-triage-and-epic-promotion",
+    "brainstorm": "creative-design-brainstorm",
+    "epicLifecycle": "epic-lifecycle"
+  },
+  "install": {
+    "targets": [
+      ".agents/skills",
+      ".claude/skills"
+    ],
+    "retire": [
+      "plan-execution-checkpoints"
+    ]
+  }
+}

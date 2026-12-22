@@ -5,35 +5,36 @@ description: Use only when the user explicitly invokes CO or co to close out and
 
 # CO — Closeout and Archive
 
-User-facing, explicit archival command for a standalone Brief or whole Epic. `/imp` implements Tasks; `/co` reconciles and archives the owning work artifact. Archiving does not, by itself, prove completion.
+Explicit archival of a whole Epic or Brief. `/imp` implements; `/co` reconciles, audits the change, and archives. Archiving is not completion evidence.
+
+Read `agent-workflow.config.json` at the project root first. `config.*` below means its keys. A role in `config.skills` that is absent means that step is skipped.
 
 ## Resolve target and status
 
-1. Resolve the explicitly supplied Brief or Epic from active files/directories, or an unambiguous active artifact from the conversation. Do not inspect unrelated archive content. A Phase ID resolves to its owning Epic; never archive a single Phase separately.
-2. Read the complete owning Brief or Epic README and all Phase documents, relevant Product/Dev SSOT, current code, and work-stage verification records.
-3. Inspect the current implementation and use `evidence-before-completion` before asserting that any Task, Brief, Phase, or Epic is complete. Do not convert unverified or incomplete items to complete merely to permit archival.
-4. Distinguish `completed`, `partially completed`, and `unverified` explicitly. The user's `## 사용자 검증` lane remains separately owned and non-gating. An explicit `/co` authorizes archival even with unfinished work, provided the gaps and risks are preserved; it does not authorize a false completion claim.
+1. Resolve the given Epic or Brief, or an unambiguous active one from the conversation. A Phase id resolves to its Epic; never archive one Phase.
+2. JSON units: run `node agent-workflow/scripts/check-reports.mjs <dir> --diff`. Read the Readme, the plans' `unit`/`goal`/`accept` ids, and every report. Markdown units: read the Readme and every Phase document in full.
+3. Inspect the current code for each claimed outcome and apply `config.skills.completion` before calling anything complete. Distinguish completed, partially completed, and unverified. The user verification lane stays non-gating and owned by the user. An explicit `/co` authorizes archiving unfinished work when gaps and risks are preserved; it never authorizes a false completion claim.
 
-## Closeout and archive
+## Incremental audit
 
-1. Perform final reconciliation of the actual result with governing Product/Dev documents. Review SSOT changes already made during `/imp`; correct omissions or drift, and update only durable semantics, invariants, contracts, and routing information supported by current implementation. Do not duplicate the implementation-stage documentation work or copy an As-Is inventory into SSOT.
-2. Update the owning workflow artifact with truthful Task/Phase status, changed decisions, current evidence, known gaps, unresolved risks, and any deferred work. Route still-actionable independent work through `backlog-triage-and-epic-promotion` where appropriate; do not silently drop it.
-3. Apply `dev-documentation-governance` and its required checks for material changes under `docs/dev/**`; use `test-selection-and-verification` to select other applicable documentation/structural checks. Use runtime or browser checks when required by acceptance and available; report any gaps.
-4. Move a Brief from `docs/workflow/briefs/<name>.md` to `docs/epic/archive/brief/<name>.md`, or the entire Epic directory from `docs/epic/E##.*` to `docs/epic/archive/E##.*`, preserving its README and every Phase.
-5. Do not update any hand-maintained active or archived index: active inventory is directory membership. Repair links explicitly needed for current navigation, without scanning or rewriting unrelated historical documents.
-6. Inspect the resulting moved files and diff. Confirm the source is no longer active, the archive is readable, links/indexes resolve, and archived completion wording matches evidence. Report the archive location, documentation changes, verification, and remaining gaps.
+Audit only what this Epic or Brief changed (`rev.base` of the first unit to the current revision):
+
+1. Run `config.audit.scripts`. Record each failure as a finding.
+2. For each changed responsibility, compare the code with the SSOT anchors the plans named in `owners`. Look for drift: SSOT says one thing, code does another; a rule now enforced in two places; a new owner competing with an existing one.
+3. For each `report.ssot` entry with `delta: "needed"`, either make the update now or record a finding.
+4. Write `<dir>/findings.json` (`audit.kind: "incremental"`, `audit.since` the base revision). Route each finding: fix now (`state: fixed`), `ssot`, `backlog`, another Epic or Brief, or `wontfix` with a reason.
+
+## Reconcile and archive
+
+1. Update only durable semantics, invariants, contracts, and routing in the SSOT supported by the current code. Do not copy implementation inventories into SSOT. Follow `config.skills.docsGovernance` for its documentation roots.
+2. Move every `backlog` item from reports and every finding routed to `backlog` into `config.paths.backlog` through `config.skills.backlogTriage`, one row each. Do not silently drop work.
+3. JSON Epics: run `render-reports.mjs <dir> --write`. Then write a short closeout section in the Readme (in `config.language`): outcome, what remains, where it went. Markdown units: update the owning document with truthful status, evidence, gaps, and deferred work.
+4. Move the Epic directory to `config.paths.archive.epic`, or the Brief (directory or single file) to `config.paths.archive.brief`. Keep every plan, report, and findings file.
+5. Update `config.paths.epicIndex` / `config.paths.briefIndex` and links meant to stay navigable. Do not rewrite historical archive content for cosmetics.
+6. Inspect the moved files and the diff. Run the documentation checks from `config.checks` whose paths match. Report the archive path, SSOT changes, findings routed, checks run, and remaining gaps.
 
 ## Boundaries
 
-- `/co` is explicit archival authorization for the selected artifact; do not require another generic approval for that archive.
-- Do not implement outstanding Tasks merely to make an artifact appear complete. If an unfinished requirement remains, preserve it as unfinished and explain its disposition.
-- Do not create/switch branches, worktrees, commit, push, or merge without separate authorization.
-- `evidence-before-completion` owns completion claims; `epic-lifecycle` owns Epic document lifecycle and archive mechanics; `/co` owns the user-requested closeout orchestration.
-- Do not archive an unrelated Brief or Epic, or infer a target when multiple candidates remain.
-
-## Done when
-
-- Durable Product/Dev documentation is synchronized with verified reality or unresolved discrepancies are explicitly reported.
-- Work status and open risks remain honest.
-- The selected artifact has been moved to the archive and active references updated.
-- The final report identifies the archived path and any checks not run or not passing.
+- `/co` is the archival authorization for the selected artifact only.
+- Do not implement outstanding tasks to make the artifact look complete.
+- Do not create or switch branches, commit, push, or merge without separate authorization.

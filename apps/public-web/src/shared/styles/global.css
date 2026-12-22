@@ -1,0 +1,62 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: REATICFixed;
+  src: local('REATICFixed'), url('/fonts/reatic/REATICFixed-Regular.otf') format('opentype');
+  font-weight: 400;
+  size-adjust: 89%;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
+}
+@font-face {
+  font-family: REATICFixed;
+  src: local('REATICFixed Bold'), url('/fonts/reatic/REATICFixed-Bold.otf') format('opentype');
+  font-weight: 700;
+  size-adjust: 89%;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
+html { color-scheme: light dark; }
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: var(--ds-color-bg-base);
+  color: var(--ds-color-text-primary);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-body-md-size);
+  line-height: var(--ds-text-body-md-leading);
+  font-weight: var(--ds-text-body-md-weight);
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: transparent; cursor: pointer; }
+a { color: inherit; text-decoration-color: var(--ds-color-border-default); text-underline-offset: 2px; }
+a:hover { color: var(--ds-color-action-primary-default); text-decoration-color: currentColor; }
+code, pre, kbd, samp { font-family: var(--ds-font-mono); }
+:focus-visible { outline: var(--ds-border-width-medium) solid var(--ds-color-border-focus); outline-offset: 2px; }
+h1 {
+  font-size: var(--ds-text-display-lg-size);
+  line-height: var(--ds-text-display-lg-leading);
+  font-weight: var(--ds-text-display-lg-weight);
+}
+h2 {
+  font-size: var(--ds-text-heading-2-size);
+  line-height: var(--ds-text-heading-2-leading);
+  font-weight: var(--ds-text-heading-2-weight);
+}
+h3 {
+  font-size: var(--ds-text-heading-3-size);
+  line-height: var(--ds-text-heading-3-leading);
+  font-weight: var(--ds-text-heading-3-weight);
+}
+@media (max-width: 639px) { h1 { font-size: var(--ds-text-display-md-size); line-height: var(--ds-text-display-md-leading); } }
+@media (prefers-reduced-motion: reduce) {
+  *:not([id^='dmermaid-'] *), *:not([id^='dmermaid-'] *)::before, *:not([id^='dmermaid-'] *)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

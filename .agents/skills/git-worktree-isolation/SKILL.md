@@ -1,6 +1,6 @@
 ---
 name: git-worktree-isolation
-description: Use only when the user explicitly asks for a separate git worktree/checkout — never as the default for plan or feature work. Pick a worktree directory, ensure it is gitignored if inside the project, add branch, install deps, verify clean tests.
+description: Use only when the user explicitly asks for a separate git worktree/checkout — never as the default for plan or feature work. Pick a worktree directory, ensure it is gitignored if inside the project, add branch, prepare the environment, verify a clean baseline.
 ---
 
 # Git Worktree Isolation
@@ -11,17 +11,17 @@ description: Use only when the user explicitly asks for a separate git worktree/
 
 Use this skill **only if**:
 
-1. The user **explicitly** requests a separate worktree / isolated checkout, or  
+1. The user **explicitly** requests a separate worktree / isolated checkout, or
 2. You asked because of a concrete conflict and the user **confirmed** worktree isolation.
 
-**Do not** open a worktree by default for plan execution, feature work, or because the current branch is `main`/`master` or has dirty files. Prefer the **current checkout** unless the user says otherwise.
+**Do not** open a worktree by default for plan execution, feature work, or because the current branch is a default branch or has dirty files. Prefer the **current checkout** unless the user says otherwise.
 
 ## 1. Choose directory (priority)
 
-1. If `.worktrees/` exists → use it (wins over `worktrees/`).
-2. Else if `worktrees/` exists → use it.
-3. Else if project docs (e.g. `AGENTS.md`, `.cursor` README) specify a path → follow that.
-4. Else **ask** the user: project-local `.worktrees/` vs global path outside repo.
+1. If the consumer `AGENTS.md` or Dev SSOT specifies a worktree path → follow it.
+2. Else if `.worktrees/` exists → use it (wins over `worktrees/`).
+3. Else if `worktrees/` exists → use it.
+4. Else **ask** the user: project-local `.worktrees/` vs a path outside the repository.
 
 ## 2. Safety (project-local only)
 
@@ -36,21 +36,19 @@ If **not** ignored: obtain authorization before changing `.gitignore` or committ
 ## 3. Create worktree
 
 ```bash
-project=$(basename "$(git rev-parse --show-toplevel)")
-# Example — adjust branch name
 git worktree add "<chosen-dir>/<branch-slug>" -b "<branch-name>"
 cd "<chosen-dir>/<branch-slug>"
 ```
 
-Use the repo’s real branch naming (e.g. `feat/E##/P01-scope` per GC-01).
+Use the project's branch naming convention when it has one.
 
 ## 4. Setup
 
-Use the actual repository's npm scripts and approved Maven/Docker workflow; inspect manifests before environment preparation. Do not assume other stack tools.
+Prepare the environment with the commands the project documents (Dev SSOT, manifests). Inspect manifests before running anything; do not assume a package manager or stack tool the project does not use. Do not link or junction dependency folders (for example `node_modules`) from the main checkout into the worktree: forced worktree removal can follow the link and delete the main checkout's files.
 
 ## 5. Baseline verify
 
-Run the project’s test (or check) command. If it fails: **report** and ask whether to proceed.
+Run the project's documented check or test command. If it fails: **report** and ask whether to proceed.
 
 ## 6. Report
 
@@ -63,12 +61,13 @@ Baseline: <command> → <outcome>
 ## Red flags
 
 - Creating a worktree **without** explicit user request/confirmation.
-- Creating project-local worktree dir **without** ignore check.
-- Proceeding with **failing** baseline tests without user OK.
-- Assuming directory without following priority / user choice.
+- Creating a project-local worktree directory **without** an ignore check.
+- Linking dependency folders into the worktree.
+- Proceeding with a **failing** baseline without user OK.
+- Assuming a directory without following priority / user choice.
 
 ## Done when
 
-- Worktree exists, branch checked out, deps installed, baseline outcome recorded.
+- Worktree exists, branch checked out, environment prepared, baseline outcome recorded.
 
-Aligned with basis as of 2026-03 — prior using-git-worktrees (distilled); pair with **`branch-completion-options`** to remove worktree when finished.
+Pair with `branch-completion-options` to remove the worktree when finished.

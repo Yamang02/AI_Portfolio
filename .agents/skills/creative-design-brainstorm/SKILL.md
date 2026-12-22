@@ -17,11 +17,11 @@ Own the transition from **unsettled problem** to **approved design decision**. D
 
 ## Artifact boundary
 
-- If an active epic Phase owns the work, put the Design in that Phase.
-- Otherwise, for multi-step work, use one `docs/workflow/briefs/YYYY-MM-DD-<topic>.md`.
+- If an active Epic Phase owns the work, put the design in that Phase (its Readme decision or Markdown Phase).
+- Otherwise, for multi-step work, use one standalone Brief in the project's Brief location and format.
 - For a small decision that does not need durable planning, the approved conversation is enough.
 - Never create a separate design file beside a Phase or Brief for the same slice.
-- Do not add Tasks. `implementation-plan-authoring` owns executable decomposition after approval.
+- Do not add Tasks. `implementation-plan-authoring` (or the plan step of `ep`/`br`) owns executable decomposition after approval.
 
 ## Hard boundaries
 
@@ -35,7 +35,6 @@ Own the transition from **unsettled problem** to **approved design decision**. D
 - The user approved the approach.
 - The single target artifact is known when durable planning is needed.
 
----
 ## Documentation governance
 
-Creating, moving, or materially updating `docs/dev/**` requires loading and following `dev-documentation-governance`; verify changed Markdown links and only run documented checks.
+Creating, moving, or materially updating the project's Dev SSOT requires `dev-documentation-governance`; run only the documentation checks the project actually declares before claiming the documentation slice complete.

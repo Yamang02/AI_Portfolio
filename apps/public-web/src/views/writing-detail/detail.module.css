@@ -1,0 +1,38 @@
+/* One line: a long series name ends in an ellipsis, with the full name in its tooltip. */
+.seriesHeader { display: flex; flex-wrap: nowrap; gap: var(--ds-spacing-2); min-width: 0; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
+.seriesHeader a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.seriesHeader > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); }
+.seriesPosition { flex: none; font-variant-numeric: tabular-nums; }
+/* Panel series list: one writing per line, numbered; the current writing carries the
+   same primary-color semibold marker as the resume navigation's current page. */
+.seriesList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.seriesList li { display: flex; gap: var(--ds-spacing-2); min-width: 0; }
+.seriesNumber { flex: none; min-width: 1.5em; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.seriesList a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.seriesList a:hover, .seriesList a:focus-visible { color: var(--ds-color-action-primary-default); }
+.seriesCurrent a { color: var(--ds-color-action-primary-default); font-weight: 600; }
+.seriesCurrent .seriesNumber { color: var(--ds-color-action-primary-default); font-weight: 600; }
+/* Related-content links in the panel follow the timeline rows' link grammar. */
+.relatedList a { color: inherit; text-decoration: none; }
+.relatedList a:hover, .relatedList a:focus-visible { color: var(--ds-color-action-primary-default); }
+/* KDC: code and name beside the body; name alone once the panel stacks (DetailLayout's 1024px break). */
+.kdcNarrow { display: none; }
+@media (max-width: 1023px) { .kdcWide { display: none; } .kdcNarrow { display: inline; } }
+.cover { width: 100%; aspect-ratio: 16 / 9; margin-top: var(--ds-spacing-8); }
+.body { width: 100%; max-width: none; min-width: 0; }
+.body:first-child, .cover + .body { margin-top: 48px; }
+.cover + section, .detailsections > section:first-child { margin-top: 48px; }
+.body > :first-child { margin-top: 0; }
+section + .body { margin-top: 48px; }
+.body + section { margin-top: var(--ds-spacing-16); }
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

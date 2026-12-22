@@ -12,7 +12,7 @@ MAX_FILE_SIZE=120000
 
 # Excluded patterns (tool may also honor .gitignore — see RESPECT_GITIGNORE)
 EXCLUDED_FILES=("package-lock.json" "yarn.lock" "pnpm-lock.yaml" ".DS_Store")
-EXCLUDED_FOLDERS=("node_modules" "dist" "build" "target" ".git" "coverage" "storybook-static" ".scannerwork" ".sonar" "venv" "__pycache__")
+EXCLUDED_FOLDERS=("node_modules" "dist" "build" "target" ".git" "coverage" "storybook-static" "venv" "__pycache__")
 
 RESPECT_GITIGNORE=true
 

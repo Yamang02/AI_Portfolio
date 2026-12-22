@@ -2,6 +2,8 @@
 
 템플릿은 **문서 작성의 출발점**이며 Product/Dev SSOT나 스킬을 대체하지 않는다. 작성 작업의 책임은 `.agents/skills/`의 해당 스킬이 갖는다.
 
+새 Brief와 Epic은 [agent-workflow](../../agent-workflow/README.md#layout-it-expects) 형식으로 작성하고 `agent-workflow/templates/`를 출발점으로 쓴다. 아래 Brief·Epic README·Epic Phase 템플릿은 기존 Markdown 문서를 고칠 때만 쓴다.
+
 | 템플릿 | 사용처 | 선택 기준 |
 |---|---|---|
 | [Brief](./brief.md) | `docs/workflow/briefs/` | 범위가 좁고 단일 작업으로 검증 가능 |
