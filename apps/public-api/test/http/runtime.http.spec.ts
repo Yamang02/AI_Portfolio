@@ -78,7 +78,19 @@ describe('Public API HTTP runtime', () => {
     expect(JSON.stringify(thrown.body)).not.toContain('private detail');
   });
 
-  it('hides unknown exception details and stack traces', async () => {
+  function findErrorLine(requestId: string | undefined): Record<string, unknown> | undefined {
+    return stderrOutput.split('\n')
+      .map((line) => {
+        try {
+          return JSON.parse(line) as Record<string, unknown>;
+        } catch {
+          return undefined;
+        }
+      })
+      .find((line) => line?.requestId === requestId);
+  }
+
+  it('hides unknown exception details from the response but logs message and stack server-side', async () => {
     const response = await request(baseUrl).get('/api/v1/test/failure?private-query=do-not-log');
     expect(response.status).toBe(500);
     expect(response.body).toMatchObject({
@@ -88,15 +100,7 @@ describe('Public API HTTP runtime', () => {
     });
     expect(JSON.stringify(response.body)).not.toContain('secret database detail');
     expect(JSON.stringify(response.body)).not.toContain('stack');
-    const errorLine = stderrOutput.split('\n')
-      .map((line) => {
-        try {
-          return JSON.parse(line) as Record<string, unknown>;
-        } catch {
-          return undefined;
-        }
-      })
-      .find((line) => line?.requestId === response.headers['x-request-id']);
+    const errorLine = findErrorLine(response.headers['x-request-id']);
     expect(errorLine).toMatchObject({
       level: 'error',
       requestId: response.headers['x-request-id'],
@@ -104,9 +108,37 @@ describe('Public API HTTP runtime', () => {
       path: '/api/v1/test/failure',
       status: 500,
       errorName: 'Error',
+      message: 'secret database detail',
     });
-    expect(errorLine).not.toHaveProperty('message');
+    expect(errorLine?.stack).toContain('secret database detail');
     expect(JSON.stringify(errorLine)).not.toContain('do-not-log');
+  });
+
+  it('logs the PostgreSQL error code and cause chain server-side only', async () => {
+    const response = await request(baseUrl).get('/api/v1/test/failure-cause');
+    expect(response.status).toBe(500);
+    expect(response.body).toMatchObject({
+      code: 'INTERNAL_ERROR',
+      message: 'Internal server error.',
+      data: null,
+    });
+    expect(JSON.stringify(response.body)).not.toContain('42501');
+    expect(JSON.stringify(response.body)).not.toContain('permission denied');
+    const errorLine = findErrorLine(response.headers['x-request-id']);
+    expect(errorLine).toMatchObject({
+      level: 'error',
+      path: '/api/v1/test/failure-cause',
+      status: 500,
+      errorName: 'Error',
+      message: 'Failed query: select ... from writing',
+      errorCode: '42501',
+      causes: [{
+        name: 'Error',
+        message: 'permission denied for table writing',
+        code: '42501',
+      }],
+    });
+    expect(errorLine?.stack).toContain('Failed query');
   });
 
   it('returns 503 for default readiness and 200 for liveness', async () => {

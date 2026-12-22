@@ -29,6 +29,17 @@ class RuntimeTestController {
     throw new Error('secret database detail');
   }
 
+  @Get('failure-cause')
+  failureCause(): never {
+    // Mirrors a Drizzle-wrapped PostgreSQL error: the SQLSTATE code lives on
+    // the cause, not on the thrown error itself.
+    const pgError = Object.assign(
+      new Error('permission denied for table writing'),
+      { code: '42501' },
+    );
+    throw new Error('Failed query: select ... from writing', { cause: pgError });
+  }
+
   @Get('limited')
   limited(): { value: string } {
     return { value: 'limited' };
