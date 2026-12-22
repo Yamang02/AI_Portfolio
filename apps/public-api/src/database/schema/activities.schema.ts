@@ -30,6 +30,7 @@ export const teaching = pgTable('teaching', {
   isEndDateUndetermined: boolean('is_end_date_undetermined').notNull(),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const activity = pgTable('activity', {
@@ -47,6 +48,7 @@ export const activity = pgTable('activity', {
   isEndDateUndetermined: boolean('is_end_date_undetermined').notNull(),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const event = pgTable('event', {
@@ -61,6 +63,7 @@ export const event = pgTable('event', {
   isEndDateUndetermined: boolean('is_end_date_undetermined').notNull(),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const performedSession = pgTable('performed_session', {
@@ -82,18 +85,23 @@ export const organization = pgTable('organization', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   introduction: text('introduction'),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const teachingType = pgTable('teaching_type', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const activityType = pgTable('activity_type', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const teachingPublicPerformance = pgView('teaching_public_performance', {

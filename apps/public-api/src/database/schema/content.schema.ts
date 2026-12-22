@@ -33,6 +33,7 @@ export const project = pgTable('project', {
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
   sortOrder: integer('sort_order').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 // Home featured selections; only project rows are read. Admin owns the order per content type.
@@ -66,6 +67,7 @@ export const writing = pgTable('writing', {
   kdcCode: text('kdc_code'),
   createdAt: timestamp('created_at', { withTimezone: true, precision: 3, mode: 'date' }),
   updatedAt: timestamp('updated_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const series = pgTable('series', {
@@ -77,6 +79,7 @@ export const series = pgTable('series', {
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
   sortOrder: integer('sort_order').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const seriesWriting = pgTable('series_writing', {
@@ -89,12 +92,14 @@ export const technology = pgTable('technology', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const tag = pgTable('tag', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const technologyReference = pgTable('technology_reference', {

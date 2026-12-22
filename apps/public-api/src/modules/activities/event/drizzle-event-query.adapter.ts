@@ -15,6 +15,7 @@ import {
 } from '../../../database/schema';
 import {
   mapContentReference,
+  notDeleted,
   publishedPredicate,
 } from '../../../shared/application/query';
 import { mapActivityPeriod, mapNamedRows, type NamedRow } from '../shared/activity-mappers';
@@ -80,7 +81,7 @@ export class DrizzleEventQueryAdapter implements EventReadPort {
         eq(event.id, organizationRelation.eventId),
         publishedPredicate(event),
       ))
-      .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
+      .innerJoin(organization, and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
       .where(and(eq(organizationRelation.eventId, ownerId), publicOrganization()))
       .orderBy(asc(organizationRelation.sortOrder), asc(organizationRelation.id));
     return this.deduplicate(rows);
@@ -133,17 +134,17 @@ export class DrizzleEventQueryAdapter implements EventReadPort {
         eq(teachingOrganizationRelation.teachingId, teaching.id),
         publicOrganization(teachingOrganizationRelation),
       ))
-      .leftJoin(teachingOrganization, eq(
-        teachingOrganization.id,
-        teachingOrganizationRelation.organizationId,
+      .leftJoin(teachingOrganization, and(
+        eq(teachingOrganization.id, teachingOrganizationRelation.organizationId),
+        notDeleted(teachingOrganization),
       ))
       .leftJoin(activityOrganizationRelation, and(
         eq(activityOrganizationRelation.activityId, activity.id),
         publicOrganization(activityOrganizationRelation),
       ))
-      .leftJoin(activityOrganization, eq(
-        activityOrganization.id,
-        activityOrganizationRelation.organizationId,
+      .leftJoin(activityOrganization, and(
+        eq(activityOrganization.id, activityOrganizationRelation.organizationId),
+        notDeleted(activityOrganization),
       ))
       .where(and(
         eq(eventActivity.eventId, eventId),
