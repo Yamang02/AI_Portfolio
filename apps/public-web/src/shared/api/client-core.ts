@@ -1,6 +1,7 @@
 import createClient from "openapi-fetch";
 import { createPublicApiTransportError } from "./api-error";
 import type { paths } from "./generated/public-api";
+import { cacheTagsForPath, PUBLIC_CACHE_REVALIDATE_SECONDS } from "../cache/cache-tags";
 
 export const PUBLIC_API_REQUEST_TIMEOUT_MS = 10_000;
 export type PublicApiClient = ReturnType<typeof createClient<paths>>;
@@ -23,9 +24,14 @@ export function createPublicApiClientCore(options: PublicApiClientCoreOptions): 
     fetch: async (request) => {
       const timeout = AbortSignal.timeout(timeoutMs);
       const signal = AbortSignal.any([request.signal, timeout]);
-      const noStoreRequest = new Request(request, { cache: "no-store", signal });
+      const cacheEnabled = process.env.PUBLIC_CACHE_DISABLED !== "true" && request.method === "GET";
+      const cachedRequest = new Request(request, {
+        cache: cacheEnabled ? "force-cache" : "no-store",
+        signal,
+        ...(cacheEnabled ? { next: { tags: cacheTagsForPath(new URL(request.url).pathname), revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS } } : {}),
+      } as RequestInit);
       try {
-        return await fetcher(noStoreRequest);
+        return await fetcher(cachedRequest);
       } catch (error) {
         throw createPublicApiTransportError(error);
       }

@@ -10,10 +10,10 @@ const success = (data: unknown) => new Response(JSON.stringify({ code: "SUCCESS"
 });
 
 describe("server-only Public API client contract", () => {
-  it("uses generated paths, unwraps only SUCCESS.data, and sends no-store requests", async () => {
+  it("uses generated paths, unwraps only SUCCESS.data, and sends cached requests", async () => {
     const fetch = vi.fn(async (request: Request) => {
       expect(new URL(request.url).origin).toBe("https://api.example.test");
-      expect(request.cache).toBe("no-store");
+      expect(request.cache).toBe("force-cache");
       return success({ name: "Public" });
     });
     const client = createPublicApiClient({ baseUrl: "https://api.example.test", fetch });
