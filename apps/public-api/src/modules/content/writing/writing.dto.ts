@@ -165,6 +165,15 @@ export class WritingListResponseDto extends ListPageDto {
 }
 
 export class WritingDetailDto extends WritingSummaryDto {
+  @ApiPropertyOptional({ description: 'KDC three-digit class code.' })
+  kdcCode?: string;
+
+  @ApiPropertyOptional({ format: 'date-time' })
+  createdAt?: string;
+
+  @ApiPropertyOptional({ format: 'date-time' })
+  updatedAt?: string;
+
   @ApiPropertyOptional({ description: 'Markdown text.' })
   body?: string;
 

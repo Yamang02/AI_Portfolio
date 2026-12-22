@@ -1,11 +1,11 @@
 ---
 name: gc
-description: Use only when the user explicitly invokes GC or gc to split and commit changes attributable to the current conversation or work session. Exclude pre-existing and unrelated work; if attribution is unreliable, leave changes uncommitted and ask for scope or recommend gcws. Never push, branch, or rewrite history.
+description: Use only when the user explicitly invokes GC or gc, or when imp hands off after verified implementation, to split and commit changes attributable to the current conversation or work session with Git. Exclude pre-existing and unrelated work; if attribution is unreliable, leave changes uncommitted and ask for scope or recommend gcws. Never push, branch, or rewrite history.
 ---
 
 # GC — Current-Session Logical Commits
 
-Commit only changes that can be attributed to the current conversation or work session.
+Commit only changes that can be attributed to the current conversation or work session. `jc` is the Jujutsu equivalent; do not mix the two in one run.
 
 ## Establish scope
 
@@ -18,9 +18,9 @@ Commit only changes that can be attributed to the current conversation or work s
 For each independently revertible group:
 
 1. Inspect the complete diff and classify incomplete, generated, secret-bearing, or unsafe artifacts as leftovers.
-2. Use `test-selection-and-verification` to run checks proportional to that group. A failed requirement is not converted into success because a command exited zero.
+2. Use `test-selection-and-verification` to run checks proportional to that group. When called from `imp`, the unit's checks and `evidence-before-completion` already ran. A failed requirement is not converted into success because a command exited zero.
 3. Stage only explicit in-scope paths or hunks, then inspect the staged diff.
-4. Apply `git-commit-convention` and create one logical commit.
+4. Apply `git-commit-convention` and any project commit policy, and create one logical commit.
 5. Verify the resulting commit, message integrity, and remaining worktree before continuing.
 
 Use `evidence-before-completion` for claims about verification or completion. Leave any failed or incoherent group uncommitted and report why.
@@ -37,8 +37,3 @@ Use `evidence-before-completion` for claims about verification or completion. Le
 - Every created commit is a coherent revert unit containing only session-attributable changes.
 - Each verification claim has fresh evidence.
 - Excluded, ambiguous, or incomplete changes remain intact and are listed explicitly.
-
----
-## Documentation governance
-
-Creating, moving, or materially updating `docs/dev/**` requires loading and following `dev-documentation-governance`; verify edited links and only run checks actually available in this repository.

@@ -43,6 +43,9 @@ export interface WritingRelatedReadModel {
 }
 
 export interface WritingDetailReadModel extends WritingSummaryReadModel {
+  readonly kdcCode?: string;
+  readonly createdAt?: string;
+  readonly updatedAt?: string;
   readonly body?: string;
   readonly related: readonly WritingRelatedReadModel[];
 }

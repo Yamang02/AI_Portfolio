@@ -189,7 +189,8 @@ buildNumber.properties
 .vite/
 
 # Claude Code
-.claude/
+.claude/*
+!.claude/skills/
 
 # Database files
 database/

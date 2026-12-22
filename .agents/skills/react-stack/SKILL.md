@@ -1,18 +1,18 @@
 ---
 name: react-stack
-description: Use when building or reviewing AI_Portfolio React UI components, hooks, FSD placement, state ownership, accessibility, or Testing Library test shape. Extends typescript-stack; does not select verification lanes or authorize completion.
+description: Use when building or reviewing React UI components, hooks, layer placement (for example FSD), state ownership, accessibility, or Testing Library test shape. Extends typescript-stack; does not select verification lanes or authorize completion.
 ---
 
 # React Stack
 
-Apply `typescript-stack` as the foundation and own React-specific choices.
+Apply `typescript-stack` as the foundation and own React-specific choices. The project's frontend architecture and conventions (Dev SSOT) govern layer names, state libraries, and placement.
 
 ## Naming and placement
 
-- Component and component file: `PascalCase` / `PascalCase.tsx`, matching AI_Portfolio frontend conventions.
+- Component and component file: `PascalCase` / `PascalCase.tsx`, matching the project's frontend conventions.
 - Hooks: `usePurpose`; non-component hook modules follow the existing local filename convention.
 - Props: `{Name}Props`; event props `onSelect`; local handlers `handleSelect`.
-- Place code by FSD responsibility. Do not move code to `shared` merely because two callers exist; require a stable shared meaning.
+- Place code by the project's layer responsibility (for example FSD). Do not move code to a shared layer merely because two callers exist; require a stable shared meaning.
 
 ## Components and hooks
 
@@ -22,10 +22,11 @@ Apply `typescript-stack` as the foundation and own React-specific choices.
 - Split effects by responsibility instead of suppressing dependency rules.
 - Define components at module scope, not inside render.
 - Do not mutate props.
+- Prefer native elements and the project's established UI library mechanics over custom re-implementations.
 
 ## State ownership
 
-- Server/catalog data: TanStack Query or the established data owner; avoid duplicate global copies.
+- Server data: the project's established server-state owner (for example TanStack Query); avoid duplicate global copies.
 - Local interaction state: component/hook unless multiple distant owners require a store.
 - Shareable navigation/filter state: URL or the existing navigation contract.
 - Invalidate/refetch after mutations; optimistic updates require rollback.
@@ -40,21 +41,17 @@ Apply `typescript-stack` as the foundation and own React-specific choices.
 
 ## Test shape
 
-Applies whenever appropriate tests are added or reviewed, including during implementation.
+Applies whenever tests are written under project policy or on explicit request.
 
 - Presentational behavior: Testing Library queries by role/name.
 - Hooks: `renderHook` for observable return/state transitions.
 - Multi-boundary flows: integration tests with established backend mocks.
 - Assert logical DOM structure, accessible names/states, callbacks, keyboard/focus transitions, and state outcomes.
-- Do not infer visual appearance from DOM-only tests. Use browser/E2E or visual regression tools when visual fidelity is in scope and the tools are available.
+- Do not assert CSS appearance, computed style, layout geometry, screenshots, pixel diffs, stacking, cascade, or hover/focus paint results in DOM-only tests.
 
-Use `test-selection-and-verification` to choose target/fast/full commands and `evidence-before-completion` for claims.
+Use `test-selection-and-verification` to choose commands and `evidence-before-completion` for claims.
 
 ## Done when
 
 - React ownership, placement, accessibility, and test shape fit the touched behavior.
 - Suite selection and completion remain delegated to their owning skills.
-
-## Public Target scope
-
-Public initial server data uses Next.js Server Fetch; TanStack Query applies only to needed Client queries. Profile (React/Vite) code follows its current owners. Admin mutation/Editor/Preview internals are not Public Target responsibilities.

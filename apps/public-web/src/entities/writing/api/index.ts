@@ -23,9 +23,9 @@ const SORTS = {
 } as const;
 
 function mapWriting(dto: WritingSummaryDto | WritingDetailDto): Writing {
-  const detail = "related" in dto;
+  const detail = "related" in dto ? dto : undefined;
   const excerpt = dto.excerpt;
-  const body = detail ? dto.body : undefined;
+  const body = detail?.body;
   return {
     publicId: dto.publicId,
     type: dto.type as WritingType,
@@ -35,6 +35,9 @@ function mapWriting(dto: WritingSummaryDto | WritingDetailDto): Writing {
     ...(excerpt !== undefined ? { excerpt } : {}),
     ...(dto.coverUrl !== undefined ? { coverUrl: dto.coverUrl } : {}),
     ...(dto.publishedAt !== undefined ? { publishedAt: dto.publishedAt.slice(0, 10) } : {}),
+    ...(detail?.kdcCode !== undefined ? { kdcCode: detail.kdcCode } : {}),
+    ...(detail?.createdAt !== undefined ? { createdAt: detail.createdAt.slice(0, 10) } : {}),
+    ...(detail?.updatedAt !== undefined ? { updatedAt: detail.updatedAt.slice(0, 10) } : {}),
     technologies: dto.technologies.map((technology) => technology.name),
     technologyIds: dto.technologies.map((technology) => technology.id),
     tags: dto.tags.map((tag) => tag.name),
@@ -44,7 +47,7 @@ function mapWriting(dto: WritingSummaryDto | WritingDetailDto): Writing {
       title: membership.title,
       order: membership.order,
     })),
-    related: detail ? dto.related.map(mapApiRelatedContent) : [],
+    related: detail ? detail.related.map(mapApiRelatedContent) : [],
   };
 }
 

@@ -23,7 +23,7 @@ For each safe, independently revertible group:
 1. Inspect its complete diff and intended outcome.
 2. Use `test-selection-and-verification` to run checks proportional to the group.
 3. Stage explicit paths or hunks and inspect the staged diff for leakage from other groups.
-4. Apply `git-commit-convention` and create one logical commit.
+4. Apply `git-commit-convention` and any project commit policy, and create one logical commit.
 5. Verify the commit, message integrity, and remaining worktree before continuing.
 
 Use `evidence-before-completion` for verification and completion claims. Leave failing, ambiguous, unsafe, or incoherent groups uncommitted.
@@ -40,8 +40,3 @@ Use `evidence-before-completion` for verification and completion claims. Leave f
 - Every safe coherent group has its own independently revertible commit.
 - Each verification claim has fresh evidence.
 - Every remaining change is preserved and reported with the reason it was not committed.
-
----
-## Documentation governance
-
-Creating, moving, or materially updating `docs/dev/**` requires loading and following `dev-documentation-governance`; verify edited links and only run checks actually available in this repository.

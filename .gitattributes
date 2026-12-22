@@ -1,0 +1,4 @@
+# YamangAgentSkill에서 설치한 파일은 GitHub diff에서 접는다.
+.agents/skills/** linguist-generated=true
+.claude/skills/** linguist-generated=true
+agent-workflow/** linguist-generated=true
