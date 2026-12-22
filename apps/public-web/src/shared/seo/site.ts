@@ -19,3 +19,6 @@ export const SITE_DESCRIPTION = '개발·교육·사업 이력과 프로젝트, 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_ORIGIN).toString();
 }
+
+/** Default share image on every site: the profile hero image. Writing/project pages override it with their cover. */
+export const DEFAULT_OG_IMAGE = 'https://www.yamang02.com/img/OG_Yamang02.png';
