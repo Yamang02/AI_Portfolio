@@ -30,7 +30,7 @@ import {
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
 import { readWritingMarkdownUrls } from './owner-markdown-urls';
-import { mapNamedReference, mapPublication, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
+import { mapNamedReference, mapPublication, notDeleted, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
 import type {
@@ -132,7 +132,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
             publishedPredicate(writing),
           ),
         )
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(eq(technologyReference.writingId, root.id))
         .orderBy(asc(technology.name), asc(technology.id)),
       this.db
@@ -145,7 +145,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
             publishedPredicate(writing),
           ),
         )
-        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
         .where(eq(tagReference.writingId, root.id))
         .orderBy(asc(tag.name), asc(tag.id)),
       this.db
@@ -285,7 +285,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           .from(technologyReference)
           .innerJoin(
             technology,
-            eq(technology.id, technologyReference.technologyId),
+            and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)),
           )
           .where(and(
             eq(technologyReference.writingId, writing.id),
@@ -300,7 +300,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       conditions.push(exists(
         this.db.select({ writingId: tagReference.writingId })
           .from(tagReference)
-          .innerJoin(tag, eq(tag.id, tagReference.tagId))
+          .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
           .where(and(
             eq(tagReference.writingId, writing.id),
             inArray(tagReference.tagId, input.tagIds.map(Number)),
@@ -394,7 +394,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           publishedPredicate(writing),
         ),
       )
-      .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+      .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
       .where(inArray(technologyReference.writingId, ids))
       .orderBy(asc(technology.name), asc(technology.id));
   }
@@ -414,7 +414,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           publishedPredicate(writing),
         ),
       )
-      .innerJoin(tag, eq(tag.id, tagReference.tagId))
+      .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
       .where(inArray(tagReference.writingId, ids))
       .orderBy(asc(tag.name), asc(tag.id));
   }
@@ -513,7 +513,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       })
         .from(writing)
         .innerJoin(technologyReference, eq(technologyReference.writingId, writing.id))
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(and(...this.filters(input, 'technology')))
         .groupBy(technology.id, technology.name)
         .orderBy(asc(technology.name), asc(technology.id)),
@@ -524,7 +524,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       })
         .from(writing)
         .innerJoin(tagReference, eq(tagReference.writingId, writing.id))
-        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
         .where(and(...this.filters(input, 'tag')))
         .groupBy(tag.id, tag.name)
         .orderBy(asc(tag.name), asc(tag.id)),

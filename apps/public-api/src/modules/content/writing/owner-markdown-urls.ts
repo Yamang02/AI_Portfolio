@@ -1,7 +1,7 @@
 import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { asset, assetReference, publicReadSchema, writing } from '../../../database/schema';
-import { publishedPredicate } from '../../../shared/application/query';
+import { notDeleted, publishedPredicate } from '../../../shared/application/query';
 import type { OwnerMarkdownAssetUrl } from './markdown-projection';
 
 /** Public asset URLs that each published writing's markdown may embed; anything else is stripped by the sanitizer. */
@@ -20,6 +20,7 @@ export async function readWritingMarkdownUrls(
         eq(asset.id, assetReference.assetId),
         eq(asset.state, 'active'),
         eq(asset.isPubliclyDeliverable, true),
+        notDeleted(asset),
       ),
     )
     .where(and(

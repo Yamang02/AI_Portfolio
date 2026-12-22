@@ -1,7 +1,7 @@
 import { sql, type SQL } from 'drizzle-orm';
 
 const published = (alias: string) =>
-  sql.raw(`${alias}.publication_status = 'published' AND (${alias}.published_at IS NULL OR ${alias}.published_at <= now())`);
+  sql.raw(`${alias}.publication_status = 'published' AND (${alias}.published_at IS NULL OR ${alias}.published_at <= now()) AND ${alias}.deleted_at IS NULL`);
 
 const OWNERS: readonly (readonly [table: string, column: string])[] = [
   ['project', 'project_id'],

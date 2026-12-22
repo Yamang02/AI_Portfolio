@@ -31,6 +31,7 @@ import {
   mapNamedReference,
   mapPeriod,
   mapPublication,
+  notDeleted,
   publicAssetPredicate,
   publishedPredicate,
 } from '../../../shared/application/query';
@@ -185,7 +186,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
             publishedPredicate(project),
           ),
         )
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(inArray(technologyReference.projectId, ids))
         .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name))
       : [];
@@ -270,7 +271,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
             publishedPredicate(ownerProject),
           ),
         )
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(eq(technologyReference.projectId, row.id))
         .orderBy(...technologyDisplayOrder(technologyReference.sortOrder, technology.id, technology.name)),
       this.db
@@ -317,7 +318,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
       this.db
         .select({ id: tag.id, name: tag.name })
         .from(tagReference)
-        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
         .where(eq(tagReference.projectId, row.id))
         .orderBy(asc(tag.name), asc(tag.id)),
     ]);
@@ -468,7 +469,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         )
         .innerJoin(
           technology,
-          eq(technology.id, technologyReference.technologyId),
+          and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)),
         )
         .where(and(...this.filters(input, 'technology')))
         .groupBy(technology.id, technology.name)
@@ -505,7 +506,7 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
         this.db
           .select({ referenceId: technologyReference.id })
           .from(technologyReference)
-          .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+          .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
           .where(and(
             eq(technologyReference.projectId, project.id),
             inArray(technologyReference.technologyId, technologyIds),

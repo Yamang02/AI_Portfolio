@@ -95,6 +95,7 @@ export const workExperience = pgTable('work_experience', {
   isEndDateUndetermined: boolean('is_end_date_undetermined').notNull(),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const education = pgTable('education', {
@@ -110,6 +111,7 @@ export const education = pgTable('education', {
   isEndDateUndetermined: boolean('is_end_date_undetermined').notNull(),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const certification = pgTable('certification', {
@@ -124,6 +126,7 @@ export const certification = pgTable('certification', {
   verificationUrl: text('verification_url'),
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 // This second, read-only projection adds only the explicitly granted owner FKs
