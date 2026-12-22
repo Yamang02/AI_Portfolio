@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return entries.flatMap(({ path, lastModified }) => {
     if (seen.has(path)) return [];
     seen.add(path);
-    return [{ url: `${SITE_ORIGIN}${path}`, ...(lastModified ? { lastModified } : {}) }];
+    return [{ url: `${SITE_ORIGIN}${path}`, ...(lastModified ? { lastModified } : {}), changeFrequency: path.split('/').length > 2 ? 'monthly' as const : 'weekly' as const, priority: path === '/resume' ? 1 : path.split('/').length > 2 ? 0.7 : 0.9 }];
   });
 }
 

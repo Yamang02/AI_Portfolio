@@ -3,7 +3,7 @@ import { getWriting } from '@/entities/writing/api';
 import { getSeries } from '@/entities/series/api';
 import { WritingDetail } from '@/views/writing-detail';
 import { getResumePage } from '@/entities/resume/api';
-import { articleData, breadcrumbList, JsonLd, shareMetadata } from '@/shared/seo';
+import { articleData, breadcrumbList, JsonLd, metaDescription, shareMetadata } from '@/shared/seo';
 import { visibleRelations } from '../../related';
 
 export async function generateMetadata({ params }: Readonly<{ params: Promise<{ publicId: string }> }>) {
@@ -11,11 +11,11 @@ export async function generateMetadata({ params }: Readonly<{ params: Promise<{ 
   if (!writing) return { title: '찾을 수 없음', description: '찾는 기록이 없습니다.' };
   const path = `/writing/${encodeURIComponent(writing.publicId)}`;
   const title = writing.title || '제목 없는 메모';
-  const description = writing.summary || '글 기록입니다.';
+  const description = metaDescription(writing.summary, '글 기록입니다.');
   return {
     title, description,
     alternates: { canonical: path },
-    ...shareMetadata({ path, title, description, image: writing.coverUrl, type: 'article', publishedTime: writing.publishedAt }),
+    ...shareMetadata({ path, title, description, image: writing.coverUrl, type: 'article', publishedTime: writing.publishedAt, modifiedTime: writing.updatedAt }),
   };
 }
 
