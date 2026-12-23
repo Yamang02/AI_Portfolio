@@ -12,7 +12,12 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 export function unwrapPublicApiEnvelope<TData>(result: OpenApiFetchResult): TData {
   const body = result.error ?? result.data;
   if (!result.response.ok) {
-    throw createPublicApiResponseError(result.response.status, body);
+    const retryAfter = Number(result.response.headers.get("retry-after"));
+    throw createPublicApiResponseError(
+      result.response.status,
+      body,
+      Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : undefined,
+    );
   }
 
   if (!isRecord(body) || body["code"] !== "SUCCESS" || !Object.hasOwn(body, "data")) {
