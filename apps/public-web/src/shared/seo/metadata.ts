@@ -14,7 +14,7 @@ type ShareInput = Readonly<{
 
 export function shareMetadata({ path, title, description, image, type = 'website', publishedTime, modifiedTime }: ShareInput): Pick<Metadata, 'openGraph' | 'twitter'> {
   const shareImage = shareImageUrl(image);
-  const images = [{ url: shareImage ?? DEFAULT_OG_IMAGE, ...(shareImage ? {} : { width: 1065, height: 528 }) }];
+  const images = [{ url: shareImage ?? DEFAULT_OG_IMAGE, ...(shareImage ? {} : { width: 1200, height: 630 }) }];
   return {
     openGraph: {
       siteName: SITE_NAME, locale: 'ko_KR', url: path, title, description, images,
