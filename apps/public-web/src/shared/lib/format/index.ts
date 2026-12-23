@@ -13,7 +13,6 @@ export function formatPeriod(period: DisplayPeriod): string {
   return end ?? "—";
 }
 
-/** Same word, or one that differs only in its last letter ("코칭" and "코치"), ignoring spaces. */
 function nearlySame(left: string, right: string): boolean {
   const a = left.replaceAll(/\s/gu, '');
   const b = right.replaceAll(/\s/gu, '');
@@ -24,10 +23,6 @@ function nearlySame(left: string, right: string): boolean {
   return Math.abs(a.length - b.length) <= 1 && shared >= Math.min(a.length, b.length) - 1;
 }
 
-/**
- * A record listed under its event repeats the event's name ("행사 본선 멘토링"); under the event, show only the rest.
- * When the rest would only repeat the record's role ("행사 보조강사" for a 보조강사), the full title stays.
- */
 export function titleWithinEvent(title: string, eventTitle: string, roles: readonly string[] = []): string {
   if (!title.startsWith(eventTitle)) return title;
   const rest = title.slice(eventTitle.length).replace(/^[\s:·–-]+/u, '');
@@ -35,7 +30,6 @@ export function titleWithinEvent(title: string, eventTitle: string, roles: reado
   return rest;
 }
 
-/** Records inside one event read in the order they happened. */
 export function byStartAscending<T extends { readonly period: DisplayPeriod }>(items: readonly T[]): T[] {
   const key = (item: T) => item.period.start?.value ?? item.period.end?.value ?? '';
   return [...items].sort((left, right) => key(left).localeCompare(key(right)));

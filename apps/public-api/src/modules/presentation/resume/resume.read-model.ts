@@ -5,7 +5,6 @@ export interface ResumeLink {
   readonly url: string;
 }
 
-/** A project linked from a career or education row, shown under that row in the full history. */
 export interface ResumeRowProject {
   readonly publicId: string;
   readonly title: string;
@@ -30,7 +29,6 @@ export interface ResumeRow {
   readonly showPeriod?: boolean;
   readonly showCount?: boolean;
   readonly showDuration?: boolean;
-  /** Timeline career and education rows: the projects linked from them (Admin related content). */
   readonly projects?: readonly ResumeRowProject[];
 }
 
@@ -60,7 +58,6 @@ export interface ResumeReadModel {
   };
   readonly links: readonly ResumeLink[];
   readonly characterAssetUrl?: string;
-  /** Shown above the name on the timeline tab, where no role title applies. */
   readonly nickname?: string;
   readonly sections: readonly ResumeSection[];
   readonly timeline: readonly ResumeSection['groups'][number][];

@@ -11,20 +11,17 @@ import { AssetMedia, ResourceLinks } from '@/shared/media';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
-/** Same rule as the resume: mentoring, coaching and judging show a speech bubble, everything taught a class board. */
 function TypeIcon({ teaching, size }: Readonly<{ teaching: TeachingListItem; size?: number }>) {
   const Icon = KIND_ICONS[isConversationTeaching(teaching.roles) ? 'conversation' : 'teaching'];
   return <Icon size={size} aria-hidden="true" />;
 }
 
-/** "1시간 30분" for minutes; whole hours drop the minutes and short sessions drop the hours. */
 function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
   return [hours > 0 ? `${hours}시간` : '', rest > 0 ? `${rest}분` : ''].filter(Boolean).join(' ');
 }
 
-/** "10회 · 15시간 (회당 1시간 30분)": the per-session length follows from the totals when there is more than one session. */
 export function performanceLine(performance: TeachingListItem['performance']): string {
   const { count, hours } = performance;
   const totals = [count == null ? '' : `${count}회`, hours == null ? '' : `${hours}시간`].filter(Boolean).join(' · ');
@@ -41,7 +38,6 @@ function DisclosurePanel({ teaching }: Readonly<{
   teaching: TeachingListItem;
 }>) {
   const organizations = teaching.organizations.map(({ name }) => name).join(' · ');
-  // The period is on the row itself, so the panel does not repeat it.
   const rows = [
     { label: '실적', content: performanceLine(teaching.performance) },
     { label: '기관', content: teaching.organizations.length > 1 ? organizations : '' },
@@ -69,10 +65,6 @@ function DisclosurePanel({ teaching }: Readonly<{
   </div>;
 }
 
-/**
- * Rows read like the resume: period | icon and title with the organization under it | role. The kind is the icon
- * (class board or speech bubble), so no kind word sits beside the role. Topics wait in the opened panel.
- */
 function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem; view: 'list' | 'table' }>) {
   const [expanded, setExpanded] = useState(false);
   const detailId = `teaching-details-${teaching.publicId}`;

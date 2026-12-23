@@ -21,7 +21,6 @@ test('P03 detail grammar follows shared ink rules at 1440, 1200 and 390px', asyn
         const metadata = header.querySelector('[class*="metadata"]')!;
         const summary = main.querySelector('[class*="summary"]');
         const narrow = window.innerWidth < 640;
-        // Narrow screens move the back link onto the line above the title; wider screens keep it beside the title.
         const back = (narrow ? main.querySelector('[class*="eyebrowBack"] a') : h1.parentElement!.querySelector('a'))!;
         const titleInk = window.__measureInk(h1, 'first');
         const titleRange = document.createRange();

@@ -12,7 +12,6 @@ const lookups = {
   writing: getWriting,
 };
 
-/** A relation alone never makes its target public. */
 export async function visibleRelations(relations: readonly RelatedContent[]): Promise<readonly RelatedContent[]> {
   if (getDataMode() === 'api') {
     return relations.filter((relation) => relation.kind === 'project' || relation.kind === 'writing');

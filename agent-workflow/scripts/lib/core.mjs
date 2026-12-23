@@ -202,7 +202,6 @@ export function listFiles(dir, prefix = '') {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? listFiles(join(dir, entry.name), `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`])).sort();
 }
 
-// Content digest of a directory. CRLF counts as LF so a Windows checkout has the same digest.
 export function treeDigest(dir) {
   const hash = createHash('sha256');
   for (const file of listFiles(dir)) {
@@ -212,7 +211,6 @@ export function treeDigest(dir) {
   return hash.digest('hex');
 }
 
-// Compares installed copies with the digests recorded at install time; needs no access to the source repository.
 export function installedProblems(targetDir, packDir = PACK_ROOT) {
   const path = join(targetDir, INSTALL_MANIFEST);
   if (!existsSync(path)) return [];

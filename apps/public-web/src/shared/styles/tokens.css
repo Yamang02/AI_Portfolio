@@ -45,7 +45,6 @@
   --ds-global-attention-light: #C2553F;
   --ds-global-attention-dark: #E07A63;
   --ds-color-attention: var(--ds-global-attention-light);
-  /* Featured marker: a plain clear yellow star. */
   --ds-global-featured-light: #F5B700;
   --ds-global-featured-dark: #FFC933;
   --ds-color-featured: var(--ds-global-featured-light);

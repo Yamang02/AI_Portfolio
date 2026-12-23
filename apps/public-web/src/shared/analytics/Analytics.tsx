@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef } from 'react';
 import { GA_MEASUREMENT_ID, isOutboundHref, trackEvent } from './ga';
 
-/** Pageviews on client-side navigation (the initial load is sent by gtag config). */
 function Pageviews() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -18,10 +17,6 @@ function Pageviews() {
   return null;
 }
 
-/**
- * GA4 loader plus site-wide events: page_view (initial + SPA navigation) and
- * outbound_click for links leaving the site. Renders nothing without an id.
- */
 export function Analytics() {
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return;
@@ -51,7 +46,6 @@ export function Analytics() {
   );
 }
 
-/** view_writing / view_project, fired once when a detail page mounts. */
 export function ContentViewEvent({ kind, publicId, title }: Readonly<{
   kind: 'writing' | 'project'; publicId: string; title: string;
 }>) {

@@ -33,9 +33,6 @@ import {
   teaching,
 } from '../../../src/database/schema';
 
-// Manifest P04 entries: public/hidden Teaching and Activity, public/hidden Event,
-// public/hidden Activity sessions, ordered Teaching organizations, both performance views,
-// and the public Event-to-Teaching membership.
 const fixtureIds = {
   teachingPublic: 'contract-teaching-public',
   teachingHidden: 'contract-teaching-draft',
@@ -145,7 +142,6 @@ async function run(): Promise<void> {
       assert.ok(queryCount <= 4, `Event detail made ${queryCount} fixed/batched queries.`);
     }
 
-    // Manifest: teaching public/draft, ordered organization relations, and NULL-vs-zero performance.
     queryCount = 0;
     const fixtureTeaching = await teachingQueries.detail(fixtureIds.teachingPublic);
     const fixtureTeachingQueryCount = queryCount;
@@ -179,7 +175,6 @@ async function run(): Promise<void> {
       expectedOrganizations.map((item) => item.name),
     );
 
-    // Manifest: Activity has one public and one private performed_session.
     queryCount = 0;
     const fixtureActivity = await activityQueries.detail(fixtureIds.activityPublic);
     const fixtureActivityQueryCount = queryCount;
@@ -326,7 +321,6 @@ async function run(): Promise<void> {
       assert.ok(!fixtureActivityJson.includes(reference.url));
     }
 
-    // Manifest: public Event groups the public Teaching through event_activity.
     queryCount = 0;
     const fixtureEvent = await eventQueries.detail(fixtureIds.eventPublic);
     const fixtureEventQueryCount = queryCount;

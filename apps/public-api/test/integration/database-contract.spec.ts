@@ -20,31 +20,18 @@ import { publicAssetPredicate, publicSessionPredicate, publishedPredicate } from
 const integrationDatabaseUrl = process.env.PUBLIC_API_TEST_DATABASE_URL;
 
 const fixtureIds = {
-  // manifest: entity=project, public_id=contract-project-public, expected=public
   projectPublic: 'contract-project-public',
-  // manifest: entity=project, public_id=contract-project-draft, expected=hidden
   projectDraft: 'contract-project-draft',
-  // manifest: entity=writing, public_id=contract-writing-article, expected=public
   writingPublic: 'contract-writing-article',
-  // manifest: entity=writing, public_id=contract-writing-draft, expected=hidden
   writingDraft: 'contract-writing-draft',
-  // manifest: entity=writing, public_id=contract-writing-hidden-target, expected=hidden
   writingHiddenTarget: 'contract-writing-hidden-target',
-  // manifest: entity=series, public_id=contract-series-public, expected=public
   seriesPublic: 'contract-series-public',
-  // manifest: entity=series, public_id=contract-series-hidden, expected=hidden
   seriesHidden: 'contract-series-hidden',
-  // manifest: entity=teaching, public_id=contract-teaching-public, expected=public
   teachingPublic: 'contract-teaching-public',
-  // manifest: entity=teaching, public_id=contract-teaching-draft, expected=hidden
   teachingDraft: 'contract-teaching-draft',
-  // manifest: entity=activity, public_id=contract-activity-public, expected=public
   activityPublic: 'contract-activity-public',
-  // manifest: entity=activity, public_id=contract-activity-draft, expected=hidden
   activityDraft: 'contract-activity-draft',
-  // manifest: entity=event, public_id=contract-event-public, expected=public
   eventPublic: 'contract-event-public',
-  // manifest: entity=event, public_id=contract-resume-event-private, expected=hidden
   eventHidden: 'contract-resume-event-private',
 } as const;
 
@@ -73,8 +60,6 @@ describe('Public database contract', () => {
   });
 
   it('can read deleted_at as portfolio_public_api on every soft-deletable public table', async () => {
-    // Admin migration 0007 grants SELECT(deleted_at) on these 15 public tables; without the
-    // grant the notDeleted predicate would fail in production instead of excluding rows.
     const softDeletable = [
       'activity', 'activity_type', 'asset', 'certification', 'education', 'event',
       'organization', 'project', 'series', 'tag', 'teaching', 'teaching_type',
@@ -185,7 +170,6 @@ describe('Public database contract', () => {
   });
 
   it('filters the manifest private Activity session through the shared session predicate', async () => {
-    // manifest session entries: contract-activity-public, expected public and hidden.
     const database = requireDatabase();
     const allSessions = await database.select({ id: performedSession.id })
       .from(performedSession)
@@ -204,7 +188,6 @@ describe('Public database contract', () => {
   });
 
   it('filters the manifest private project asset reference through the shared asset predicate', async () => {
-    // manifest asset_reference entries: contract-project-public, expected public and hidden.
     const database = requireDatabase();
     const allReferences = await database.select({ id: assetReference.id })
       .from(assetReference)

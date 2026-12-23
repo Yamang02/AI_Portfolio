@@ -1,7 +1,6 @@
 import type { Activity } from "../model";
 
 export const activities: readonly Activity[] = [
-  // Unrecorded performance; bidirectional Related Content with Project and Writing.
   {
     publicId: "community",
     title: "기록 모임",
@@ -49,7 +48,6 @@ export const activities: readonly Activity[] = [
       }
     ]
   },
-  // Empty optional area.
   {
     publicId: "reading",
     title: "가상 독서 모임",

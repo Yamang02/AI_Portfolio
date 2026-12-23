@@ -24,7 +24,6 @@ export function createReadinessCheck(pool: Pool): ReadinessCheck {
           try {
             await client.query('ROLLBACK');
           } catch {
-            // The connection may already be unusable after a timeout.
           }
         }
         client.release();

@@ -3,7 +3,6 @@ import type { Writing, WritingList, WritingQuery } from "../model";
 import { counts, matches, paginatePage, searchMatches } from "@/shared/lib/list-query";
 
 export const writings: readonly Writing[] = [
-  // No cover image; bidirectional Related Content; writing in multiple Series; Series first and last writing.
   {
     publicId: "archive-story",
     type: "article",
@@ -48,7 +47,6 @@ export const writings: readonly Writing[] = [
       }
     ]
   },
-  // Untitled Note; writing with no summary; heading-less writing; multiple Series; Series first writing.
   {
     publicId: "note",
     type: "note",
@@ -72,7 +70,6 @@ export const writings: readonly Writing[] = [
     ],
     related: []
   },
-  // Heading-less writing; Series last writing.
   {
     publicId: "essay",
     type: "essay",

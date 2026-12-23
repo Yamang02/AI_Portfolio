@@ -4,7 +4,6 @@ import { KNOWN_CACHE_TAGS } from '@/shared/cache/cache-tags';
 
 export const dynamic = 'force-dynamic';
 
-/** Admin -> Public cache invalidation. HMAC-SHA256 over `${timestamp}.${rawBody}`, secret REVALIDATE_HMAC_SECRET. */
 export async function POST(request: Request): Promise<Response> {
   const secret = process.env.REVALIDATE_HMAC_SECRET;
   if (!secret) return Response.json({ ok: false, error: 'not-configured' }, { status: 503 });

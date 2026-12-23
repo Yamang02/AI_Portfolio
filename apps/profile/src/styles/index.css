@@ -11,7 +11,6 @@
   display: none;
 }
 
-/* Compact logo spellings are the approved narrow-screen exception to the KO baseline. */
 @media (max-width: 336px) {
   nav[data-locale="ko"] #logo-text[data-has-compact="true"] .profile-logo-full {
     display: none;

@@ -73,14 +73,12 @@ test('project card and filter group presentation follows the viewport', async ({
 
   const firstCard = page.locator('main article').first();
   await expect(firstCard.getByRole('link')).toHaveAccessibleName(/기록 아카이브/);
-  // Participation sits on the line above the title, as an icon and its label; the thumbnail carries no participation badge.
   const meta = firstCard.locator('[class*="meta"]').first();
   await expect(meta).toContainText(/개인|팀/);
   await expect(meta.locator('svg')).toHaveCount(1);
   await expect(page.locator('main [class*="participationBadge"]')).toHaveCount(0);
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.getByRole('list', { name: '참여 형태 범례' })).toHaveCount(0);
-  // The featured mark is a yellow star with no box behind it.
   const featuredMark = page.getByRole('img', { name: '주요 프로젝트' }).first();
   if (await featuredMark.count()) {
     await expect(featuredMark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
@@ -126,7 +124,6 @@ test('project card and filter group presentation follows the viewport', async ({
         periodFamily: getComputedStyle(period).fontFamily,
         periodColor: getComputedStyle(period).color, secondaryColor };
     });
-    // The period is on the line above the title, at the right edge.
     expect(row.periodBottom).toBeLessThanOrEqual(row.titleTop + 1);
     expect(Math.abs(row.periodRight - row.rowRight)).toBeLessThanOrEqual(1);
     expect(row.titleHeight).toBe(24);

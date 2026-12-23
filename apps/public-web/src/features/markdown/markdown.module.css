@@ -1,6 +1,5 @@
 .markdown {
   line-height: var(--ds-text-body-md-leading);
-  /* Korean breaks between words; long addresses and code still wrap anywhere (web-changes 38). */
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -13,7 +12,6 @@
   font-weight: 700;
 }
 .markdown > h2 + * { margin-top: var(--ds-spacing-3); }
-/* ### and #### step down from ## (web-changes 36). */
 .markdown > h3 {
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-heading-3-size);

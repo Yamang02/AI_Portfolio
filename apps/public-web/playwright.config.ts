@@ -3,7 +3,6 @@ import { defineConfig, devices } from '@playwright/test';
 const port = 3110;
 const baseURL = `http://localhost:${port}`;
 
-// 운영 빌드를 띄워 확인한다. 넓음(1280)·좁음(375) 두 폭에서 같은 흐름을 돌린다.
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,

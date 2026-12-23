@@ -539,7 +539,6 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .where(and(...this.filters(input, 'series')))
         .groupBy(series.id, series.publicId, series.title)
         .orderBy(asc(series.title), asc(series.id)),
-      // Posts link to projects mostly from the post side; both directions count.
       this.db.select({
         id: facetProject.publicId,
         name: facetProject.title,

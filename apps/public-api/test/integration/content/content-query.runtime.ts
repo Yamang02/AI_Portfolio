@@ -15,7 +15,6 @@ import { DrizzleWritingQueryAdapter } from '../../../src/modules/content/writing
 import { WritingQueries } from '../../../src/modules/content/writing/writing.queries';
 
 const fixtures = {
-  // IDs and expectations correspond to database/public-contract/manifest.json entries.
   projectPublic: 'contract-project-public',
   projectDraft: 'contract-project-draft',
   writingArticle: 'contract-writing-article',
@@ -88,7 +87,6 @@ async function run(): Promise<void> {
       'Project year precision date was not preserved',
     );
     assertAbsent(projectDetail.related, fixtures.writingHiddenTarget, 'Project related content');
-    // The contract fixture links the published article to the project from the article's side and marks it featured.
     assert(
       projectDetail.featuredWritings.length === 1 && projectDetail.featuredWritings[0]?.publicId === fixtures.writingArticle,
       'featured post linked from the post side was not projected',

@@ -68,7 +68,6 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   const rows = page.locator('main button[aria-controls^="teaching-details-"]');
   const workshopRow = page.locator('main button[aria-controls="teaching-details-workshop"]');
   await expect(rows).toHaveCount(24);
-  // Rows read like the resume: period | icon and title, organization under it | role. No kind word, no row chips.
   await expect(workshopRow.locator('[class*="period"]')).not.toHaveText('');
   await expect(workshopRow.locator('[class*="rowTitle"] svg')).toHaveCount(1);
   await expect(workshopRow.locator('[class*="rowOrganization"]')).toHaveText('가상 도서관 외 1곳');

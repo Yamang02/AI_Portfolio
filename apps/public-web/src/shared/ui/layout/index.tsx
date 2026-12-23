@@ -56,10 +56,6 @@ export function DetailLayout({ back, header, info, children }: Slots & Readonly<
   );
 }
 
-/**
- * Detail title with the back link beside it. `eyebrow` is a line above the title (a post's series).
- * On narrow screens `narrowBack` moves the back link onto that line, so the title gets the full width.
- */
 export function DetailTitle({ back, narrowBack, eyebrow, children }: Slots & Readonly<{ back: ReactNode; narrowBack?: ReactNode; eyebrow?: ReactNode }>) {
   const row = <div className={`${styles.titleRow} ${narrowBack ? styles.titleRowNarrowBack : ''}`}><span className={styles.titleBack}>{back}</span>{children}</div>;
   if (!eyebrow && !narrowBack) return row;

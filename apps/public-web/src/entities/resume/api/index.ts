@@ -42,7 +42,6 @@ export async function getTeachingRepresentativeOrganizations() {
     const readModel = await getResumeReadModel();
     return getResumeSectionOrganizations(readModel.sections, TEACHING_REPRESENTATIVE_ORGANIZATION_SECTION_KEY);
   } catch (error) {
-    // No public Resume means no representative organizations; Teaching itself still renders.
     if (isPublicApiNotFound(error)) return [];
     throw error;
   }

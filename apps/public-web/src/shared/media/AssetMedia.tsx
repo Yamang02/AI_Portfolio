@@ -2,31 +2,15 @@ import { Music, Play } from 'lucide-react';
 import { cloudinaryPosterUrl, mediaKindFromUrl, mediaMimeType } from './media-type';
 import styles from './media.module.css';
 
-/**
- * How an asset sits on its surface:
- * - `cover`: the detail-page representative frame (the caller's class sizes it,
- *   16/9 today). Video/audio get native controls.
- * - `thumbnail`: a list/card frame, often inside a link, so no interactive
- *   controls — a video shows its poster frame, audio a placeholder.
- * - `inline`: natural size in body/Markdown/resource flow, with controls.
- */
 type AssetMediaPresentation = 'cover' | 'thumbnail' | 'inline';
 
 type Props = Readonly<{
   url: string;
-  /** Accessible name. Without one the asset is decorative (thumbnails beside a title). */
   label?: string;
   className?: string;
   presentation?: AssetMediaPresentation;
 }>;
 
-/**
- * The one asset renderer for every public surface — covers, thumbnails,
- * Markdown/body embeds and structured resources. Images (gif included) keep
- * the letterbox grammar: shown whole, blurred copy filling the frame.
- * Video renders `<video controls>` with a Cloudinary poster frame when one is
- * derivable; audio renders `<audio controls>`.
- */
 export function AssetMedia({ url, label, className, presentation = 'inline' }: Props) {
   const kind = mediaKindFromUrl(url);
   if (kind === 'video') {
@@ -54,17 +38,12 @@ export function AssetMedia({ url, label, className, presentation = 'inline' }: P
   }
   if (presentation === 'inline') {
     if (kind === 'file') return <a href={url} target="_blank" rel="noopener noreferrer">{label ?? url}</a>;
-    // eslint-disable-next-line @next/next/no-img-element -- asset dimensions are unknown; letterbox surfaces use CSS backgrounds
+    // eslint-disable-next-line @next/next/no-img-element
     return <img className={[styles.inlineImage, className].filter(Boolean).join(' ')} src={url} alt={label ?? ''} />;
   }
   return <LetterboxFrame url={url} label={label} className={className} />;
 }
 
-/**
- * Every picture shows whole: contained, with the same image blurred and
- * cropped filling the letterbox around it. The frame's size comes from the
- * caller's class.
- */
 function LetterboxFrame({ url, label, className }: Readonly<{ url: string; label?: string; className?: string }>) {
   const backgroundImage = `url(${url})`;
   return <div className={[styles.frame, className].filter(Boolean).join(' ')}
@@ -74,7 +53,6 @@ function LetterboxFrame({ url, label, className }: Readonly<{ url: string; label
   </div>;
 }
 
-/** Thumbnail stand-in when no still frame exists (posterless video, audio). */
 function PlaceholderFrame({ label, className, children }: Readonly<{
   label?: string; className?: string; children: React.ReactNode;
 }>) {

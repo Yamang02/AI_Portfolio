@@ -10,13 +10,11 @@ import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
 
-/** Cards show this many technologies; the rest collapse into one "+N" chip. */
 export const CARD_TECHNOLOGY_LIMIT = 3;
 
 type ProjectCardProps = Readonly<{
   project: Project;
   featured?: boolean;
-  /** Restores the list's scroll and query when returning from the detail page. */
   restoreList?: boolean;
 }>;
 
