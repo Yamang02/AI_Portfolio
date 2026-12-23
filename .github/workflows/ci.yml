@@ -78,7 +78,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # New violations only; existing ones are frozen in
-      # .dependency-cruiser-known-violations.json (baseline).
       - name: Boundary check (new violations only)
         run: pnpm run boundaries:check
