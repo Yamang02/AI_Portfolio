@@ -8,6 +8,12 @@ import {
 import { API_ERROR_CODES } from './api-error-codes';
 import type { HttpRequest, HttpResponse } from './http-types';
 
+interface ErrorCauseLog {
+  name: string;
+  message: string;
+  code?: string;
+}
+
 @Catch()
 export class ApiExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost): void {
@@ -19,19 +25,33 @@ export class ApiExceptionFilter implements ExceptionFilter {
       : HttpStatus.INTERNAL_SERVER_ERROR;
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
       const requestId = request.header('x-request-id') ?? 'unknown';
-      const rawErrorName = exception instanceof Error ? exception.name : 'UnknownError';
-      const errorName = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/.test(rawErrorName)
-        ? rawErrorName
-        : 'Error';
-      const logLine: Record<string, string | number> = {
+      // Server log only: the response body below stays generic. The message,
+      // stack and cause chain (including the PostgreSQL SQLSTATE `code`,
+      // e.g. 42501 permission denied, which Drizzle wraps as `cause`) are
+      // what make a 5xx diagnosable from logs alone, in every environment.
+      const causes = collectCauses(exception);
+      const errorCode = errorCodeOf(exception)
+        ?? causes.find((cause) => cause.code !== undefined)?.code;
+      const logLine: Record<string, unknown> = {
         level: 'error',
         requestId,
         method: request.method,
         path: request.path,
         status,
-        errorName,
+        errorName: exception instanceof Error ? exception.name : 'UnknownError',
+        message: exception instanceof Error
+          ? exception.message
+          : typeof exception === 'string'
+            ? exception
+            : `Non-Error value thrown (${typeof exception})`,
       };
-      if (process.env.NODE_ENV !== 'production' && exception instanceof Error && exception.stack) {
+      if (errorCode !== undefined) {
+        logLine.errorCode = errorCode;
+      }
+      if (causes.length > 0) {
+        logLine.causes = causes;
+      }
+      if (exception instanceof Error && exception.stack) {
         logLine.stack = exception.stack;
       }
       process.stderr.write(`${JSON.stringify(logLine)}\n`);
@@ -43,6 +63,48 @@ export class ApiExceptionFilter implements ExceptionFilter {
       data: null,
     });
   }
+}
+
+function errorCodeOf(value: unknown): string | undefined {
+  if (typeof value !== 'object' || value === null || !('code' in value)) {
+    return undefined;
+  }
+  const code = (value as { code: unknown }).code;
+  return typeof code === 'string' || typeof code === 'number'
+    ? String(code)
+    : undefined;
+}
+
+function collectCauses(exception: unknown): ErrorCauseLog[] {
+  const causes: ErrorCauseLog[] = [];
+  const seen = new Set<unknown>([exception]);
+  let current: unknown = exception;
+  // Bounded walk: cause chains are short, and a cycle must not hang logging.
+  for (let depth = 0; depth < 5; depth += 1) {
+    if (typeof current !== 'object' || current === null || !('cause' in current)) {
+      break;
+    }
+    const cause: unknown = (current as { cause: unknown }).cause;
+    if (cause === undefined || cause === null || seen.has(cause)) {
+      break;
+    }
+    seen.add(cause);
+    const entry: ErrorCauseLog = {
+      name: cause instanceof Error ? cause.name : 'UnknownError',
+      message: cause instanceof Error
+        ? cause.message
+        : typeof cause === 'string'
+          ? cause
+          : `Non-Error cause (${typeof cause})`,
+    };
+    const code = errorCodeOf(cause);
+    if (code !== undefined) {
+      entry.code = code;
+    }
+    causes.push(entry);
+    current = cause;
+  }
+  return causes;
 }
 
 function mapError(status: number): { code: string; message: string } {
