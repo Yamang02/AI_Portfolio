@@ -157,7 +157,7 @@ export const teachings: readonly Teaching[] = [
   })),
 ];
 
-export const teachingSummary: TeachingSummary = {
+const teachingSummary: TeachingSummary = {
   count: 3,
   hours: 6,
   organizationCount: 2,

@@ -74,16 +74,3 @@ export function expectGap(a: InkBounds, b: InkBounds, expected: number, toleranc
   expect(Math.abs(gap - expected)).toBeLessThanOrEqual(tolerance);
 }
 
-/** Measures an icon's drawn stroke ink (geometry plus half the stroke), not its padded icon box. Self-contained for `evaluate`. */
-export function measureIconInk(element: Element): InkBounds {
-  const svg = element as SVGSVGElement;
-  const rect = svg.getBoundingClientRect();
-  const viewBox = svg.viewBox.baseVal;
-  const box = svg.getBBox();
-  const scale = rect.height / viewBox.height;
-  const halfStroke = Number.parseFloat(getComputedStyle(svg).strokeWidth || '0') / 2;
-  return { top: rect.top + (box.y - halfStroke - viewBox.y) * scale,
-    bottom: rect.top + (box.y + box.height + halfStroke - viewBox.y) * scale,
-    left: rect.left + (box.x - halfStroke - viewBox.x) * scale,
-    right: rect.left + (box.x + box.width + halfStroke - viewBox.x) * scale };
-}

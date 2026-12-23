@@ -7,7 +7,8 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { AssetMedia, shareImageUrl } from '@/shared/media';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
@@ -189,7 +190,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
     <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
       {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
         const content = <>
-          {row.coverUrl ? <LetterboxImage url={row.coverUrl} /> :
+          {row.coverUrl ? <AssetMedia url={row.coverUrl} presentation="thumbnail" /> :
             <DefaultThumbnail icon={<KIND_ICONS.project />} />}
           <div className={styles.projectText}>
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
@@ -249,7 +250,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         {/* On wide screens the header shares the record table's columns: the links start on the 역할 column. */}
         <div className={styles.top}><div className={styles.header}>
           <div className={styles.profile}>
-            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
+            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${shareImageUrl(data.imageUrl) ?? data.imageUrl})` }} />}
             <div className={styles.bio}>
               <div className={styles.identity}>
                 {/* The small line above the name is always there, the nickname on the timeline and the role on a role tab,

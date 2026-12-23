@@ -7,7 +7,7 @@ import { organizationRelation } from '../../../database/schema';
  * a public read: Teaching, Activity, Event or Resume (2026-12-20 JJ). Hosts of a public programme (주최·주관) do not
  * use this role and stay visible.
  */
-export const OPERATOR_ORGANIZATION_ROLE = '운영';
+const OPERATOR_ORGANIZATION_ROLE = '운영';
 
 /** True when an organization relation may be shown publicly. Pass an alias when the query joins the table twice. */
 export const publicOrganization = (relation: { roles: Column } = organizationRelation): SQL =>

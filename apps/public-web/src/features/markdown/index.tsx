@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkDirective from 'remark-directive';
 import { markdownPlugin } from './model';
 import { CodeBlock } from './CodeBlock';
-import { MarkdownImage } from './Image';
+import { MarkdownMedia } from './Media';
 import styles from './markdown.module.css';
 
 export { extractHeadings } from './model';
@@ -20,7 +20,7 @@ export function Markdown({ children, headingPrefix = '' }: Readonly<{ children: 
         const language = content.props.className?.replace(/^language-/, '');
         return <CodeBlock language={language} code={String(content.props.children ?? '').replace(/\n$/, '')} />;
       },
-      img({ src, alt }) { return typeof src === 'string' ? <MarkdownImage src={src} alt={alt ?? ''} /> : null; },
+      img({ src, alt }) { return typeof src === 'string' ? <MarkdownMedia src={src} alt={alt ?? ''} /> : null; },
       details({ children: content, ...props }) {
         const summary = (props as { 'data-summary'?: string })['data-summary'] || '자세히';
         return <details><summary>{summary}</summary>{content}</details>;

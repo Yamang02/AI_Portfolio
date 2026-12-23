@@ -5,7 +5,8 @@ import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS, LetterboxImage } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
+import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
 
@@ -32,7 +33,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
-        {project.coverUrl ? <LetterboxImage url={project.coverUrl} /> :
+        {project.coverUrl ? <AssetMedia url={project.coverUrl} presentation="thumbnail" /> :
           <DefaultThumbnail icon={<KIND_ICONS.project />} />}
         {featured && <span className={styles.featuredMark} role="img" aria-label="주요 프로젝트" title="주요 프로젝트">
           <Star size={20} aria-hidden="true" />
