@@ -44,6 +44,11 @@ export const writings: readonly Writing[] = [
         kind: "activity",
         publicId: "community",
         title: "기록 모임"
+      },
+      {
+        kind: "event",
+        publicId: "spring",
+        title: "봄 행사"
       }
     ]
   },

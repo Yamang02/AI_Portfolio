@@ -20,12 +20,50 @@ export type Link = {
   readonly label: string;
   readonly url: string
 };
+export type RelatedContentKind = "project" | "writing" | "event" | "teaching" | "activity";
 export type RelatedContent = {
-  readonly kind: "project" | "teaching" | "activity" | "writing";
+  readonly kind: RelatedContentKind;
   readonly publicId: string;
   readonly title: string;
   readonly date?: PartialDate
 };
+
+export const RELATED_CONTENT_KIND_LABELS: Readonly<Record<RelatedContentKind, string>> = {
+  project: "프로젝트",
+  writing: "글",
+  event: "행사",
+  teaching: "교육",
+  activity: "활동",
+};
+
+const RELATED_CONTENT_PATHS: Readonly<Record<RelatedContentKind, string>> = {
+  project: "projects",
+  writing: "writing",
+  event: "events",
+  teaching: "teaching",
+  activity: "activities",
+};
+
+const RELATED_CONTENT_PRIORITY: Readonly<Record<RelatedContentKind, number>> = {
+  project: 0,
+  writing: 1,
+  event: 2,
+  teaching: 3,
+  activity: 4,
+};
+
+export function relatedContentHref(relation: RelatedContent): string {
+  return `/${RELATED_CONTENT_PATHS[relation.kind]}/${encodeURIComponent(relation.publicId)}`;
+}
+
+export function sortRelatedContent(relations: readonly RelatedContent[]): readonly RelatedContent[] {
+  return relations
+    .map((relation, index) => ({ relation, index }))
+    .sort((left, right) =>
+      RELATED_CONTENT_PRIORITY[left.relation.kind] - RELATED_CONTENT_PRIORITY[right.relation.kind]
+      || left.index - right.index)
+    .map(({ relation }) => relation);
+}
 export type Session = {
   readonly date: PartialDate;
   readonly topic: string;

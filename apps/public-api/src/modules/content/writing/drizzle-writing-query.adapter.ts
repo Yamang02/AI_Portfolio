@@ -15,7 +15,10 @@ import { alias } from 'drizzle-orm/pg-core';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DATABASE } from '../../../database/database.tokens';
 import {
+  activity,
   asset,
+  event,
+  eventActivity,
   project,
   publicReadSchema,
   relatedContent,
@@ -23,6 +26,7 @@ import {
   seriesWriting,
   tag,
   tagReference,
+  teaching,
   technology,
   technologyReference,
   writing,
@@ -31,12 +35,12 @@ import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/manag
 import { sanitizeOwnerMarkdown } from './markdown-projection';
 import { readWritingMarkdownUrls } from './owner-markdown-urls';
 import { projectWritingListSummary } from './writing-list-projection';
+import { mapWritingRelatedRows, mergeWritingRelated } from './writing-related';
 import { mapNamedReference, mapPublication, notDeleted, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
 import type {
   WritingListQuery,
-  WritingRelatedReadModel,
   WritingReadPort,
 } from './writing.read-port';
 
@@ -167,7 +171,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .orderBy(asc(seriesWriting.sortOrder), asc(series.id)),
       this.cover(root.id),
       this.ownerMarkdownUrls([root.id]),
-      this.related(root.id),
+      this.related(root.id, root.publicId),
     ]);
     const safeContent = root.content === null
       ? null
@@ -440,50 +444,98 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       .orderBy(asc(seriesWriting.sortOrder), asc(series.id));
   }
 
-  private async related(id: number) {
+  private async related(id: number, selfPublicId: string) {
     const ownerWriting = alias(writing, 'owner_writing');
     const targetWriting = alias(writing, 'target_writing');
-    const rows = await this.db
-      .select({
-        projectId: project.publicId,
-        projectTitle: project.title,
-        writingId: targetWriting.publicId,
-        writingTitle: targetWriting.title,
-      })
-      .from(relatedContent)
-      .innerJoin(
-        ownerWriting,
-        and(
-          eq(ownerWriting.id, relatedContent.ownerWritingId),
-          publishedPredicate(ownerWriting),
-        ),
-      )
-      .leftJoin(project, and(eq(project.id, relatedContent.targetProjectId), publishedPredicate(project)))
-      .leftJoin(
-        targetWriting,
-        and(
-          eq(targetWriting.id, relatedContent.targetWritingId),
-          publishedPredicate(targetWriting),
-        ),
-      )
-      .where(and(eq(relatedContent.ownerWritingId, id), or(isNotNull(project.id), isNotNull(targetWriting.id))!));
-    const related: WritingRelatedReadModel[] = [];
-    for (const row of rows) {
-      if (row.projectId !== null && row.projectTitle !== null) {
-        related.push({
-          kind: 'project',
-          publicId: row.projectId,
-          title: row.projectTitle,
-        });
-      } else if (row.writingId !== null && row.writingTitle !== null) {
-        related.push({
-          kind: 'writing',
-          publicId: row.writingId,
-          title: row.writingTitle,
-        });
-      }
-    }
-    return related;
+    const ownerProject = alias(project, 'related_owner_project');
+    const [outgoing, incoming] = await Promise.all([
+      this.db
+        .select({
+          projectPublicId: project.publicId,
+          projectTitle: project.title,
+          writingPublicId: targetWriting.publicId,
+          writingTitle: targetWriting.title,
+        })
+        .from(relatedContent)
+        .innerJoin(
+          ownerWriting,
+          and(
+            eq(ownerWriting.id, relatedContent.ownerWritingId),
+            publishedPredicate(ownerWriting),
+          ),
+        )
+        .leftJoin(project, and(eq(project.id, relatedContent.targetProjectId), publishedPredicate(project)))
+        .leftJoin(
+          targetWriting,
+          and(
+            eq(targetWriting.id, relatedContent.targetWritingId),
+            publishedPredicate(targetWriting),
+          ),
+        )
+        .where(and(eq(relatedContent.ownerWritingId, id), or(isNotNull(project.id), isNotNull(targetWriting.id))!))
+        .orderBy(sql`${relatedContent.sortOrder} ASC NULLS LAST`, asc(relatedContent.id)),
+      this.db
+        .select({
+          projectPublicId: ownerProject.publicId,
+          projectTitle: ownerProject.title,
+          writingPublicId: ownerWriting.publicId,
+          writingTitle: ownerWriting.title,
+          teachingId: teaching.id,
+          teachingPublicId: teaching.publicId,
+          teachingTitle: teaching.title,
+          activityId: activity.id,
+          activityPublicId: activity.publicId,
+          activityTitle: activity.title,
+        })
+        .from(relatedContent)
+        .leftJoin(
+          ownerProject,
+          and(eq(ownerProject.id, relatedContent.ownerProjectId), publishedPredicate(ownerProject)),
+        )
+        .leftJoin(
+          ownerWriting,
+          and(
+            eq(ownerWriting.id, relatedContent.ownerWritingId),
+            publishedPredicate(ownerWriting),
+          ),
+        )
+        .leftJoin(
+          teaching,
+          and(eq(teaching.id, relatedContent.ownerTeachingId), publishedPredicate(teaching)),
+        )
+        .leftJoin(
+          activity,
+          and(eq(activity.id, relatedContent.ownerActivityId), publishedPredicate(activity)),
+        )
+        .where(and(
+          eq(relatedContent.targetWritingId, id),
+          or(
+            isNotNull(ownerProject.id),
+            isNotNull(ownerWriting.id),
+            isNotNull(teaching.id),
+            isNotNull(activity.id),
+          )!,
+        ))
+        .orderBy(sql`${relatedContent.sortOrder} ASC NULLS LAST`, asc(relatedContent.id)),
+    ]);
+    const teachingIds = incoming.flatMap((row) => row.teachingId !== null ? [row.teachingId] : []);
+    const activityIds = incoming.flatMap((row) => row.activityId !== null ? [row.activityId] : []);
+    const events = teachingIds.length > 0 || activityIds.length > 0
+      ? await this.db
+        .select({ publicId: event.publicId, title: event.title })
+        .from(eventActivity)
+        .innerJoin(event, and(eq(event.id, eventActivity.eventId), publishedPredicate(event)))
+        .where(or(
+          ...(teachingIds.length > 0 ? [inArray(eventActivity.teachingId, teachingIds)] : []),
+          ...(activityIds.length > 0 ? [inArray(eventActivity.activityId, activityIds)] : []),
+        ))
+        .orderBy(asc(event.publicId))
+      : [];
+    return mergeWritingRelated(selfPublicId, [
+      mapWritingRelatedRows(outgoing),
+      mapWritingRelatedRows(incoming),
+      events.map((row) => ({ kind: 'event' as const, publicId: row.publicId, title: row.title })),
+    ]);
   }
   private async facets(input: WritingListQuery) {
     const facetProject = alias(project, 'facet_project');
