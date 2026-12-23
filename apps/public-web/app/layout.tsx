@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  verification: { google: 'XZZTABotA9Y0OASy2sMIUpZx0vRY8kytAokZmu9GJTA' },
   openGraph: { siteName: SITE_NAME, locale: 'ko_KR', type: 'website' },
   twitter: { card: 'summary_large_image' },
   robots: SITE_INDEXABLE ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } } : { index: false, follow: false },
