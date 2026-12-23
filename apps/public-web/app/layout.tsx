@@ -3,9 +3,10 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@/shared/styles/global.css';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { Header, Footer } from '@/widgets/shell';
-import { Analytics } from '@/shared/analytics';
+import { Analytics, GA_MEASUREMENT_ID } from '@/shared/analytics';
 import { SITE_DESCRIPTION, SITE_INDEXABLE, SITE_NAME, SITE_ORIGIN } from '@/shared/seo';
 import styles from '@/widgets/shell/shell.module.css';
 
@@ -23,6 +24,14 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="ko">
       <body className={styles.root}>
+        {GA_MEASUREMENT_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="beforeInteractive" />
+            <Script id="ga4-init" strategy="beforeInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        ) : null}
         <Header />
         {children}
         <Footer />
