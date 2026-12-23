@@ -6,7 +6,8 @@ import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod } from '@/shared/lib/format';
 import { isConversationTeaching } from '@/shared/lib/teaching-role';
-import { Chevron, Chip, KIND_ICONS, LetterboxImage, SiteIconLink, YearGroup } from '@/shared/ui';
+import { Chevron, Chip, KIND_ICONS, YearGroup } from '@/shared/ui';
+import { AssetMedia, ResourceLinks } from '@/shared/media';
 import yearTable from '@/shared/styles/year-table.module.css';
 import styles from './teaching-rows.module.css';
 
@@ -48,11 +49,11 @@ function DisclosurePanel({ teaching }: Readonly<{
       <EventLink key={event.id} publicId={event.id}>{event.name}</EventLink>)}</div> : null },
     { label: '주제', content: chips(teaching.topics, 'topic') },
     { label: '기술', content: chips(teaching.technologies, 'technology') },
-    { label: '자료', content: teaching.resources.length ? <div className={styles.actions}>{teaching.resources.map((resource) =>
-      <SiteIconLink key={resource.url} label={resource.label} url={resource.url} variant="button" />)}</div> : null },
+    { label: '자료', content: teaching.resources.length ? <div className={styles.actions}>
+      <ResourceLinks resources={teaching.resources} /></div> : null },
   ].filter((row) => row.content);
   return <div className={`${styles.panel}${teaching.coverUrl ? ` ${styles.withCover}` : ''}`}>
-    {teaching.coverUrl && <LetterboxImage url={teaching.coverUrl} className={styles.panelCover}
+    {teaching.coverUrl && <AssetMedia url={teaching.coverUrl} presentation="cover" className={styles.panelCover}
       label={`${teaching.title} 대표 이미지`} />}
     <div className={styles.panelContent}>
       {teaching.description && <p className={styles.description}>{teaching.description}</p>}

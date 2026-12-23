@@ -22,11 +22,6 @@ export interface NamedRow {
   readonly name: string;
 }
 
-export interface LinkRow {
-  readonly label: string | null;
-  readonly url: string;
-}
-
 export function mapActivityPeriod(row: PeriodColumns): Period | undefined {
   return mapPeriod(row);
 }
@@ -36,13 +31,6 @@ export function mapNamedRows(rows: readonly NamedRow[]): readonly NamedReference
     const mapped = mapNamedReference(row.id, row.name);
     return mapped ? [mapped] : [];
   });
-}
-
-export function mapLinkRows(rows: readonly LinkRow[]): readonly Link[] {
-  return rows.map((row) => ({
-    ...(row.label ? { label: row.label } : {}),
-    url: row.url,
-  }));
 }
 
 export function mapJsonLinks(value: unknown): readonly Link[] {
@@ -118,16 +106,3 @@ export function mapDay(
     : undefined;
 }
 
-export function groupByOwner<T>(
-  rows: readonly T[],
-  ownerId: (row: T) => number,
-): ReadonlyMap<number, readonly T[]> {
-  const grouped = new Map<number, T[]>();
-  for (const row of rows) {
-    const key = ownerId(row);
-    const bucket = grouped.get(key) ?? [];
-    bucket.push(row);
-    grouped.set(key, bucket);
-  }
-  return grouped;
-}

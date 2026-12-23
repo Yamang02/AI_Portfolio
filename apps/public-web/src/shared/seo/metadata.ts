@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImageUrl } from '@/shared/media';
 import { DEFAULT_OG_IMAGE, SITE_INDEXABLE, SITE_NAME } from './site';
 
 type ShareInput = Readonly<{
@@ -16,13 +17,15 @@ type ShareInput = Readonly<{
  * so every page repeats the site name and locale here. Writing/project covers are the share image; every other page uses the profile hero image.
  */
 export function shareMetadata({ path, title, description, image, type = 'website', publishedTime, modifiedTime }: ShareInput): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const images = [{ url: image ?? DEFAULT_OG_IMAGE, ...(image ? {} : { width: 1065, height: 528 }) }];
+  // A video cover shares its poster frame; audio/file covers fall back to the default image.
+  const shareImage = shareImageUrl(image);
+  const images = [{ url: shareImage ?? DEFAULT_OG_IMAGE, ...(shareImage ? {} : { width: 1065, height: 528 }) }];
   return {
     openGraph: {
       siteName: SITE_NAME, locale: 'ko_KR', url: path, title, description, images,
       ...(type === 'article' ? { type, publishedTime, modifiedTime } : { type }),
     },
-    twitter: { card: 'summary_large_image', title, description, images: [image ?? DEFAULT_OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description, images: [shareImage ?? DEFAULT_OG_IMAGE] },
   };
 }
 
