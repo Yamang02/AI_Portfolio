@@ -2,11 +2,13 @@ import { writingTypeLabels } from '@/entities/writing/labels';
 import { kdcLabel, kdcName } from '@/entities/writing/kdc';
 import Link from 'next/link';
 import type { Writing } from '@/entities/writing';
+import { RELATED_CONTENT_KIND_LABELS, relatedContentHref, sortRelatedContent } from '@/entities/common';
+import type { RelatedContent } from '@/entities/common';
 import type { Series } from '@/entities/series';
 import { listWriting } from '@/entities/writing/api';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, IconText, KIND_ICONS, Section, TimelineList } from '@/shared/ui';
+import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, KIND_ICONS, Section, TimelineList } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
@@ -25,11 +27,26 @@ async function seriesMembers(series: Series): Promise<readonly Writing[]> {
   return series.writingIds.flatMap((id) => byId.get(id) ?? []);
 }
 
+function RelatedCard({ item }: Readonly<{ item: RelatedContent }>) {
+  const Icon = KIND_ICONS[item.kind];
+  const content = <>
+    <span className={styles.relatedKind}><Icon aria-hidden="true" />{RELATED_CONTENT_KIND_LABELS[item.kind]}</span>
+    <span className={styles.relatedTitle} title={item.title}>{item.title}</span>
+  </>;
+  return <li className={styles.relatedCard}>
+    {item.kind === 'activity'
+      ? <ActivityLink publicId={item.publicId} className={styles.relatedLink}>{content}</ActivityLink>
+      : <Link href={relatedContentHref(item)} className={styles.relatedLink}>{content}</Link>}
+  </li>;
+}
+
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;
   const members = series && index >= 0 ? await seriesMembers(series) : [];
+  const related = sortRelatedContent(writing.related);
   const headings = [...(writing.summary ? [{ id: 'summary', label: '요약' }] : []), ...extractHeadings(writing.body ?? ''),
-    ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : [])];
+    ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : []),
+    ...(related.length > 0 ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
   const neighbors = index >= 0 ? [members[index - 1], members[index + 1]] : [];
   const backLink = <ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} />;
   const back = <div className={styles.back}>{backLink}</div>;
@@ -57,16 +74,6 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
         </li>;
       })}
     </ol> }] : []),
-    ...(writing.related.length > 0 ? [{ label: '관련 콘텐츠', content: <div className={`${detailStyles.infoLines} ${styles.relatedList}`}>
-      {writing.related.map((item) => {
-        const Icon = KIND_ICONS[item.kind];
-        return <IconText key={`${item.kind}-${item.publicId}`} icon={<Icon aria-hidden="true" />} size="body-sm">
-          {item.kind === 'activity'
-            ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink>
-            : <Link href={`/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`}>{item.title}</Link>}
-        </IconText>;
-      })}
-    </div> }] : []),
     ...(writing.createdAt || writing.updatedAt ? [{ label: '관리 정보', content: <span>{[writing.createdAt && `생성 ${writing.createdAt.replaceAll('-', '.')}`, writing.updatedAt && `수정 ${writing.updatedAt.replaceAll('-', '.')}`].filter(Boolean).join(' · ')}</span> }] : []),
   ];
   const tocItems = headings.map(({ id, label }) => ({ id, label }));
@@ -85,5 +92,10 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
           kind: 'writing', date: item.publishedAt?.replaceAll('-', '.'), direction: neighborIndex === 0 ? '이전' as const : '다음' as const,
         }] : [])} />
       </Section> : null}
+      {related.length > 0 && <Section id="related" title="관련 콘텐츠">
+        <ul className={styles.relatedCards}>
+          {related.map((item) => <RelatedCard key={`${item.kind}-${item.publicId}`} item={item} />)}
+        </ul>
+      </Section>}
   </DetailLayout>;
 }

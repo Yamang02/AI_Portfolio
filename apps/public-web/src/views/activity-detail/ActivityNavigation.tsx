@@ -9,8 +9,8 @@ import { getEventOrigin } from '@/features/event';
 type ActivitySource = Readonly<{ activityId: string; href: string; scrollY: number }>;
 let source: ActivitySource | null = null;
 
-export function ActivityLink({ publicId, children }: Readonly<{ publicId: string; children: ReactNode }>) {
-  return <Link href={`/activities/${encodeURIComponent(publicId)}`} onNavigate={() => {
+export function ActivityLink({ publicId, className, children }: Readonly<{ publicId: string; className?: string; children: ReactNode }>) {
+  return <Link href={`/activities/${encodeURIComponent(publicId)}`} className={className} onNavigate={() => {
     const eventOrigin = document.querySelector('dialog[open]') ? getEventOrigin() : null;
     source = {
       activityId: publicId,
