@@ -1,4 +1,4 @@
-import { boolean, integer, pgTable, text } from 'drizzle-orm/pg-core';
+import { boolean, integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 import { assetReferenceSource, assetState, assetType } from './namespaces';
 
 export const asset = pgTable('asset', {
@@ -7,6 +7,7 @@ export const asset = pgTable('asset', {
   type: assetType('type').notNull(),
   state: assetState('state').notNull(),
   isPubliclyDeliverable: boolean('is_publicly_deliverable').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const assetReference = pgTable('asset_reference', {
@@ -34,7 +35,6 @@ export const relatedContent = pgTable('related_content', {
   targetProjectId: integer('target_project_id'),
   targetWritingId: integer('target_writing_id'),
   description: text('description'),
-  /** A project's featured posts and their order (Admin migration 0004 grants these two columns). */
   isPrimary: boolean('is_primary').notNull(),
   sortOrder: integer('sort_order'),
 });

@@ -13,13 +13,15 @@ export class PublicApiError extends Error {
   readonly kind: PublicApiErrorKind;
   readonly status?: number;
   readonly code: string;
+  readonly retryAfterSeconds?: number;
 
-  constructor(kind: PublicApiErrorKind, code: string, message: string, status?: number) {
+  constructor(kind: PublicApiErrorKind, code: string, message: string, status?: number, retryAfterSeconds?: number) {
     super(message);
     this.name = "PublicApiError";
     this.kind = kind;
     this.code = code;
     this.status = status;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -34,7 +36,7 @@ const EXPECTED_ERROR_CODES: Readonly<Record<number, Readonly<{ code: string; kin
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-export function createPublicApiResponseError(status: number, body: unknown): PublicApiError {
+export function createPublicApiResponseError(status: number, body: unknown, retryAfterSeconds?: number): PublicApiError {
   if (status >= 200 && status < 300) {
     return new PublicApiError(
       "malformed-envelope",
@@ -65,7 +67,7 @@ export function createPublicApiResponseError(status: number, body: unknown): Pub
   if (!expected) {
     return new PublicApiError("http", body["code"], body["message"], status);
   }
-  return new PublicApiError(expected.kind, body["code"], body["message"], status);
+  return new PublicApiError(expected.kind, body["code"], body["message"], status, retryAfterSeconds);
 }
 
 export function createPublicApiTransportError(error: unknown): PublicApiError {

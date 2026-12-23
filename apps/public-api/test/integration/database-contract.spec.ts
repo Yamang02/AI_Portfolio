@@ -20,51 +20,59 @@ import { publicAssetPredicate, publicSessionPredicate, publishedPredicate } from
 const integrationDatabaseUrl = process.env.PUBLIC_API_TEST_DATABASE_URL;
 
 const fixtureIds = {
-  // manifest: entity=project, public_id=contract-project-public, expected=public
   projectPublic: 'contract-project-public',
-  // manifest: entity=project, public_id=contract-project-draft, expected=hidden
   projectDraft: 'contract-project-draft',
-  // manifest: entity=writing, public_id=contract-writing-article, expected=public
   writingPublic: 'contract-writing-article',
-  // manifest: entity=writing, public_id=contract-writing-draft, expected=hidden
   writingDraft: 'contract-writing-draft',
-  // manifest: entity=writing, public_id=contract-writing-hidden-target, expected=hidden
   writingHiddenTarget: 'contract-writing-hidden-target',
-  // manifest: entity=series, public_id=contract-series-public, expected=public
   seriesPublic: 'contract-series-public',
-  // manifest: entity=series, public_id=contract-series-hidden, expected=hidden
   seriesHidden: 'contract-series-hidden',
-  // manifest: entity=teaching, public_id=contract-teaching-public, expected=public
   teachingPublic: 'contract-teaching-public',
-  // manifest: entity=teaching, public_id=contract-teaching-draft, expected=hidden
   teachingDraft: 'contract-teaching-draft',
-  // manifest: entity=activity, public_id=contract-activity-public, expected=public
   activityPublic: 'contract-activity-public',
-  // manifest: entity=activity, public_id=contract-activity-draft, expected=hidden
   activityDraft: 'contract-activity-draft',
-  // manifest: entity=event, public_id=contract-event-public, expected=public
   eventPublic: 'contract-event-public',
-  // manifest: entity=event, public_id=contract-resume-event-private, expected=hidden
   eventHidden: 'contract-resume-event-private',
 } as const;
 
 describe('Public database contract', () => {
   let pool: ReturnType<typeof createPostgresPool> | undefined;
 
-  it('includes published legacy rows with unknown dates while excluding draft, unpublished and future-dated rows', async () => {
+  it('includes published legacy rows with unknown dates while excluding draft, unpublished, future-dated and soft-deleted rows', async () => {
     const database = requireDatabase();
     const result = await database.execute(sql`
       SELECT candidate.label FROM (VALUES
-        ('legacy', 'published', NULL::timestamptz),
-        ('dated', 'published', TIMESTAMPTZ '2024-05-01T00:00:00Z'),
-        ('draft', 'draft', NULL::timestamptz),
-        ('hidden', 'unpublished', TIMESTAMPTZ '2024-05-01T00:00:00Z'),
-        ('scheduled', 'published', now() + interval '1 day')
-      ) AS candidate(label, publication_status, published_at)
-      WHERE ${publishedPredicate({ publicationStatus: sql`candidate.publication_status`, publishedAt: sql`candidate.published_at` })}
+        ('legacy', 'published', NULL::timestamptz, NULL::timestamptz),
+        ('dated', 'published', TIMESTAMPTZ '2024-05-01T00:00:00Z', NULL::timestamptz),
+        ('draft', 'draft', NULL::timestamptz, NULL::timestamptz),
+        ('hidden', 'unpublished', TIMESTAMPTZ '2024-05-01T00:00:00Z', NULL::timestamptz),
+        ('scheduled', 'published', now() + interval '1 day', NULL::timestamptz),
+        ('deleted', 'published', TIMESTAMPTZ '2024-05-01T00:00:00Z', TIMESTAMPTZ '2024-06-01T00:00:00Z')
+      ) AS candidate(label, publication_status, published_at, deleted_at)
+      WHERE ${publishedPredicate({
+        publicationStatus: sql`candidate.publication_status`,
+        publishedAt: sql`candidate.published_at`,
+        deletedAt: sql`candidate.deleted_at`,
+      })}
       ORDER BY candidate.label
     `);
     expect(result.rows).toEqual([{ label: 'dated' }, { label: 'legacy' }]);
+  });
+
+  it('can read deleted_at as portfolio_public_api on every soft-deletable public table', async () => {
+    const softDeletable = [
+      'activity', 'activity_type', 'asset', 'certification', 'education', 'event',
+      'organization', 'project', 'series', 'tag', 'teaching', 'teaching_type',
+      'technology', 'work_experience', 'writing',
+    ];
+    for (const table of softDeletable) {
+      const result = await requiredPool().query<{ readonly allowed: boolean }>(
+        'SELECT has_column_privilege(current_user, $1, $2, $3) AS allowed',
+        [`public.${table}`, 'deleted_at', 'SELECT'],
+      );
+      expect({ table, allowed: result.rows[0]?.allowed }).toEqual({ table, allowed: true });
+      await requiredPool().query(`SELECT deleted_at FROM public.${table} LIMIT 0`);
+    }
   });
 
   beforeAll(async () => {
@@ -162,7 +170,6 @@ describe('Public database contract', () => {
   });
 
   it('filters the manifest private Activity session through the shared session predicate', async () => {
-    // manifest session entries: contract-activity-public, expected public and hidden.
     const database = requireDatabase();
     const allSessions = await database.select({ id: performedSession.id })
       .from(performedSession)
@@ -181,7 +188,6 @@ describe('Public database contract', () => {
   });
 
   it('filters the manifest private project asset reference through the shared asset predicate', async () => {
-    // manifest asset_reference entries: contract-project-public, expected public and hidden.
     const database = requireDatabase();
     const allReferences = await database.select({ id: assetReference.id })
       .from(assetReference)

@@ -27,7 +27,9 @@
     "openapi:api": "pnpm --filter public-api openapi:generate",
     "generate:api:frontend": "pnpm --filter public-web generate:api",
     "codesight:ensure": "node scripts/ensure-codesight.mjs",
-    "codesight": "node scripts/run-codesight.mjs"
+    "codesight": "node scripts/run-codesight.mjs",
+    "boundaries:check": "depcruise --config .dependency-cruiser.cjs --ignore-known .dependency-cruiser-known-violations.json apps/public-api/src apps/public-web/src apps/public-web/app",
+    "boundaries:baseline": "depcruise --config .dependency-cruiser.cjs --output-type baseline --output-to .dependency-cruiser-known-violations.json apps/public-api/src apps/public-web/src apps/public-web/app"
   },
   "author": "이정준",
   "license": "MIT",
@@ -36,6 +38,8 @@
     "url": "https://github.com/Yamang02/AI_Portfolio"
   },
   "devDependencies": {
-    "railway": "3.26.0"
+    "dependency-cruiser": "18.9.1",
+    "railway": "3.26.0",
+    "typescript": "5.9.3"
   }
 }

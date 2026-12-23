@@ -31,6 +31,7 @@ import {
   mapPeriod,
   mapPerformance,
   mapPublication,
+  notDeleted,
   publishedPredicate,
 } from '../../../shared/application/query';
 import type { ResumeReadModel, ResumeRow, ResumeSection } from './resume.read-model';
@@ -109,7 +110,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         ? [item.organizationId] : []))];
     const [organizationRows, publicEvents] = await Promise.all([organizationIds.length
       ? await this.db.select({ id: organization.id, name: organization.name })
-        .from(organization).where(inArray(organization.id, organizationIds))
+        .from(organization).where(and(inArray(organization.id, organizationIds), notDeleted(organization)))
       : Promise.resolve([]),
     this.db.select({
       eventId: event.id,
@@ -200,6 +201,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
           eq(asset.id, identity[0].characterAssetId),
           eq(asset.state, 'active'),
           eq(asset.isPubliclyDeliverable, true),
+          notDeleted(asset),
           isNotNull(asset.deliveryLocator),
         )).limit(1);
     const roleIntros = mapRoleIntros({
@@ -328,7 +330,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         endDatePrecision: workExperience.endDatePrecision,
         ongoing: workExperience.isEndDateUndetermined,
         publishedAt: workExperience.publishedAt,
-      }).from(workExperience).leftJoin(organization, eq(organization.id, workExperience.organizationId))
+      }).from(workExperience).leftJoin(organization, and(eq(organization.id, workExperience.organizationId), notDeleted(organization)))
         .where(publishedPredicate(workExperience)),
       this.db.select({
         id: education.id,
@@ -343,7 +345,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         endDatePrecision: education.endDatePrecision,
         ongoing: education.isEndDateUndetermined,
         publishedAt: education.publishedAt,
-      }).from(education).leftJoin(organization, eq(organization.id, education.organizationId))
+      }).from(education).leftJoin(organization, and(eq(organization.id, education.organizationId), notDeleted(organization)))
         .where(publishedPredicate(education)),
       this.db.select({
         id: certification.id,
@@ -356,7 +358,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         expiresDate: certification.expiresDate,
         expiresDatePrecision: certification.expiresDatePrecision,
         publishedAt: certification.publishedAt,
-      }).from(certification).leftJoin(organization, eq(organization.id, certification.organizationId))
+      }).from(certification).leftJoin(organization, and(eq(organization.id, certification.organizationId), notDeleted(organization)))
         .where(publishedPredicate(certification)),
       this.db.select({
         id: project.id,
@@ -411,7 +413,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         workExperienceId: workExperiencePoint.workExperienceId,
         kind: workExperiencePoint.kind,
         isPublic: workExperiencePoint.isPublic,
-        // Private bullets only tell that a career has bullets; their text never leaves the database.
         content: sql<string | null>`CASE WHEN ${workExperiencePoint.isPublic} THEN ${workExperiencePoint.content} END`,
       }).from(workExperiencePoint)
         .orderBy(asc(workExperiencePoint.workExperienceId), asc(workExperiencePoint.sortOrder),
@@ -430,7 +431,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
           endDate: row.endDate, endDatePrecision: row.endDatePrecision,
           isEndDateUndetermined: row.ongoing }, row.organizationName ?? undefined),
         ...(row.position ? { roles: [row.position] } : {}),
-        // The company description and long text stay in Admin; the public row carries short highlights only.
         ...careerHighlights(row.achievements, row.responsibilities,
           points.filter((point) => point.workExperienceId === row.id)),
       } })),
@@ -477,7 +477,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
     const publicAssets = coverAssetIds.length
       ? await this.db.select({ id: asset.id, url: asset.deliveryLocator }).from(asset)
         .where(and(inArray(asset.id, coverAssetIds), eq(asset.state, 'active'),
-          eq(asset.isPubliclyDeliverable, true), isNotNull(asset.deliveryLocator)))
+          eq(asset.isPubliclyDeliverable, true), notDeleted(asset), isNotNull(asset.deliveryLocator)))
       : [];
     const urlsByAssetId = new Map(publicAssets.map(({ id, url }) => [id, url]));
     const withCovers = sourceRows.map((entry) => ({
@@ -514,7 +514,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         sortOrder: organizationRelation.sortOrder,
         roles: organizationRelation.roles,
       }).from(organizationRelation).innerJoin(organization,
-        eq(organization.id, organizationRelation.organizationId))
+        and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
         .where(or(isNotNull(organizationRelation.teachingId), isNotNull(organizationRelation.activityId)))
         .orderBy(asc(organizationRelation.sortOrder), asc(organizationRelation.organizationId)),
       this.db.select({
@@ -527,7 +527,7 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         technologyId: resumeTechnologyReference.technologyId,
         name: technology.name,
       }).from(resumeTechnologyReference).innerJoin(technology,
-        eq(technology.id, resumeTechnologyReference.technologyId))
+        and(eq(technology.id, resumeTechnologyReference.technologyId), notDeleted(technology)))
         .orderBy(...technologyDisplayOrder(resumeTechnologyReference.sortOrder, technology.id, technology.name)),
     ]);
     return entries.map((entry) => {
@@ -714,7 +714,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
     };
   }
 
-  /** Attaches the published projects that a career or education row links to (owner → target project). */
   private async withLinkedProjects<T extends { sourceKind: string; sourceId: number; row: ResumeRow }>(
     entries: readonly T[],
   ): Promise<T[]> {
@@ -750,8 +749,6 @@ function careerHighlights(
   responsibilities: readonly string[] | null,
   points: readonly { readonly kind: string; readonly isPublic: boolean; readonly content: string | null }[],
 ): { highlights?: string[] } {
-  // Bullets edited in Admin win: only public ones, achievements first, each kind in Admin order.
-  // A career that has no bullets yet falls back to the two older lists.
   const highlights = points.length
     ? [...points.filter((point) => point.isPublic && point.kind === 'achievement'),
       ...points.filter((point) => point.isPublic && point.kind !== 'achievement')]

@@ -7,6 +7,7 @@ import {
   mapPerformance,
   mapPeriod,
   mapPublication,
+  notDeleted,
   publicAssetPredicate,
   publicSessionPredicate,
   publishedPredicate,
@@ -16,6 +17,7 @@ import {
 import {
   activity,
   asset,
+  organization,
   assetReference,
   performedSession,
   project,
@@ -31,7 +33,12 @@ describe('shared query predicates', () => {
     expect(query.sql).toContain('publication_status');
     expect(query.sql).toContain('"published_at" IS NULL OR');
     expect(query.sql).toContain('"published_at" <= now()');
+    expect(query.sql).toContain('"deleted_at" IS NULL');
     expect(query.params).toEqual(['published']);
+  });
+
+  it('excludes soft-deleted classification and organization rows', () => {
+    expect(dialect.sqlToQuery(notDeleted(organization)).sql).toContain('"deleted_at" IS NULL');
   });
 
   it('requires a public reference and an active deliverable asset', () => {
@@ -40,6 +47,7 @@ describe('shared query predicates', () => {
     expect(query.sql).toContain('is_public');
     expect(query.sql).toContain('state');
     expect(query.sql).toContain('is_publicly_deliverable');
+    expect(query.sql).toContain('"deleted_at" IS NULL');
     expect(query.params).toEqual([true, 'active', true]);
   });
 
@@ -49,6 +57,7 @@ describe('shared query predicates', () => {
     expect(query.sql).toContain('is_public');
     expect(query.sql).toContain('publication_status');
     expect(query.sql).toContain('"published_at" <= now()');
+    expect(query.sql).toContain('"deleted_at" IS NULL');
     expect(query.params).toEqual([true, 'published']);
   });
 

@@ -8,7 +8,6 @@ import { Chevron } from '@/shared/ui/Chevron';
 type ReturnContext = Readonly<{ listHref: string; detailPath: string; scrollY: number }>;
 let returnContext: ReturnContext | null = null;
 
-/** Call when navigating from a list to its detail, before the route changes. */
 export function rememberListReturn(detailPath: string) {
   returnContext = {
     listHref: window.location.pathname + window.location.search,
@@ -17,7 +16,6 @@ export function rememberListReturn(detailPath: string) {
   };
 }
 
-/** P05 can use this in a client back link; direct entry falls back to the default list. */
 export function getListReturnHref(listPath: string, detailPath: string): string {
   const context = returnContext;
   return context?.detailPath === detailPath && context.listHref.split('?')[0] === listPath
@@ -47,7 +45,6 @@ export function ListDetailLink({ href, children, className }: Readonly<{
   return <Link href={href} className={className} onNavigate={() => rememberListReturn(href)}>{children}</Link>;
 }
 
-/** P05 detail pages pass their own pathname and the owning list path. `showLabel` prints the destination after the chevron. */
 export function ListBackLink({ listPath, detailPath, children = '← 목록', showLabel = false, className }: Readonly<{
   listPath: string;
   detailPath: string;

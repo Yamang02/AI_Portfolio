@@ -6,7 +6,7 @@
   font-weight: 400;
   size-adjust: 89%;
   font-display: swap;
-  unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
+  unicode-range: U+0000-002F, U+003A-10FFFF;
 }
 @font-face {
   font-family: REATICFixed;
@@ -14,7 +14,7 @@
   font-weight: 700;
   size-adjust: 89%;
   font-display: swap;
-  unicode-range: U+0000-002F, U+003A-10FFFF; /* digits fall back to Pretendard */
+  unicode-range: U+0000-002F, U+003A-10FFFF;
 }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }

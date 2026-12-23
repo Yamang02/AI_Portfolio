@@ -1,6 +1,4 @@
 .cover + section, .detailsections > section:first-child { margin-top: 48px; }
-/* Featured posts: two or three cards in a row with type, title, two lines of summary and the start of the body.
-   No date, cover or tags. */
 .writingCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
 .writingCard { min-width: 0; border: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .writingCardLink { display: flex; flex-direction: column; gap: var(--ds-spacing-2); height: 100%; padding: var(--ds-spacing-6); color: inherit; text-decoration: none; }

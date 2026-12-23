@@ -5,7 +5,6 @@ export type InkLine = 'first' | 'last' | number;
 
 type InkElement = Element & { getBoundingClientRect: () => DOMRect };
 
-/** Measures visible text ink in a line, or the visible bounds of a non-text element. */
 export function measureInk(element: InkElement, line: InkLine = 'first'): InkBounds {
   const elementRect = element.getBoundingClientRect();
   if (element instanceof SVGElement) {
@@ -68,22 +67,8 @@ export function measureInk(element: InkElement, line: InkLine = 'first'): InkBou
   };
 }
 
-/** Asserts the visible gap between two measured bounds. */
 export function expectGap(a: InkBounds, b: InkBounds, expected: number, tolerance = 1): void {
   const gap = b.left >= a.right ? b.left - a.right : b.top - a.bottom;
   expect(Math.abs(gap - expected)).toBeLessThanOrEqual(tolerance);
 }
 
-/** Measures an icon's drawn stroke ink (geometry plus half the stroke), not its padded icon box. Self-contained for `evaluate`. */
-export function measureIconInk(element: Element): InkBounds {
-  const svg = element as SVGSVGElement;
-  const rect = svg.getBoundingClientRect();
-  const viewBox = svg.viewBox.baseVal;
-  const box = svg.getBBox();
-  const scale = rect.height / viewBox.height;
-  const halfStroke = Number.parseFloat(getComputedStyle(svg).strokeWidth || '0') / 2;
-  return { top: rect.top + (box.y - halfStroke - viewBox.y) * scale,
-    bottom: rect.top + (box.y + box.height + halfStroke - viewBox.y) * scale,
-    left: rect.left + (box.x - halfStroke - viewBox.x) * scale,
-    right: rect.left + (box.x + box.width + halfStroke - viewBox.x) * scale };
-}

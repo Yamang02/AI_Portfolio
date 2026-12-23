@@ -39,7 +39,6 @@ export async function createApp(rootModule: Type<unknown> | DynamicModule = AppM
     credentials: false,
     methods: ['GET', 'HEAD', 'OPTIONS'],
   });
-  // Forwarded client headers remain untrusted unless operators explicitly enable this setting.
   app.getHttpAdapter().getInstance().set('trust proxy', config.getOrThrow<boolean>('trustProxy'));
   app.enableShutdownHooks();
   return app;
@@ -50,8 +49,6 @@ async function bootstrap(): Promise<void> {
   const config = app.get(ConfigService);
   const port = config.getOrThrow<number>('port');
   await app.listen(port);
-  // The Nest logger only shows warnings and errors, so say once where the API listens.
-  // PORT, when set (hosting platforms set it), takes precedence over PUBLIC_API_PORT.
   const source = process.env.PORT !== undefined && process.env.PORT.trim() !== '' ? 'PORT' : 'PUBLIC_API_PORT';
   process.stdout.write(`Public API listening on port ${port} (from ${source}).\n`);
 }

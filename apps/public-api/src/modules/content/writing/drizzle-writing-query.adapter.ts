@@ -30,7 +30,8 @@ import {
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
 import { readWritingMarkdownUrls } from './owner-markdown-urls';
-import { mapNamedReference, mapPublication, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
+import { projectWritingListSummary } from './writing-list-projection';
+import { mapNamedReference, mapPublication, notDeleted, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
 import type {
@@ -65,19 +66,12 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
     const tagById = group(tags, (row) => row.writingId);
     const seriesById = group(memberships, (row) => row.writingId);
     const items = roots.map((row) => {
-      const needsExcerpt = row.summary === null || (row.type === 'note' && row.title === null);
-      const raw = needsExcerpt ? row.summary ?? row.content : null;
-      const safe = raw === null
-        ? undefined
-        : sanitizeOwnerMarkdown(raw, row.id, allowedUrls, this.managedCloudName);
-      const excerpt = safe ? toExcerpt(safe) : undefined;
       const coverUrl = covers.get(row.id);
       return {
         publicId: row.publicId,
         type: row.type,
         ...(row.title !== null ? { title: row.title } : {}),
-        ...(safe !== undefined && row.summary !== null ? { summary: safe } : {}),
-        ...(excerpt ? { excerpt } : {}),
+        ...projectWritingListSummary(row, allowedUrls, this.managedCloudName),
         ...(coverUrl !== undefined ? { coverUrl } : {}),
         ...mapPublication(row.publishedAt),
         technologies: (techById.get(row.id) ?? [])
@@ -132,7 +126,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
             publishedPredicate(writing),
           ),
         )
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(eq(technologyReference.writingId, root.id))
         .orderBy(asc(technology.name), asc(technology.id)),
       this.db
@@ -145,7 +139,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
             publishedPredicate(writing),
           ),
         )
-        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
         .where(eq(tagReference.writingId, root.id))
         .orderBy(asc(tag.name), asc(tag.id)),
       this.db
@@ -285,7 +279,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           .from(technologyReference)
           .innerJoin(
             technology,
-            eq(technology.id, technologyReference.technologyId),
+            and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)),
           )
           .where(and(
             eq(technologyReference.writingId, writing.id),
@@ -300,7 +294,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       conditions.push(exists(
         this.db.select({ writingId: tagReference.writingId })
           .from(tagReference)
-          .innerJoin(tag, eq(tag.id, tagReference.tagId))
+          .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
           .where(and(
             eq(tagReference.writingId, writing.id),
             inArray(tagReference.tagId, input.tagIds.map(Number)),
@@ -394,7 +388,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           publishedPredicate(writing),
         ),
       )
-      .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+      .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
       .where(inArray(technologyReference.writingId, ids))
       .orderBy(asc(technology.name), asc(technology.id));
   }
@@ -414,7 +408,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
           publishedPredicate(writing),
         ),
       )
-      .innerJoin(tag, eq(tag.id, tagReference.tagId))
+      .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
       .where(inArray(tagReference.writingId, ids))
       .orderBy(asc(tag.name), asc(tag.id));
   }
@@ -513,7 +507,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       })
         .from(writing)
         .innerJoin(technologyReference, eq(technologyReference.writingId, writing.id))
-        .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+        .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
         .where(and(...this.filters(input, 'technology')))
         .groupBy(technology.id, technology.name)
         .orderBy(asc(technology.name), asc(technology.id)),
@@ -524,7 +518,7 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
       })
         .from(writing)
         .innerJoin(tagReference, eq(tagReference.writingId, writing.id))
-        .innerJoin(tag, eq(tag.id, tagReference.tagId))
+        .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
         .where(and(...this.filters(input, 'tag')))
         .groupBy(tag.id, tag.name)
         .orderBy(asc(tag.name), asc(tag.id)),
@@ -539,7 +533,6 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
         .where(and(...this.filters(input, 'series')))
         .groupBy(series.id, series.publicId, series.title)
         .orderBy(asc(series.title), asc(series.id)),
-      // Posts link to projects mostly from the post side; both directions count.
       this.db.select({
         id: facetProject.publicId,
         name: facetProject.title,

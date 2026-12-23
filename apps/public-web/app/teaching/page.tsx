@@ -5,7 +5,6 @@ import { listRobots, shareMetadata } from '@/shared/seo';
 
 type Props = Readonly<{ searchParams: Promise<RawSearchParams> }>;
 
-/** A filtered or paged list is noindex, follow; the canonical is the plain list. */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const params = await searchParams;
   const path = '/teaching';

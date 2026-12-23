@@ -1,7 +1,6 @@
 import type { Link, ListResult, PeriodProjection, RelatedContent } from "@/entities/common";
 import type { WritingType } from "@/entities/writing/model";
 
-/** A post featured on the project, with its own summary and the start of its body for the card. */
 export type ProjectFeaturedWriting = {
   readonly publicId: string;
   readonly type: WritingType;

@@ -1,4 +1,3 @@
-/* The selected marker spans the option label's 20px body-sm line box, centered, instead of the whole hit area. */
 .railOption {
   --rail-marker-height: 20px;
   position: relative;

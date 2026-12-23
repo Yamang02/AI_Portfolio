@@ -151,5 +151,4 @@ async function loadWriting(publicId: string): Promise<Writing | null> {
   }
 }
 
-/** Cached per request, so a detail page's metadata and body share one API call. */
 export const getWriting = cache(loadWriting);

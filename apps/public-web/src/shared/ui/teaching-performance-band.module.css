@@ -1,5 +1,4 @@
 .band {
-  /* Space between a large figure and the words around it; a plain space alone reads cramped beside display-md. */
   --band-figure-gap: 4px;
   display: flex;
   align-items: baseline;
@@ -10,8 +9,6 @@
   padding: var(--ds-spacing-3) 0;
 }
 .figures { margin: 0; }
-/* Figure cells: a large number with its label to the right on one baseline ("12 기관"), evenly spaced. The label
-   comes first in the markup (dt before dd), so the row is reversed. */
 .band:has(.cells) { align-items: flex-end; }
 .cells { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-3) var(--ds-spacing-8); margin: 0; }
 .cell { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: var(--ds-spacing-2); }

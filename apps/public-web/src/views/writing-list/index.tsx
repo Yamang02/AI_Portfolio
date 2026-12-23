@@ -4,7 +4,8 @@ import { listWriting } from '@/entities/writing/api';
 import type { WritingType } from '@/entities/writing';
 import { getSeries } from '@/entities/series/api';
 import { ListControls, ListDetailLink, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { DefaultThumbnail, KIND_ICONS, LetterboxImage, ListLayout, ListRow } from '@/shared/ui';
+import { DefaultThumbnail, KIND_ICONS, ListLayout, ListRow } from '@/shared/ui';
+import { AssetMedia } from '@/shared/media';
 import styles from './writing.module.css';
 
 const labels = writingTypeLabels;
@@ -26,7 +27,10 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     { key: 'series', label: '연재', options: (result.categoryCounts.series ?? []).filter((item) =>
       (all.categoryCounts.series ?? []).some((original) => original.id === item.id && original.count > 0)),
         single: true },
-    { key: 'type', label: '글 유형', options: result.categoryCounts.type ?? [] },
+    { key: 'type', label: '글 유형', options: (result.categoryCounts.type ?? []).map((option) => ({
+      ...option,
+      name: isWritingType(option.id) ? labels[option.id] : option.name,
+    })) },
   ];
   const filters = [
     { key: 'year', label: '발행 연도', options: result.categoryCounts.year ?? [] },
@@ -35,7 +39,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     { key: 'project', label: '프로젝트', options: result.categoryCounts.project ?? [] },
   ];
   return <ListLayout title={<MotionTitle title="글" />} band={series && <div className={styles.band}>
-    {series.coverUrl ? <LetterboxImage url={series.coverUrl} className={styles.seriesImage} /> :
+    {series.coverUrl ? <AssetMedia url={series.coverUrl} presentation="thumbnail" className={styles.seriesImage} /> :
       <DefaultThumbnail icon={<KIND_ICONS.writing />} />}
     <div><h2>{series.title}</h2>{series.summary
       && <p>{series.summary}</p>}<span>{series.writingCount}편</span></div>
@@ -45,7 +49,7 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
       <div>{result.items.map((item) => <article key={item.publicId} className={styles.row}>
         <ListDetailLink href={`/writing/${encodeURIComponent(item.publicId)}${query.series ?
           `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>
-          <ListRow thumbnail={item.coverUrl ? <LetterboxImage url={item.coverUrl} className={styles.image}
+          <ListRow thumbnail={item.coverUrl ? <AssetMedia url={item.coverUrl} presentation="thumbnail" className={styles.image}
             label={`${item.title ?? '메모'} 대표 이미지`} /> :
             <DefaultThumbnail icon={<KIND_ICONS.writing />} />}
             caption={<>{labels[item.type]}{item.series.map((membership) =>

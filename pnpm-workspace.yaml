@@ -20,3 +20,8 @@ minimumReleaseAgeExclude:
   - eslint-config-next@16.5.2
   - next@16.5.2
   - vite@8.4.4
+
+packageExtensions:
+  dependency-cruiser:
+    dependencies:
+      typescript: 5.9.3

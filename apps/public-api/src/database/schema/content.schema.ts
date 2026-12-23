@@ -33,9 +33,9 @@ export const project = pgTable('project', {
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
   sortOrder: integer('sort_order').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
-// Home featured selections; only project rows are read. Admin owns the order per content type.
 export const homeFeatured = pgTable('home_featured', {
   id: integer('id').notNull(),
   homeId: integer('home_id').notNull(),
@@ -66,6 +66,7 @@ export const writing = pgTable('writing', {
   kdcCode: text('kdc_code'),
   createdAt: timestamp('created_at', { withTimezone: true, precision: 3, mode: 'date' }),
   updatedAt: timestamp('updated_at', { withTimezone: true, precision: 3, mode: 'date' }),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const series = pgTable('series', {
@@ -77,6 +78,7 @@ export const series = pgTable('series', {
   publicationStatus: publicationStatus('publication_status').notNull(),
   publishedAt: timestamp('published_at', { withTimezone: true, precision: 3, mode: 'date' }),
   sortOrder: integer('sort_order').notNull(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const seriesWriting = pgTable('series_writing', {
@@ -89,12 +91,14 @@ export const technology = pgTable('technology', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const tag = pgTable('tag', {
   id: integer('id').notNull(),
   name: text('name').notNull(),
   description: text('description'),
+  deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
 export const technologyReference = pgTable('technology_reference', {
@@ -103,7 +107,6 @@ export const technologyReference = pgTable('technology_reference', {
   projectId: integer('project_id'),
   writingId: integer('writing_id'),
   teachingId: integer('teaching_id'),
-  /** Hand-picked representative order; NULL for the rest (2026-12-20). */
   sortOrder: integer('sort_order'),
 });
 

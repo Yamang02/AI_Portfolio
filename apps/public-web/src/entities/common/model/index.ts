@@ -7,7 +7,6 @@ export type Period = {
   readonly end?: PartialDate;
   readonly ongoing?: boolean
 };
-/** Public API period projection. Missing dates stay missing until a view decides how to display them. */
 export type PeriodProjection = {
   readonly start?: PartialDate;
   readonly end?: PartialDate;
@@ -54,7 +53,6 @@ export type ResumeAudienceRole = "developer" | "educator" | "entrepreneur";
 export type ResumeRoleSectionKeyMap = Readonly<Record<ResumeAudienceRole, readonly string[]>>;
 export type ResumeSectionIdentity = Readonly<{ key?: string | null }>;
 
-/** Selects configured public section keys in configuration order; unknown and NULL keys are skipped. */
 export function selectResumeRoleSections<TSection extends ResumeSectionIdentity>(
   sections: readonly TSection[],
   role: ResumeAudienceRole,
@@ -66,7 +64,6 @@ export function selectResumeRoleSections<TSection extends ResumeSectionIdentity>
   });
 }
 
-/** Keeps only organizations present in both public Teaching statistics and the selected Resume section. */
 export function selectRepresentativeTeachingOrganizations(
   publicTeachingOrganizations: readonly Named[],
   resumeSectionOrganizations: readonly Named[],
