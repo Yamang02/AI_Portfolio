@@ -13,10 +13,6 @@ const OWNERS: readonly (readonly [table: string, column: string])[] = [
   ['certification', 'certification_id'],
 ];
 
-/**
- * How many published owners across the site use a technology. Links from drafts and unpublished
- * owners don't count, so the order never hints at hidden content.
- */
 export function technologyUsageCount(technologyId: SQL | unknown): SQL<number> {
   const ownerChecks = sql.join(
     OWNERS.map(([table, column]) => sql`EXISTS (SELECT 1 FROM ${sql.raw(`public.${table}`)} o WHERE o.id = u.${sql.raw(column)} AND ${published('o')})`),
@@ -25,10 +21,6 @@ export function technologyUsageCount(technologyId: SQL | unknown): SQL<number> {
   return sql<number>`(SELECT count(*)::int FROM public.technology_reference u WHERE u.technology_id = ${technologyId} AND (${ownerChecks}))`;
 }
 
-/**
- * Display order of a record's technologies: hand-picked ones first in their order, then the most
- * used across the site, then by name (2026-12-20 JJ).
- */
 export function technologyDisplayOrder(
   sortOrder: SQL | unknown,
   technologyId: SQL | unknown,

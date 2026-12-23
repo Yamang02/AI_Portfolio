@@ -9,7 +9,9 @@ export function getPublicApiErrorMessage(error: unknown): string {
     case "validation":
       return "요청한 조건을 확인해 주세요.";
     case "too-many-requests":
-      return "요청이 많습니다. 잠시 후 다시 시도해 주세요.";
+      return error.retryAfterSeconds === undefined
+        ? "요청이 많습니다. 잠시 후 다시 시도해 주세요."
+        : `요청이 많습니다. ${error.retryAfterSeconds}초 후 다시 시도해 주세요.`;
     case "service-unavailable":
       return "서비스를 잠시 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.";
     case "internal":

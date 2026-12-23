@@ -307,14 +307,12 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
           eq(relatedContent.ownerProjectId, row.id),
           or(isNotNull(targetProject.id), isNotNull(targetWriting.id)),
         )),
-      // Most links are owned by the post and point at the project; read that direction too.
       this.db
         .select({ writingId: writing.publicId, writingTitle: writing.title })
         .from(relatedContent)
         .innerJoin(writing, and(eq(writing.id, relatedContent.ownerWritingId), publishedPredicate(writing)))
         .where(eq(relatedContent.targetProjectId, row.id)),
       this.featuredWritings(row.id),
-      // Tags sit under the technologies on the detail and open the writing list filtered by the tag.
       this.db
         .select({ id: tag.id, name: tag.name })
         .from(tagReference)
@@ -353,10 +351,6 @@ export class DrizzleProjectQueryAdapter implements ProjectReadPort {
     };
   }
 
-  /**
-   * Posts marked featured for the project, whichever side owns the link, in their set order. Summary and excerpt
-   * pass through the same markdown sanitizing as the post's own page.
-   */
   private async featuredWritings(projectId: number): Promise<ProjectFeaturedWritingReadModel[]> {
     const rows = await this.db
       .select({

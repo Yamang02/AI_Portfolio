@@ -1,9 +1,3 @@
-// Railway IaC for the services built from this repository (Config as Code is retired on 2027-01-01).
-// The Yamang_Portfolio project spans two repositories, so each owns a named partial:
-// this file manages `public-api` and `public-web`; Portfolio_Admin manages `admin` and `backup`.
-// Postgres is intentionally not managed by IaC, so no plan can delete or recreate it.
-// Variables stay owned by Railway (secrets and environment values); this file never holds values.
-// Run plan/apply against production only. Procedure: docs/dev/deploy.md#railway-iac
 import { defineRailway, github, project, service } from "railway/iac";
 
 export const partial = "public";
@@ -17,7 +11,6 @@ export default defineRailway((ctx) => {
     throw new Error("Only the production environment is managed by IaC for now.");
   }
 
-  // Private: reachable only on Railway's internal network (no domain).
   const publicApi = service("public-api", {
     source: github(REPO, { branch: "main" }),
     build: {

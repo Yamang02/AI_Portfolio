@@ -116,7 +116,6 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         )
         .where(where)
         .orderBy(
-          // Drizzle's PostgreSQL order helper does not expose NULLS LAST for ordinary columns.
           sql`${startDateOrder} NULLS LAST`,
           asc(teaching.id),
         )
@@ -521,7 +520,6 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     return grouped;
   }
 
-  // Teaching topics are tags (2026-12-20): a short fixed list chosen per teaching in Admin.
   private async topics(ids: readonly number[]) {
     const rows = await this.db.select({
       ownerId: tagReference.teachingId,

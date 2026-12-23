@@ -21,57 +21,32 @@ const listPaths = [
   '/api/v1/teachings',
 ];
 const positiveDetails = [
-  // manifest: entity=project, public_id=contract-project-public, expected=public
   ['/api/v1/projects/contract-project-public', 'contract-project-public'],
-  // manifest: entity=project, public_id=contract-resume-project-public, expected=public
   ['/api/v1/projects/contract-resume-project-public', 'contract-resume-project-public'],
-  // manifest: entity=writing, public_id=contract-writing-article, expected=public
   ['/api/v1/writings/contract-writing-article', 'contract-writing-article'],
-  // manifest: entity=writing, public_id=contract-writing-note, expected=public
   ['/api/v1/writings/contract-writing-note', 'contract-writing-note'],
-  // manifest: entity=writing, public_id=contract-writing-undeliverable-cover, expected=public
   ['/api/v1/writings/contract-writing-undeliverable-cover', 'contract-writing-undeliverable-cover'],
-  // manifest: entity=series, public_id=contract-series-public, expected=public
   ['/api/v1/series/contract-series-public', 'contract-series-public'],
-  // manifest: entity=teaching, public_id=contract-teaching-public, expected=public
   ['/api/v1/teachings/contract-teaching-public', 'contract-teaching-public'],
-  // manifest: entity=teaching, public_id=contract-resume-teaching-event-a, expected=grouped
   ['/api/v1/teachings/contract-resume-teaching-event-a', 'contract-resume-teaching-event-a'],
-  // manifest: entity=teaching, public_id=contract-resume-teaching-event-b, expected=grouped
   ['/api/v1/teachings/contract-resume-teaching-event-b', 'contract-resume-teaching-event-b'],
-  // manifest: entity=teaching, public_id=contract-resume-teaching-private-event, expected=individual
   ['/api/v1/teachings/contract-resume-teaching-private-event', 'contract-resume-teaching-private-event'],
-  // manifest: entity=activity, public_id=contract-activity-public, expected=public
   ['/api/v1/activities/contract-activity-public', 'contract-activity-public'],
-  // manifest: entity=activity, public_id=contract-resume-activity-event-group, expected=individual
   ['/api/v1/activities/contract-resume-activity-event-group', 'contract-resume-activity-event-group'],
-  // manifest: entity=activity, public_id=contract-resume-activity-second, expected=public
   ['/api/v1/activities/contract-resume-activity-second', 'contract-resume-activity-second'],
-  // manifest: entity=event, public_id=contract-event-public, expected=public
   ['/api/v1/events/contract-event-public', 'contract-event-public'],
-  // manifest: entity=event, public_id=contract-resume-event-teaching-group, expected=public
   ['/api/v1/events/contract-resume-event-teaching-group', 'contract-resume-event-teaching-group'],
-  // manifest: entity=event, public_id=contract-resume-event-activity-one, expected=public
   ['/api/v1/events/contract-resume-event-activity-one', 'contract-resume-event-activity-one'],
-  // manifest: entity=event, public_id=contract-resume-event-activity-two, expected=public
   ['/api/v1/events/contract-resume-event-activity-two', 'contract-resume-event-activity-two'],
 ];
 const hiddenDetails = [
-  // manifest: entity=project, public_id=contract-project-draft, expected=hidden
   '/api/v1/projects/contract-project-draft',
-  // manifest: entity=writing, public_id=contract-writing-draft, expected=hidden
   '/api/v1/writings/contract-writing-draft',
-  // manifest: entity=writing, public_id=contract-writing-hidden-target, expected=hidden
   '/api/v1/writings/contract-writing-hidden-target',
-  // manifest: entity=series, public_id=contract-series-hidden, expected=hidden
   '/api/v1/series/contract-series-hidden',
-  // manifest: entity=teaching, public_id=contract-teaching-draft, expected=hidden
   '/api/v1/teachings/contract-teaching-draft',
-  // manifest: entity=teaching, public_id=contract-resume-teaching-private-source, expected=hidden
   '/api/v1/teachings/contract-resume-teaching-private-source',
-  // manifest: entity=activity, public_id=contract-activity-draft, expected=hidden
   '/api/v1/activities/contract-activity-draft',
-  // manifest: entity=event, public_id=contract-resume-event-private, expected=hidden
   '/api/v1/events/contract-resume-event-private',
 ];
 const hiddenPublicIds = [

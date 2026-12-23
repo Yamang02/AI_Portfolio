@@ -30,12 +30,10 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
-    // Featured posts sit under the external links, drawn like them but opening inside the site.
     { label: '대표 글', content: project.featuredWritings.length > 0 && <div className={detailStyles.linkButtons}>{project.featuredWritings.map((item) =>
       <InternalLinkButton key={item.publicId} href={writingHref(item.publicId)} label={item.title ?? writingTypeLabels[item.type]}
         icon={<KIND_ICONS.writing aria-hidden="true" />} />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
-    // Tags (AI coding tools, concepts) open the writing list filtered by the tag.
     { label: '태그', content: project.tags.length > 0 && <div className={detailStyles.infoChips}>{project.tags.map((item, index) => <Chip key={`tag-${project.tagIds[index] ?? item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(project.tagIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={headings} />}
@@ -51,7 +49,6 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
         {project.contributions
           && <Section
           id="contributions" title="핵심 성과"><Markdown headingPrefix="contributions-">{project.contributions}</Markdown></Section>}
-        {/* Featured posts as cards under 핵심 성과; other linked posts are not listed here. */}
         {project.featuredWritings.length > 0 && <Section id="featured-writings" title="대표 글">
           <div className={styles.writingCards}>{project.featuredWritings.map((item) =>
             <article key={item.publicId} className={styles.writingCard}>
@@ -63,7 +60,6 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
               </Link>
             </article>)}</div>
         </Section>}
-        {/* Every post linked to this project, featured or not, sits one tap away in the filtered writing list. */}
         {writingCount > 0 && <p className={styles.allWritings}>
           <Link href={projectWritingsHref(project.publicId)}>이 프로젝트 글 {writingCount}개 보기</Link></p>}
   </DetailLayout>;

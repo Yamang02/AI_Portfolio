@@ -149,7 +149,6 @@ export async function listProjects(query: ProjectQuery = {}): Promise<ProjectLis
 
 const FEATURED_PROJECT_LIMIT = 3;
 
-/** Published Home featured projects in Admin order, at most three. */
 export async function listFeaturedProjects(): Promise<readonly Project[]> {
   if (getDataMode() !== "api") {
     assertFixtureAdapter();
@@ -160,15 +159,10 @@ export async function listFeaturedProjects(): Promise<readonly Project[]> {
   return data.items.map(mapProject).slice(0, FEATURED_PROJECT_LIMIT);
 }
 
-/**
- * Featured projects for an optional page section. Any failure (an API that predates the route, a transport
- * error, bad configuration) is logged on the server and yields no section, so the page itself still renders.
- */
 export async function listFeaturedProjectsOrEmpty(): Promise<readonly Project[]> {
   try {
     return await listFeaturedProjects();
   } catch (error) {
-    // One plain line: the dev overlay and server logs show an object of undefined fields as `{}`.
     const fields = error instanceof Error ? error as Error & { kind?: unknown; status?: unknown; code?: unknown } : undefined;
     const detail = fields
       ? `${fields.name} kind=${String(fields.kind)} status=${String(fields.status)} code=${String(fields.code)}: ${fields.message}`
@@ -196,5 +190,4 @@ async function loadProject(publicId: string): Promise<Project | null> {
   }
 }
 
-/** Cached per request, so a detail page's metadata and body share one API call. */
 export const getProject = cache(loadProject);

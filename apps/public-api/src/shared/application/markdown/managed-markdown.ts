@@ -6,7 +6,6 @@ export interface SanitizeManagedMarkdownOptions {
 const URL_PATTERN = /https?:\/\/[^\s<>"'`]+|\/\/[^\s<>"'`]+/gi;
 const TRAILING_PUNCTUATION = /[.,!?;:]+$/;
 
-/** Mirrors Admin's URL identity: URL.href normalizes host casing, default ports, and encoding. */
 export function normalizeManagedAssetUrl(value: string): string {
   try {
     return new URL(value.startsWith('//') ? `https:${value}` : value).href;
@@ -15,7 +14,6 @@ export function normalizeManagedAssetUrl(value: string): string {
   }
 }
 
-/** Removes unregistered managed Cloudinary URLs wherever Markdown or embedded HTML uses them. */
 export function sanitizeManagedMarkdown(
   markdown: string,
   { allowedUrls, managedCloudName }: SanitizeManagedMarkdownOptions,

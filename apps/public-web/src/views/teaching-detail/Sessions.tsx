@@ -6,6 +6,7 @@ import type { Session } from '@/entities/common';
 import { Markdown } from '@/features/markdown';
 import { formatDate } from '@/shared/lib/format';
 import { Section } from '@/shared/ui';
+import { ResourceLinks } from '@/shared/media';
 import styles from './sessions.module.css';
 
 function canExpand(session: Session): boolean {
@@ -55,9 +56,7 @@ export function Sessions({ sessions }: Readonly<{ sessions: readonly Session[] }
             {session.content && <div><h3>내용</h3><Markdown>{session.content}</Markdown></div>}
             {session.result && <div><h3>결과</h3><Markdown>{session.result}</Markdown></div>}
             {session.reflection && <div><h3>회고</h3><Markdown>{session.reflection}</Markdown></div>}
-            {session.resources.length > 0 && <div><h3>자료</h3>{session.resources.map((item) => <p key={item.url}>
-              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>
-            </p>)}</div>}
+            {session.resources.length > 0 && <div><h3>자료</h3><ResourceLinks resources={session.resources} variant="plain" /></div>}
             </div>
           </details>
           : <div className={styles.entry} key={`${session.date.value}-${index}`} role="row">

@@ -7,7 +7,6 @@ const month = (value: string) => ({
 });
 
 export const projects: readonly Project[] = [
-  // Abstract cover image; bidirectional Related Content with Writing, Teaching and Activity; Markdown extensions body.
   {
     publicId: "archive",
     title: "기록 아카이브",
@@ -57,7 +56,6 @@ export const projects: readonly Project[] = [
     publishedAt: "2024-04-01",
     order: 1
   },
-  // Year-only date; empty optional area.
   {
     publicId: "garden",
     title: "작은 정원",

@@ -1,6 +1,5 @@
 import type { Series } from "../model";
 export const series: readonly Series[] = [
-  // Series first and last writing, with three entries; writing in multiple Series.
   {
     publicId: "building",
     title: "만드는 과정",
@@ -8,7 +7,6 @@ export const series: readonly Series[] = [
     writingCount: 3,
     writingIds: ["archive-story", "note", "essay"]
   },
-  // The same writings have a different Series order.
   {
     publicId: "notes",
     title: "기록 노트",

@@ -1,12 +1,9 @@
-/* The top inset is the measured first title ink. */
 .list { --year-row-ink-top-inset: 16.5px; min-width: 0; }
-/* The table's first cell ink top inset is 16px. */
 .table { --year-row-ink-top-inset: 16px; min-width: 0; }
 .item { min-width: 0; }
 .item + .item { border-top: 1px solid var(--ds-color-border-default); }
 .listTrigger { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
 .listTrigger:hover .titleText, .listTrigger:focus-visible .titleText { color: var(--ds-color-action-primary-default); }
-/* The resume's grid: period | icon and title, organization under it | role | chevron. */
 .row {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr) minmax(0, 160px) 16px;
@@ -25,13 +22,11 @@
 .rowTitle { display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; font-size: var(--ds-text-body-md-size); line-height: 24px; font-weight: 600; color: var(--ds-color-text-primary); }
 .rowTitle svg { flex: none; color: var(--ds-color-text-secondary); }
 .titleText { min-width: 0; overflow-wrap: anywhere; }
-/* The organization starts where the title text starts: 16px icon + 8px gap. */
 .rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; }
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chevron { transition: transform 160ms ease; }
 .item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
-/* The 24px title line centers a 16px chevron. */
 .row .chevron { margin-top: 4px; }
 .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 16px; padding: 12px 0 0; min-width: 0; }
 .panel.withCover { grid-template-columns: 240px minmax(0, 1fr); }
@@ -51,7 +46,6 @@
 .tableRow:hover .tableTitle, .tableRow:focus-within .tableTitle { color: var(--ds-color-action-primary-default); }
 .tableTitle { display: flex; align-items: center; gap: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tableTitle svg { flex: none; margin-right: 8px; }
-/* Title is the row's primary text: body-md 600 on the row's 20px line so every cell shares one line box. */
 .tableName { min-width: 0; overflow: hidden; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); font-weight: 600; text-overflow: ellipsis; }
 .tableRow:hover .tableName, .tableRow:focus-within .tableName { color: var(--ds-color-action-primary-default); }
 .tableSecondary { color: var(--ds-color-text-secondary); }

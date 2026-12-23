@@ -22,7 +22,6 @@ export default async function Page({ params }: Readonly<{ params: Promise<{ publ
   const project = await getProject((await params).publicId);
   if (!project) notFound();
   const path = `/projects/${encodeURIComponent(project.publicId)}`;
-  // Only the count is needed: the link opens the writing list filtered to this project.
   const writings = await listWriting({ project: [project.publicId] });
   return <>
     <JsonLd data={breadcrumbList([{ name: '프로젝트', path: '/projects' }, { name: project.title, path }])} />

@@ -11,7 +11,6 @@ const period = {
 };
 
 export const events: readonly Event[] = [
-  // Teaching linked to multiple Events, with related Teaching and Activity.
   {
     publicId: "spring",
     title: "봄 행사",
@@ -62,7 +61,6 @@ export const events: readonly Event[] = [
       }
     ]
   },
-  // Second Event for the same Teaching; empty optional area.
   {
     publicId: "autumn",
     title: "가을 행사",

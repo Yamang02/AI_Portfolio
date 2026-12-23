@@ -47,7 +47,6 @@
 }
 .chip {
   box-sizing: border-box;
-  /* Room for a 14px icon plus 5px above and below keeps icon and text optically centred. */
   min-height: 24px;
   gap: 4px;
   padding-block: 2px;

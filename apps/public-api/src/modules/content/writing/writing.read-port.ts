@@ -10,7 +10,6 @@ export interface WritingListQuery {
   readonly years?: readonly string[];
   readonly technologyIds?: readonly string[];
   readonly tagIds?: readonly string[];
-  /** Project public IDs; a post matches when it links to the project in either direction. */
   readonly projectIds?: readonly string[];
   readonly offset: number;
   readonly limit: number;

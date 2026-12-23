@@ -10,7 +10,6 @@ export type ResumeRow = {
   readonly role?: string;
   readonly href?: string;
   readonly summary?: string;
-  /** Career rows: achievements first, then responsibilities. */
   readonly highlights?: readonly string[];
   readonly coverUrl?: string;
   readonly technologies?: readonly string[];
@@ -19,7 +18,6 @@ export type ResumeRow = {
   readonly showPeriod?: boolean;
   readonly showCount?: boolean;
   readonly showDuration?: boolean;
-  /** Full-history career and education rows: projects linked from the row. */
   readonly projects?: readonly { readonly title: string; readonly href: string; readonly period: PeriodProjection }[];
 };
 
@@ -48,7 +46,6 @@ export type ResumePage = {
   readonly source?: "fixture" | "api";
   readonly name: string;
   readonly imageUrl?: string;
-  /** Shown above the name on the timeline tab, where no role title applies. */
   readonly nickname?: string;
   readonly headline: string;
   readonly summary: string;
