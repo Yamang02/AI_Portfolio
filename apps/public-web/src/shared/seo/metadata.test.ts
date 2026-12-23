@@ -4,8 +4,8 @@ import { metaDescription, shareMetadata } from './metadata';
 describe('shareMetadata', () => {
   it('falls back to the profile hero image without a cover', () => {
     const meta = shareMetadata({ path: '/projects', title: '프로젝트', description: '설명' });
-    expect(meta.openGraph).toMatchObject({ images: [{ url: 'https://www.yamang02.com/img/OG_Yamang02.png', width: 1065, height: 528 }] });
-    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: ['https://www.yamang02.com/img/OG_Yamang02.png'] });
+    expect(meta.openGraph).toMatchObject({ images: [{ url: 'https://portfolio.yamang02.com/og/hero-og.jpg', width: 1200, height: 630 }] });
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: ['https://portfolio.yamang02.com/og/hero-og.jpg'] });
   });
 
   it('uses the cover image and article times when present', () => {

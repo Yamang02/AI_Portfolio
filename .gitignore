@@ -94,6 +94,8 @@ apps/profile/public/*
 apps/public-web/public/*
 !apps/public-web/public/fixtures/
 !apps/public-web/public/fixtures/**
+!apps/public-web/public/og/
+!apps/public-web/public/og/**
 !apps/profile/public/*.woff
 !apps/profile/public/*.woff2
 !apps/profile/public/*.otf
