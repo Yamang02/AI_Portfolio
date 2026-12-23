@@ -5,11 +5,6 @@ import { AssetMedia, mediaKindFromUrl } from '@/shared/media';
 import { Dialog } from '@/shared/ui';
 import styles from './markdown.module.css';
 
-/**
- * A Markdown image embed (`![alt](url)`): the URL's kind decides the element.
- * Images (gif included) keep the zoom dialog; video/audio play inline with
- * native controls, the alt text as their accessible name.
- */
 export function MarkdownMedia({ src, alt }: Readonly<{ src: string; alt: string }>) {
   const [open, setOpen] = useState(false);
   const kind = mediaKindFromUrl(src);

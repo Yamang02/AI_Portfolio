@@ -69,7 +69,6 @@ export const resumePublicSectionItem = pgTable('resume_public_section_item', {
   showDuration: boolean('show_duration'),
 });
 
-/** Career bullets (2026-12-20). Only rows marked public reach the resume. */
 export const workExperiencePoint = pgTable('work_experience_point', {
   id: integer('id').notNull(),
   workExperienceId: integer('work_experience_id').notNull(),
@@ -129,8 +128,6 @@ export const certification = pgTable('certification', {
   deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
-// This second, read-only projection adds only the explicitly granted owner FKs
-// needed by Resume. The content schema projection remains unchanged.
 export const resumeTechnologyReference = pgTable('technology_reference', {
   technologyId: integer('technology_id').notNull(),
   projectId: integer('project_id'),

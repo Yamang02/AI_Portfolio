@@ -25,10 +25,6 @@ export class ApiExceptionFilter implements ExceptionFilter {
       : HttpStatus.INTERNAL_SERVER_ERROR;
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
       const requestId = request.header('x-request-id') ?? 'unknown';
-      // Server log only: the response body below stays generic. The message,
-      // stack and cause chain (including the PostgreSQL SQLSTATE `code`,
-      // e.g. 42501 permission denied, which Drizzle wraps as `cause`) are
-      // what make a 5xx diagnosable from logs alone, in every environment.
       const causes = collectCauses(exception);
       const errorCode = errorCodeOf(exception)
         ?? causes.find((cause) => cause.code !== undefined)?.code;
@@ -79,7 +75,6 @@ function collectCauses(exception: unknown): ErrorCauseLog[] {
   const causes: ErrorCauseLog[] = [];
   const seen = new Set<unknown>([exception]);
   let current: unknown = exception;
-  // Bounded walk: cause chains are short, and a cycle must not hang logging.
   for (let depth = 0; depth < 5; depth += 1) {
     if (typeof current !== 'object' || current === null || !('cause' in current)) {
       break;

@@ -1,6 +1,4 @@
 .header { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ds-spacing-3); margin-top: -8px; }
-/* The header and the record sections share one column template. */
-/* The period column is wider than its longest date so the kind icons in the next column get some air. */
 .top, .resumeSections { --resume-period-width: 214px; --resume-grid-template: var(--resume-period-width) minmax(0, 1fr) minmax(0, 1fr); }
 .profile { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ds-spacing-8); row-gap: var(--ds-spacing-3); min-width: 0; }
 .avatar { width: 80px; height: 80px; background-position: center; background-size: cover; }
@@ -8,11 +6,8 @@
 .identity { grid-column: 2; grid-row: 1; align-self: start; min-width: 0; }
 .identity h2 { margin: 0; font-size: var(--ds-text-heading-1-size); line-height: var(--ds-text-heading-1-leading); font-weight: var(--ds-text-heading-1-weight); }
 .identity p, .summary { margin: 0; }
-/* Header hierarchy, all on one left line: a small faint line (nickname or role), the bold name, the headline at body size,
-   then the summary or role intro one step smaller and fainter. */
 .identity .roleTitle { min-height: 1lh; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .identity .headline { margin-top: 2px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); }
-/* Line breaks typed in Admin stay as line breaks; nothing in the text is read as markup. */
 .summary { grid-column: 1 / -1; grid-row: 2; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); white-space: pre-line; }
 .navigation { composes: underlineNavigation from '../../shared/ui/selection.module.css'; display: flex; align-items: center; gap: var(--ds-spacing-6); --underline-tab-bottom: 4.5px; }
 .top { display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
@@ -35,7 +30,6 @@
 }
 .navigation a { min-height: var(--ds-spacing-11); display: flex; align-items: center; justify-content: center; }
 .group h3 { margin: var(--ds-spacing-6) 0 var(--ds-spacing-2); }
-/* Rows in a list sit close; only an event block keeps some air around it. */
 .group + .group { margin-top: 0; }
 .group + .group:has(> .event), .group:has(> .event) + .group { margin-top: var(--ds-spacing-3); }
 .row {
@@ -52,7 +46,6 @@
 .period { font-variant-numeric: tabular-nums; }
 .periodMuted { color: var(--ds-color-text-muted); }
 .rowBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-/* Projects linked from a career or education row: small sub-lines under the row, in the same columns. */
 .rowProjects { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .rowProjects li { display: grid; grid-template-columns: var(--resume-grid-template); gap: var(--ds-spacing-3); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .rowProjectTitle { grid-column: 2; display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; margin-left: 24px; color: var(--ds-color-text-secondary); }
@@ -60,26 +53,20 @@
 .rowProjectTitle a { overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .rowProjectTitle a:hover, .rowProjectTitle a:focus-visible { color: var(--ds-color-action-primary-default); }
 .rowBody > .rowTitle { font-weight: 600; }
-/* The organization sits under the title, aligned with the title text after the 16px icon and 8px gap. Project
-   sub-rows put their icon on that same line. */
 .rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .eventRows .rowBody > .rowTitle { font-weight: 400; }
 .eventRows .rowOrganization, .eventRows .rowProjectTitle { margin-left: 48px; }
 .rowTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 .highlights { margin: 0; padding-left: 1.1em; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
 .highlights li::marker { color: var(--ds-color-text-muted); }
-/* The kind icon's label is visually hidden, so its box must not sit on a text baseline: center it as a flex box. */
 .kind {
   display: inline-flex;
   align-items: center;
   color: var(--ds-color-text-secondary);
 }
-/* The visually hidden label must not add the icon-text gap, or the title text drifts 6px right of its organization. */
 .kind > * { gap: 0; }
 .rowTitle a, .projectText a { text-decoration: none; }
 .rowTitle a:hover, .rowTitle a:focus-visible, .projectText a:hover, .projectText a:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
-/* An event joins its records with a thin brand-colored line, like a table of contents: the line drops from the
-   event icon (16px wide, so its center is 8px into the content column) and the records sit to its right. */
 .event { position: relative; border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 .event::before {
   content: '';
@@ -95,7 +82,6 @@
 }
 .eventRows .rowTitle { margin-left: 24px; }
 .event .row { border-bottom: 0; }
-/* First row period ink top is 22.5px. */
 .year { --year-row-ink-top-inset: 22.5px; }
 .year .group:last-child > .row:last-child, .year .group:last-child > .event { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
@@ -107,7 +93,6 @@
   gap: var(--ds-spacing-8);
 }
 .card .projectText { display: flex; flex-direction: column; align-items: flex-start; }
-/* Period ink is 7.5px below its line box; the shared 12px target yields a 4.5px margin. */
 .cardPeriod { composes: bodySmLine bodySmCardTop from '../../shared/ui/text-stack.module.css'; --body-sm-card-top-ink-inset: 7.5px; }
 .projectPeriod { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; margin: 0; }
 .projectTitle { composes: heading3Line bodySmToHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; font-size: var(--ds-text-heading-3-size); }
@@ -132,7 +117,6 @@
 .projectLink:hover h3, .projectLink:focus-visible h3 { color: var(--ds-color-action-primary-default); }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
 @media (max-width: 639px) {
-  /* Narrow first-row period ink top is 29.5px. */
   .year { --year-row-ink-top-inset: 29.5px; }
   .header { margin-top: -4px; }
   .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
@@ -163,14 +147,10 @@
   .avatar { width: 120px; height: 120px; }
 }
 @media (min-width: 1024px) {
-  /* Wide screens: the header uses the record table's own columns (기간 | 내용 | 역할), so the links start on the 역할
-     column's line on every tab. The tab line spans all columns, so the legend sits on the page's right edge. */
   .top { display: grid; grid-template-columns: var(--resume-grid-template); column-gap: var(--ds-spacing-3); row-gap: var(--ds-spacing-6); }
   .header { display: contents; }
   .navigationLine { grid-column: 1 / -1; grid-row: 2; }
   .headerLinks { grid-column: 3; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
-  /* One band on one top line: the photo, the small line above the name and the 외부 링크 title all start at the
-     same height, and the name starts on the same line as the record titles below (period column + gap). */
   .profile { grid-column: 1 / 3; margin-top: -8px; grid-template-columns: calc(var(--resume-period-width) + var(--ds-spacing-3) - var(--ds-spacing-8)) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-row: 1; column-gap: var(--ds-spacing-8); }
   .avatar { width: 160px; height: 160px; grid-column: 1; grid-row: 1 / span 2; }
   .identity { grid-column: 2; grid-row: 1; }
@@ -178,6 +158,5 @@
 }
 
 @media (min-width: 640px) {
-  /* Inheriting the row's 1.75 leading (24.5px at body-sm) leaves period/meta ink 1.25px above the title's center; the 1px offset leaves 0.25px. */
   .row .period, .row .meta { position: relative; top: 1px; line-height: inherit; }
 }

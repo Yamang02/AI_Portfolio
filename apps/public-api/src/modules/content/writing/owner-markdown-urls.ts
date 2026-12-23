@@ -4,7 +4,6 @@ import { asset, assetReference, publicReadSchema, writing } from '../../../datab
 import { notDeleted, publishedPredicate } from '../../../shared/application/query';
 import type { OwnerMarkdownAssetUrl } from './markdown-projection';
 
-/** Public asset URLs that each published writing's markdown may embed; anything else is stripped by the sanitizer. */
 export async function readWritingMarkdownUrls(
   db: NodePgDatabase<typeof publicReadSchema>,
   ids: readonly number[],

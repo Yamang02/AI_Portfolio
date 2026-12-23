@@ -413,7 +413,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
         workExperienceId: workExperiencePoint.workExperienceId,
         kind: workExperiencePoint.kind,
         isPublic: workExperiencePoint.isPublic,
-        // Private bullets only tell that a career has bullets; their text never leaves the database.
         content: sql<string | null>`CASE WHEN ${workExperiencePoint.isPublic} THEN ${workExperiencePoint.content} END`,
       }).from(workExperiencePoint)
         .orderBy(asc(workExperiencePoint.workExperienceId), asc(workExperiencePoint.sortOrder),
@@ -432,7 +431,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
           endDate: row.endDate, endDatePrecision: row.endDatePrecision,
           isEndDateUndetermined: row.ongoing }, row.organizationName ?? undefined),
         ...(row.position ? { roles: [row.position] } : {}),
-        // The company description and long text stay in Admin; the public row carries short highlights only.
         ...careerHighlights(row.achievements, row.responsibilities,
           points.filter((point) => point.workExperienceId === row.id)),
       } })),
@@ -716,7 +714,6 @@ export class DrizzleResumeQueryAdapter implements ResumeReadPort {
     };
   }
 
-  /** Attaches the published projects that a career or education row links to (owner → target project). */
   private async withLinkedProjects<T extends { sourceKind: string; sourceId: number; row: ResumeRow }>(
     entries: readonly T[],
   ): Promise<T[]> {
@@ -752,8 +749,6 @@ function careerHighlights(
   responsibilities: readonly string[] | null,
   points: readonly { readonly kind: string; readonly isPublic: boolean; readonly content: string | null }[],
 ): { highlights?: string[] } {
-  // Bullets edited in Admin win: only public ones, achievements first, each kind in Admin order.
-  // A career that has no bullets yet falls back to the two older lists.
   const highlights = points.length
     ? [...points.filter((point) => point.isPublic && point.kind === 'achievement'),
       ...points.filter((point) => point.isPublic && point.kind !== 'achievement')]

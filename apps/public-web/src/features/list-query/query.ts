@@ -62,7 +62,6 @@ export function parseListQuery(raw: RawSearchParams, config: QueryConfig): ListQ
   };
 }
 
-/** Maps validated URL selections to repeated API query parameters (same-facet OR, cross-facet AND). */
 export function mapListSelectionsToApiParams(
   selections: ListQuery['selections'],
   parameterBySelection: ListSelectionApiParameters,

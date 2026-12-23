@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
 import styles from './teaching-performance-band.module.css';
 
-/**
- * The list page shows its totals as figure cells, a large number over a small label, spaced like the resume tables.
- * The small size stays one sentence ("10회 · 총 15시간") for a single teaching's detail. Absent figures drop out.
- */
 export function TeachingPerformanceBand({ organizations, courses, count, hours, size = 'default', note, asOf, className }: Readonly<{
   organizations?: number;
   courses?: number;
@@ -21,7 +17,6 @@ export function TeachingPerformanceBand({ organizations, courses, count, hours, 
       { label: '기관', value: organizations },
       { label: '과정', value: courses },
       { label: '회차', value: count },
-      // Whole hours read cleaner in a headline figure (458.7 → 459).
       { label: '시간', value: hours == null ? undefined : Math.round(hours) },
     ].filter((cell): cell is { label: string; value: number } => cell.value != null);
     return <div className={bandClass} data-size={size}>

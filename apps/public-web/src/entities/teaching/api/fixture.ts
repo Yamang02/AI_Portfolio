@@ -7,7 +7,6 @@ const month = (value: string) => ({
 });
 
 export const teachings: readonly Teaching[] = [
-  // Multiple organizations; Teaching linked to multiple Events; bidirectional Related Content.
   {
     publicId: "workshop",
     title: "기록 워크숍",
@@ -72,7 +71,6 @@ export const teachings: readonly Teaching[] = [
       }
     ]
   },
-  // Unrecorded performance; year-only date; empty optional area.
   {
     publicId: "mentoring",
     title: "작은 멘토링",

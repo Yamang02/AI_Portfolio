@@ -27,8 +27,6 @@ import {
 import { DrizzleResumeQueryAdapter } from '../../../src/modules/presentation/resume/drizzle-resume-query.adapter';
 import { publishedPredicate } from '../../../src/shared/application/query';
 
-// Fixture manifest: entity=work_experience, education, certification, project,
-// teaching and activity entries for the Resume projection, keyed by public_id.
 const PUBLIC_RESUME_SOURCE_IDS = [
   'contract-resume-work-current',
   'contract-resume-work-former',
@@ -57,8 +55,6 @@ const INDIVIDUAL_RESUME_SOURCE_IDS = [
 ] as const;
 const RESUME_EVENT_GROUP_PUBLIC_ID = 'contract-resume-event-teaching-group';
 const HIDDEN_RESUME_EVENT_PUBLIC_ID = 'contract-resume-event-private';
-// Contract DB manifest entries: work, education, certifications, projects,
-// teaching, activities, teaching-organizations; the technology section has no key.
 const EXPECTED_RESUME_SECTION_KEYS = [
   'work', 'education', 'certifications', 'projects', 'teaching', 'activities', 'teaching-organizations',
 ] as const;
@@ -290,7 +286,6 @@ async function run(): Promise<void> {
       row.publicId === 'contract-resume-teaching-event-a'));
     assert.ok(teachingSection.groups.find((group) => group.id === 'group-b')?.rows.some((row) =>
       row.publicId === 'contract-resume-teaching-event-b'));
-    // A hosting company (organization role 운영) is kept in Admin but never shown publicly.
     const hostedTeachingRows = projection.sections.flatMap((section) => section.groups)
       .flatMap((group) => group.rows)
       .filter((row) => row.publicId === 'contract-resume-teaching-event-b');
@@ -313,7 +308,6 @@ async function run(): Promise<void> {
       start: { value: '2020', precision: 'year' }, ongoing: true,
     });
     assert.deepEqual(formerWork?.period?.start, { value: '2018-04', precision: 'month' });
-    // Only public bullets reach the resume, achievements first; private text never leaves the database.
     assert.deepEqual(currentWork?.highlights, ['Contract public win', 'Contract public duty']);
     assert.equal(JSON.stringify(projection).includes('Contract private win'), false);
     assert.deepEqual(educationRow?.period?.start, { value: '2015', precision: 'year' });

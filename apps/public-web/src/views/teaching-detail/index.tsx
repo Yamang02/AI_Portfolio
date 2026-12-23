@@ -17,7 +17,6 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
   const back = <div className={styles.back}><ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} /></div>;
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>
-      {/* The detail is where every organization is listed; list rows show "첫 기관 외 N곳". */}
       {teaching.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
       {teaching.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
     </div> },

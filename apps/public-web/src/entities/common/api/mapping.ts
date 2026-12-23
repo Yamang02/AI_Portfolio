@@ -28,7 +28,6 @@ export function mapApiNamedReference(reference: ApiNamedReference): Named {
   return { id: reference.id, name: reference.name };
 }
 
-/** Converts an API content reference to the existing Event view's id/name shape. */
 export function mapApiContentReference(reference: ApiContentReference): Named {
   return { id: reference.publicId, name: reference.title };
 }

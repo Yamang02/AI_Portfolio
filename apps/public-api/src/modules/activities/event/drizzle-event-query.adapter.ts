@@ -214,7 +214,6 @@ export class DrizzleEventQueryAdapter implements EventReadPort {
   }
 
   private async relatedEvents(eventId: number) {
-    // event_relation is symmetric, so one CASE expression selects the opposite endpoint.
     const otherId = sql<number>`
       CASE
         WHEN ${eventRelation.eventAId} = ${eventId}

@@ -14,7 +14,6 @@ import styles from './detail.module.css';
 
 const labels = writingTypeLabels;
 
-/** Every writing in the series, in series order, for the panel list and the prev/next section. */
 async function seriesMembers(series: Series): Promise<readonly Writing[]> {
   const first = await listWriting({ series: series.publicId });
   const rest = first.pageCount > 1
@@ -40,7 +39,6 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
     <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`} title={item.title}>{item.title}</Link>)}
     {series && index >= 0 && <span className={styles.seriesPosition}>{index + 1}/{series.writingCount}</span>}</div> : null;
   const infoGroups = [
-    // Wide screens show the code with its name; the stacked narrow panel shows the name alone.
     ...(writing.kdcCode ? [{ label: '분류', content: <span title={kdcLabel(writing.kdcCode)}>
       <span className={styles.kdcWide}>{kdcLabel(writing.kdcCode)}</span>
       <span className={styles.kdcNarrow}>{kdcName(writing.kdcCode)}</span>

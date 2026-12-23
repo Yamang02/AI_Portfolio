@@ -36,7 +36,6 @@ export const project = pgTable('project', {
   deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3, mode: 'date' }),
 });
 
-// Home featured selections; only project rows are read. Admin owns the order per content type.
 export const homeFeatured = pgTable('home_featured', {
   id: integer('id').notNull(),
   homeId: integer('home_id').notNull(),
@@ -108,7 +107,6 @@ export const technologyReference = pgTable('technology_reference', {
   projectId: integer('project_id'),
   writingId: integer('writing_id'),
   teachingId: integer('teaching_id'),
-  /** Hand-picked representative order; NULL for the rest (2026-12-20). */
   sortOrder: integer('sort_order'),
 });
 

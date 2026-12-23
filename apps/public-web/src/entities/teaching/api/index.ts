@@ -67,7 +67,6 @@ async function loadTeaching(publicId: string) {
   }
 }
 
-/** Loads URL state, one metadata row, one bounded filtered list, and the independent statistics projection. */
 export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
@@ -153,5 +152,4 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   };
 }
 
-/** Cached per request, so a detail page's metadata and body share one API call. */
 export const getTeaching = cache(loadTeaching);

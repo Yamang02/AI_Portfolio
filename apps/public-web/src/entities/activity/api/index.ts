@@ -42,5 +42,4 @@ async function loadActivity(publicId: string) {
   }
 }
 
-/** Cached per request, so a detail page's metadata and body share one API call. */
 export const getActivity = cache(loadActivity);

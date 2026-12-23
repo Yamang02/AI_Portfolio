@@ -16,7 +16,6 @@ export function toExcerpt(markdown: string, maximum = 280): string {
   const plain = markdown
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    // A heading line ("## 문제") labels the text under it; the excerpt keeps only the sentences.
     .replace(/^\s{0,3}#{1,6}\s+.*$/gm, ' ')
     .replace(/[*_~`>#]/g, '')
     .replace(/\s+/g, ' ')

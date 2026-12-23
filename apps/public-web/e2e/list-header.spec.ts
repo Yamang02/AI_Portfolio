@@ -6,7 +6,6 @@ test('프로젝트 범례, 조건과 컨트롤', async ({ page }, testInfo) => {
   const legend = page.getByRole('list', { name: '참여 형태 범례' });
   const count = page.locator('main strong').filter({ hasText: /건$/ }).first();
   const card = page.locator('main article').first();
-  // Cards show participation as an icon and its label, so the list has no legend.
   await expect(legend).toHaveCount(0);
   await expect(card.locator('[class*="meta"]').first()).toContainText('팀');
   const sort = page.getByRole('button', { name: /^정렬:/ });

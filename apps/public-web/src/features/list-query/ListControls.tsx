@@ -12,7 +12,6 @@ import { ListRestoration } from './restoration';
 import styles from './list.module.css';
 import selection from '@/shared/ui/selection.module.css';
 
-// visibleCount collapses a long option list behind a "더 보기" toggle; selected options always stay visible.
 type Group = Readonly<{ key: string; label: string; options: readonly CategoryCount[]; single?: boolean; visibleCount?: number }>;
 type Ending = Readonly<{ kind: 'all' }> | Readonly<{ kind: 'more'; size: number }> |
   Readonly<{ kind: 'pages'; size: number; pageCount: number }>;
@@ -26,7 +25,6 @@ type Props = Readonly<{
   area: string;
   ending: Ending;
   viewControl?: ReactNode;
-  /** Optional legend shown to the right of the result count. */
   legend?: ReactNode;
   children: ReactNode;
 }>;

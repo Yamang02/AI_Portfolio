@@ -40,7 +40,6 @@ export function markdownPlugin(options?: { prefix?: string }) {
           };
         });
       }
-      // One Enter is a line break, as typed in Admin (web-changes 35, same as remark-breaks).
       if (['paragraph', 'emphasis', 'strong', 'delete', 'link'].includes(node.type) && node.children) {
         node.children = node.children.flatMap((child) => child.type === 'text' && child.value?.includes('\n')
           ? child.value.split(/\r?\n/).flatMap((part, index) => index
@@ -80,7 +79,6 @@ export function extractHeadings(markdown: string, prefix = ''): readonly { id: s
   markdownPlugin({ prefix })(tree);
   const result: { id: string; label: string }[] = [];
   const visit = (node: Node) => {
-    // The table of contents lists ## and ### only (web-changes 36).
     if (node.type === 'heading' && (node.depth === 2 || node.depth === 3) && node.data?.hProperties?.id) {
       result.push({ id: node.data.hProperties.id, label: nodeText(node) });
     }

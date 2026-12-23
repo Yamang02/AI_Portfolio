@@ -133,7 +133,6 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
   const h1 = page.getByRole('heading', { name: '기록 아카이브', level: 1 });
   const titleRow = h1.locator('..');
   const inlineBack = titleRow.getByRole('link', { name: '프로젝트 목록으로 돌아가기' });
-  // Narrow screens put "< 프로젝트 목록" on the line above the title instead.
   const eyebrowBack = page.locator('main [class*="eyebrowBack"]').getByRole('link', { name: '프로젝트 목록으로 돌아가기' });
   const visibleBack = testInfo.project.name === 'narrow' ? eyebrowBack : inlineBack;
   await expect(visibleBack).toHaveAttribute('title', '프로젝트 목록으로 돌아가기');
@@ -235,7 +234,6 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     expect(narrowResumeOffset).toBeCloseTo(40, 0);
     expect(narrowResumeHeading!.y + narrowResumeHeading!.height).toBeLessThanOrEqual(narrowAvatar!.y);
     await page.goto('/projects/archive');
-    // The back line now leads the header; its text line sits where the title used to start.
     const narrowFirstLine = await page.locator('main [class*="eyebrowBack"] a span').boundingBox();
     const narrowShell = await page.locator('header').first().boundingBox();
     expect(Math.abs((narrowFirstLine!.y - narrowShell!.y - narrowShell!.height) - narrowResumeOffset)).toBeLessThanOrEqual(4);

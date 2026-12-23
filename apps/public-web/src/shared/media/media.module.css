@@ -1,7 +1,5 @@
-/* Letterbox frame (image covers/thumbnails, video posters): the caller's class sizes it. */
 .frame { position: relative; overflow: hidden; }
 .backdrop, .picture { position: absolute; inset: 0; background-position: center; }
-/* Same URL as the picture, so the browser downloads it once. Scaled up so the blur has no soft edge. */
 .backdrop { background-size: cover; filter: blur(20px) brightness(0.85) saturate(1.1); transform: scale(1.15); }
 .picture { background-repeat: no-repeat; background-size: contain; }
 
@@ -10,7 +8,6 @@
   background: var(--ds-color-bg-subtle); color: var(--ds-color-text-secondary);
 }
 
-/* Video fills its cover frame whole, like a letterboxed picture; inline it keeps natural size. */
 .coverVideo { display: block; width: 100%; object-fit: contain; background: black; }
 .inlineVideo { display: block; max-width: 100%; height: auto; background: black; }
 .inlineImage { max-width: 100%; height: auto; }
@@ -21,7 +18,6 @@
   padding: var(--ds-spacing-3); background: var(--ds-color-bg-subtle);
 }
 
-/* A playable resource in a 자료 list: player above its label, full row width. */
 .resourceMedia { margin: 0; flex: 1 1 100%; min-width: 0; }
 .resourceMedia figcaption {
   margin-top: var(--ds-spacing-2);

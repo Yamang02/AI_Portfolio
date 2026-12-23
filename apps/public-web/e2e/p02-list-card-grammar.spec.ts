@@ -56,7 +56,6 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     const listYearToFirst = (await ink(listRows.first())).top - (await ink(firstTeachingGroup.locator(':scope > h2'))).bottom;
     console.log(`P02 teaching year-to-first-row ${width}px: ${listYearToFirst}px`);
     await expectGroupDividers(teachingGroups, `teaching list ${width}px`);
-    // Topics and technologies now live in the opened panel, not on the row.
     const combinedBadgeRow = page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
     await expect(combinedBadgeRow.locator('[class*="skills"]')).toHaveCount(0);
     await combinedBadgeRow.click();
@@ -100,7 +99,6 @@ test('P02 list and card grammar holds at 1440px and 390px', async ({ page }, tes
     if (wrappedProjectIndex >= 0) {
       const wrappedSummary = projectSummaries.nth(wrappedProjectIndex);
       const projectSummaryPitch = (await ink(wrappedSummary, 1)).top - (await ink(wrappedSummary, 0)).top;
-      // The body-md project summary keeps its 24px line box; only body-sm summaries use 22px.
       expect.soft(Math.abs(projectSummaryPitch - 24)).toBeLessThanOrEqual(1);
     }
     expect(await projectTitle.evaluate((element) => getComputedStyle(element).lineHeight)).toBe('24px');
