@@ -14,4 +14,4 @@ export function absoluteUrl(path: string): string {
   return new URL(path, SITE_ORIGIN).toString();
 }
 
-export const DEFAULT_OG_IMAGE = 'https://portfolio.yamang02.com/og/hero-og.jpg';
+export const DEFAULT_OG_IMAGE = 'https://portfolio.yamang02.com/og/hero-final-og.jpg';
