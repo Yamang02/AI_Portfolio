@@ -9,7 +9,9 @@ FROM base AS build
 ARG PUBLIC_WEB_SITE_ORIGIN
 # Where the licensed REATIC font files live (see docs/dev/deploy.md). Rewrites are fixed at build time.
 ARG PUBLIC_WEB_REATIC_FONT_ORIGIN
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID
 ENV PUBLIC_WEB_SITE_ORIGIN=$PUBLIC_WEB_SITE_ORIGIN PUBLIC_WEB_REATIC_FONT_ORIGIN=$PUBLIC_WEB_REATIC_FONT_ORIGIN \
+  NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
   PUBLIC_WEB_STANDALONE=1 NODE_ENV=production
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/public-web/package.json apps/public-web/
