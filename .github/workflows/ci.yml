@@ -53,3 +53,32 @@ jobs:
 
       - name: Build
         run: pnpm --filter ${{ matrix.app }} build
+
+  boundaries:
+    name: boundaries (dependency-cruiser)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # New violations only; existing ones are frozen in
+      # .dependency-cruiser-known-violations.json (baseline).
+      - name: Boundary check (new violations only)
+        run: pnpm run boundaries:check

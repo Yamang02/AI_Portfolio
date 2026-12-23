@@ -20,3 +20,12 @@ minimumReleaseAgeExclude:
   - eslint-config-next@16.5.2
   - next@16.5.2
   - vite@8.4.4
+
+# dependency-cruiser loads the TypeScript compiler from its own install
+# location; without this, pnpm's hoisted typescript@7 (apps/profile, not
+# supported by dependency-cruiser) shadows the root typescript@5.9.3 and
+# .ts/.tsx files are silently skipped by boundaries:check.
+packageExtensions:
+  dependency-cruiser:
+    dependencies:
+      typescript: 5.9.3

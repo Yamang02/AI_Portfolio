@@ -1,0 +1,641 @@
+[
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/shared/application/query/predicates.ts",
+    "to": "apps/public-api/node_modules/drizzle-orm/index.d.ts",
+    "unresolvedTo": "drizzle-orm",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b2-shared-application-no-persistence"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/shared/application/query/technology-order.ts",
+    "to": "apps/public-api/node_modules/drizzle-orm/index.d.ts",
+    "unresolvedTo": "drizzle-orm",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b2-shared-application-no-persistence"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/modules/content/project/drizzle-project-query.adapter.ts",
+    "to": "apps/public-api/src/modules/content/writing/markdown-projection.ts",
+    "unresolvedTo": "../writing/markdown-projection",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-module-cross-import-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/modules/content/project/drizzle-project-query.adapter.ts",
+    "to": "apps/public-api/src/modules/content/writing/owner-markdown-urls.ts",
+    "unresolvedTo": "../writing/owner-markdown-urls",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-module-cross-import-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/openapi/write-openapi-document.ts",
+    "to": "apps/public-api/src/modules/activities/teaching/teaching.controller.ts",
+    "unresolvedTo": "../modules/activities/teaching/teaching.controller",
+    "dependencyTypes": [
+      "local",
+      "dynamic-import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-outside-module-internal"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/openapi/write-openapi-document.ts",
+    "to": "apps/public-api/src/modules/content/project/project.dto.ts",
+    "unresolvedTo": "../modules/content/project/project.dto",
+    "dependencyTypes": [
+      "local",
+      "dynamic-import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-outside-module-internal"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/openapi/write-openapi-document.ts",
+    "to": "apps/public-api/src/modules/content/series/series.dto.ts",
+    "unresolvedTo": "../modules/content/series/series.dto",
+    "dependencyTypes": [
+      "local",
+      "dynamic-import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-outside-module-internal"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/openapi/write-openapi-document.ts",
+    "to": "apps/public-api/src/modules/content/writing/writing.dto.ts",
+    "unresolvedTo": "../modules/content/writing/writing.dto",
+    "dependencyTypes": [
+      "local",
+      "dynamic-import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b3-outside-module-internal"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-api/src/modules/presentation/resume/drizzle-resume-query.adapter.ts",
+    "to": "apps/public-api/src/modules/activities/shared/organization-visibility.ts",
+    "unresolvedTo": "../../activities/shared/organization-visibility",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "b4-group-shared-within-group"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/entities/project/api/index.ts",
+    "to": "apps/public-web/src/features/list-query/index.ts",
+    "unresolvedTo": "@/features/list-query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f1-entities-no-upper-layers"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/entities/teaching/api/index.ts",
+    "to": "apps/public-web/src/features/list-query/index.ts",
+    "unresolvedTo": "@/features/list-query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f1-entities-no-upper-layers"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/entities/writing/api/index.ts",
+    "to": "apps/public-web/src/features/list-query/index.ts",
+    "unresolvedTo": "@/features/list-query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f1-entities-no-upper-layers"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/(details)/related.ts",
+    "to": "apps/public-web/src/shared/config/data-mode.ts",
+    "unresolvedTo": "@/shared/config/data-mode",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/api/revalidate/route.ts",
+    "to": "apps/public-web/src/shared/cache/cache-tags.ts",
+    "unresolvedTo": "@/shared/cache/cache-tags",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/dev/tokens/page.dev.tsx",
+    "to": "apps/public-web/src/shared/styles/token-table.ts",
+    "unresolvedTo": "@/shared/styles/token-table",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/projects/page.tsx",
+    "to": "apps/public-web/src/features/list-query/query.ts",
+    "unresolvedTo": "@/features/list-query/query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "type-only",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/sitemap.ts",
+    "to": "apps/public-web/src/entities/activity/api/fixture.ts",
+    "unresolvedTo": "@/entities/activity/api/fixture",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/sitemap.ts",
+    "to": "apps/public-web/src/entities/event/api/fixture.ts",
+    "unresolvedTo": "@/entities/event/api/fixture",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/sitemap.ts",
+    "to": "apps/public-web/src/entities/project/api/fixture.ts",
+    "unresolvedTo": "@/entities/project/api/fixture",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/sitemap.ts",
+    "to": "apps/public-web/src/entities/teaching/api/fixture.ts",
+    "unresolvedTo": "@/entities/teaching/api/fixture",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/sitemap.ts",
+    "to": "apps/public-web/src/entities/writing/api/fixture.ts",
+    "unresolvedTo": "@/entities/writing/api/fixture",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/teaching/page.tsx",
+    "to": "apps/public-web/src/features/list-query/query.ts",
+    "unresolvedTo": "@/features/list-query/query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "type-only",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/app/writing/page.tsx",
+    "to": "apps/public-web/src/features/list-query/query.ts",
+    "unresolvedTo": "@/features/list-query/query",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "type-only",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-app-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/entities/resume/api/index.ts",
+    "to": "apps/public-web/src/shared/config/resume-section-keys.ts",
+    "unresolvedTo": "@/shared/config/resume-section-keys",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/features/contact/index.tsx",
+    "to": "apps/public-web/src/shared/ui/Overlays.tsx",
+    "unresolvedTo": "@/shared/ui/Overlays",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/features/list-query/restoration.tsx",
+    "to": "apps/public-web/src/shared/ui/Chevron.tsx",
+    "unresolvedTo": "@/shared/ui/Chevron",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/activity-detail/ActivityNavigation.tsx",
+    "to": "apps/public-web/src/shared/ui/Chevron.tsx",
+    "unresolvedTo": "@/shared/ui/Chevron",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/activity-detail/Sessions.tsx",
+    "to": "apps/public-web/src/shared/ui/Chevron.tsx",
+    "unresolvedTo": "@/shared/ui/Chevron",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/event/index.tsx",
+    "to": "apps/public-web/src/views/activity-detail/ActivityNavigation.tsx",
+    "unresolvedTo": "@/views/activity-detail/ActivityNavigation",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/project-detail/index.tsx",
+    "to": "apps/public-web/src/entities/project/labels.ts",
+    "unresolvedTo": "@/entities/project/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/project-detail/index.tsx",
+    "to": "apps/public-web/src/entities/writing/labels.ts",
+    "unresolvedTo": "@/entities/writing/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/projects-list/index.tsx",
+    "to": "apps/public-web/src/entities/project/labels.ts",
+    "unresolvedTo": "@/entities/project/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/teaching-detail/index.tsx",
+    "to": "apps/public-web/src/views/activity-detail/ActivityNavigation.tsx",
+    "unresolvedTo": "@/views/activity-detail/ActivityNavigation",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/teaching-detail/Sessions.tsx",
+    "to": "apps/public-web/src/shared/ui/Chevron.tsx",
+    "unresolvedTo": "@/shared/ui/Chevron",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/writing-detail/index.tsx",
+    "to": "apps/public-web/src/entities/writing/kdc.ts",
+    "unresolvedTo": "@/entities/writing/kdc",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/writing-detail/index.tsx",
+    "to": "apps/public-web/src/entities/writing/labels.ts",
+    "unresolvedTo": "@/entities/writing/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/writing-detail/index.tsx",
+    "to": "apps/public-web/src/views/activity-detail/ActivityNavigation.tsx",
+    "unresolvedTo": "@/views/activity-detail/ActivityNavigation",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/views/writing-list/index.tsx",
+    "to": "apps/public-web/src/entities/writing/labels.ts",
+    "unresolvedTo": "@/entities/writing/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "apps/public-web/src/widgets/project-card/ProjectCard.tsx",
+    "to": "apps/public-web/src/entities/project/labels.ts",
+    "unresolvedTo": "@/entities/project/labels",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "f2-slice-index-only"
+    }
+  }
+]
