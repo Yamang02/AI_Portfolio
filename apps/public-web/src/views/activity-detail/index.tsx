@@ -3,7 +3,8 @@ import type { Activity } from '@/entities/activity';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, SiteIconLink, TimelineList } from '@/shared/ui';
+import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, TimelineList } from '@/shared/ui';
+import { ResourceLinks } from '@/shared/media';
 import { Sessions } from './Sessions';
 import { activitySections } from './toc';
 import { ActivityBack, ActivityLink } from './ActivityNavigation';
@@ -25,7 +26,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
       {activity.performance.hours != null && <span>{activity.performance.hours}시간</span>}
     </div> },
     { label: '행사', content: activity.events.map((item) => <EventLink key={item.id} publicId={item.id}>{item.name}</EventLink>) },
-    { label: '자료', content: <div className={detailStyles.linkButtons}>{activity.resources.map((item) => <SiteIconLink key={item.url} label={item.label} url={item.url} variant="button" />)}</div> },
+    { label: '자료', content: <div className={detailStyles.linkButtons}><ResourceLinks resources={activity.resources} /></div> },
   ];
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={sections} />}
     header={<><header className={detailStyles.header}><DetailTitle back={back} narrowBack={<ActivityBack publicId={activity.publicId} showLabel />}><h1>{activity.title}</h1></DetailTitle>

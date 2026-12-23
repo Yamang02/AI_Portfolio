@@ -26,6 +26,7 @@ import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/manag
 import {
   mapContentReference,
   mapPerformance,
+  notDeleted,
   publicAssetPredicate,
   publicSessionPredicate,
   publishedPredicate,
@@ -70,7 +71,7 @@ export class DrizzleActivityQueryAdapter implements ActivityReadPort {
       coverUrl: asset.deliveryLocator,
     })
       .from(activity)
-      .innerJoin(activityType, eq(activityType.id, activity.activityTypeId))
+      .innerJoin(activityType, and(eq(activityType.id, activity.activityTypeId), notDeleted(activityType)))
       .leftJoin(
         activityPublicPerformance,
         eq(activityPublicPerformance.activityId, activity.id),
@@ -154,7 +155,7 @@ export class DrizzleActivityQueryAdapter implements ActivityReadPort {
         eq(activity.id, organizationRelation.activityId),
         publishedPredicate(activity),
       ))
-      .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
+      .innerJoin(organization, and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
       .where(and(eq(organizationRelation.activityId, ownerId), publicOrganization()))
       .orderBy(asc(organizationRelation.sortOrder), asc(organizationRelation.id));
     return this.deduplicateOrganizations(rows);

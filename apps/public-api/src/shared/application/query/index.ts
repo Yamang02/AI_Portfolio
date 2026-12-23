@@ -10,6 +10,7 @@ export {
 } from './mappers';
 export { validatePagination, validateSort } from './pagination';
 export {
+  notDeleted,
   publicAssetPredicate,
   publicSessionPredicate,
   publishedPredicate,

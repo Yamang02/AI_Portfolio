@@ -7,7 +7,6 @@ import type { PublicDataMode } from "./data-mode";
 export { getDataMode, PublicApiConfigurationError } from "./data-mode";
 export type { PublicDataMode } from "./data-mode";
 
-/** Kept as a compatibility export for existing fixture adapters. */
 export function getDataAdapterName(): PublicDataMode {
   return getDataMode();
 }

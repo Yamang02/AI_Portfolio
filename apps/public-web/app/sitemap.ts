@@ -30,12 +30,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: readonly SitemapPath[] = getDataMode() === 'fixture'
     ? fixturePaths().map((path) => ({ path }))
     : await apiPaths();
-  // lastModified is the publish date for now; it moves to the update date once the public role can read updated_at.
   const seen = new Set<string>();
   return entries.flatMap(({ path, lastModified }) => {
     if (seen.has(path)) return [];
     seen.add(path);
-    return [{ url: `${SITE_ORIGIN}${path}`, ...(lastModified ? { lastModified } : {}) }];
+    return [{ url: `${SITE_ORIGIN}${path}`, ...(lastModified ? { lastModified } : {}), changeFrequency: path.split('/').length > 2 ? 'monthly' as const : 'weekly' as const, priority: path === '/resume' ? 1 : path.split('/').length > 2 ? 0.7 : 0.9 }];
   });
 }
 

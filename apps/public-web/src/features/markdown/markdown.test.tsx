@@ -58,6 +58,21 @@ describe('public Markdown', () => {
     expect(html.match(/<p>/g)).toHaveLength(2);
   });
 
+  it('renders video/audio embeds as players and gif as an image', () => {
+    const cloud = 'https://res.cloudinary.com/portfolio-cloud';
+    const video = renderToStaticMarkup(<Markdown>{`![데모](${cloud}/video/upload/v1/clip.mp4)`}</Markdown>);
+    expect(video).toContain('<video');
+    expect(video).toContain('controls=""');
+    expect(video).toContain(`poster="${cloud}/video/upload/v1/clip.jpg"`);
+    expect(video).toContain('aria-label="데모"');
+    const audio = renderToStaticMarkup(<Markdown>{'![녹음](https://example.org/talk.mp3)'}</Markdown>);
+    expect(audio).toContain('<audio');
+    expect(audio).toContain('controls=""');
+    const gif = renderToStaticMarkup(<Markdown>{`![움직이는 그림](${cloud}/image/upload/v1/anim.gif)`}</Markdown>);
+    expect(gif).toContain('<img');
+    expect(gif).not.toContain('<video');
+  });
+
   it('collects only ## and ### headings for the table of contents', () => {
     expect(extractHeadings('# 하나\n\n## 둘\n\n### 셋\n\n#### 넷').map((item) => item.label)).toEqual(['둘', '셋']);
   });

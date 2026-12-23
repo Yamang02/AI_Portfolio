@@ -25,7 +25,6 @@ const LIST_QUERY_MODELS = {
 } as const;
 
 async function main(): Promise<void> {
-  // The document-only process creates a lazy Pool but never connects or listens.
   process.env.PUBLIC_API_DATABASE_URL ??= 'postgresql://127.0.0.1/openapi_document_only';
   process.env.PUBLIC_API_OPENAPI_DOCUMENT_ONLY = 'true';
   process.env.NODE_ENV ??= 'development';

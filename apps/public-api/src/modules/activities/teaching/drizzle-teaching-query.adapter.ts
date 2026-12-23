@@ -39,6 +39,7 @@ import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/manag
 import { normalizeManagedAssetUrl } from '../../../shared/application/markdown';
 import {
   mapContentReference,
+  notDeleted,
   publicAssetPredicate,
   publicSessionPredicate,
   publishedPredicate,
@@ -101,7 +102,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         coverUrl: asset.deliveryLocator,
       })
         .from(teaching)
-        .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+        .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
         .leftJoin(
           teachingPublicPerformance,
           eq(teachingPublicPerformance.teachingId, teaching.id),
@@ -115,7 +116,6 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         )
         .where(where)
         .orderBy(
-          // Drizzle's PostgreSQL order helper does not expose NULLS LAST for ordinary columns.
           sql`${startDateOrder} NULLS LAST`,
           asc(teaching.id),
         )
@@ -123,7 +123,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         .offset(criteria.offset),
       this.db.select({ total: countDistinct(teaching.id) })
         .from(teaching)
-        .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+        .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
         .where(where),
       this.facets(criteria),
     ]);
@@ -158,7 +158,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       coverUrl: asset.deliveryLocator,
     })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .leftJoin(
         teachingPublicPerformance,
         eq(teachingPublicPerformance.teachingId, teaching.id),
@@ -260,13 +260,13 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         )
         .innerJoin(
           organization,
-          eq(organization.id, organizationRelation.organizationId),
+          and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)),
         )
         .where(publishedPredicate(teaching))
         .orderBy(asc(organization.name), asc(organization.id)),
       this.db.selectDistinct({ id: teachingType.id, name: teachingType.name })
         .from(teaching)
-        .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+        .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
         .where(publishedPredicate(teaching))
         .orderBy(asc(teachingType.name), asc(teachingType.id)),
     ]);
@@ -292,7 +292,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         .from(organizationRelation)
         .innerJoin(
           organization,
-          eq(organization.id, organizationRelation.organizationId),
+          and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)),
         )
         .where(and(
           and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
@@ -312,6 +312,10 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     if (excluded !== 'organization' && criteria.organizationIds?.length) {
       const matchingOrganization = this.db.select({ id: organizationRelation.id })
         .from(organizationRelation)
+        .innerJoin(
+          organization,
+          and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)),
+        )
         .where(and(
           and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
           inArray(
@@ -344,7 +348,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
   private async typeFacet(criteria: TeachingListCriteria): Promise<readonly CategoryCount[]> {
     const candidates = this.db.selectDistinct({ id: teachingType.id, name: teachingType.name })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .where(publishedPredicate(teaching))
       .as('type_candidates');
     const counts = this.db.select({
@@ -352,7 +356,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       count: countDistinct(teaching.id).as('count'),
     })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .where(this.filters(criteria, 'type'))
       .groupBy(teachingType.id)
       .as('type_counts');
@@ -377,7 +381,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       count: countDistinct(teaching.id).as('count'),
     })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .where(and(this.filters(criteria, 'year'), isNotNull(teaching.startDate)))
       .groupBy(yearExpression)
       .as('year_counts');
@@ -398,7 +402,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
         organizationRelation,
         and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
-      .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
+      .innerJoin(organization, and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
       .where(publishedPredicate(teaching))
       .as('organization_candidates');
     const counts = this.db.select({
@@ -406,12 +410,12 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       count: countDistinct(teaching.id).as('count'),
     })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .innerJoin(
         organizationRelation,
         and(eq(organizationRelation.teachingId, teaching.id), publicTeachingOrganization),
       )
-      .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
+      .innerJoin(organization, and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
       .where(this.filters(criteria, 'organization'))
       .groupBy(organization.id)
       .as('organization_counts');
@@ -432,7 +436,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
       .where(publishedPredicate(teaching));
     const counts = this.db.select({ id: teaching.id, roles: teaching.roles })
       .from(teaching)
-      .innerJoin(teachingType, eq(teachingType.id, teaching.teachingTypeId))
+      .innerJoin(teachingType, and(eq(teachingType.id, teaching.teachingTypeId), notDeleted(teachingType)))
       .where(this.filters(criteria, 'role'));
     const rows = await counts;
     const values = new Set<string>();
@@ -494,7 +498,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
           publishedPredicate(teaching),
         ),
       )
-      .innerJoin(organization, eq(organization.id, organizationRelation.organizationId))
+      .innerJoin(organization, and(eq(organization.id, organizationRelation.organizationId), notDeleted(organization)))
       .where(and(inArray(organizationRelation.teachingId, ids), publicTeachingOrganization))
       .orderBy(
         asc(organizationRelation.teachingId),
@@ -516,7 +520,6 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
     return grouped;
   }
 
-  // Teaching topics are tags (2026-12-20): a short fixed list chosen per teaching in Admin.
   private async topics(ids: readonly number[]) {
     const rows = await this.db.select({
       ownerId: tagReference.teachingId,
@@ -531,7 +534,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
           publishedPredicate(teaching),
         ),
       )
-      .innerJoin(tag, eq(tag.id, tagReference.tagId))
+      .innerJoin(tag, and(eq(tag.id, tagReference.tagId), notDeleted(tag)))
       .where(inArray(tagReference.teachingId, ids))
       .orderBy(asc(tagReference.teachingId), asc(tag.name), asc(tag.id));
     return this.groupNamedRows(rows);
@@ -551,7 +554,7 @@ export class DrizzleTeachingQueryAdapter implements TeachingReadPort {
           publishedPredicate(teaching),
         ),
       )
-      .innerJoin(technology, eq(technology.id, technologyReference.technologyId))
+      .innerJoin(technology, and(eq(technology.id, technologyReference.technologyId), notDeleted(technology)))
       .where(inArray(technologyReference.teachingId, ids))
       .orderBy(asc(technologyReference.teachingId), asc(technology.name), asc(technology.id));
     return this.groupNamedRows(rows);

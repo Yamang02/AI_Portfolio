@@ -1,6 +1,10 @@
 import { sql, type SQL, type SQLWrapper } from 'drizzle-orm';
 
-export interface PublicationColumns {
+export interface SoftDeleteColumns {
+  readonly deletedAt: SQLWrapper;
+}
+
+export interface PublicationColumns extends SoftDeleteColumns {
   readonly publicationStatus: SQLWrapper;
   readonly publishedAt: SQLWrapper;
 }
@@ -9,7 +13,7 @@ export interface AssetReferenceColumns {
   readonly isPublic: SQLWrapper;
 }
 
-export interface PublicAssetColumns {
+export interface PublicAssetColumns extends SoftDeleteColumns {
   readonly state: SQLWrapper;
   readonly isPubliclyDeliverable: SQLWrapper;
 }
@@ -18,19 +22,19 @@ export interface SessionVisibilityColumns {
   readonly isPublic: SQLWrapper;
 }
 
-/**
- * Published and not scheduled for later: a future published_at stays out until that time.
- * Legacy published rows with no date stay visible until the base migration requires published_at.
- */
+export function notDeleted(columns: SoftDeleteColumns): SQL {
+  return sql`${columns.deletedAt} IS NULL`;
+}
+
 export function publishedPredicate(columns: PublicationColumns): SQL {
-  return sql`(${columns.publicationStatus} = ${'published'} AND (${columns.publishedAt} IS NULL OR ${columns.publishedAt} <= now()))`;
+  return sql`(${columns.publicationStatus} = ${'published'} AND (${columns.publishedAt} IS NULL OR ${columns.publishedAt} <= now()) AND ${notDeleted(columns)})`;
 }
 
 export function publicAssetPredicate(
   reference: AssetReferenceColumns,
   asset: PublicAssetColumns,
 ): SQL {
-  return sql`${reference.isPublic} = ${true} AND ${asset.state} = ${'active'} AND ${asset.isPubliclyDeliverable} = ${true}`;
+  return sql`${reference.isPublic} = ${true} AND ${asset.state} = ${'active'} AND ${asset.isPubliclyDeliverable} = ${true} AND ${notDeleted(asset)}`;
 }
 
 export function publicSessionPredicate(

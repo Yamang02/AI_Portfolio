@@ -1,6 +1,3 @@
-/**
- * Clones mattsilv/codesight into tools/codesight if missing (git required).
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +32,6 @@ if (r.status !== 0) {
   process.exit(r.status ?? 1);
 }
 
-// Upstream bin/codesight may set SCRIPT_DIR to .../bin; sources expect repo root (see install.sh template).
 patchCodesightBinIfNeeded(path.join(toolsCodesight, 'bin', 'codesight'));
 patchCodesightAnalyzerIfNeeded(path.join(toolsCodesight, 'src', 'commands', 'analyze', 'analyzer.sh'));
 patchCodesightTokensIfNeeded(path.join(toolsCodesight, 'src', 'commands', 'visualize', 'tokens.sh'));
@@ -53,7 +49,6 @@ function patchCodesightBinIfNeeded(binPath) {
   }
 }
 
-/** Narrow find() + enforce MAX_FILES — upstream modular analyzer collects unbounded files. */
 function patchCodesightAnalyzerIfNeeded(analyzerPath) {
   if (!fs.existsSync(analyzerPath)) {
     return;
@@ -95,7 +90,6 @@ function patchCodesightAnalyzerIfNeeded(analyzerPath) {
   fs.writeFileSync(analyzerPath, s);
 }
 
-/** Git Bash / Windows: /tmp is unreliable; tokens.sh wrote to /tmp/codesight_token_analysis without a usable parent. */
 function patchCodesightTokensIfNeeded(tokensPath) {
   if (!fs.existsSync(tokensPath)) {
     return;

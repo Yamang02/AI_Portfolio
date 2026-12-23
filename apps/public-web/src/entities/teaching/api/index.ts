@@ -13,7 +13,6 @@ import type { ApiListPage } from "@/shared/lib/list-query";
 import { mapListQueryToApiParams, parseListQuery } from "@/features/list-query";
 import type { RawSearchParams } from "@/features/list-query";
 import type { CategoryCount } from "@/entities/common";
-import type { TeachingQuery } from "../model";
 import { listTeachingFixture, teachings } from "./fixture";
 import { expandTypeSelection, groupTeachingTypes, regroupCounts } from "./type-groups";
 import { mapApiCategoryCounts, mapApiTeachingDetail, mapApiTeachingListItem, mapApiTeachingStatistics } from "./mapping";
@@ -37,11 +36,6 @@ function teachingListConfig(groups: Readonly<Record<string, readonly CategoryCou
     sorts: { recent: "최근 수행", oldest: "오래된 수행" },
     legacyNameGroups: ["type", "organization"],
   };
-}
-
-export async function listTeaching(query: TeachingQuery = {}) {
-  assertFixtureAdapter();
-  return listTeachingFixture(query);
 }
 
 export async function getTeachingStatistics() {
@@ -73,7 +67,6 @@ async function loadTeaching(publicId: string) {
   }
 }
 
-/** Loads URL state, one metadata row, one bounded filtered list, and the independent statistics projection. */
 export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   if (getDataMode() === "fixture") {
     assertFixtureAdapter();
@@ -159,5 +152,4 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   };
 }
 
-/** Cached per request, so a detail page's metadata and body share one API call. */
 export const getTeaching = cache(loadTeaching);

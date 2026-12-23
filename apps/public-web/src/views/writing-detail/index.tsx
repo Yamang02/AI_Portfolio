@@ -6,14 +6,14 @@ import type { Series } from '@/entities/series';
 import { listWriting } from '@/entities/writing/api';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, IconText, KIND_ICONS, LetterboxImage, Section, TimelineList } from '@/shared/ui';
+import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, IconText, KIND_ICONS, Section, TimelineList } from '@/shared/ui';
+import { AssetMedia } from '@/shared/media';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 import styles from './detail.module.css';
 
 const labels = writingTypeLabels;
 
-/** Every writing in the series, in series order, for the panel list and the prev/next section. */
 async function seriesMembers(series: Series): Promise<readonly Writing[]> {
   const first = await listWriting({ series: series.publicId });
   const rest = first.pageCount > 1
@@ -39,7 +39,6 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
     <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`} title={item.title}>{item.title}</Link>)}
     {series && index >= 0 && <span className={styles.seriesPosition}>{index + 1}/{series.writingCount}</span>}</div> : null;
   const infoGroups = [
-    // Wide screens show the code with its name; the stacked narrow panel shows the name alone.
     ...(writing.kdcCode ? [{ label: '분류', content: <span title={kdcLabel(writing.kdcCode)}>
       <span className={styles.kdcWide}>{kdcLabel(writing.kdcCode)}</span>
       <span className={styles.kdcNarrow}>{kdcName(writing.kdcCode)}</span>
@@ -76,7 +75,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
       <DetailTitle back={back} narrowBack={seriesLine ? backLink : labeledBack} eyebrow={seriesLine}><h1>{writing.title || '메모'}</h1></DetailTitle>
       <p className={detailStyles.metadata}>{labels[writing.type]}{writing.publishedAt && ` · ${writing.publishedAt.replaceAll('-', '.')}`}</p>
     </header>}>
-      {writing.coverUrl && <LetterboxImage url={writing.coverUrl} className={styles.cover} label="글 대표 이미지" />}
+      {writing.coverUrl && <AssetMedia url={writing.coverUrl} presentation="cover" className={styles.cover} label="글 대표 이미지" />}
       {writing.summary && <Section id="summary" title="요약"><p className={detailStyles.lead}>{writing.summary}</p></Section>}
       {writing.body && <div className={styles.body}><Markdown>{writing.body}</Markdown></div>}
       {series && index >= 0 ? <Section id="series" title="연재">

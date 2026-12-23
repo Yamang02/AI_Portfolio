@@ -34,7 +34,6 @@ test('unknown paths and IDs show the 404 links', async ({ page }) => {
 });
 
 test('list navigation animates once with an accessible name, but Back and filters do not', async ({ page }, testInfo) => {
-  // The motion lasts ~0.6s; waiting for the load event (fonts included) can outlast it.
   await page.goto('/projects', { waitUntil: 'commit' });
   const nav = page.getByRole('navigation', { name: '주 메뉴' });
   await expect(page.getByRole('heading', { level: 1, name: '프로젝트' }))

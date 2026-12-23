@@ -1,4 +1,3 @@
-// P06 imports these feature modules for API composition and OpenAPI generation.
 export { TeachingModule } from './teaching/teaching.module';
 export { ActivityModule } from './activity/activity.module';
 export { EventModule } from './event/event.module';

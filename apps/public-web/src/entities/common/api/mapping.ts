@@ -20,7 +20,7 @@ type ApiPerformance = components["schemas"]["PerformanceResponseDto"];
 type ApiSession = components["schemas"]["SessionResponseDto"];
 type ApiRelatedContent = components["schemas"]["RelatedContentResponseDto"];
 
-export function mapApiPartialDate(date: ApiPartialDate): PartialDate {
+function mapApiPartialDate(date: ApiPartialDate): PartialDate {
   return { value: date.value, precision: date.precision };
 }
 
@@ -28,12 +28,11 @@ export function mapApiNamedReference(reference: ApiNamedReference): Named {
   return { id: reference.id, name: reference.name };
 }
 
-/** Converts an API content reference to the existing Event view's id/name shape. */
 export function mapApiContentReference(reference: ApiContentReference): Named {
   return { id: reference.publicId, name: reference.title };
 }
 
-export function mapApiCategoryCount(category: ApiCategoryCount): CategoryCount {
+function mapApiCategoryCount(category: ApiCategoryCount): CategoryCount {
   return { id: category.id, name: category.name, count: category.count };
 }
 

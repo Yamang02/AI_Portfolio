@@ -1,0 +1,26 @@
+.frame { position: relative; overflow: hidden; }
+.backdrop, .picture { position: absolute; inset: 0; background-position: center; }
+.backdrop { background-size: cover; filter: blur(20px) brightness(0.85) saturate(1.1); transform: scale(1.15); }
+.picture { background-repeat: no-repeat; background-size: contain; }
+
+.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ds-color-bg-subtle); color: var(--ds-color-text-secondary);
+}
+
+.coverVideo { display: block; width: 100%; object-fit: contain; background: black; }
+.inlineVideo { display: block; max-width: 100%; height: auto; background: black; }
+.inlineImage { max-width: 100%; height: auto; }
+
+.audio { width: 100%; max-width: 100%; }
+.coverAudio {
+  display: flex; align-items: center;
+  padding: var(--ds-spacing-3); background: var(--ds-color-bg-subtle);
+}
+
+.resourceMedia { margin: 0; flex: 1 1 100%; min-width: 0; }
+.resourceMedia figcaption {
+  margin-top: var(--ds-spacing-2);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading);
+}

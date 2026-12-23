@@ -187,7 +187,6 @@ async function measureSharedGrammar(page: Page, grammar: string, width: number) 
       });
       expect.soft(yearGaps.lastGroupBorder).toBe('0px');
       expect.soft(yearGaps.eventEnding?.border).toBe('1px');
-      // The event surface edge is the boundary, so the divider slot stays but its line is not drawn.
       expect.soft(yearGaps.eventEnding?.color).toBe('rgba(0, 0, 0, 0)');
       expect.soft(yearGaps.eventEnding?.bottomPadding).toBe('12px');
       expect.soft(Math.abs(yearGaps.eventEnding?.surfaceGap ?? Number.NaN)).toBeLessThanOrEqual(1);
@@ -302,7 +301,6 @@ async function measureTextStack(page: Page, grammar: string) {
     const wrappedIndex = await firstWrappedSummaryIndex(summaries);
     if (wrappedIndex >= 0) await expectWrappedSummaryPitch(summaries.nth(wrappedIndex), 'writing summary', 21);
   } else if (grammar === 'teaching') {
-    // Resume grammar: the organization line sits under the title text. Logged, not yet pinned to a number.
     const row = page.locator('main button[aria-controls^="teaching-details-"]').filter({ has: page.locator('[class*="rowOrganization"]') }).first();
     const titleToOrganization = await gapBetween(await ink(row.locator('[class*="titleText"]')), await ink(row.locator('[class*="rowOrganization"]')));
     console.log(`P04 teaching title-to-organization: ${titleToOrganization}px`);
@@ -334,7 +332,6 @@ async function measureTextStack(page: Page, grammar: string) {
     const summaries = page.locator('main article p');
     const wrappedIndex = await firstWrappedSummaryIndex(summaries);
     if (wrappedIndex >= 0) await expectWrappedSummaryPitch(summaries.nth(wrappedIndex), 'resume card summary');
-    // The 16px summary-ink-to-chip-box rule is measured in measureChipGrammar.
   }
   for (const [index, gap] of gaps.entries()) {
     const viewportWidth = page.viewportSize()!.width;
@@ -385,7 +382,6 @@ async function measureChipGrammar(page: Page, grammar: string, width: number): P
     const row = table
       ? page.locator('main [role="rowgroup"] article').filter({ hasText: '열두 회차 워크숍' }).first()
       : page.locator('main button[aria-controls="teaching-details-teaching-many-sessions"]');
-    // Topics and technologies moved to the opened panel; rows carry no chips.
     await expect.soft(row.locator('[data-chip-kind]')).toHaveCount(0);
     return table ? 'table none' : 'none';
   }

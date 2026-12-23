@@ -20,7 +20,6 @@ function dupes(values) {
   return values.filter((value) => (seen.has(value) ? true : (seen.add(value), false)));
 }
 
-// Code keeps moving after a unit is accepted, so its references may stop resolving without anything being wrong.
 export function isSettled(report) {
   return report?.state === 'done' && report.review?.verdict === 'ACCEPT';
 }

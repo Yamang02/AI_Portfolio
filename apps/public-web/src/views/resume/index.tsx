@@ -7,7 +7,8 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, LetterboxImage, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { AssetMedia, shareImageUrl } from '@/shared/media';
 import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
@@ -38,7 +39,6 @@ const kinds = {
   education: { label: '학력', Icon: KIND_ICONS.education },
 } as const;
 
-/** Mentoring, coaching and judging show a speech bubble instead of the class board; the data keeps its kind. */
 function iconKind(row: ResumeRow): keyof typeof kinds {
   return row.kind === 'teaching' && isConversationTeaching(splitRoles(row.role)) ? 'conversation' : row.kind;
 }
@@ -71,14 +71,12 @@ function RowTitle({ row }: Readonly<{ row: ResumeRow }>) {
   return <Link href={row.href}>{row.title}</Link>;
 }
 
-/** Career highlights shown per row: achievements first, then responsibilities. */
 const CAREER_HIGHLIGHT_LIMIT = 3;
 
 function CareerHeader() {
   return <div className={`${styles.columnHeader} ${yearTable.header}`} aria-hidden="true"><span>기간</span><span>회사</span><span>직무</span></div>;
 }
 
-/** The 경력 section: company, up to three short highlights, and the position. No company description. */
 function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
   const highlights = row.highlights?.slice(0, CAREER_HIGHLIGHT_LIMIT) ?? [];
   return (
@@ -93,13 +91,9 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
   );
 }
 
-/** Like the 경력 table: period, the title with its organization on a faint line below, and the role alone on the
- * right. Career rows lead with the company, so they have no organization line. */
 function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<{
   row: ResumeRow;
-  /** Puts the organization in the right column instead of under the title (자격: 발급기관). */
   organizationColumn?: boolean;
-  /** Under an event, a record's own dates are secondary to the event's. */
   mutedPeriod?: boolean;
 }>) {
   const career = row.kind === 'work' && Boolean(row.organization);
@@ -126,8 +120,6 @@ function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<
   );
 }
 
-/** The 활동 이력 page's full history keeps careers, education, teaching and activities. Certifications have their own
- * section above, and projects show only under the career or education row they belong to. */
 const FULL_HISTORY_EXCLUDED_KINDS: ReadonlySet<ResumeRow['kind']> = new Set(['certification', 'project']);
 
 function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
@@ -137,14 +129,11 @@ function fullHistory(sections: readonly ResumeSection[]): ResumeSection[] {
     .filter((section) => section.groups.length > 0);
 }
 
-/** The organization every record of an event shares, shown once under the event. */
 function sharedOrganization(rows: readonly ResumeRow[]): string | undefined {
   const [first] = rows;
   return first?.organization && rows.every((row) => row.organization === first.organization) ? first.organization : undefined;
 }
 
-/** An event heads its records like any other row: bold title, the shared organization once. Each record keeps one
- * line with its role on the right; its dates and organization show only where they differ from the event's. */
 function EventGroup({ event, rows }: Readonly<{ event: NonNullable<ResumeGroup['event']>; rows: readonly ResumeRow[] }>) {
   const eventPeriod = formatPeriod(event.period);
   const organization = sharedOrganization(rows);
@@ -189,7 +178,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
     <div className={`${cards ? styles.cards : styles.projects} ${developer ? styles.developerCards : ''}`}>
       {rows.slice(0, developer ? undefined : cards ? 3 : undefined).map((row, i) => {
         const content = <>
-          {row.coverUrl ? <LetterboxImage url={row.coverUrl} /> :
+          {row.coverUrl ? <AssetMedia url={row.coverUrl} presentation="thumbnail" /> :
             <DefaultThumbnail icon={<KIND_ICONS.project />} />}
           <div className={styles.projectText}>
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
@@ -213,7 +202,6 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
 export function Resume({ data, animateTitle = true, featuredProjects }: Readonly<{
   data: ResumePage;
   animateTitle?: boolean;
-  /** Home featured projects; when given, the timeline shows them instead of the fixture's pinned rows. */
   featuredProjects?: readonly Project[];
 }>) {
   const timelineSections = data.timelineSections
@@ -246,14 +234,11 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
     <ResumeLayout
       header={
         <><MotionTitle title="이력" animate={animateTitle} />
-        {/* On wide screens the header shares the record table's columns: the links start on the 역할 column. */}
         <div className={styles.top}><div className={styles.header}>
           <div className={styles.profile}>
-            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${data.imageUrl})` }} />}
+            {data.imageUrl && <div className={styles.avatar} style={{ backgroundImage: `url(${shareImageUrl(data.imageUrl) ?? data.imageUrl})` }} />}
             <div className={styles.bio}>
               <div className={styles.identity}>
-                {/* The small line above the name is always there, the nickname on the timeline and the role on a role tab,
-                    and keeps its height when empty, so switching tabs never moves the name. */}
                 <p className={styles.roleTitle} aria-hidden={topLine ? undefined : true}>{topLine || '\u00a0'}</p>
                 <h2>{data.name}</h2>{data.page === 'timeline' && <p className={styles.headline}>{data.headline}</p>}
               </div>
