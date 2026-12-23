@@ -1,5 +1,6 @@
 import { Building2, IdCard } from 'lucide-react';
 import type { Teaching } from '@/entities/teaching';
+import { relatedContentHref } from '@/entities/common';
 import { EventLink } from '@/features/event';
 import { ListBackLink } from '@/features/list-query';
 import { Markdown } from '@/features/markdown';
@@ -36,7 +37,7 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
           className={styles.performanceBand} />}
       {teaching.sessions.length > 0 && <Sessions sessions={teaching.sessions} />}
       {teaching.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={teaching.related.map((item) => ({
-        href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
+        href: relatedContentHref(item),
         title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
         content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
       }))} /></Section>}

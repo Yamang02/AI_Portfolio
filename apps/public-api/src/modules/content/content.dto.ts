@@ -36,8 +36,8 @@ export class LinkDto {
 }
 
 export class RelatedContentDto {
-  @ApiProperty({ enum: ['project', 'writing'] })
-  kind!: 'project' | 'writing';
+  @ApiProperty({ enum: ['project', 'writing', 'teaching', 'activity', 'event'] })
+  kind!: 'project' | 'writing' | 'teaching' | 'activity' | 'event';
 
   @ApiProperty()
   publicId!: string;

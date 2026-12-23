@@ -4,12 +4,18 @@ import { projects } from "../../project/api/fixture";
 import { teachings } from "../../teaching/api/fixture";
 import { writings } from "../../writing/api/fixture";
 import { series } from "../../series/api/fixture";
+import { events } from "../../event/api/fixture";
 
 it("resolves every Related Content reference in both directions", () => {
   const groups = { project: projects, teaching: teachings, activity: activities, writing: writings };
   for (const [kind, items] of Object.entries(groups)) {
     for (const item of items) {
       for (const relation of item.related) {
+        if (relation.kind === "event") {
+          expect(events.some((candidate) => candidate.publicId === relation.publicId),
+            `${kind}/${item.publicId} -> event/${relation.publicId}`).toBe(true);
+          continue;
+        }
         const target = groups[relation.kind].find((candidate) => candidate.publicId === relation.publicId);
         expect(target, `${kind}/${item.publicId} -> ${relation.kind}/${relation.publicId}`).toBeDefined();
         expect(target?.related.some((back) => back.kind === kind && back.publicId === item.publicId)).toBe(true);

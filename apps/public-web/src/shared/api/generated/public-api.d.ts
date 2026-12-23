@@ -445,7 +445,7 @@ export interface components {
         };
         RelatedContentDto: {
             /** @enum {string} */
-            kind: "project" | "writing";
+            kind: "project" | "writing" | "teaching" | "activity" | "event";
             publicId: string;
             title: string;
         };
