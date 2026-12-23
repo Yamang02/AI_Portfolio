@@ -30,6 +30,7 @@ import {
 import { MANAGED_ASSET_TENANT } from '../../../shared/application/markdown/managed-asset.module';
 import { sanitizeOwnerMarkdown } from './markdown-projection';
 import { readWritingMarkdownUrls } from './owner-markdown-urls';
+import { projectWritingListSummary } from './writing-list-projection';
 import { mapNamedReference, mapPublication, notDeleted, publicAssetPredicate, publishedPredicate } from '../../../shared/application/query';
 import type { NamedReference } from '../../../shared/application/query';
 import { toExcerpt } from '../content.types';
@@ -65,19 +66,12 @@ export class DrizzleWritingQueryAdapter implements WritingReadPort {
     const tagById = group(tags, (row) => row.writingId);
     const seriesById = group(memberships, (row) => row.writingId);
     const items = roots.map((row) => {
-      const needsExcerpt = row.summary === null || (row.type === 'note' && row.title === null);
-      const raw = needsExcerpt ? row.summary ?? row.content : null;
-      const safe = raw === null
-        ? undefined
-        : sanitizeOwnerMarkdown(raw, row.id, allowedUrls, this.managedCloudName);
-      const excerpt = safe ? toExcerpt(safe) : undefined;
       const coverUrl = covers.get(row.id);
       return {
         publicId: row.publicId,
         type: row.type,
         ...(row.title !== null ? { title: row.title } : {}),
-        ...(safe !== undefined && row.summary !== null ? { summary: safe } : {}),
-        ...(excerpt ? { excerpt } : {}),
+        ...projectWritingListSummary(row, allowedUrls, this.managedCloudName),
         ...(coverUrl !== undefined ? { coverUrl } : {}),
         ...mapPublication(row.publishedAt),
         technologies: (techById.get(row.id) ?? [])
