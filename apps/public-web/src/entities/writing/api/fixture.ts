@@ -109,7 +109,7 @@ const options = {
   type: [
     {
       id: "article",
-      name: "기술 글"
+      name: "아티클"
     },
     {
       id: "dev_log",

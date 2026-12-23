@@ -27,7 +27,10 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
     { key: 'series', label: '연재', options: (result.categoryCounts.series ?? []).filter((item) =>
       (all.categoryCounts.series ?? []).some((original) => original.id === item.id && original.count > 0)),
         single: true },
-    { key: 'type', label: '글 유형', options: result.categoryCounts.type ?? [] },
+    { key: 'type', label: '글 유형', options: (result.categoryCounts.type ?? []).map((option) => ({
+      ...option,
+      name: isWritingType(option.id) ? labels[option.id] : option.name,
+    })) },
   ];
   const filters = [
     { key: 'year', label: '발행 연도', options: result.categoryCounts.year ?? [] },
