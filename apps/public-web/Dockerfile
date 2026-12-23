@@ -24,9 +24,9 @@ ARG PUBLIC_WEB_SITE_ORIGIN
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 \
   PUBLIC_WEB_SITE_ORIGIN=$PUBLIC_WEB_SITE_ORIGIN PUBLIC_WEB_DATA_ADAPTER=api
 WORKDIR /app
-COPY --from=build /app/apps/public-web/.next/standalone ./
-COPY --from=build /app/apps/public-web/.next/static ./apps/public-web/.next/static
-COPY --from=build /app/apps/public-web/public ./apps/public-web/public
+COPY --from=build --chown=node:node /app/apps/public-web/.next/standalone ./
+COPY --from=build --chown=node:node /app/apps/public-web/.next/static ./apps/public-web/.next/static
+COPY --from=build --chown=node:node /app/apps/public-web/public ./apps/public-web/public
 USER node
 EXPOSE 3000
 CMD ["node", "apps/public-web/server.js"]
