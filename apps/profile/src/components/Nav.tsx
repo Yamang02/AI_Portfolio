@@ -78,7 +78,7 @@ export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusL
       <div className="mx-auto grid min-h-[54px] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-outline-variant/20 px-3 py-1 md:gap-0 md:px-8">
         <div className="min-w-0">
           <span
-            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-headline text-base font-bold sm:text-lg md:text-xl"
+            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-headline text-base font-bold leading-none sm:text-lg md:text-xl"
             data-has-compact={logoText.compactText ? 'true' : undefined}
             id="logo-text"
             style={{ opacity: isLogoVisible ? 1 : 0, transition: 'opacity 0.4s ease' }}
@@ -90,11 +90,19 @@ export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusL
         <div className="profile-nav-links flex items-center space-x-3 sm:space-x-4 md:space-x-12">
           {content.navigation.map(({ href, label }) => {
             const isActive = href.slice(1) === activeSection;
-            const activeClass = isActive ? 'border-b border-primary pb-1 text-primary' : 'text-on-surface-variant';
+            // Every link keeps the underline's space, active or not, so the
+            // text never shifts when the active section changes. The top
+            // padding mirrors the underline space below, which puts the
+            // glyphs' optical centre on the bar's centre line, level with
+            // the globe and mail controls on the right.
+            const activeClass = isActive
+              ? 'border-primary text-primary'
+              : 'border-transparent text-on-surface-variant';
+
 
             return (
               <a
-                className={`${activeClass} whitespace-nowrap font-body text-xs transition-colors duration-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm md:text-base`}
+                className={`${activeClass} whitespace-nowrap border-b pb-1 pt-[5px] font-body text-xs leading-none transition-colors duration-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm md:text-base`}
                 href={href}
                 key={href}
               >
