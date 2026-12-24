@@ -80,7 +80,9 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
         <span className={styles.period}>{period}</span>
         <span className={styles.rowBody}>
           <span className={styles.rowTitle}><TypeIcon teaching={teaching} size={16} /><span className={styles.titleText}>{teaching.title}</span></span>
-          {!!organizationLabel && <span className={styles.rowOrganization}>{organizationLabel}</span>}
+          {(!!organizationLabel || !!roles) && <span className={styles.rowOrganization} data-role-only={organizationLabel ? undefined : true}>{organizationLabel}
+            {/* Phones: role joins the organization line so both start at the title's text (2026-12-25 user decision). */}
+            {!!roles && <span className={styles.inlineRole}>{organizationLabel ? ' · ' : ''}{roles}</span>}</span>}
         </span>
         <span className={styles.role}>{roles}</span>
         <Chevron direction="down" className={styles.chevron} />

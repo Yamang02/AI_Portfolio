@@ -22,6 +22,8 @@
 .rowTitle { display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; font-size: var(--ds-text-body-md-size); line-height: 24px; font-weight: 600; color: var(--ds-color-text-primary); }
 .rowTitle svg { flex: none; color: var(--ds-color-text-secondary); }
 .titleText { min-width: 0; overflow-wrap: anywhere; }
+.inlineRole { display: none; }
+.rowOrganization[data-role-only] { display: none; }
 .rowOrganization { margin-left: 24px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; }
 .skills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .technologyChips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -60,8 +62,10 @@
   .row { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--ds-spacing-3); }
   .row .period, .row .role { grid-column: 1; padding-top: 0; }
   .row .rowBody { grid-column: 1; grid-row: 2; }
-  .row .role { grid-row: 3; }
-  .row .chevron { grid-column: 2; grid-row: 1 / span 3; }
+  .row .role { display: none; }
+  .inlineRole { display: inline; }
+  .rowOrganization[data-role-only] { display: block; }
+  .row .chevron { grid-column: 2; grid-row: 1 / span 2; }
   .panel.withCover { grid-template-columns: minmax(0, 1fr); }
   .panelCover { width: 100%; }
 }

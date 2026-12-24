@@ -1,10 +1,9 @@
-import { Building2, IdCard } from 'lucide-react';
 import type { Activity } from '@/entities/activity';
 import { relatedContentHref } from '@/entities/common';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, TimelineList } from '@/shared/ui';
+import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, TimelineList } from '@/shared/ui';
 import { ResourceLinks } from '@/shared/media';
 import { Sessions } from './Sessions';
 import { activitySections } from './toc';
@@ -19,8 +18,9 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
   const back = <div className={styles.back}><ActivityBack publicId={activity.publicId} /></div>;
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>
-      {activity.organizations.map((item) => <IconText key={item.id} icon={<Building2 aria-hidden="true" />} size="body-sm">{item.name}</IconText>)}
-      {activity.roles.map((item) => <IconText key={item} icon={<IdCard aria-hidden="true" />} size="body-sm">{item}</IconText>)}
+      {/* Values only, in a fixed order: organizations, then roles after a gap (2026-12-25 user decision). */}
+      {activity.organizations.map((item) => <span key={item.id}>{item.name}</span>)}
+      {activity.roles.map((item, index) => <span key={item} className={index === 0 && activity.organizations.length > 0 ? detailStyles.infoGroupStart : undefined}>{item}</span>)}
     </div> },
     { label: '실적', content: (activity.performance.count != null || activity.performance.hours != null) && <div className={styles.performance}>
       {activity.performance.count != null && <span>{activity.performance.count}회</span>}

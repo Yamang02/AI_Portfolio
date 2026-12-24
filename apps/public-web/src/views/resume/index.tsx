@@ -30,11 +30,11 @@ const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur
 const kinds = {
   work: { label: '경력', Icon: KIND_ICONS.work },
   teaching: { label: '강의', Icon: KIND_ICONS.teaching },
-  conversation: { label: '멘토링·코칭·심사', Icon: KIND_ICONS.conversation },
+  conversation: { label: '멘토링', Icon: KIND_ICONS.conversation },
   activity: { label: '활동', Icon: KIND_ICONS.activity },
   event: { label: '행사', Icon: KIND_ICONS.event },
   project: { label: '프로젝트', Icon: KIND_ICONS.project },
-  course: { label: '과정', Icon: KIND_ICONS.course },
+  course: { label: '수강', Icon: KIND_ICONS.course },
   certification: { label: '자격', Icon: KIND_ICONS.certification },
   education: { label: '학력', Icon: KIND_ICONS.education },
 } as const;

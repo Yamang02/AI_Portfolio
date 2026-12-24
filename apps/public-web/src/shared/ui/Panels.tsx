@@ -20,9 +20,13 @@ type ControlBoxProps = Readonly<{
   sortDisabled?: boolean;
   /** Below 1024px the category panel opens as an overlay; its labelled button sits in this control row. */
   onOpenCategories?: () => void;
+  /** Number of selected categories, shown as a count on the 분류 button. */
+  categoryCount?: number;
+  /** True when the sort is not the list's default; the sort icon turns green. */
+  sortActive?: boolean;
 }>;
 
-export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false, onOpenCategories }: ControlBoxProps) {
+export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false, onOpenCategories, categoryCount = 0, sortActive = false }: ControlBoxProps) {
   const id = useId();
   const filterId = useId();
   const sortButtonRef = useRef<HTMLButtonElement>(null);
@@ -67,11 +71,13 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
         </span>
       </label>
       {onOpenCategories && <button type="button" className={`${styles.controlButton} ${styles.categoryButton}`}
-        onClick={onOpenCategories} title="분류">
-        <IconText size="body-sm" icon={<PanelLeft aria-hidden="true" />} className={styles.controlPair}>분류</IconText>
+        onClick={onOpenCategories} data-active={categoryCount > 0}
+        aria-label={categoryCount > 0 ? `분류, ${categoryCount}개 선택` : '분류'} title={categoryCount > 0 ? `분류, ${categoryCount}개 선택` : '분류'}>
+        <span className={styles.conditionIcon}><PanelLeft aria-hidden="true" />
+          {categoryCount > 0 && <span className={styles.countBadge} aria-hidden="true">{categoryCount}</span>}</span>
       </button>}
       <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
-        disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
+        disabled={sortDisabled} data-active={sortActive} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
           <IconText size="body-sm" icon={<ArrowUpDown aria-hidden="true" />} className={styles.controlPair}>{sortLabel}</IconText></button>
       <div ref={popoverRef} id={id} popover="auto" className={styles.popover}>
         {sortOptions.map((option) => (

@@ -162,7 +162,9 @@ export function ListControls({ query: serverQuery,
           navigate({ ...query, sort: key });
         }} filters={filters.map((group) => groupControls(group, true))} sortDisabled={Boolean(query.selections.series?.length)}
         filterCount={filters.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)}
-        onOpenCategories={categories.length > 0 ? () => setCategoriesOpen(true) : undefined} />
+        onOpenCategories={categories.length > 0 ? () => setCategoriesOpen(true) : undefined}
+        categoryCount={categories.reduce((count, group) => count + (query.selections[group.key]?.length ?? 0), 0)}
+        sortActive={Boolean(query.sort) && query.sort !== Object.keys(config.sorts)[0]} />
       <div id="list-results-header"><ListHeader count={total} loading={pending} keepCountWhileLoading conditions={conditions}
           onRemove={remove} onReset={reset} legend={viewControl ?? legend} /></div>
         <LoadingContent loading={pending}>

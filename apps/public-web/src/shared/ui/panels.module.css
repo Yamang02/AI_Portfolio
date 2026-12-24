@@ -215,10 +215,20 @@
   :global(dialog[aria-label='목차']) > .panelBar { border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 }
 @media (max-width: 639px) {
+  /* Phones: icons only; state shows as color, count and dot (2026-12-25 user decision: no added words). */
+  .controls > .controlButton .controlPair > span:last-child { display: none; }
+  .controls { flex-wrap: nowrap; gap: var(--ds-spacing-2); }
+  .search { min-width: 0; }
   :global(dialog[aria-label='분류']) > .panelBar { border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
-  .search { flex-basis: 100%; }
   .filterArea:not([hidden]) { display: none; }
   .tocBar {
     top: calc(var(--ds-spacing-11) * 2);
   }
+}
+
+.categoryButton .conditionIcon { position: relative; display: inline-flex; }
+.countBadge {
+  position: absolute; top: -8px; right: -10px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
+  background: var(--ds-color-action-primary-default); color: var(--ds-color-text-on-action-primary);
+  font-size: 11px; line-height: 16px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
 }

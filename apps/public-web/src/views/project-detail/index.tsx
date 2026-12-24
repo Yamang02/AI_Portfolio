@@ -1,4 +1,4 @@
-import { CircleCheck, IdCard, User, Users } from 'lucide-react';
+import { User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import { participationLabels, statusLabels } from '@/entities/project/labels';
 import { ListBackLink } from '@/features/list-query';
@@ -22,10 +22,13 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
     ...(project.featuredWritings.length ? [{ id: 'featured-writings', label: '대표 글' }] : []),
   ];
+  // No labels: defaults are hidden and the order is fixed (participation → status → roles), 2026-12-25 user decision.
+  // 완료 is implied by the period's end date and 진행 중 by "– 현재", so only an unusual status (보류) is written.
+  const showStatus = project.status === 'on_hold' || (project.status === 'in_progress' && !project.period.ongoing);
   const attributes = [
     project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{participationLabels[project.participation]}</IconText>,
-    project.status && <IconText key="status" icon={<CircleCheck aria-hidden="true" />} size="body-sm">{statusLabels[project.status]}</IconText>,
-    ...project.roles.map((role) => <IconText key={role} icon={<IdCard aria-hidden="true" />} size="body-sm">{role}</IconText>),
+    showStatus && project.status && <span key="status">{statusLabels[project.status]}</span>,
+    ...project.roles.map((role) => <span key={role}>{role}</span>),
   ].filter(Boolean);
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
