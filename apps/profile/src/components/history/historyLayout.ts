@@ -87,7 +87,8 @@ export function getHistoryLayout({
     ? (panelHeight - (count - 1) * staggerSpace) / (1 + (count - 1) / 2)
     : (panelHeight - (count - 1) * stackGap) / count;
   const widthLimit = Math.max(0, heightLimit * aspectRatio);
-  const canPin = viewportHeight > 0 && preferredWidth > 0 && widthLimit >= minimumWidth;
+  // Phones read the history as a plain scroll: pinning and snapping fight touch scrolling there.
+  const canPin = isWide && viewportHeight > 0 && preferredWidth > 0 && widthLimit >= minimumWidth;
   const thumbnailWidth = canPin ? Math.min(preferredWidth, widthLimit) : preferredWidth;
   const thumbnailHeight = thumbnailWidth / aspectRatio;
   const cardGap = isWide ? thumbnailHeight / 2 + staggerSpace : thumbnailHeight + stackGap;
@@ -106,7 +107,7 @@ export function getHistoryLayout({
     thumbnailHeight,
     cardGap,
     bundleHeight,
-    yearSize: (isWide ? 72 : 36) * unit,
+    yearSize: (isWide ? 72 : 40) * unit,
   };
 }
 
