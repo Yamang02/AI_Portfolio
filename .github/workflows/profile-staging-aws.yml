@@ -53,6 +53,10 @@ jobs:
         VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
         VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
 
+    - name: Block search indexing on staging
+      run: |
+        printf 'User-agent: *\nDisallow: /\n' > apps/profile/dist/robots.txt
+
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
