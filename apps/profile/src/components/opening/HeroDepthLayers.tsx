@@ -79,8 +79,8 @@ function LayerImage({ layer, onDone }: { readonly layer: DepthLayer; readonly on
 /**
  * The final Hero as separate layers (wall, YAMANG, person, LEE JEONGJUN, the colour middle strip
  * and the hand over the second divider). At rest it matches the flat poster underneath, so it
- * fades in over it once every layer has loaded, then sways slowly by itself and a little more
- * when the page scrolls. Decorative only; the flat poster stays if any layer fails.
+ * fades in over it once every layer has loaded, then sways slowly by itself, follows a mouse over
+ * the Hero, and wobbles a little when the page scrolls. The frame tilts with the same motion. Decorative only; the flat poster stays if any layer fails.
  */
 export function HeroDepthLayers() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,8 +107,17 @@ export function HeroDepthLayers() {
       return;
     }
 
+    // The frame tilts and every layer inherits the same two numbers, so they are set on the frame.
+    const target = root.parentElement ?? root;
+    const section = root.closest('section') ?? target;
     let frameRequest: number | undefined;
     let isVisible = true;
+    // Where a mouse over the Hero points (-1 to 1 from the frame's centre), and how far the
+    // picture follows it instead of the auto sway; leaving the Hero hands back to the sway.
+    let pointer: { x: number; y: number } | null = null;
+    let followX = 0;
+    let followY = 0;
+    let follow = 0;
     let startedAt: number | undefined;
     let lastTime: number | undefined;
     let lastScrollY = window.scrollY;
@@ -130,14 +139,20 @@ export function HeroDepthLayers() {
       wobble += wobbleSpeed * dt;
 
       const elapsed = time - startedAt;
-      const ease = Math.min(1, elapsed / EASE_IN_MS);
-      const envelope = ease * ease * (3 - 2 * ease);
+      const rampIn = Math.min(1, elapsed / EASE_IN_MS);
+      const envelope = rampIn * rampIn * (3 - 2 * rampIn);
       const phase = elapsed / 1000 * SWAY_RADIANS_PER_SECOND;
-      const x = clamp(Math.sin(phase) * AUTO_AMPLITUDE * envelope + wobble * 0.35);
-      const y = clamp(Math.sin(phase * 0.7) * 0.6 * AUTO_AMPLITUDE * envelope + wobble);
+      const ease = (rate: number) => 1 - Math.exp(-rate * dt);
+      follow += ((pointer ? 1 : 0) - follow) * ease(4);
+      followX += ((pointer?.x ?? followX) - followX) * ease(8);
+      followY += ((pointer?.y ?? followY) - followY) * ease(8);
+      const autoX = Math.sin(phase) * AUTO_AMPLITUDE * envelope;
+      const autoY = Math.sin(phase * 0.7) * 0.6 * AUTO_AMPLITUDE * envelope;
+      const x = clamp(autoX + (followX - autoX) * follow + wobble * 0.35);
+      const y = clamp(autoY + (followY - autoY) * follow + wobble);
 
-      root.style.setProperty('--hero-dx', x.toFixed(4));
-      root.style.setProperty('--hero-dy', y.toFixed(4));
+      target.style.setProperty('--hero-dx', x.toFixed(4));
+      target.style.setProperty('--hero-dy', y.toFixed(4));
       schedule();
     };
     const schedule = () => {
@@ -173,14 +188,41 @@ export function HeroDepthLayers() {
         }
       });
 
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') {
+        return;
+      }
+
+      const bounds = target.getBoundingClientRect();
+
+      if (bounds.width <= 0 || bounds.height <= 0) {
+        return;
+      }
+
+      pointer = {
+        x: clamp((event.clientX - bounds.left - bounds.width / 2) / (bounds.width / 2)),
+        y: clamp((event.clientY - bounds.top - bounds.height / 2) / (bounds.height / 2)),
+      };
+      schedule();
+    };
+    const handlePointerLeave = () => {
+      pointer = null;
+    };
+
     observer?.observe(root);
     document.addEventListener('visibilitychange', handleVisibility);
+    section.addEventListener('pointermove', handlePointerMove, { passive: true });
+    section.addEventListener('pointerleave', handlePointerLeave);
     schedule();
 
     return () => {
       observer?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
+      section.removeEventListener('pointermove', handlePointerMove);
+      section.removeEventListener('pointerleave', handlePointerLeave);
       pause();
+      target.style.removeProperty('--hero-dx');
+      target.style.removeProperty('--hero-dy');
     };
   }, [state]);
 
@@ -212,6 +254,7 @@ export function HeroDepthLayers() {
       <div className="absolute inset-0" style={{ clipPath: HERO_DEPTH_CLIPS.hand }}>
         <LayerImage layer={depth.hand} onDone={handleDone(depth.hand.id)} />
       </div>
+      <div className="hero-depth-sheen absolute inset-0" />
     </div>
   );
 }
