@@ -97,6 +97,8 @@ apps/public-web/public/*
 !apps/public-web/public/og/
 !apps/public-web/public/og/**
 !apps/public-web/public/llms.txt
+!apps/public-web/public/android-chrome-192x192.png
+!apps/public-web/public/android-chrome-512x512.png
 !apps/profile/public/*.woff
 !apps/profile/public/*.woff2
 !apps/profile/public/*.otf

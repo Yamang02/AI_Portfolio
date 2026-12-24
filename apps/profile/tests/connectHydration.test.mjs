@@ -44,7 +44,9 @@ for (const reducedMotion of [true, false]) {
       assert.deepEqual(errors, []);
       assert.deepEqual(warnings, []);
       assert.equal(container.querySelectorAll('video').length, reducedMotion ? 0 : 1);
-      if (reducedMotion) assert.equal(container.querySelector('ul').getAttribute('aria-hidden'), 'false');
+      // The card is reachable from the start, whatever the motion setting.
+      assert.equal(container.querySelector('ul').hasAttribute('aria-hidden'), false);
+      assert.equal(container.querySelector('#connect-card-name').textContent, '이정준');
     } finally {
       await act(async () => root?.unmount());
       console.error = originalConsoleError;
@@ -65,7 +67,38 @@ test('connect responds to reduced-motion changes without reloading', async () =>
     assert.ok(container.querySelector('video'));
     await act(async () => environment.setReducedMotion(true));
     assert.equal(container.querySelector('video'), null);
-    assert.equal(container.querySelector('ul').getAttribute('aria-hidden'), 'false');
+    assert.equal(container.querySelector('ul').hasAttribute('aria-hidden'), false);
+  } finally {
+    await act(async () => root?.unmount());
+  }
+});
+
+test('the card prints name, nickname and handles, and shows the email only after the page runs', async () => {
+  assert.match(markup, /이정준/);
+  assert.match(markup, /Lee Jeongjun/);
+  assert.match(markup, /Yamang/);
+  assert.match(markup, />Yamang02</);
+  assert.match(markup, />yamang_dev</);
+  assert.doesNotMatch(markup, /contact@yamangsolution\.com/);
+  assert.doesNotMatch(markup, /야망솔루션 홈페이지/);
+
+  environment.setReducedMotion(true);
+  const container = document.getElementById('root');
+  container.innerHTML = markup;
+  let root;
+  let opened = 0;
+  try {
+    await act(async () => {
+      root = hydrateRoot(container, createElement(ConnectSection, { content: content.site.connect, onOpenContact() { opened += 1; } }));
+    });
+    const button = container.querySelector('.connect-card button');
+    assert.match(button.textContent, /contact@yamangsolution\.com/);
+    assert.match(button.textContent, /메일 쓰기 창 열기/);
+    await act(async () => button.click());
+    assert.equal(opened, 1);
+    const links = [...container.querySelectorAll('.connect-card a')];
+    assert.deepEqual(links.map(link => link.getAttribute('href')), ['https://github.com/Yamang02', 'https://www.threads.com/@yamang_dev']);
+    assert.ok(links.every(link => link.getAttribute('target') === '_blank' && /새 창/.test(link.textContent)));
   } finally {
     await act(async () => root?.unmount());
   }

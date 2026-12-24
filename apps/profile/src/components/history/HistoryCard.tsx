@@ -34,7 +34,6 @@ interface ResponsivePosterProps {
 interface HistoryMediaProps {
   readonly media: ProfileHistoryMedia;
   readonly isActive: boolean;
-  readonly hasLink: boolean;
   readonly imageSizes: string;
 }
 
@@ -121,7 +120,7 @@ function ResponsivePoster({ avif400, webp400, avif800, webp800, sizes, focus }: 
   );
 }
 
-function HistoryMedia({ media, isActive, hasLink, imageSizes }: HistoryMediaProps) {
+function HistoryMedia({ media, isActive, imageSizes }: HistoryMediaProps) {
   const mediaRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const isMediaInView = useInView(mediaRef, { threshold: 0.1 });
@@ -178,13 +177,17 @@ function HistoryMedia({ media, isActive, hasLink, imageSizes }: HistoryMediaProp
           />
         </>
       )}
-      {hasLink && (
-        <span className="absolute right-2 top-2 z-20 flex size-7 items-center justify-center bg-black/60 text-white backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-          <ExternalLinkIcon className="size-4" />
-        </span>
-      )}
     </div>
   );
+}
+
+/** The site a link opens, shown on the card so visitors know where it goes: "design.yamang02.com". */
+export function linkDomain(href: string) {
+  try {
+    return new URL(href).hostname.replace(/^www\./, '');
+  } catch {
+    return href;
+  }
 }
 
 function formatDate(value: string, locale: ProfileLocale) {
@@ -214,13 +217,20 @@ export function HistoryCard({ title, subtitle, start, end, href, media, side, is
   const className = 'history-card group rounded-sm';
   const body = (
     <>
-      <HistoryMedia hasLink={Boolean(href)} imageSizes={imageSizes} isActive={isActive} media={media} />
+      <HistoryMedia imageSizes={imageSizes} isActive={isActive} media={media} />
       <div className="history-card-body">
         <h4 className="history-card-title font-headline font-semibold">
           {title}
         </h4>
         <p className="history-card-subtitle font-body">{subtitle}</p>
         <HistoryPeriod end={end} locale={locale} presentLabel={presentLabel} start={start} />
+        {href && (
+          <span className="history-card-domain font-body">
+            {linkDomain(href)}
+            <ExternalLinkIcon className="size-3" />
+            <span className="sr-only">{' ' + linkSuffix}</span>
+          </span>
+        )}
       </div>
     </>
   );
@@ -231,7 +241,6 @@ export function HistoryCard({ title, subtitle, start, end, href, media, side, is
 
   return (
     <a
-      aria-label={title + ' ' + linkSuffix}
       className={className + ' focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'}
       data-side={side}
       href={href}

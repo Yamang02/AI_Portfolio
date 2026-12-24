@@ -63,7 +63,7 @@ export function RoleTabs({
             aria-posinset={index + 1}
             aria-selected={isActive}
             aria-setsize={roles.length}
-            className="group relative min-h-11 text-left text-on-surface-variant/40 transition-colors duration-300 hover:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary aria-selected:text-primary"
+            className="group relative flex min-h-11 items-center gap-3.5 text-left text-on-surface-variant/40 transition-colors duration-300 hover:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary aria-selected:text-primary md:gap-4"
             id={'intro-tab-' + role.id}
             key={role.id}
             onClick={() => onSelect(index)}
@@ -93,7 +93,11 @@ export function RoleTabs({
                 style={{ scaleY: isActive ? progress : 0 }}
               />
             </span>
-            {role.label}
+            {/* The Hero's verb leads; the role name stays beside it so visitors who look for a role find it. */}
+            <span className="font-headline font-bold">{role.heroWord}</span>
+            <span className="font-label text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant/55 transition-colors duration-300 group-aria-selected:text-on-surface md:text-xs">
+              {role.label}
+            </span>
           </button>
         );
       })}

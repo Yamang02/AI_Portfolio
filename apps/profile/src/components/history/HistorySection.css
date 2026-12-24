@@ -167,16 +167,22 @@
   line-height: 1.1;
 }
 
+/* Phones: the year itself is the marker, so it stays on screen beside the stem while its
+   entries scroll past, and the separate year list is not needed. */
+.history-section[data-wide='false'] .history-flow-navigation {
+  display: none;
+}
+
 .history-section[data-wide='false'] .history-flow-year {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  margin-bottom: 0.75rem;
+  padding-block: 0.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-section[data-wide='false'] .history-panel {
+  row-gap: 1.125rem;
 }
 
 .history-section[data-wide='true'] .history-flow-year,
@@ -241,6 +247,113 @@
 
 .history-section[data-wide='false'] .history-card-title {
   line-height: 1.4;
+}
+
+/* Phones: a small picture with the words beside it, so nothing sits on top of the photo. */
+.history-section[data-wide='false'] .history-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+
+.history-section[data-wide='false'] .history-media {
+  position: relative;
+  inset: auto;
+  width: 5.5rem;
+  height: 3.625rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.history-section[data-wide='false'] .history-card-body {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1875rem;
+  padding: 0.0625rem 0 0;
+  background: transparent;
+}
+
+.history-section[data-wide='false'] .history-card-title {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.history-section[data-wide='false'] .history-card-subtitle {
+  display: block;
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.history-section[data-wide='false'] .history-card-period {
+  font-size: 0.6875rem;
+  color: var(--color-outline);
+}
+
+.history-section[data-wide='false'] .history-keyword-text {
+  top: auto;
+  bottom: 9cqw;
+  font-size: 15cqw;
+}
+
+/* A card that opens another site says which one, next to the same icon the Hero uses. */
+.history-card-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+/* Phones: as an entry scrolls in, its branch grows from the stem and the card slides in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .history-section[data-wide='false'] .history-card {
+      animation: history-card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 65%;
+    }
+
+    .history-section[data-wide='false'] .history-card-slot > svg {
+      transform-origin: 0 100%;
+      animation: history-branch-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes history-card-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.125rem);
+  }
+}
+
+@keyframes history-branch-grow {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .history-card-subtitle {

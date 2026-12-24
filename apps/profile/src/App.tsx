@@ -77,6 +77,7 @@ export function App({ locale }: AppProps) {
             content={profileContent.opening}
             hero={{
               intro: profileContent.intro,
+              opening: profileContent.opening,
               contactLabel: profileContent.site.contact.title,
               connect: profileContent.site.connect,
             }}
