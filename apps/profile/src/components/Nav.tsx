@@ -78,7 +78,7 @@ export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusL
       <div className="mx-auto grid min-h-[54px] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-outline-variant/20 px-3 py-1 md:gap-0 md:px-8">
         <div className="min-w-0">
           <span
-            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-headline text-base font-bold leading-none sm:text-lg md:text-xl"
+            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-body text-base font-bold leading-none sm:text-lg md:text-xl"
             data-has-compact={logoText.compactText ? 'true' : undefined}
             id="logo-text"
             style={{ opacity: isLogoVisible ? 1 : 0, transition: 'opacity 0.4s ease' }}
