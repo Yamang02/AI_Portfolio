@@ -124,15 +124,23 @@ test('with reduced motion the ransom word waits paused, then changes without sto
   }
 });
 
-test('the identity panel links three roles to their resumes', () => {
+test('the identity tabs lead with the Hero verbs and each role links out in one line', () => {
   const identity = parse(markup).querySelector('#identity');
-  for (const role of ['educator', 'developer', 'entrepreneur']) {
-    const link = identity.querySelector(`a[href="https://portfolio.yamang02.com/resume/${role}"]`);
-    assert.ok(link, `${role} resume link`);
-    assert.equal(link.getAttribute('target'), '_blank');
-  }
-  assert.match(identity.textContent, /설계하는 일은 Resume에 정리해 두었어요\./);
-  assert.equal(identity.querySelectorAll('a[href*="/resume/"]').length, 3, 'the artist role has no resume');
+  const tabs = [...identity.querySelectorAll('[role="tab"]')].map(tab => tab.textContent);
+  assert.deepEqual(tabs, ['상상Artist', '설명Educator', '설계Developer', '제작Entrepreneur']);
+
+  const links = [...identity.querySelectorAll('a[target="_blank"]')].map(link => [link.textContent, link.getAttribute('href')]);
+  assert.deepEqual(links, [
+    ['성미회 작품 아카이브 보러가기', 'https://www.skkuartclub.kr/'],
+    ['교육 이력 보러가기', 'https://portfolio.yamang02.com/resume/educator'],
+    ['개발 이력 보러가기', 'https://portfolio.yamang02.com/resume/developer'],
+    ['사업 이력 보러가기', 'https://portfolio.yamang02.com/resume/entrepreneur'],
+  ]);
+  assert.match(identity.textContent, /개발과 교육을 맡는 야망솔루션 대표/);
+  assert.equal(identity.textContent.includes('Resume에 정리해 두었어요'), false, 'no explanatory sentence');
+
+  // Every photo is a button that shows its role, like the tabs.
+  assert.equal(identity.querySelectorAll('[role="group"] button[aria-pressed]').length, 4);
 });
 
 test('the hand and phone strip is clipped to the second divider and moves with the bottom band', () => {
@@ -155,6 +163,23 @@ test('the English prerender localizes the Hero copy and actions', () => {
   assert.equal(intro.querySelector('.hero-line [aria-hidden="true"]').textContent, 'I imagine');
   // Nothing follows the English word, so its slot fits the word.
   assert.equal(intro.querySelector('.hero-ransom-slot').getAttribute('style'), null);
+});
+
+test('clicking a photo in the identity panel selects that role', async () => {
+  const container = document.getElementById('root');
+  let root;
+  try {
+    root = await hydrateApp(container);
+    const identity = container.querySelector('#identity');
+    const developerPhoto = [...identity.querySelectorAll('[role="group"] button')]
+      .find(button => button.querySelector('img')?.getAttribute('alt') === '개발자 이정준');
+    await act(async () => { developerPhoto.click(); });
+    assert.equal(identity.querySelector('#intro-tab-developer').getAttribute('aria-selected'), 'true');
+    assert.equal(developerPhoto.getAttribute('aria-pressed'), 'true');
+  } finally {
+    await act(async () => { root?.unmount(); });
+    container.innerHTML = '';
+  }
 });
 
 test('the GNB follows Hero visibility after hydration and hands focus to the Hero when it hides', async () => {

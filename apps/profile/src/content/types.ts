@@ -25,8 +25,8 @@ export interface ProfileIntroRole {
   readonly verb: string;
   /** The word cut out like paper in the Hero sentence ("저는 [상상]합니다"). */
   readonly heroWord: string;
-  /** Where the identity panel sends readers who want this role's resume. */
-  readonly resume?: ProfileIntroResumeLink;
+  /** Where the identity panel sends readers who want more on this role (a resume or an archive). */
+  readonly link: ProfileIntroRoleLink;
   readonly fact: string;
   readonly imageAlt: string;
   readonly sceneFocus: string;
@@ -34,8 +34,7 @@ export interface ProfileIntroRole {
   readonly portraitZoom: number;
 }
 
-export interface ProfileIntroResumeLink {
-  readonly text: string;
+export interface ProfileIntroRoleLink {
   readonly label: string;
   readonly href: string;
 }

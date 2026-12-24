@@ -6,7 +6,7 @@ import { useInView } from '../../hooks/useInView';
 import { useRoleCycle } from '../../hooks/useRoleCycle';
 import { RoleBento } from './RoleBento';
 import { RoleFact } from './RoleFact';
-import { RoleResume } from './RoleResume';
+import { RoleLink } from './RoleLink';
 import { RoleTabs } from './RoleTabs';
 
 interface IntroSectionProps {
@@ -145,13 +145,13 @@ export function IntroSection({ content }: IntroSectionProps) {
             </div>
             <RoleFact
               activeIndex={cycle.activeIndex}
-              className="mt-8 max-w-full text-left font-body text-sm font-normal leading-relaxed tracking-normal md:mt-10 md:text-base"
+              className="mt-8 max-w-full text-left font-body text-sm font-normal leading-relaxed tracking-normal md:text-base"
               isAnnounced={!cycle.isRunning}
               roles={content.roles}
             />
-            <RoleResume
+            <RoleLink
               activeIndex={cycle.activeIndex}
-              className="mt-6 max-w-full text-left tracking-normal"
+              className="mt-1 max-w-full text-left tracking-normal"
               roles={content.roles}
             />
           </motion.div>
@@ -169,7 +169,7 @@ export function IntroSection({ content }: IntroSectionProps) {
               tabIndex={0}
             >
               <div className="w-full">
-                <RoleBento activeIndex={cycle.activeIndex} imageGroupLabel={content.imageGroupLabel} roles={content.roles} />
+                <RoleBento activeIndex={cycle.activeIndex} imageGroupLabel={content.imageGroupLabel} onSelect={cycle.selectRole} roles={content.roles} />
               </div>
             </div>
           </motion.div>

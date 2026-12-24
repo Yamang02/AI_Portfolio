@@ -22,7 +22,11 @@
         "label": "Artist",
         "verb": "imagine",
         "heroWord": "imagine",
-        "fact": "SKKU Fine Arts Club (Seongmihwe)",
+        "link": {
+          "label": "Visit the Seongmihwe art archive",
+          "href": "https://www.skkuartclub.kr/"
+        },
+        "fact": "Art club activities",
         "imageAlt": "Lee Jeongjun as an artist",
         "sceneFocus": "76% 66%",
         "portraitFocus": "76% 48%",
@@ -33,9 +37,8 @@
         "label": "Educator",
         "verb": "explain",
         "heroWord": "explain",
-        "resume": {
-          "text": "My teaching work is collected in my resume (in Korean).",
-          "label": "View the educator resume",
+        "link": {
+          "label": "See my teaching resume",
           "href": "https://portfolio.yamang02.com/resume/educator"
         },
         "fact": "High school Korean teacher\nCoding educator",
@@ -49,9 +52,8 @@
         "label": "Developer",
         "verb": "design",
         "heroWord": "design",
-        "resume": {
-          "text": "My design and engineering work is collected in my resume (in Korean).",
-          "label": "View the developer resume",
+        "link": {
+          "label": "See my developer resume",
           "href": "https://portfolio.yamang02.com/resume/developer"
         },
         "fact": "ERP & Web\nDevelopment & Operations",
@@ -65,12 +67,11 @@
         "label": "Entrepreneur",
         "verb": "build",
         "heroWord": "build",
-        "resume": {
-          "text": "What I build as a founder is collected in my resume (in Korean).",
-          "label": "View the entrepreneur resume",
+        "link": {
+          "label": "See my founder resume",
           "href": "https://portfolio.yamang02.com/resume/entrepreneur"
         },
-        "fact": "Founder of Yamang Solution",
+        "fact": "Founder of Yamang Solution, for development and teaching",
         "imageAlt": "Lee Jeongjun as an entrepreneur",
         "sceneFocus": "43% 30%",
         "portraitFocus": "43% 28%",

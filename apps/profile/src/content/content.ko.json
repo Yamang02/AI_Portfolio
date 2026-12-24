@@ -22,7 +22,11 @@
         "label": "Artist",
         "verb": "상상하고",
         "heroWord": "상상",
-        "fact": "성균관대 순수미술 동아리 성미회",
+        "link": {
+          "label": "성미회 작품 아카이브 보러가기",
+          "href": "https://www.skkuartclub.kr/"
+        },
+        "fact": "미술 동아리 활동",
         "imageAlt": "예술가 이정준",
         "sceneFocus": "76% 66%",
         "portraitFocus": "76% 48%",
@@ -33,9 +37,8 @@
         "label": "Educator",
         "verb": "설명하고",
         "heroWord": "설명",
-        "resume": {
-          "text": "설명하는 일은 Resume에 정리해 두었어요.",
-          "label": "Educator Resume 보기",
+        "link": {
+          "label": "교육 이력 보러가기",
           "href": "https://portfolio.yamang02.com/resume/educator"
         },
         "fact": "고등학교 국어교사, 코딩교육",
@@ -49,9 +52,8 @@
         "label": "Developer",
         "verb": "설계하고",
         "heroWord": "설계",
-        "resume": {
-          "text": "설계하는 일은 Resume에 정리해 두었어요.",
-          "label": "Developer Resume 보기",
+        "link": {
+          "label": "개발 이력 보러가기",
           "href": "https://portfolio.yamang02.com/resume/developer"
         },
         "fact": "ERP · WEB 개발 및 운영",
@@ -65,12 +67,11 @@
         "label": "Entrepreneur",
         "verb": "만듭니다",
         "heroWord": "제작",
-        "resume": {
-          "text": "제작하는 일은 Resume에 정리해 두었어요.",
-          "label": "Entrepreneur Resume 보기",
+        "link": {
+          "label": "사업 이력 보러가기",
           "href": "https://portfolio.yamang02.com/resume/entrepreneur"
         },
-        "fact": "야망솔루션 대표",
+        "fact": "개발과 교육을 맡는 야망솔루션 대표",
         "imageAlt": "사업가 이정준",
         "sceneFocus": "43% 30%",
         "portraitFocus": "43% 28%",
