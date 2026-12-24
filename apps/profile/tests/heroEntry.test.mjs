@@ -13,6 +13,7 @@ let App;
 let FinalTitleBands;
 let render;
 let HeroForeground;
+let HeroDepthLayers;
 let HeroIntro;
 let getProfileContent;
 let markup;
@@ -24,6 +25,7 @@ before(async () => {
   ({ App } = await server.ssrLoadModule('/src/App.tsx'));
   ({ render } = await server.ssrLoadModule('/src/entry-server.tsx'));
   ({ HeroForeground } = await server.ssrLoadModule('/src/components/opening/HeroForeground.tsx'));
+  ({ HeroDepthLayers } = await server.ssrLoadModule('/src/components/opening/HeroDepthLayers.tsx'));
   ({ HeroIntro } = await server.ssrLoadModule('/src/components/opening/HeroIntro.tsx'));
   ({ getProfileContent } = await server.ssrLoadModule('/src/content/index.ts'));
   ({ FinalTitleBands } = await server.ssrLoadModule('/src/components/opening/FinalTitleBands.tsx'));
@@ -73,7 +75,8 @@ test('prerendered page hides the GNB behind the Hero and offers contact and lang
   const portfolio = intro.querySelector('a[href="https://portfolio.yamang02.com"]');
   assert.equal(portfolio.getAttribute('target'), '_blank');
   assert.equal(portfolio.getAttribute('rel'), 'noreferrer');
-  assert.equal(hero.querySelector('[data-parallax]').dataset.parallax, 'off', 'no cursor depth before the final Hero');
+  assert.equal(hero.querySelector('[data-depth-live]').dataset.depthLive, 'false', 'the layered Hero waits for the end of the opening');
+  assert.equal(hero.querySelector('[data-hero-depth]'), null, 'no layers before the final Hero');
   const headings = page.querySelectorAll('h1');
   assert.equal(headings.length, 1, 'the Hero name is the only page heading');
   assert.ok(hero.contains(headings[0]));
@@ -150,6 +153,27 @@ test('the hand and phone strip is clipped to the second divider and moves with t
   assert.equal(clip, `48.05% ${100 - 2.71 - 94.51}% 49.22% 2.71%`);
   assert.match(html, /data-depth="foreground"/);
   assert.match(html, /hero-foreground-strip/);
+});
+
+test('the layered Hero keeps the poster layout: photo inside the frame, colour middle strip, hand over the second divider', () => {
+  const html = renderToString(createElement(HeroDepthLayers));
+  const page = parse(html);
+  const root = page.querySelector('[data-hero-depth]');
+  assert.equal(root.getAttribute('aria-hidden'), 'true');
+  assert.equal(root.dataset.heroDepth, 'loading', 'hidden until every layer has loaded');
+  assert.match(root.getAttribute('style'), /opacity:\s*0/);
+  const clips = [...html.matchAll(/clip-path:\s*inset\(([^)]*)\)/g)].map(match => match[1]);
+  assert.deepEqual(clips, [
+    `2.71% ${100 - 2.71 - 94.51}% ${100 - 50.78 - 46.44}% 2.71%`,
+    `35.11% ${100 - 2.71 - 94.51}% ${100 - 35.11 - 12.94}% 2.71%`,
+    `${35.11 + 12.94}% ${100 - 2.71 - 94.51}% ${100 - 50.78}% 2.71%`,
+  ]);
+  const ids = [...page.querySelectorAll('[data-depth-layer]')].map(image => image.dataset.depthLayer);
+  assert.deepEqual(ids, ['wall', 'yamang', 'person', 'name', 'wall-color', 'person-color', 'hand']);
+  for (const image of page.querySelectorAll('[data-depth-layer]')) {
+    assert.match(image.getAttribute('srcset'), /1024w.*2048w/);
+    assert.equal(image.getAttribute('alt'), '');
+  }
 });
 
 test('the English prerender localizes the Hero copy and actions', () => {

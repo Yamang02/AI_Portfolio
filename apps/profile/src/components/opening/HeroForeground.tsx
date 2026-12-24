@@ -35,7 +35,7 @@ export function HeroForeground() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ clipPath: gapClip }}>
       <img
         alt=""
-        className="hero-depth absolute left-0 w-full"
+        className="absolute left-0 w-full"
         data-depth="foreground"
         decoding="async"
         height={foreground.stripBottomRow - foreground.stripTopRow}
