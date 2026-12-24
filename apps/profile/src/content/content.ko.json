@@ -8,9 +8,7 @@
     "scrollLabel": "SCROLL"
   },
   "intro": {
-    "greeting": "안녕하세요,",
     "name": "이정준",
-    "nameSuffix": "입니다.",
     "taglineSubject": "저는",
     "tabListLabel": "소개 역할",
     "pauseLabel": "자동 전환 정지",

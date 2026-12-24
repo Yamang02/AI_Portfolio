@@ -31,9 +31,7 @@ export interface ProfileIntroRole {
 }
 
 export interface ProfileIntroContent {
-  readonly greeting: string;
   readonly name: string;
-  readonly nameSuffix: string;
   readonly taglineSubject: string;
   readonly verbSeparator: string;
   readonly finalVerbSeparator: string;

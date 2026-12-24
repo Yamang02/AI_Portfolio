@@ -20,11 +20,10 @@ const stripHeightPercent = (foreground.stripBottomRow - foreground.stripTopRow) 
 // Only the white gap between the middle and bottom bands is revealed; everything below it
 // stays the original bottom photo with its composited title.
 const gapClip = `inset(${middle.topPercent + middle.heightPercent}% ${100 - OPENING_FRAME_LAYOUT.leftPercent - OPENING_FRAME_LAYOUT.widthPercent}% ${100 - bottom.topPercent}% ${OPENING_FRAME_LAYOUT.leftPercent}%)`;
-// The strip scales around the bottom band's centre, expressed in the strip's own box.
+// Bands and strip share the horizontal centre of the frame, so they scale around the same line.
 const originX = OPENING_FRAME_LAYOUT.leftPercent + OPENING_FRAME_LAYOUT.widthPercent / 2;
-const originY = (bottom.topPercent + bottom.heightPercent / 2 - stripTopPercent) / stripHeightPercent * 100;
 
-/** Hand and phone crossing the second divider in front of it (brief T05). Decorative only. */
+/** Hand and phone crossing the second divider in front of it (brief T05). Moves with the photo. Decorative only. */
 export function HeroForeground() {
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -45,7 +44,7 @@ export function HeroForeground() {
         style={{
           height: `${stripHeightPercent}%`,
           top: `${stripTopPercent}%`,
-          transformOrigin: `${originX}% ${originY}%`,
+          transformOrigin: `${originX}% 50%`,
         }}
         width={foreground.sourceSize}
       />

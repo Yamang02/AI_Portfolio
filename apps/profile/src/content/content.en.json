@@ -8,9 +8,7 @@
     "scrollLabel": "SCROLL"
   },
   "intro": {
-    "greeting": "Hello, I'm",
     "name": "Lee Jeongjun",
-    "nameSuffix": "",
     "taglineSubject": "I",
     "tabListLabel": "Roles",
     "pauseLabel": "Pause role rotation",

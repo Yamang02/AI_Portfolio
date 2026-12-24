@@ -428,15 +428,13 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
     }
 
     let frameRequest: number | undefined;
-    let pointer: { x: number; y: number } | null = null;
+    let pointer: { x: number } | null = null;
     const clamp = (value: number) => Math.max(-1, Math.min(1, value));
     const apply = () => {
       frameRequest = undefined;
       const bounds = frame.getBoundingClientRect();
       const x = pointer && bounds.width > 0 ? clamp((pointer.x - bounds.left - bounds.width / 2) / (bounds.width / 2)) : 0;
-      const y = pointer && bounds.height > 0 ? clamp((pointer.y - bounds.top - bounds.height / 2) / (bounds.height / 2)) : 0;
       frame.style.setProperty('--hero-px', x.toFixed(3));
-      frame.style.setProperty('--hero-py', y.toFixed(3));
     };
     const schedule = () => {
       frameRequest ??= window.requestAnimationFrame(apply);
@@ -446,7 +444,7 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
         return;
       }
 
-      pointer = { x: event.clientX, y: event.clientY };
+      pointer = { x: event.clientX };
       schedule();
     };
     const handlePointerLeave = () => {
@@ -468,7 +466,6 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
       }
 
       frame.style.removeProperty('--hero-px');
-      frame.style.removeProperty('--hero-py');
     };
   }, [isParallax]);
 
