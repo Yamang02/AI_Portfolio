@@ -1,0 +1,15 @@
+{
+  "sourceSize": 2048,
+  "widths": [1024, 2048],
+  "layers": [
+    { "id": "wall", "source": "hero-wall.png", "depth": 0.45, "vertical": 0.65 },
+    { "id": "yamang", "source": "hero-title-yamang.png", "depth": 0.9, "vertical": 0.65, "rows": [0, 37] },
+    { "id": "person", "source": "hero-person.png", "depth": 1.6, "vertical": 0.65 },
+    { "id": "name", "source": "hero-title-name.png", "depth": 2.3, "vertical": 0.65, "rows": [45, 100] }
+  ],
+  "middle": [
+    { "id": "wall-color", "source": "hero-wall-color.png", "depth": 0.45, "vertical": 0.65, "rows": [32, 51] },
+    { "id": "person-color", "source": "hero-person-color.png", "depth": 1.6, "vertical": 0.65, "rows": [32, 51] }
+  ],
+  "hand": { "id": "hand", "source": "hero-hand-phone.png", "depth": 1.6, "vertical": 0.65, "rows": [45, 54] }
+}

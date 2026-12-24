@@ -148,27 +148,6 @@ body {
   }
 }
 
-/* Final Hero depth (brief T05). The photo strips, their titles and the hand/phone strip move
-   together as one picture behind the fixed frame and white dividers. The frame is a size
-   container, so the shift is in frame units (cqw). Every layer spans the frame's width and
-   is centred on it, so one horizontal scale about the centre keeps them registered while
-   covering the edges at full travel. There is no vertical travel: the thin middle strip has
-   no image rows beyond its box, so moving it up or down would show empty edges. */
-.hero-depth {
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-parallax="on"] .hero-depth {
-  transform: translate3d(calc(var(--hero-px, 0) * 0.8cqw), 0, 0) scaleX(1.018);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-depth {
-    transform: none !important;
-    transition: none;
-  }
-}
-
 @font-face {
   font-family: "Griun PolSensibility";
   src: url("/fonts/griun-yamang-v1.woff2") format("woff2");

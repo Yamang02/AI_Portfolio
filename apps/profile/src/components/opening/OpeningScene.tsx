@@ -11,6 +11,7 @@ import { BandPicture } from './BandPicture';
 import { OpeningPicture } from './OpeningPicture';
 import { decodeFinalTitleImages, FinalTitleBands } from './FinalTitleBands';
 import type { FinalTitleBandId } from './FinalTitleBands';
+import { HeroDepthLayers } from './HeroDepthLayers';
 import { HeroForeground } from './HeroForeground';
 import { HeroIntro } from './HeroIntro';
 import type { HeroIntroContent } from './HeroIntro';
@@ -36,7 +37,6 @@ interface OpeningSceneProps {
 
 /** Same media condition as the `hero-wide` CSS variant in styles/index.css. */
 export const HERO_WIDE_QUERY = '(orientation: landscape) and (min-width: 640px)';
-const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 
 type OpeningPhase = 'static' | 'webgl' | 'columns' | 'done';
 type PieceImageUrls = Record<OpeningBandId, string>;
@@ -119,13 +119,12 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
   const [isSkipped, setIsSkipped] = useState(false);
   const prefersReducedMotionLayout = usePrefersReducedMotion();
   const isWide = useMediaQuery(HERO_WIDE_QUERY);
-  const hasFinePointer = useMediaQuery(FINE_POINTER_QUERY);
   // Reduced motion shows the final layout from the start so nothing moves when the opening ends.
   const isFinal = prefersReducedMotionLayout || (phase === 'done' && areTitlesComplete);
   const isTitleImmediate = isSkipped || prefersReducedMotionLayout;
   const handleTitlesComplete = useCallback(() => setAreTitlesComplete(true), []);
-  // Cursor depth only on the final Hero with a mouse; touch and reduced motion keep a still poster.
-  const isParallax = isFinal && hasFinePointer && !prefersReducedMotionLayout;
+  // The layered, slowly swaying Hero replaces the still poster once the opening ends; reduced motion keeps the poster.
+  const isDepthLive = isFinal && phase === 'done' && !prefersReducedMotionLayout;
 
   const canReplay = hasReachedFinal && phase === 'done';
 
@@ -426,56 +425,6 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
     };
   }, [phase]);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const frame = frameRef.current;
-
-    if (!isParallax || !section || !frame) {
-      return;
-    }
-
-    let frameRequest: number | undefined;
-    let pointer: { x: number } | null = null;
-    const clamp = (value: number) => Math.max(-1, Math.min(1, value));
-    const apply = () => {
-      frameRequest = undefined;
-      const bounds = frame.getBoundingClientRect();
-      const x = pointer && bounds.width > 0 ? clamp((pointer.x - bounds.left - bounds.width / 2) / (bounds.width / 2)) : 0;
-      frame.style.setProperty('--hero-px', x.toFixed(3));
-    };
-    const schedule = () => {
-      frameRequest ??= window.requestAnimationFrame(apply);
-    };
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') {
-        return;
-      }
-
-      pointer = { x: event.clientX };
-      schedule();
-    };
-    const handlePointerLeave = () => {
-      pointer = null;
-      schedule();
-    };
-
-    section.addEventListener('pointermove', handlePointerMove, { passive: true });
-    section.addEventListener('pointerleave', handlePointerLeave);
-    document.addEventListener('visibilitychange', handlePointerLeave);
-
-    return () => {
-      section.removeEventListener('pointermove', handlePointerMove);
-      section.removeEventListener('pointerleave', handlePointerLeave);
-      document.removeEventListener('visibilitychange', handlePointerLeave);
-
-      if (frameRequest !== undefined) {
-        window.cancelAnimationFrame(frameRequest);
-      }
-
-      frame.style.removeProperty('--hero-px');
-    };
-  }, [isParallax]);
-
   return (
     <section
       aria-label={content.heading}
@@ -508,7 +457,7 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
         >
           <div
             className="relative size-full bg-white"
-            data-parallax={isParallax ? 'on' : 'off'}
+            data-depth-live={isDepthLive ? 'true' : 'false'}
             ref={frameRef}
             style={{
               aspectRatio: '1',
@@ -529,7 +478,7 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
                   width: `${OPENING_FRAME_LAYOUT.widthPercent}%`,
                 }}
               >
-                <div className="hero-depth absolute inset-0" data-depth={band.id}>
+                <div className="absolute inset-0" data-depth={band.id}>
                   <BandPicture alt={band.id === 'middle' ? content.heroAlt : ''} name={`hero-${band.id}`} />
                 </div>
               </div>
@@ -571,6 +520,8 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
             )}
 
             {isFinal && phase === 'done' && <HeroForeground />}
+
+            {isDepthLive && <HeroDepthLayers />}
           </div>
         </motion.div>
         <HeroIntro
