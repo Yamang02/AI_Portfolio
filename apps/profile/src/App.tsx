@@ -82,6 +82,7 @@ export function App({ locale }: AppProps) {
               connect: profileContent.site.connect,
             }}
             languageNames={profileContent.site.languageNames}
+            logoText={profileContent.site.logoTexts[0]?.text ?? ''}
             locale={locale}
             onOpenContact={openContact}
           />
