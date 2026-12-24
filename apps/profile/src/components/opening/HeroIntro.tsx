@@ -24,8 +24,9 @@ function ransomSlotWidth(roles: readonly ProfileIntroRole[], textAfter: string) 
 
   const longest = Math.max(...roles.map(role => Array.from(role.heroWord).length));
 
-  // Paper patch: 0.9em glyphs plus 0.26em padding on each side.
-  return `${(longest * 0.9 + 0.52).toFixed(2)}em`;
+  // Paper patch: 0.9em glyphs plus 0.36em padding on each side, the
+  // padding itself set in the paper's 0.9em font size (0.36 * 0.9 * 2).
+  return `${(longest * 0.9 + 0.65).toFixed(2)}em`;
 }
 
 export interface HeroIntroContent {

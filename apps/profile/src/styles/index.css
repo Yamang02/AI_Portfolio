@@ -252,6 +252,7 @@ body {
 .hero-ransom-slot {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: 1.2em;
   margin: 0 0.06em;
   vertical-align: top;
@@ -271,10 +272,13 @@ body {
 
 .hero-ransom-paper {
   display: block;
-  height: 1.12em;
-  padding: 0 0.26em;
+  /* The scrap is roomier than the glyphs on every side: each role uses a
+     different font, and some draw their letters nearly a full em tall, so
+     the paper needs real padding, not just a line-height. Height comes
+     from the padding and stays inside the slot's 1.2em. */
+  padding: 0.16em 0.36em;
   font-size: 0.9em;
-  line-height: 1.12em;
+  line-height: 1;
   white-space: nowrap;
 }
 

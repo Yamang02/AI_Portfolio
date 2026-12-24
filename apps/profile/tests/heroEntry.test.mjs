@@ -89,7 +89,7 @@ test('the Hero sentence is a fixed greeting and a ransom-note word with the full
   assert.equal(visual.textContent, '저는 상상합니다', 'no full stop in the Hero');
   assert.equal(visual.querySelector('.hero-ransom-word').dataset.role, 'artist');
   // Every Korean word has two characters, so the slot is fixed and "합니다" never moves.
-  assert.equal(visual.querySelector('.hero-ransom-slot').style.width, '2.32em');
+  assert.equal(visual.querySelector('.hero-ransom-slot').style.width, '2.45em');
   assert.ok(intro.querySelector('button[aria-label="오프닝 애니메이션 다시 재생"]'), 'replay sits with the Hero copy');
   assert.ok(intro.querySelector('button[aria-label="자동 전환 정지"]'), 'the word cycle can be paused');
 });
