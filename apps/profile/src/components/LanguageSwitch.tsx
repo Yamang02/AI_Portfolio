@@ -26,7 +26,7 @@ export function LanguageSwitch({ languageNames, locale }: LanguageSwitchProps) {
         <path d="M3 12h18" />
         <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
       </svg>
-      <span className="block -translate-y-[0.02em] leading-none" lang={locale}>{LOCALE_CODES[locale]}</span>
+      <span className="block" lang={locale}>{LOCALE_CODES[locale]}</span>
       <span className="sr-only">, {languageNames[targetLocale]}</span>
     </a>
   );
