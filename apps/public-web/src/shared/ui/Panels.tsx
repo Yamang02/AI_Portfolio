@@ -18,9 +18,11 @@ type ControlBoxProps = Readonly<{
   filters: ReactNode;
   filterCount?: number;
   sortDisabled?: boolean;
+  /** Below 1024px the category panel opens as an overlay; its labelled button sits in this control row. */
+  onOpenCategories?: () => void;
 }>;
 
-export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false }: ControlBoxProps) {
+export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryChange(''), sortLabel, sortOptions, onSort, filters, filterCount = 0, sortDisabled = false, onOpenCategories }: ControlBoxProps) {
   const id = useId();
   const filterId = useId();
   const sortButtonRef = useRef<HTMLButtonElement>(null);
@@ -64,6 +66,10 @@ export function ControlBox({ query, onQueryChange, onClearQuery = () => onQueryC
             onMouseDown={(event) => event.preventDefault()} onClick={onClearQuery}><X size={18} aria-hidden="true" /></button>}
         </span>
       </label>
+      {onOpenCategories && <button type="button" className={`${styles.controlButton} ${styles.categoryButton}`}
+        onClick={onOpenCategories} title="분류">
+        <IconText size="body-sm" icon={<PanelLeft aria-hidden="true" />} className={styles.controlPair}>분류</IconText>
+      </button>}
       <button ref={sortButtonRef} type="button" popoverTarget={id} className={styles.controlButton}
         disabled={sortDisabled} aria-label={`정렬: ${sortLabel}`} title={`정렬: ${sortLabel}`}>
           <IconText size="body-sm" icon={<ArrowUpDown aria-hidden="true" />} className={styles.controlPair}>{sortLabel}</IconText></button>
@@ -155,13 +161,19 @@ function useSessionCollapsed(storageKey: string) {
   return [collapsed, toggle] as const;
 }
 
-export function CategoryPanel({ children, storageKey = 'category-panel' }: Readonly<{
+export function CategoryPanel({ children, storageKey = 'category-panel', open: controlledOpen, onOpenChange }: Readonly<{
   children: ReactNode;
   count?: number;
   storageKey?: string;
+  /** When given, the overlay is opened from outside (the control row's 분류 button) and no own trigger is drawn. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }>) {
   const [collapsed, toggle] = useSessionCollapsed(storageKey);
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const controlled = controlledOpen !== undefined;
+  const open = controlled ? controlledOpen : ownOpen;
+  const setOpen = (value: boolean) => (controlled ? onOpenChange?.(value) : setOwnOpen(value));
   return (
     <>
       <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
@@ -171,9 +183,9 @@ export function CategoryPanel({ children, storageKey = 'category-panel' }: Reado
         </div>
         {!collapsed && <div className={styles.categoryOptions}>{children}</div>}
       </aside>
-      <div className={styles.mobilePanelButton}>
+      {!controlled && <div className={styles.mobilePanelButton}>
         <IconButton label="분류" onClick={() => setOpen(true)}><PanelLeft aria-hidden="true" /></IconButton>
-      </div>
+      </div>}
       <Dialog open={open} onClose={() => setOpen(false)} label="분류" kind="panel">
         <div className={styles.panelBar}>
           <strong>분류</strong>

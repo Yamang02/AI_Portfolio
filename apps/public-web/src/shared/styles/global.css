@@ -28,6 +28,9 @@ body {
   font-size: var(--ds-text-body-md-size);
   line-height: var(--ds-text-body-md-leading);
   font-weight: var(--ds-text-body-md-weight);
+  /* Korean breaks between words, never inside one; a long URL or English token still wraps at the edge. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 h1, h2, h3, h4, h5, h6, p, ul, ol, figure { margin: 0; }
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -59,4 +62,14 @@ h3 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Page transition: 150ms crossfade of the page body only; header and footer stay put. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.page-fade) { animation: 150ms ease-out both page-fade-out; }
+::view-transition-new(.page-fade) { animation: 150ms ease-out both page-fade-in; }
+@keyframes page-fade-out { to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -135,7 +135,9 @@ describe('Resume rows', () => {
     expect(html.match(/>대학</g)).toHaveLength(1);
     expect(html.indexOf('예선 심사')).toBeLessThan(html.indexOf('본선 멘토링'));
     expect(html).toContain('>해커톤 보조강사<');
-    expect(html.match(/2026\.11\.14/g)).toHaveLength(1);
+    // The event row reads at month precision like every timeline row; records inside keep their day.
+    expect(html).toContain('>2026.11<');
+    expect(html).not.toContain('2026.11.14');
     expect(html).toContain('2026.11.10');
   });
   it('shows the nickname above the name on the timeline and keeps typed line breaks in the intro', () => {

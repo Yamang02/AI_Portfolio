@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { TeachingListItem } from '@/entities/teaching';
 import { EventLink } from '@/features/event';
 import { ListDetailLink } from '@/features/list-query';
-import { formatPeriod } from '@/shared/lib/format';
+import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
 import { isConversationTeaching } from '@/shared/lib/teaching-role';
 import { Chevron, Chip, KIND_ICONS, YearGroup } from '@/shared/ui';
 import { AssetMedia, ResourceLinks } from '@/shared/media';
@@ -71,7 +71,7 @@ function TeachingItem({ teaching, view }: Readonly<{ teaching: TeachingListItem;
   const organization = teaching.organizations[0]?.name;
   const organizationLabel = `${organization ?? ''}${teaching.organizations.length > 1 ? ` 외 ${teaching.organizations.length - 1}곳` : ''}`;
   const roles = teaching.roles.join(' · ');
-  const period = formatPeriod(teaching.period);
+  const period = formatPeriod(teaching.period, LIST_PERIOD);
   const toggle = () => setExpanded((value) => !value);
   return <article className={styles.item}>
     {view === 'list' ? <button type="button" className={styles.listTrigger} aria-label={`${teaching.title} 펼치기`}

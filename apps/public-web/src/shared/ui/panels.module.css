@@ -164,7 +164,7 @@
 .collapsed .panelBar {
   flex-direction: column;
 }
-.mobilePanelButton, .tocBar {
+.mobilePanelButton, .tocBar, .categoryButton {
   display: none;
 }
 .toc {
@@ -195,7 +195,7 @@
   .category, .toc {
     display: none;
   }
-  .mobilePanelButton {
+  .mobilePanelButton, .categoryButton {
     display: flex;
     align-items: center;
   }
@@ -215,7 +215,6 @@
   :global(dialog[aria-label='목차']) > .panelBar { border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
 }
 @media (max-width: 639px) {
-  .controls > .controlButton .controlPair > span:last-child { display: none; }
   :global(dialog[aria-label='분류']) > .panelBar { border-bottom: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
   .search { flex-basis: 100%; }
   .filterArea:not([hidden]) { display: none; }
