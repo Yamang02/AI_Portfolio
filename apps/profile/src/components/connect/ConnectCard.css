@@ -1,0 +1,259 @@
+/* The connect card: a business card of light glass in the sky of the closing scene.
+   Sizes are in cqi so the card keeps its proportions from phone to desktop. */
+
+.connect-card-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.connect-card {
+  --connect-ink: #1d3126;
+  --connect-ink-soft: rgba(29, 49, 38, 0.82);
+  --connect-hover: rgba(255, 255, 255, 0.4);
+  position: absolute;
+  left: 50%;
+  top: clamp(10.5rem, 20%, 14rem);
+  width: min(21.25rem, calc(100% - 2.5rem));
+  aspect-ratio: 9 / 5;
+  box-sizing: border-box;
+  container-type: inline-size;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.125rem;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(14px) brightness(1.1) contrast(0.6) saturate(1.05);
+  backdrop-filter: blur(14px) brightness(1.1) contrast(0.6) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 14px rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(29, 49, 38, 0.1),
+    0 14px 34px rgba(29, 49, 38, 0.18);
+  color: var(--connect-ink);
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Light caught on the top and left rims. */
+.connect-card::before,
+.connect-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.connect-card::before {
+  left: 10%;
+  right: 38%;
+  top: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff, rgba(255, 255, 255, 0));
+}
+
+.connect-card::after {
+  left: -1px;
+  top: 14%;
+  bottom: 40%;
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+}
+
+.connect-card[data-revealed='false'] {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 18px)) scale(0.985);
+}
+
+/* Someone tabbing in before it has floated up still sees where they are. */
+.connect-card[data-revealed='false']:focus-within {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.connect-card-rim {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.connect-card-rim[data-ready='true'] {
+  opacity: 1;
+}
+
+.connect-card-rim[data-lost='true'] {
+  display: none;
+}
+
+.connect-card-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.9cqi 6.5cqi 4.7cqi;
+}
+
+.connect-card-identity {
+  flex: 0 0 auto;
+}
+
+.connect-card-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 7.35cqi;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+}
+
+:lang(en) .connect-card-name {
+  letter-spacing: 0;
+}
+
+.connect-card-alt {
+  margin: 1.76cqi 0 0;
+  font-family: var(--font-body);
+  font-size: 3.53cqi;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--connect-ink-soft);
+}
+
+.connect-card-dot {
+  margin: 0 0.5em;
+  opacity: 0.6;
+}
+
+.connect-card-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.connect-card-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connect-card-row {
+  display: inline-flex;
+  min-height: max(24px, 7.06cqi);
+  align-items: center;
+  gap: 2.65cqi;
+  margin-left: -1.76cqi;
+  padding: 0 1.76cqi;
+  border: 0;
+  border-radius: 2cqi;
+  background: transparent;
+  color: var(--connect-ink);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 3.68cqi;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.connect-card-row:hover {
+  background: var(--connect-hover);
+}
+
+.connect-card-row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.connect-card-icon {
+  width: 4.12cqi;
+  height: 4.12cqi;
+  flex: 0 0 auto;
+}
+
+/* The address appears once the page runs; keep the line from collapsing before that. */
+.connect-card-email:empty {
+  display: inline-block;
+  width: 52cqi;
+}
+
+/* Wide screens: the card sits in the open sky to the right of the tree,
+   name at the top left and the three contact lines at the bottom right. */
+@media (orientation: landscape) and (min-width: 768px) {
+  .connect-card {
+    left: 72%;
+    top: 36.4%;
+    width: clamp(22rem, 34vw, 30rem);
+  }
+
+  .connect-card-contacts {
+    align-self: flex-end;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 767px) {
+  .connect-card {
+    left: 68%;
+    top: 46%;
+    width: min(20rem, 52vw);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .connect-card {
+    background: rgba(255, 255, 255, 0.78);
+  }
+}
+
+/* Without motion, or with less transparency: a clean white card in the primary green. */
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  .connect-card {
+    --connect-ink: var(--color-primary);
+    --connect-ink-soft: var(--color-primary);
+    --connect-hover: rgba(56, 104, 75, 0.08);
+    border-color: rgba(56, 104, 75, 0.14);
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 1px 2px rgba(37, 59, 48, 0.1), 0 10px 28px rgba(37, 59, 48, 0.16);
+    transition: none;
+  }
+
+  .connect-card::before,
+  .connect-card::after,
+  .connect-card-rim {
+    display: none;
+  }
+
+  .connect-card[data-revealed='false'] {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (forced-colors: active) {
+  .connect-card {
+    border-color: CanvasText;
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

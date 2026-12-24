@@ -10,6 +10,9 @@
   "intro": {
     "name": "Lee Jeongjun",
     "taglineSubject": "I",
+    "heroGreetingBefore": "Hello, I’m ",
+    "heroGreetingAfter": "",
+    "heroSentenceAfter": "",
     "tabListLabel": "Roles",
     "pauseLabel": "Pause role rotation",
     "playLabel": "Play role rotation",
@@ -17,8 +20,13 @@
       {
         "id": "artist",
         "label": "Artist",
-        "verb": "design",
-        "fact": "SKKU Fine Arts Club (Seongmihwe)",
+        "verb": "imagine",
+        "heroWord": "imagine",
+        "link": {
+          "label": "Visit the Seongmihwe art archive",
+          "href": "https://www.skkuartclub.kr/"
+        },
+        "fact": "Art club activities",
         "imageAlt": "Lee Jeongjun as an artist",
         "sceneFocus": "76% 66%",
         "portraitFocus": "76% 48%",
@@ -28,6 +36,11 @@
         "id": "educator",
         "label": "Educator",
         "verb": "explain",
+        "heroWord": "explain",
+        "link": {
+          "label": "See my teaching resume",
+          "href": "https://portfolio.yamang02.com/resume/educator"
+        },
         "fact": "High school Korean teacher\nCoding educator",
         "imageAlt": "Lee Jeongjun as an educator",
         "sceneFocus": "66% 52%",
@@ -37,7 +50,12 @@
       {
         "id": "developer",
         "label": "Developer",
-        "verb": "code",
+        "verb": "design",
+        "heroWord": "design",
+        "link": {
+          "label": "See my developer resume",
+          "href": "https://portfolio.yamang02.com/resume/developer"
+        },
         "fact": "ERP & Web\nDevelopment & Operations",
         "imageAlt": "Lee Jeongjun as a developer",
         "sceneFocus": "37% 42%",
@@ -47,8 +65,13 @@
       {
         "id": "entrepreneur",
         "label": "Entrepreneur",
-        "verb": "deliver",
-        "fact": "Founder of Yamang Solution",
+        "verb": "build",
+        "heroWord": "build",
+        "link": {
+          "label": "See my founder resume",
+          "href": "https://portfolio.yamang02.com/resume/entrepreneur"
+        },
+        "fact": "Founder of Yamang Solution, for development and teaching",
         "imageAlt": "Lee Jeongjun as an entrepreneur",
         "sceneFocus": "43% 30%",
         "portraitFocus": "43% 28%",
@@ -96,25 +119,19 @@
       "title": "Connect",
       "portfolioHref": "https://portfolio.yamang02.com",
       "portfolioLabel": "Portfolio",
-      "companyHref": "https://www.yamangsolution.com",
-      "companyLabel": "Yamang Solution",
-      "contactLabel": "Email",
+      "portfolioActionLabel": "Open portfolio website",
+      "name": "Lee Jeongjun",
+      "altName": "이정준",
+      "nickname": "Yamang",
+      "email": "contact@yamangsolution.com",
+      "emailHint": ", opens the contact form",
+      "linksLabel": "Other places to find me",
       "githubHref": "https://github.com/Yamang02",
       "githubHandle": "Yamang02",
+      "githubHint": " on GitHub (opens in a new tab)",
       "threadsHref": "https://www.threads.com/@yamang_dev",
-      "threadsLabel": "Threads",
-      "threadsHandle": "@yamang_dev",
-      "linksLabel": "Contact and social links",
-      "portfolioActionLabel": "Open portfolio website",
-      "portfolioControlLabel": "Portfolio",
-      "companyActionLabel": "Open Yamang Solution website",
-      "companyControlLabel": "Yamang Solution",
-      "contactActionLabel": "Contact by email",
-      "contactControlLabel": "Contact",
-      "githubActionLabel": "Open Yamang02's GitHub profile",
-      "githubControlLabel": "GitHub (Yamang02)",
-      "threadsActionLabel": "Open @yamang_dev's Threads profile",
-      "threadsControlLabel": "Threads (@yamang_dev)"
+      "threadsHandle": "yamang_dev",
+      "threadsHint": " on Threads (opens in a new tab)"
     },
     "footer": {
       "text": "© 2026 Yamang Solution · CEO Lee Jeongjun · Business Registration No. 882-30-01752"
@@ -215,7 +232,7 @@
             "id": "portfolio-chatbot",
             "kind": "work",
             "start": "2025.07",
-            "title": "Personal portfolio and AI chatbot",
+            "title": "YamangLog, personal portfolio site",
             "subtitle": "A home for projects and career history",
             "href": "https://portfolio.yamang02.com",
             "media": {

@@ -14,7 +14,7 @@ function layoutFor(width, height, cardCount = 4, rootFontSize = 16) {
   });
 }
 
-for (const [width, height] of [[390, 844], [768, 1024], [1024, 600], [1280, 720], [1440, 900]]) {
+for (const [width, height] of [[1024, 600], [1280, 720], [1440, 900]]) {
   test(`${width}x${height}: four cards fit in the pinned reading area`, () => {
     const layout = layoutFor(width, height);
     assert.equal(layout.mode, 'pinned');
@@ -31,15 +31,23 @@ for (const [width, height] of [[390, 667], [390, 760], [667, 390], [1024, 400]])
   });
 }
 
+for (const [width, height] of [[390, 844], [430, 932], [768, 1024]]) {
+  test(`${width}x${height}: phones and portrait tablets scroll the history without pinning`, () => {
+    const layout = layoutFor(width, height);
+    assert.equal(layout.isWide, false);
+    assert.equal(layout.mode, 'flow');
+  });
+}
+
 test('available height constrains thumbnails before falling back to document flow', () => {
-  const tall = layoutFor(390, 844);
-  const shorter = layoutFor(390, 820);
+  const tall = layoutFor(1280, 720);
+  const shorter = layoutFor(1280, 560);
   assert.equal(shorter.mode, 'pinned');
   assert.ok(shorter.thumbnailWidth < tall.thumbnailWidth);
-  assert.ok(shorter.thumbnailWidth >= 288);
+  assert.ok(shorter.thumbnailWidth >= 192);
   assert.ok(Math.abs(shorter.bundleHeight - shorter.panelHeight) < 0.001);
   const tallerNavigation = getHistoryLayout({
-    viewportWidth: 390, viewportHeight: 820, contentWidth: 354, cardCount: 4, navHeight: 100,
+    viewportWidth: 1280, viewportHeight: 600, contentWidth: 960, cardCount: 4, navHeight: 120,
   });
   assert.equal(tallerNavigation.mode, 'flow');
 });
