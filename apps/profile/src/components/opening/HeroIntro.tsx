@@ -2,7 +2,14 @@ import { Fragment } from 'react';
 import type { Ref } from 'react';
 import type { ProfileIntroContent, ProfileSiteContent } from '../../content/types';
 import { ExternalLinkIcon } from '../Icon';
-import { verbSeparator } from '../intro/IntroGreeting';
+
+function verbSeparator(index: number, count: number, regularSeparator: string, finalSeparator: string) {
+  if (index === 0) {
+    return ' ';
+  }
+
+  return index === count - 1 ? finalSeparator : regularSeparator;
+}
 
 export interface HeroIntroContent {
   readonly intro: ProfileIntroContent;
@@ -35,9 +42,9 @@ export function HeroIntro({ content, contactRef, isFinal, onOpenContact }: HeroI
       <p className="font-label text-[11px] uppercase tracking-[0.22em] text-outline sm:text-xs">
         {intro.roles.map(role => role.label).join(' · ')}
       </p>
-      <p className="mt-3 font-headline text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-on-surface">
+      <h1 className="mt-3 font-headline text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-on-surface">
         {intro.name}
-      </p>
+      </h1>
       <p className="mt-3 font-headline text-[clamp(1.0625rem,1.6vw,1.375rem)] leading-[1.6] text-on-surface-variant [word-break:keep-all]">
         {intro.taglineSubject}
         {intro.roles.map((role, index) => (

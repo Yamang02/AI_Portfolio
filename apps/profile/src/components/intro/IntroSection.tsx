@@ -4,7 +4,6 @@ import { useReducedMotion, motion } from 'motion/react';
 import type { ProfileIntroContent } from '../../content/types';
 import { useInView } from '../../hooks/useInView';
 import { useRoleCycle } from '../../hooks/useRoleCycle';
-import { IntroGreeting } from './IntroGreeting';
 import { RoleBento } from './RoleBento';
 import { RoleFact } from './RoleFact';
 import { RoleTabs } from './RoleTabs';
@@ -101,12 +100,11 @@ export function IntroSection({ content }: IntroSectionProps) {
 
   return (
     <section
-      aria-labelledby="intro-name"
+      aria-label={content.tabListLabel}
       className="px-6 pb-24 pt-[10svh] md:px-12 lg:px-20"
       id="identity"
     >
       <div className="mx-auto max-w-screen-2xl">
-        <IntroGreeting activeIndex={cycle.activeIndex} content={content} />
         <div
           className="mx-auto grid w-full grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start lg:w-fit lg:grid-cols-[21rem_30rem]"
           ref={stageRef}

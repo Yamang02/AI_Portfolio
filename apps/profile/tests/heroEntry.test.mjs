@@ -70,6 +70,10 @@ test('prerendered page hides the GNB behind the Hero and offers contact and lang
   assert.equal(portfolio.getAttribute('target'), '_blank');
   assert.equal(portfolio.getAttribute('rel'), 'noreferrer');
   assert.equal(hero.querySelector('[data-parallax]').dataset.parallax, 'off', 'no cursor depth before the final Hero');
+  const headings = page.querySelectorAll('h1');
+  assert.equal(headings.length, 1, 'the Hero name is the only page heading');
+  assert.ok(hero.contains(headings[0]));
+  assert.equal(page.querySelector('#identity').textContent.includes('안녕하세요'), false, 'the greeting is not repeated below the Hero');
 });
 
 test('the hand and phone strip is clipped to the second divider and moves with the bottom band', () => {

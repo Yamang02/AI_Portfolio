@@ -148,25 +148,18 @@ body {
   }
 }
 
-/* Final Hero depth (brief T05). The frame is a size container, so every layer moves in the
-   same frame units (cqw); dividers and the frame never move. The hand/phone strip uses the
-   bottom band's translate, scale and scale origin so it stays registered with that band.
-   Scales are just large enough that a band never shows an empty edge at full travel. */
+/* Final Hero depth (brief T05). The photo strips, their titles and the hand/phone strip move
+   together as one picture behind the fixed frame and white dividers. The frame is a size
+   container, so the shift is in frame units (cqw). Every layer spans the frame's width and
+   is centred on it, so one horizontal scale about the centre keeps them registered while
+   covering the edges at full travel. There is no vertical travel: the thin middle strip has
+   no image rows beyond its box, so moving it up or down would show empty edges. */
 .hero-depth {
   transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-parallax="on"] .hero-depth[data-depth="top"] {
-  transform: translate3d(calc(var(--hero-px, 0) * 0.35cqw), calc(var(--hero-py, 0) * 0.25cqw), 0) scale(1.02);
-}
-
-[data-parallax="on"] .hero-depth[data-depth="middle"] {
-  transform: translate3d(calc(var(--hero-px, 0) * 0.5cqw), 0, 0) scale(1.012);
-}
-
-[data-parallax="on"] .hero-depth[data-depth="bottom"],
-[data-parallax="on"] .hero-depth[data-depth="foreground"] {
-  transform: translate3d(calc(var(--hero-px, 0) * 0.7cqw), calc(var(--hero-py, 0) * 0.45cqw), 0) scale(1.022);
+[data-parallax="on"] .hero-depth {
+  transform: translate3d(calc(var(--hero-px, 0) * 0.8cqw), 0, 0) scaleX(1.018);
 }
 
 @media (prefers-reduced-motion: reduce) {
