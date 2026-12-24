@@ -75,10 +75,10 @@ export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusL
       }}
       ref={navRef}
     >
-      <div className="mx-auto grid min-h-[54px] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-outline-variant/20 px-3 py-1 md:gap-0 md:px-8">
-        <div className="min-w-0">
+      <div className="mx-auto grid h-[var(--profile-nav-height)] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 border-b border-outline-variant/20 px-3 md:gap-0 md:px-8">
+        <div className="flex min-w-0 items-center">
           <span
-            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-body text-base font-bold leading-none sm:text-lg md:text-xl"
+            className="block truncate text-on-surface tracking-tighter dark:text-surface-bright font-headline text-base font-bold leading-[1.5] sm:text-lg md:text-xl"
             data-has-compact={logoText.compactText ? 'true' : undefined}
             id="logo-text"
             style={{ opacity: isLogoVisible ? 1 : 0, transition: 'opacity 0.4s ease' }}
@@ -87,31 +87,24 @@ export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusL
             {logoText.compactText && <span className="profile-logo-compact">{logoText.compactText}</span>}
           </span>
         </div>
-        <div className="profile-nav-links flex items-center space-x-3 sm:space-x-4 md:space-x-12">
+        <div className="profile-nav-links flex items-stretch space-x-3 sm:space-x-4 md:space-x-12">
           {content.navigation.map(({ href, label }) => {
             const isActive = href.slice(1) === activeSection;
-            // Every link keeps the underline's space, active or not, so the
-            // text never shifts when the active section changes. The top
-            // padding mirrors the underline space below, which puts the
-            // glyphs' optical centre on the bar's centre line, level with
-            // the globe and mail controls on the right.
-            const activeClass = isActive
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant';
-
+            const activeClass = isActive ? 'text-primary' : 'text-on-surface-variant';
 
             return (
               <a
-                className={`${activeClass} whitespace-nowrap border-b pb-1 pt-[5px] font-body text-xs leading-none transition-colors duration-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm md:text-base`}
+                className={`${activeClass} relative flex items-center whitespace-nowrap font-body text-xs transition-colors duration-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm md:text-base`}
                 href={href}
                 key={href}
               >
                 {label}
+                {isActive && <span aria-hidden="true" className="absolute inset-x-0 bottom-[13px] h-px bg-primary" />}
               </a>
             );
           })}
         </div>
-        <div className="flex items-center justify-self-end gap-1">
+        <div className="flex items-center justify-end gap-1">
           <LanguageSwitch languageNames={content.languageNames} locale={locale} />
           <ContactIconButton label={content.contact.title} onClick={onOpenContact} />
         </div>
