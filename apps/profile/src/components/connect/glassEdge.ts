@@ -132,7 +132,7 @@ export function createGlassEdge({ canvas, card, getSource, onLost }: GlassEdgeOp
   }
 
   const gl = renderer.gl;
-  if (!gl) return null;
+  if (!gl || gl.isContextLost()) return null;
   gl.clearColor(0, 0, 0, 0);
 
   const texture = new Texture(gl, {
@@ -158,10 +158,19 @@ export function createGlassEdge({ canvas, card, getSource, onLost }: GlassEdgeOp
       uStrength: { value: 14 },
     },
   });
+  // A context that was lost and restored, or a driver that rejects the
+  // shaders, leaves an unlinked program whose uniforms OGL cannot walk.
+  // Fall back to the CSS face instead of throwing on the first frame.
+  if (gl.isContextLost() || !gl.getProgramParameter(program.program, gl.LINK_STATUS)) {
+    program.remove();
+    gl.deleteTexture(texture.texture);
+    return null;
+  }
   program.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
 
   let destroyed = false;
+  let failed = false;
   const handleLost = (event: Event) => {
     event.preventDefault();
     onLost();
@@ -169,7 +178,18 @@ export function createGlassEdge({ canvas, card, getSource, onLost }: GlassEdgeOp
   canvas.addEventListener('webglcontextlost', handleLost);
 
   const render = () => {
-    if (destroyed) return;
+    if (destroyed || failed || gl.isContextLost()) return;
+    try {
+      draw();
+    } catch {
+      // One failed frame must not repeat every animation frame: stop the
+      // rim for this visit and let the CSS face carry the card.
+      failed = true;
+      onLost();
+    }
+  };
+
+  const draw = () => {
     const source = getSource();
     if (!source || !isReady(source)) return;
 
@@ -209,12 +229,15 @@ export function createGlassEdge({ canvas, card, getSource, onLost }: GlassEdgeOp
   return {
     render,
     destroy() {
+      if (destroyed) return;
       destroyed = true;
       canvas.removeEventListener('webglcontextlost', handleLost);
+      // The same canvas is reused when the section comes back on screen,
+      // so the context itself must stay alive; only this visit's
+      // program, geometry and texture go away.
       mesh.geometry.remove();
       program.remove();
       gl.deleteTexture(texture.texture);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }

@@ -79,6 +79,7 @@ export function ConnectCard({ content, isLive, isRevealed, onOpenContact, poster
     // OGL loads with the rim, so the first screen never waits for it.
     void import('./glassEdge').then(({ createGlassEdge }) => {
       if (stopped) return;
+      delete canvas.dataset.lost;
       edge = createGlassEdge({
         canvas,
         card,
@@ -88,12 +89,21 @@ export function ConnectCard({ content, isLive, isRevealed, onOpenContact, poster
           canvas.dataset.lost = 'true';
         },
       });
-      if (!edge) return;
+      if (!edge) {
+        canvas.dataset.lost = 'true';
+        return;
+      }
       canvas.dataset.ready = 'true';
       const tick = () => {
         if (stopped) return;
-        edge?.render();
-        frame = requestAnimationFrame(tick);
+        try {
+          edge?.render();
+        } catch {
+          stop();
+          canvas.dataset.lost = 'true';
+          return;
+        }
+        if (!stopped) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     }, () => undefined);
