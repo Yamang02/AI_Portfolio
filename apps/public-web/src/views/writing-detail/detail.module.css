@@ -18,8 +18,7 @@
 .relatedKind { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); font-weight: var(--ds-text-body-sm-weight); }
 .relatedKind svg { width: 16px; height: 16px; }
 .relatedTitle { display: -webkit-box; min-height: calc(2em * var(--ds-text-body-md-leading)); overflow: hidden; font-size: var(--ds-text-body-md-size); line-height: var(--ds-text-body-md-leading); font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.kdcNarrow { display: none; }
-@media (max-width: 1023px) { .kdcWide { display: none; } .kdcNarrow { display: inline; } }
+.kdcWide { display: none; }
 .cover { width: 100%; aspect-ratio: 16 / 9; margin-top: var(--ds-spacing-8); }
 .body { width: 100%; max-width: none; min-width: 0; }
 .body:first-child, .cover + .body { margin-top: 48px; }

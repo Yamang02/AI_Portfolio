@@ -12,7 +12,7 @@
 .link:hover { color: inherit; }
 .link h2 { text-decoration: none; }
 .writingFooter { display: flex; align-items: flex-start; gap: 24px; margin: 0; }
-.writingSummary { margin-top: 6px; line-height: var(--ds-text-body-sm-leading); display: -webkit-box; flex: 1; overflow: hidden; margin-bottom: 0; padding-right: 100px; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-sm-size); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.writingSummary { margin-top: 6px; line-height: var(--ds-text-body-sm-leading); display: -webkit-box; flex: 1; overflow: hidden; margin-bottom: 0; padding-right: 100px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .publishedAt { composes: bodySmLine from '../../shared/ui/text-stack.module.css'; --writing-date-line-bottom-ink-inset: 3px; position: absolute; top: calc(var(--writing-thumbnail-height) - 20px + var(--writing-date-line-bottom-ink-inset)); right: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row { --writing-thumbnail-height: 90px; }
 .row :global([class*="content"]) { position: relative; }

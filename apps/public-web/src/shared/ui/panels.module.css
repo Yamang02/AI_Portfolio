@@ -151,18 +151,13 @@
 .listHeader > ul { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; flex: none; flex-wrap: nowrap; gap: var(--ds-spacing-3); color: var(--ds-color-text-secondary); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); font-weight: var(--ds-text-caption-weight); }
 .listHeader > ul li { display: flex; align-items: center; }
 .listHeader > ul li > span { display: inline-flex; align-items: center; }
+/* 1280+: the category list is a quiet rail 48 left of the 720 column. */
 .category {
-  width: 240px;
+  width: var(--layout-rail);
   flex: none;
-  border-right: var(--ds-border-width-thin) solid var(--ds-color-border-default);
-  padding-right: var(--ds-spacing-6);
-}
-.category > .panelBar > button { margin-right: -13px; }
-.category.collapsed {
-  width: var(--ds-spacing-11);
-}
-.collapsed .panelBar {
-  flex-direction: column;
+  position: sticky;
+  top: calc(var(--ds-spacing-11) + var(--ds-spacing-6));
+  align-self: flex-start;
 }
 .mobilePanelButton, .tocBar, .categoryButton {
   display: none;
@@ -191,7 +186,7 @@
 @media (pointer: fine) {
   .popover button, .tocLinks a { min-height: var(--ds-spacing-8); }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .category, .toc {
     display: none;
   }

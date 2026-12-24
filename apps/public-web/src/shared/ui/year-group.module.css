@@ -4,6 +4,7 @@
   font-weight: var(--ds-text-heading-1-weight); color: var(--ds-color-action-primary-default); border-top: 0; }
 .yearGroup > h2 + * { margin-top: calc(20px - var(--year-heading-ink-bottom-inset) - var(--year-row-ink-top-inset)); }
 .yearGroup:has(+ .yearGroup) {
-  margin-bottom: calc(24px - var(--year-heading-ink-top-inset));
+  /* 색인 rhythm (2026-12-25): 40 between year groups, rows inside at 8. */
+  margin-bottom: calc(40px - var(--year-heading-ink-top-inset));
   border-bottom: 1px solid var(--year-divider-color, var(--ds-color-border-default));
 }

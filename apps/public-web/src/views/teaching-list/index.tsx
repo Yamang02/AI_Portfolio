@@ -5,7 +5,7 @@ import { getDataMode } from '@/shared/config';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, type RawSearchParams } from '@/features/list-query';
 import { ListLayout, TeachingPerformanceBand } from '@/shared/ui';
-import { TeachingDisplay, TeachingViewControl } from './TeachingDisplay';
+import { TeachingDisplay } from './TeachingDisplay';
 
 export async function TeachingList({ searchParams }: Readonly<{ searchParams: RawSearchParams }>) {
   const { query, list: result, overallTotal } = await loadTeachingList(searchParams);
@@ -31,8 +31,8 @@ export async function TeachingList({ searchParams }: Readonly<{ searchParams: Ra
     </>} asOf={summary.calculatedAt.slice(0, 10).replaceAll('-', '.')} />}>
     <ListControls query={query} config={config} categories={categories} filters={filters}
       total={result.total} overall={overallTotal} area="교육이" ending={{ kind: 'more', size: 24 }}
-      viewControl={<TeachingViewControl query={query} />}>
-      <TeachingDisplay items={result.items} query={query} />
+      >
+      <TeachingDisplay items={result.items} />
     </ListControls>
   </ListLayout>;
 }

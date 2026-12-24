@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
 import { IconText } from './IconText';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
@@ -18,7 +18,7 @@ type ControlBoxProps = Readonly<{
   filters: ReactNode;
   filterCount?: number;
   sortDisabled?: boolean;
-  /** Below 1024px the category panel opens as an overlay; its labelled button sits in this control row. */
+  /** Below 1280px the category panel opens as an overlay; its labelled button sits in this control row. */
   onOpenCategories?: () => void;
   /** Number of selected categories, shown as a count on the 분류 button. */
   categoryCount?: number;
@@ -151,43 +151,23 @@ export function ListHeader({ count, loading, keepCountWhileLoading = false, cond
   );
 }
 
-function useSessionCollapsed(storageKey: string) {
-  const collapsed = useSyncExternalStore(
-    (notify) => {
-      window.addEventListener('category-panel-change', notify);
-      return () => window.removeEventListener('category-panel-change', notify);
-    },
-    () => sessionStorage.getItem(storageKey) === 'collapsed',
-    () => false,
-  );
-  function toggle() {
-    sessionStorage.setItem(storageKey, !collapsed ? 'collapsed' : 'expanded');
-    window.dispatchEvent(new Event('category-panel-change'));
-  }
-  return [collapsed, toggle] as const;
-}
-
-export function CategoryPanel({ children, storageKey = 'category-panel', open: controlledOpen, onOpenChange }: Readonly<{
+export function CategoryPanel({ children, open: controlledOpen, onOpenChange }: Readonly<{
   children: ReactNode;
   count?: number;
-  storageKey?: string;
   /** When given, the overlay is opened from outside (the control row's 분류 button) and no own trigger is drawn. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }>) {
-  const [collapsed, toggle] = useSessionCollapsed(storageKey);
   const [ownOpen, setOwnOpen] = useState(false);
   const controlled = controlledOpen !== undefined;
   const open = controlled ? controlledOpen : ownOpen;
   const setOpen = (value: boolean) => (controlled ? onOpenChange?.(value) : setOwnOpen(value));
   return (
     <>
-      <aside className={`${styles.category} ${collapsed ? styles.collapsed : ''}`} aria-label="분류 패널">
-        <div className={styles.panelBar}>
-          {!collapsed && <strong>분류</strong>}
-          <IconButton label="분류" onClick={toggle}><PanelLeft aria-hidden="true" /></IconButton>
-        </div>
-        {!collapsed && <div className={styles.categoryOptions}>{children}</div>}
+      {/* The rail sits outside the 720 column, so it no longer folds away. */}
+      <aside className={styles.category} aria-label="분류 패널">
+        <div className={styles.panelBar}><strong>분류</strong></div>
+        <div className={styles.categoryOptions}>{children}</div>
       </aside>
       {!controlled && <div className={styles.mobilePanelButton}>
         <IconButton label="분류" onClick={() => setOpen(true)}><PanelLeft aria-hidden="true" /></IconButton>
