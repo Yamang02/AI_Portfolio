@@ -18,7 +18,7 @@ export function ContactIconButton({ buttonRef, label, onClick }: ContactIconButt
         ref={buttonRef}
         type="button"
       >
-        <AnimatedMailIcon className="size-6" />
+        <AnimatedMailIcon className="size-5" />
       </button>
       <span aria-hidden="true" className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap bg-inverse-surface px-3 py-1.5 font-label text-xs text-inverse-on-surface opacity-0 transition-opacity duration-200 group-hover:opacity-100">
         {label}
