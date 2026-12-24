@@ -128,6 +128,40 @@ body {
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Profile Hero side-by-side layout: keep in sync with HERO_WIDE_QUERY in OpeningScene.tsx. */
+@custom-variant hero-wide (@media (orientation: landscape) and (min-width: 640px));
+
+/* Hero poster size. The opening keeps the original centered square; on wide screens the
+   final Hero shrinks it just enough to leave room for the copy on the right. */
+.hero-stage {
+  --hero-poster-size: min(calc(100vw - 32px), 46svh);
+}
+
+.hero-poster {
+  height: var(--hero-poster-size);
+  width: var(--hero-poster-size);
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .hero-stage {
+    --hero-poster-size: min(calc(100vw - 32px), calc(100svh - 176px));
+  }
+
+  .hero-stage[data-final="true"] {
+    --hero-poster-size: min(calc(100svh - 176px), calc(55vw - 48px));
+  }
+}
+
+/* Layered final Hero (HeroDepthLayers). The frame tilts a little with the same motion that moves
+   the layers, and a soft light follows it. Reduced motion never mounts the layers. */
+[data-depth-live="true"] {
+  transform: perspective(1600px) rotateY(calc(var(--hero-dx, 0) * 3deg)) rotateX(calc(var(--hero-dy, 0) * -2.4deg));
+}
+
+.hero-depth-sheen {
+  background: radial-gradient(60% 60% at calc(50% + var(--hero-dx, 0) * 30%) calc(40% + var(--hero-dy, 0) * 30%), rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 70%);
+  mix-blend-mode: soft-light;
+}
 
 @font-face {
   font-family: "Griun PolSensibility";
@@ -143,4 +177,163 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Hero copy. A fixed greeting, then the ransom-note sentence ("저는 [상상]합니다").
+   Side by side with the poster, the sentence is centred on the eye line of the photo
+   (42.5% of the poster: the eyes sit in the middle band, 35.11%-48.05% in bandLayout.json),
+   with the greeting a short gap above it and the buttons a wider gap below it. */
+.hero-copy {
+  --hero-line: clamp(2.25rem, 12cqi, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-intro {
+  container-type: inline-size;
+}
+
+.hero-greeting {
+  font-size: clamp(1.1875rem, 5cqi, 1.5rem);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.hero-line {
+  margin-top: 14px;
+  font-size: var(--hero-line);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hero-actions {
+  margin-top: 28px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .hero-copy {
+    position: relative;
+    height: 100%;
+  }
+
+  .hero-greeting {
+    position: absolute;
+    left: 0;
+    bottom: calc(57.5% + var(--hero-line) * 0.6 + 20px);
+  }
+
+  .hero-line {
+    position: absolute;
+    left: 0;
+    top: 42.5%;
+    margin-top: 0;
+    transform: translateY(-50%);
+  }
+
+  .hero-actions {
+    position: absolute;
+    left: 0;
+    top: calc(42.5% + var(--hero-line) * 0.6 + 44px);
+    margin-top: 0;
+  }
+}
+
+/* The changing word is a paper scrap. The slot has the sentence's own line height and centres
+   the scrap, so the different fonts never change the line box and nothing around it moves. */
+.hero-ransom-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.2em;
+  margin: 0 0.06em;
+  vertical-align: top;
+}
+
+.hero-ransom-word {
+  --ransom-rotate: 0deg;
+  display: block;
+  filter: drop-shadow(1px 2px 0 rgb(43 52 55 / 0.16));
+  transform: rotate(var(--ransom-rotate));
+}
+
+/* Stuck on in three jerky frames, like stop motion. */
+.hero-ransom-word[data-frame="0"] { transform: translate(0, -10px) rotate(6deg) scale(0.9); }
+.hero-ransom-word[data-frame="1"] { transform: translate(0, 3px) rotate(-3deg) scale(1.05); }
+.hero-ransom-word[data-frame="2"] { transform: translate(0, -1px) rotate(1deg) scale(0.99); }
+
+.hero-ransom-paper {
+  display: block;
+  /* The scrap is roomier than the glyphs on every side: each role uses a
+     different font, and some draw their letters nearly a full em tall, so
+     the paper needs real padding, not just a line-height. Height comes
+     from the padding and stays inside the slot's 1.2em. */
+  padding: 0.16em 0.36em;
+  font-size: 0.9em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-ransom-word[data-role="artist"] { --ransom-rotate: -2deg; }
+.hero-ransom-word[data-role="artist"] .hero-ransom-paper {
+  background: var(--color-on-surface);
+  clip-path: polygon(1% 4%, 38% 0%, 71% 3%, 99% 1%, 100% 52%, 98% 97%, 60% 100%, 22% 97%, 0% 100%, 2% 48%);
+  color: #f1ece1;
+  font-family: "Black Han Sans", var(--font-headline);
+  font-weight: 400;
+}
+
+.hero-ransom-word[data-role="educator"] { --ransom-rotate: 1.5deg; }
+.hero-ransom-word[data-role="educator"] .hero-ransom-paper {
+  background: #f1ece1;
+  clip-path: polygon(0% 1%, 47% 3%, 100% 0%, 98% 45%, 100% 99%, 54% 96%, 3% 100%, 0% 55%);
+  color: var(--color-on-surface);
+  font-family: "Gowun Batang", var(--font-headline);
+  font-weight: 700;
+}
+
+.hero-ransom-word[data-role="developer"] { --ransom-rotate: -1deg; }
+.hero-ransom-word[data-role="developer"] .hero-ransom-paper {
+  background: var(--color-primary);
+  clip-path: polygon(2% 0%, 33% 3%, 66% 0%, 100% 3%, 97% 50%, 100% 100%, 41% 97%, 0% 99%, 3% 46%);
+  color: var(--color-on-primary);
+  font-family: "Do Hyeon", var(--font-body);
+  font-weight: 400;
+}
+
+.hero-ransom-word[data-role="entrepreneur"] { --ransom-rotate: 2deg; }
+.hero-ransom-word[data-role="entrepreneur"] .hero-ransom-paper {
+  background: #f1ece1;
+  clip-path: polygon(0% 3%, 58% 0%, 100% 2%, 99% 58%, 97% 100%, 45% 97%, 1% 100%, 2% 42%);
+  color: var(--color-on-surface);
+  font-family: "Nanum Myeongjo", var(--font-headline);
+  font-weight: 800;
+}
+
+.hero-control-button {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-on-surface-variant);
+  transition: background-color 200ms, color 200ms;
+}
+
+.hero-control-button:hover {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+}
+
+.hero-control-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.hero-control-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
 }

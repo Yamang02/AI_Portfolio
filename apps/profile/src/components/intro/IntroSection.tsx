@@ -4,9 +4,9 @@ import { useReducedMotion, motion } from 'motion/react';
 import type { ProfileIntroContent } from '../../content/types';
 import { useInView } from '../../hooks/useInView';
 import { useRoleCycle } from '../../hooks/useRoleCycle';
-import { IntroGreeting } from './IntroGreeting';
 import { RoleBento } from './RoleBento';
 import { RoleFact } from './RoleFact';
+import { RoleLink } from './RoleLink';
 import { RoleTabs } from './RoleTabs';
 
 interface IntroSectionProps {
@@ -101,12 +101,11 @@ export function IntroSection({ content }: IntroSectionProps) {
 
   return (
     <section
-      aria-labelledby="intro-name"
+      aria-label={content.tabListLabel}
       className="px-6 pb-24 pt-[10svh] md:px-12 lg:px-20"
       id="identity"
     >
       <div className="mx-auto max-w-screen-2xl">
-        <IntroGreeting activeIndex={cycle.activeIndex} content={content} />
         <div
           className="mx-auto grid w-full grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start lg:w-fit lg:grid-cols-[21rem_30rem]"
           ref={stageRef}
@@ -146,8 +145,13 @@ export function IntroSection({ content }: IntroSectionProps) {
             </div>
             <RoleFact
               activeIndex={cycle.activeIndex}
-              className="mt-8 max-w-full text-left font-body text-sm font-normal leading-relaxed tracking-normal md:mt-10 md:text-base"
+              className="mt-8 max-w-full text-left font-body text-sm font-normal leading-relaxed tracking-normal md:text-base"
               isAnnounced={!cycle.isRunning}
+              roles={content.roles}
+            />
+            <RoleLink
+              activeIndex={cycle.activeIndex}
+              className="mt-1 max-w-full text-left tracking-normal"
               roles={content.roles}
             />
           </motion.div>
@@ -165,7 +169,7 @@ export function IntroSection({ content }: IntroSectionProps) {
               tabIndex={0}
             >
               <div className="w-full">
-                <RoleBento activeIndex={cycle.activeIndex} imageGroupLabel={content.imageGroupLabel} roles={content.roles} />
+                <RoleBento activeIndex={cycle.activeIndex} imageGroupLabel={content.imageGroupLabel} onSelect={cycle.selectRole} roles={content.roles} />
               </div>
             </div>
           </motion.div>

@@ -180,3 +180,10 @@ Open ownership questions: viewport 관찰의 기존 훅 적합성, 제목 종료
 - 실행한 구현/테스트/빌드/브라우저 검증: 없음(Brief 작성 단계). Tasks와 Acceptance는 모두 미완료이다.
 - 실제 컷아웃 Asset은 이번 Brief 커밋에 포함하지 않는다. 적용 전 원본과 보정본의 알파·각도·정규화 좌표·합성 결과를 검증한다.
 - Portfolio 상세 연결과 최신 이력 및 폐기 챗봇 카드의 구체 내용은 공개 데이터·사용자 확인을 기다린다. Hero/GNB 개선은 해당 Gate와 무관하게 진행할 수 있다.
+- 2026-12-24 (`feat/profile-hero-entry`, 기준 dev `aa9eb17`): T01·T02·T05 구현.
+  - T01: `useElementInViewport('opening')`로 Hero 교차 여부를 보고 `Nav`에 `isHidden`(이동·`inert`)을 넘긴다. 초기값은 숨김이며 hydration 직전 측정으로 앵커·복원 위치에서 바로 보인다. 숨김 시 Nav 안의 포커스는 `[data-contact-entry]` 중 사용 가능한 Hero 진입점으로 옮긴다. Hero 상단에 `LanguageSwitch`·`ContactIconButton`(Nav와 공용)을 둔다. 연락 모달을 닫으면 연 제어로, 사라졌으면 사용 가능한 연락 진입점으로 포커스를 돌린다.
+  - T02: `FinalTitleBands`의 `onComplete`(하단 제목 표시 시점)를 최종 Hero 신호로 쓴다. 넓은 화면(`hero-wide`: 가로 방향, 폭 640px 이상)은 포스터를 왼쪽으로 옮기고(Motion `layout`) 오른쪽에 역할 라벨·이름·기존 소개 문장·연락하기·Portfolio를 둔다. 좁은 화면은 처음부터 소개 공간을 확보한 채 위아래로 쌓는다. 오프닝을 스크롤로 벗어나면 제목 지연 없이, reduced motion은 처음부터 최종 배치다. 최종 상태에서 상단 메일 아이콘은 연락하기 CTA로 넘긴다.
+  - T05: 사용자가 준 `hero-hand-phone.png`(1254², 알파 있음, 레포의 파일과 동일)에서 두 번째 구분선 주변 행만 `hero-foreground-strip.webp`(3.7 kB, `scripts/build-hero-foreground.mjs`)로 잘라 구분선 영역에만 보인다. 전체를 덮으면 소매가 하단 제목 `JUN`을 가려 쓰지 않는다. 최종 Hero·마우스에서만 커서 위치를 CSS 변수로 넘겨 밴드 내부와 전경을 cqw 단위로 이동한다. 전경은 하단 밴드와 같은 이동·배율·기준점을 쓴다. 터치·reduced motion·최종 전·Replay에서는 정지.
+  - 실행: `npm run typecheck:profile`, `npm run test:profile`(51 통과, `tests/heroEntry.test.mjs` 추가), `npm run build:profile` 통과. sharp 합성으로 커서 양 끝(±1)에서 빈 가장자리 없음과 전경·하단 밴드 정합을 확인했다.
+  - 미검증: 실제 브라우저(작업 환경에서 브라우저를 띄울 수 없었다). 320/390/768/1280px 이상·짧은 높이·가로 화면 배치, 전환 애니메이션, 키보드·포커스, 커서 반응의 실제 모습은 사용자 확인이 필요하다. 그 전까지 T01·T02·T05 체크박스는 열어 둔다.
+- 2026-12-24 사용자 피드백 반영(`fix/profile-hero-depth-single-plane`): 띠마다 다른 양으로 움직여 세 조각으로 보이던 커서 반응을, 사진·합성 타이틀·손/폰 전경이 한 장처럼 같은 양으로 좌우 이동하도록 바꿨다(흰 구분선·프레임 고정). 가운데 띠는 위아래 여백 행이 없어 세로 이동은 넣지 않았다. 사용자가 의도한 분리 레이어(YAMANG 글자 → 인물 → 흰 선 → 손 → 이정준 글자)는 인물 컷아웃·인물 없는 배경판·두 글자 투명 이미지가 준비되면 진행한다. 같은 소개(인사말과 "저는 …" 문장)가 Hero와 Intro에 두 번 나와 Intro의 인사말을 없앴고, Hero 이름을 페이지의 유일한 `h1`로 삼았다(`intro.greeting`, `intro.nameSuffix` 콘텐츠 제거).

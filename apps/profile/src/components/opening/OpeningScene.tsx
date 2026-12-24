@@ -1,12 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, useReducedMotion } from 'motion/react';
-import type { ProfileOpening } from '../../content/types';
-import { OPENING_BAND_LAYOUT, OPENING_FRAME_LAYOUT, OPENING_FRAME_SIZE } from './bandLayout';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { animate, motion, useReducedMotion } from 'motion/react';
+import type { ProfileLocale, ProfileOpening, ProfileSiteContent } from '../../content/types';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { ContactIconButton } from '../ContactIconButton';
+import { LanguageSwitch } from '../LanguageSwitch';
+import { OPENING_BAND_LAYOUT, OPENING_FRAME_LAYOUT } from './bandLayout';
 import type { OpeningBandId, OpeningTearId } from './bandLayout';
 import { BandPicture } from './BandPicture';
 import { OpeningPicture } from './OpeningPicture';
 import { decodeFinalTitleImages, FinalTitleBands } from './FinalTitleBands';
 import type { FinalTitleBandId } from './FinalTitleBands';
+import { HeroDepthLayers } from './HeroDepthLayers';
+import { HeroForeground } from './HeroForeground';
+import { HeroIntro } from './HeroIntro';
+import type { HeroIntroContent } from './HeroIntro';
 import { decodeOpeningImages, loadOpeningImages } from './openingImages';
 import { ScrollHint } from '../ScrollHint';
 import { TearFibers, TornPiece, getAllFiberUrls, getPieceBackUrl } from './TornPiece';
@@ -21,16 +29,24 @@ import {
 
 interface OpeningSceneProps {
   readonly content: ProfileOpening;
+  readonly hero: HeroIntroContent;
+  readonly languageNames: ProfileSiteContent['languageNames'];
+  readonly logoText: string;
+  readonly locale: ProfileLocale;
+  readonly onOpenContact: () => void;
 }
+
+/** Same media condition as the `hero-wide` CSS variant in styles/index.css. */
+export const HERO_WIDE_QUERY = '(orientation: landscape) and (min-width: 640px)';
 
 type OpeningPhase = 'static' | 'webgl' | 'columns' | 'done';
 type PieceImageUrls = Record<OpeningBandId, string>;
 
 const START_DELAY_MS = 600;
 const FALLBACK_FADE_DURATION = 0.6;
-const REPLAY_ICON_PATH = 'M18.364 3.05762C18.7782 3.05762 19.114 3.3934 19.114 3.80762V8.05026C19.114 8.46447 18.7782 8.80026 18.364 8.80026H14.1213C13.7071 8.80026 13.3713 8.46447 13.3713 8.05026C13.3713 7.63604 13.7071 7.30026 14.1213 7.30026H16.4817C13.6363 5.05718 9.4987 5.24825 6.87348 7.87348C4.04217 10.7048 4.04217 15.2952 6.87348 18.1265C9.70478 20.9578 14.2952 20.9578 17.1265 18.1265C19.0234 16.2297 19.6504 13.5428 19.0039 11.1219C18.897 10.7217 19.1348 10.3106 19.535 10.2038C19.9352 10.0969 20.3462 10.3347 20.4531 10.7349C21.2321 13.6518 20.478 16.8964 18.1872 19.1872C14.7701 22.6043 9.2299 22.6043 5.81282 19.1872C2.39573 15.7701 2.39573 10.2299 5.81282 6.81282C9.04483 3.5808 14.1762 3.40576 17.614 6.28768V3.80762C17.614 3.3934 17.9497 3.05762 18.364 3.05762Z';
 const TEAR_IDS: readonly OpeningTearId[] = ['first', 'second'];
 const SCROLL_HINT_DELAY_MS = OPENING_TEMPO.finalTitles.bottomDelayMs + OPENING_TEMPO.scrollHint.delayAfterTitleMs;
+const POSTER_LAYOUT_TRANSITION = { layout: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } } as const;
 
 function waitForPaint() {
   return new Promise<void>(resolve => {
@@ -82,8 +98,13 @@ function playColumns(root: HTMLElement) {
   });
 }
 
-export function OpeningScene({ content }: OpeningSceneProps) {
+export function OpeningScene({ content, hero, languageNames, locale, logoText, onOpenContact }: OpeningSceneProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const contactIconRef = useRef<HTMLButtonElement>(null);
+  const contactCtaRef = useRef<HTMLButtonElement>(null);
+  const replayRef = useRef<HTMLButtonElement>(null);
+  const replayFocusRef = useRef(false);
+  const contactIconFocusRef = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const staticLayerRef = useRef<HTMLDivElement>(null);
   const webglLayerRef = useRef<HTMLDivElement>(null);
@@ -95,16 +116,48 @@ export function OpeningScene({ content }: OpeningSceneProps) {
   const [hasReachedFinal, setHasReachedFinal] = useState(false);
   const [isScrollHintDue, setIsScrollHintDue] = useState(false);
   const [isAtOpeningStart, setIsAtOpeningStart] = useState(true);
+  const [areTitlesComplete, setAreTitlesComplete] = useState(false);
+  const [isSkipped, setIsSkipped] = useState(false);
+  const prefersReducedMotionLayout = usePrefersReducedMotion();
+  const isWide = useMediaQuery(HERO_WIDE_QUERY);
+  // Reduced motion shows the final layout from the start so nothing moves when the opening ends.
+  const isFinal = prefersReducedMotionLayout || (phase === 'done' && areTitlesComplete);
+  const isTitleImmediate = isSkipped || prefersReducedMotionLayout;
+  const handleTitlesComplete = useCallback(() => setAreTitlesComplete(true), []);
+  // The layered, slowly swaying Hero replaces the still poster once the opening ends; reduced motion keeps the poster.
+  const isDepthLive = isFinal && phase === 'done' && !prefersReducedMotionLayout;
+
+  const canReplay = hasReachedFinal && phase === 'done';
 
   const handleReplay = () => {
     if (phase !== 'done') {
       return;
     }
 
+    // The replay control hides with the Hero copy, so keyboard focus moves to the contact icon.
+    replayFocusRef.current = document.activeElement === replayRef.current;
+
     setIsScrollHintDue(false);
+    setAreTitlesComplete(false);
+    setIsSkipped(false);
     setPieceImageUrls(null);
     setPhase('static');
   };
+
+  // Hand the contact entry over between the top icon (opening) and the text CTA (final Hero)
+  // so keyboard focus is never left on a control that has just disappeared.
+  useEffect(() => {
+    const active = document.activeElement;
+    const hasLostFocus = active === null || active === document.body;
+
+    if (isFinal && isWide && contactIconFocusRef.current && (hasLostFocus || active === contactIconRef.current)) {
+      contactIconFocusRef.current = false;
+      contactCtaRef.current?.focus({ preventScroll: true });
+    } else if (!isFinal && (active === contactCtaRef.current || replayFocusRef.current)) {
+      replayFocusRef.current = false;
+      contactIconRef.current?.focus({ preventScroll: true });
+    }
+  }, [isFinal, isWide]);
 
   useEffect(() => {
     const updateOpeningPosition = () => setIsAtOpeningStart(window.scrollY <= 1);
@@ -145,6 +198,7 @@ export function OpeningScene({ content }: OpeningSceneProps) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry && !entry.isIntersecting) {
         setHasReachedFinal(true);
+        setIsSkipped(true);
         setPhase('done');
       }
     });
@@ -375,98 +429,121 @@ export function OpeningScene({ content }: OpeningSceneProps) {
   return (
     <section
       aria-label={content.heading}
-      className="relative flex h-svh w-full items-center justify-center"
+      className="relative flex min-h-svh w-full flex-col overflow-x-clip"
       id="opening"
       ref={sectionRef}
-      style={{ height: '100svh', overflow: 'clip' }}
     >
-      <div
-        className="relative"
-        style={{
-          aspectRatio: '1',
-          height: OPENING_FRAME_SIZE,
-          width: OPENING_FRAME_SIZE,
-        }}
-      >
-        <div
-          className="relative size-full bg-white"
-          ref={frameRef}
-          style={{
-            aspectRatio: '1',
-            overflow: 'clip',
-            perspective: '1200px',
-            perspectiveOrigin: '50% 50%',
-          }}
-        >
-          {OPENING_BAND_LAYOUT.map(band => (
+      <div className="absolute inset-x-0 top-0 z-10">
+        <div className="mx-auto flex min-h-[54px] w-full max-w-7xl items-center justify-between gap-1 px-3 py-1 md:px-8 hero-wide:justify-end">
+          <span className="truncate font-headline text-base font-bold leading-[1.5] tracking-tighter text-on-surface dark:text-surface-bright hero-wide:hidden">
+            {logoText}
+          </span>
+          <div className="flex items-center gap-1">
+            <LanguageSwitch languageNames={languageNames} locale={locale} />
             <div
-              className="absolute"
-              key={`hero-${band.id}`}
-              style={{
-                height: `${band.heightPercent}%`,
-                left: `${OPENING_FRAME_LAYOUT.leftPercent}%`,
-                top: `${band.topPercent}%`,
-                width: `${OPENING_FRAME_LAYOUT.widthPercent}%`,
-              }}
+              className={isFinal ? 'hero-wide:hidden' : undefined}
+              onBlur={() => { contactIconFocusRef.current = false; }}
+              onFocus={() => { contactIconFocusRef.current = true; }}
             >
-              <BandPicture alt={band.id === 'middle' ? content.heroAlt : ''} name={`hero-${band.id}`} />
+              <ContactIconButton buttonRef={contactIconRef} label={hero.contactLabel} onClick={onOpenContact} />
             </div>
-          ))}
-
-          {phase !== 'done' && (
-            <div aria-hidden="true" className="absolute inset-0" ref={staticLayerRef}>
-              {OPENING_PIECE_IDS.map(pieceId => (
-                <OpeningPicture highPriority={pieceId === 'bottom'} key={pieceId} pieceId={pieceId} />
-              ))}
-            </div>
-          )}
-
-          {phase === 'webgl' && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0" ref={webglLayerRef} />
-          )}
-
-          {phase === 'columns' && pieceImageUrls && (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              ref={columnLayerRef}
-              style={{ containerType: 'inline-size' }}
-            >
-              {OPENING_PIECE_IDS.map(pieceId => (
-                <TornPiece imageUrl={pieceImageUrls[pieceId]} key={pieceId} pieceId={pieceId} />
-              ))}
-              <TearFibers />
-            </div>
-          )}
-
-          {phase === 'done' && (
-            <FinalTitleBands accessibleLabel={content.finalTitleLabel} readyTitleIds={readyTitleIds} />
-          )}
+          </div>
         </div>
-
-        {hasReachedFinal && (
-          <button
-            aria-disabled={phase !== 'done'}
-            aria-label={content.replayLabel}
-            className="ghost-icon-button absolute right-0 top-[calc(100%+12px)] text-on-surface/70 transition-colors hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-disabled:cursor-not-allowed aria-disabled:opacity-40 landscape:bottom-0 landscape:left-[calc(100%+12px)] landscape:right-auto landscape:top-auto"
-            onClick={handleReplay}
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              fill="none"
-              focusable="false"
-              height="24"
-              viewBox="0 0 24 24"
-              width="24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path clipRule="evenodd" d={REPLAY_ICON_PATH} fill="currentColor" fillRule="evenodd" />
-            </svg>
-          </button>
-        )}
       </div>
-      <ScrollHint isVisible={isScrollHintDue && isAtOpeningStart} label={content.scrollLabel} />
+      <div
+        className="hero-stage flex flex-1 flex-col items-center justify-center gap-5 px-4 pb-4 pt-[70px] hero-wide:flex-row hero-wide:gap-[clamp(4rem,6vw,6rem)] hero-wide:pb-[88px] hero-wide:pt-[88px]"
+        data-final={isFinal ? 'true' : 'false'}
+      >
+        <motion.div
+          className="hero-poster relative shrink-0"
+          layout
+          style={{ aspectRatio: '1' }}
+          transition={POSTER_LAYOUT_TRANSITION}
+        >
+          <div
+            className="relative size-full bg-white"
+            data-depth-live={isDepthLive ? 'true' : 'false'}
+            ref={frameRef}
+            style={{
+              aspectRatio: '1',
+              containerType: 'size',
+              overflow: 'clip',
+              perspective: '1200px',
+              perspectiveOrigin: '50% 50%',
+            }}
+          >
+            {OPENING_BAND_LAYOUT.map(band => (
+              <div
+                className="absolute overflow-clip"
+                key={`hero-${band.id}`}
+                style={{
+                  height: `${band.heightPercent}%`,
+                  left: `${OPENING_FRAME_LAYOUT.leftPercent}%`,
+                  top: `${band.topPercent}%`,
+                  width: `${OPENING_FRAME_LAYOUT.widthPercent}%`,
+                }}
+              >
+                <div className="absolute inset-0" data-depth={band.id}>
+                  <BandPicture alt={band.id === 'middle' ? content.heroAlt : ''} name={`hero-${band.id}`} />
+                </div>
+              </div>
+            ))}
+
+            {phase !== 'done' && (
+              <div aria-hidden="true" className="absolute inset-0" ref={staticLayerRef}>
+                {OPENING_PIECE_IDS.map(pieceId => (
+                  <OpeningPicture highPriority={pieceId === 'bottom'} key={pieceId} pieceId={pieceId} />
+                ))}
+              </div>
+            )}
+
+            {phase === 'webgl' && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0" ref={webglLayerRef} />
+            )}
+
+            {phase === 'columns' && pieceImageUrls && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                ref={columnLayerRef}
+                style={{ containerType: 'inline-size' }}
+              >
+                {OPENING_PIECE_IDS.map(pieceId => (
+                  <TornPiece imageUrl={pieceImageUrls[pieceId]} key={pieceId} pieceId={pieceId} />
+                ))}
+                <TearFibers />
+              </div>
+            )}
+
+            {phase === 'done' && (
+              <FinalTitleBands
+                accessibleLabel={content.finalTitleLabel}
+                immediate={isTitleImmediate}
+                onComplete={handleTitlesComplete}
+                readyTitleIds={readyTitleIds}
+              />
+            )}
+
+            {isFinal && phase === 'done' && <HeroForeground />}
+
+            {isDepthLive && <HeroDepthLayers />}
+          </div>
+        </motion.div>
+        <HeroIntro
+          canReplay={canReplay}
+          content={hero}
+          contactRef={contactCtaRef}
+          isFinal={isFinal}
+          onOpenContact={onOpenContact}
+          onReplay={handleReplay}
+          replayRef={replayRef}
+        />
+      </div>
+      <ScrollHint
+        className="relative mx-auto mb-6 h-14 hero-wide:absolute hero-wide:bottom-6 hero-wide:left-1/2 hero-wide:mb-0 hero-wide:-translate-x-1/2"
+        isVisible={isScrollHintDue && (isAtOpeningStart || !isWide)}
+        label={content.scrollLabel}
+      />
       <p className="sr-only">{content.artworkCredit}</p>
     </section>
   );

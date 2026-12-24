@@ -8,6 +8,8 @@ interface RoleBentoProps {
   readonly roles: readonly ProfileIntroRole[];
   readonly activeIndex: number;
   readonly imageGroupLabel: string;
+  /** Clicking a photo shows that role, as its tab does. */
+  readonly onSelect: (index: number) => void;
 }
 
 interface BentoStyle extends CSSProperties {
@@ -32,7 +34,7 @@ function createSrcSet(assets: readonly { readonly width: number; readonly avif: 
   return assets.map(image => image[format] + ' ' + image.width + 'w').join(', ');
 }
 
-export function RoleBento({ roles, activeIndex, imageGroupLabel }: RoleBentoProps) {
+export function RoleBento({ roles, activeIndex, imageGroupLabel, onSelect }: RoleBentoProps) {
   const activeRole = roles[activeIndex];
   const layout = getBentoLayout(activeRole.id);
   const style: BentoStyle = {
@@ -73,6 +75,12 @@ export function RoleBento({ roles, activeIndex, imageGroupLabel }: RoleBentoProp
 
               return (
                 <div className={cellClass} data-active={isActive ? 'true' : 'false'} key={role.id}>
+                  <button
+                    aria-pressed={isActive}
+                    className="block size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                    onClick={() => onSelect(roles.indexOf(role))}
+                    type="button"
+                  >
                   <picture className="block size-full">
                     <source
                       sizes={INTRO_IMAGE_SIZES}
@@ -96,6 +104,7 @@ export function RoleBento({ roles, activeIndex, imageGroupLabel }: RoleBentoProp
                       width={assets[0].width}
                     />
                   </picture>
+                  </button>
                   <span
                     aria-hidden="true"
                     className="absolute bottom-3 left-3 bg-surface/85 px-2 py-1 font-label text-[0.65rem] font-medium tracking-wide text-on-surface md:hidden"

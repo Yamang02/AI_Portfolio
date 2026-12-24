@@ -16,7 +16,8 @@
     "assets:opening": "node scripts/generate-tear-paths.mjs && node scripts/build-opening-assets.mjs",
     "assets:tears": "node scripts/generate-tear-paths.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "assets:hero-foreground": "node scripts/build-hero-foreground.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
