@@ -148,6 +148,17 @@ body {
   }
 }
 
+/* Layered final Hero (HeroDepthLayers). The frame tilts a little with the same motion that moves
+   the layers, and a soft light follows it. Reduced motion never mounts the layers. */
+[data-depth-live="true"] {
+  transform: perspective(1600px) rotateY(calc(var(--hero-dx, 0) * 3deg)) rotateX(calc(var(--hero-dy, 0) * -2.4deg));
+}
+
+.hero-depth-sheen {
+  background: radial-gradient(60% 60% at calc(50% + var(--hero-dx, 0) * 30%) calc(40% + var(--hero-dy, 0) * 30%), rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 70%);
+  mix-blend-mode: soft-light;
+}
+
 @font-face {
   font-family: "Griun PolSensibility";
   src: url("/fonts/griun-yamang-v1.woff2") format("woff2");
