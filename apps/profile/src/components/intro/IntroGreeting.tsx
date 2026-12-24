@@ -6,7 +6,7 @@ interface IntroGreetingProps {
   readonly activeIndex: number;
 }
 
-function verbSeparator(index: number, count: number, regularSeparator: string, finalSeparator: string) {
+export function verbSeparator(index: number, count: number, regularSeparator: string, finalSeparator: string) {
   if (index === 0) {
     return ' ';
   }

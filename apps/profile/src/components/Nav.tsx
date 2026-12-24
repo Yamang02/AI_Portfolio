@@ -1,15 +1,22 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ProfileLocale, ProfileSiteContent } from '../content/types';
 import { useScrollSpy } from '../hooks/useScrollSpy';
-import { AnimatedMailIcon } from './Icon';
+import { ContactIconButton } from './ContactIconButton';
+import { LanguageSwitch } from './LanguageSwitch';
 
 interface NavProps {
   readonly content: ProfileSiteContent;
   readonly locale: ProfileLocale;
   readonly onOpenContact: () => void;
+  /** True while the Hero is on screen: the bar is moved away and taken out of focus, pointer and AT reach. */
+  readonly isHidden?: boolean;
+  /** Called when the bar hides while focus is inside it, so focus can move to a visible control. */
+  readonly onFocusLost?: () => void;
 }
 
-export function Nav({ content, locale, onOpenContact }: NavProps) {
+export function Nav({ content, locale, onOpenContact, isHidden = false, onFocusLost }: NavProps) {
+  const navRef = useRef<HTMLElement>(null);
+  const hasFocusRef = useRef(false);
   const [logoText, setLogoText] = useState(content.logoTexts[0] ?? { text: '', compactText: '' });
   const [isLogoVisible, setIsLogoVisible] = useState(true);
   const activeSection = useScrollSpy(content.navigation);
@@ -34,8 +41,40 @@ export function Nav({ content, locale, onOpenContact }: NavProps) {
     };
   }, [content.logoTexts]);
 
+  useEffect(() => {
+    const nav = navRef.current;
+
+    if (!isHidden || !nav) {
+      return;
+    }
+
+    // A control can be blurred by `inert` before this effect runs, leaving focus on <body>.
+    const active = document.activeElement;
+    const isFocusInside = active !== null && nav.contains(active);
+    const wasBlurredByHiding = hasFocusRef.current && (active === null || active === document.body);
+
+    if (isFocusInside || wasBlurredByHiding) {
+      hasFocusRef.current = false;
+      onFocusLost?.();
+    }
+  }, [isHidden, onFocusLost]);
+
   return (
-    <nav className="fixed top-0 z-50 w-full bg-surface/80 transition-all duration-300 dark:bg-inverse-surface/80 backdrop-blur-xl" data-locale={locale}>
+    <nav
+      className={`${isHidden ? 'pointer-events-none -translate-y-full opacity-0' : 'translate-y-0 opacity-100'} fixed top-0 z-50 w-full bg-surface/80 transition-all duration-300 motion-reduce:transition-none dark:bg-inverse-surface/80 backdrop-blur-xl`}
+      data-hidden={isHidden ? 'true' : 'false'}
+      data-locale={locale}
+      inert={isHidden}
+      onBlur={event => {
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+          hasFocusRef.current = false;
+        }
+      }}
+      onFocus={() => {
+        hasFocusRef.current = true;
+      }}
+      ref={navRef}
+    >
       <div className="mx-auto grid min-h-[54px] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-outline-variant/20 px-3 py-1 md:gap-0 md:px-8">
         <div className="min-w-0">
           <span
@@ -65,39 +104,8 @@ export function Nav({ content, locale, onOpenContact }: NavProps) {
           })}
         </div>
         <div className="flex items-center justify-self-end gap-1">
-          {(['ko', 'en'] as const).map(targetLocale => {
-            const isCurrent = targetLocale === locale;
-            const targetLabel = targetLocale === 'ko' ? 'KO' : 'EN';
-            const languageName = content.languageNames[targetLocale];
-
-            return (
-              <Fragment key={targetLocale}>
-                {targetLocale === 'en' && <span aria-hidden="true" className="hidden font-body text-xs text-on-surface-variant md:inline">/</span>}
-                <a
-                  aria-current={isCurrent ? 'page' : undefined}
-                  aria-label={languageName}
-                  className={`${isCurrent ? 'hidden text-primary' : 'inline-flex text-on-surface-variant'} min-h-6 min-w-6 items-center justify-center whitespace-nowrap font-body text-xs transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:inline-flex md:min-h-0 md:min-w-0 md:text-base`}
-                  href={targetLocale === 'ko' ? '/' : '/en/'}
-                  lang={targetLocale}
-                >
-                  {targetLabel}
-                </a>
-              </Fragment>
-            );
-          })}
-          <div className="group relative">
-            <button
-              aria-label={content.contact.title}
-              className="ghost-icon-button text-on-surface-variant transition-colors duration-300 hover:bg-surface-container-high hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-surface-bright dark:hover:bg-inverse-surface"
-              onClick={onOpenContact}
-              type="button"
-            >
-              <AnimatedMailIcon className="size-6" />
-            </button>
-            <span aria-hidden="true" className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap bg-inverse-surface px-3 py-1.5 font-label text-xs text-inverse-on-surface opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              {content.contact.title}
-            </span>
-          </div>
+          <LanguageSwitch languageNames={content.languageNames} locale={locale} />
+          <ContactIconButton label={content.contact.title} onClick={onOpenContact} />
         </div>
       </div>
     </nav>
