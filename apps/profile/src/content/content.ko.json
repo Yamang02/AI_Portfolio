@@ -10,6 +10,9 @@
   "intro": {
     "name": "이정준",
     "taglineSubject": "저는",
+    "heroGreetingBefore": "안녕하세요, ",
+    "heroGreetingAfter": "입니다",
+    "heroSentenceAfter": "합니다",
     "tabListLabel": "소개 역할",
     "pauseLabel": "자동 전환 정지",
     "playLabel": "자동 전환 재생",
@@ -17,7 +20,8 @@
       {
         "id": "artist",
         "label": "Artist",
-        "verb": "디자인하고",
+        "verb": "상상하고",
+        "heroWord": "상상",
         "fact": "성균관대 순수미술 동아리 성미회",
         "imageAlt": "예술가 이정준",
         "sceneFocus": "76% 66%",
@@ -28,6 +32,12 @@
         "id": "educator",
         "label": "Educator",
         "verb": "설명하고",
+        "heroWord": "설명",
+        "resume": {
+          "text": "설명하는 일은 Resume에 정리해 두었어요.",
+          "label": "Educator Resume 보기",
+          "href": "https://portfolio.yamang02.com/resume/educator"
+        },
         "fact": "고등학교 국어교사, 코딩교육",
         "imageAlt": "교육자 이정준",
         "sceneFocus": "66% 52%",
@@ -38,6 +48,12 @@
         "id": "developer",
         "label": "Developer",
         "verb": "설계하고",
+        "heroWord": "설계",
+        "resume": {
+          "text": "설계하는 일은 Resume에 정리해 두었어요.",
+          "label": "Developer Resume 보기",
+          "href": "https://portfolio.yamang02.com/resume/developer"
+        },
         "fact": "ERP · WEB 개발 및 운영",
         "imageAlt": "개발자 이정준",
         "sceneFocus": "37% 42%",
@@ -48,6 +64,12 @@
         "id": "entrepreneur",
         "label": "Entrepreneur",
         "verb": "만듭니다",
+        "heroWord": "제작",
+        "resume": {
+          "text": "제작하는 일은 Resume에 정리해 두었어요.",
+          "label": "Entrepreneur Resume 보기",
+          "href": "https://portfolio.yamang02.com/resume/entrepreneur"
+        },
         "fact": "야망솔루션 대표",
         "imageAlt": "사업가 이정준",
         "sceneFocus": "43% 30%",

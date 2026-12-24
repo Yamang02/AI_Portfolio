@@ -13,6 +13,8 @@ let App;
 let FinalTitleBands;
 let render;
 let HeroForeground;
+let HeroIntro;
+let getProfileContent;
 let markup;
 
 before(async () => {
@@ -22,6 +24,8 @@ before(async () => {
   ({ App } = await server.ssrLoadModule('/src/App.tsx'));
   ({ render } = await server.ssrLoadModule('/src/entry-server.tsx'));
   ({ HeroForeground } = await server.ssrLoadModule('/src/components/opening/HeroForeground.tsx'));
+  ({ HeroIntro } = await server.ssrLoadModule('/src/components/opening/HeroIntro.tsx'));
+  ({ getProfileContent } = await server.ssrLoadModule('/src/content/index.ts'));
   ({ FinalTitleBands } = await server.ssrLoadModule('/src/components/opening/FinalTitleBands.tsx'));
 });
 after(async () => { await server?.close(); environment?.close(); });
@@ -76,6 +80,61 @@ test('prerendered page hides the GNB behind the Hero and offers contact and lang
   assert.equal(page.querySelector('#identity').textContent.includes('안녕하세요'), false, 'the greeting is not repeated below the Hero');
 });
 
+test('the Hero sentence is a fixed greeting and a ransom-note word with the full tagline for readers', () => {
+  const intro = parse(markup).querySelector('#opening .hero-intro');
+  assert.equal(intro.querySelector('h1').textContent, '안녕하세요, 이정준입니다');
+  const line = intro.querySelector('.hero-line');
+  assert.equal(line.querySelector('.sr-only').textContent, '저는 상상하고, 설명하고, 설계하고, 만듭니다');
+  const visual = line.querySelector('[aria-hidden="true"]');
+  assert.equal(visual.textContent, '저는 상상합니다', 'no full stop in the Hero');
+  assert.equal(visual.querySelector('.hero-ransom-word').dataset.role, 'artist');
+  // Every Korean word has two characters, so the slot is fixed and "합니다" never moves.
+  assert.equal(visual.querySelector('.hero-ransom-slot').style.width, '2.32em');
+  assert.ok(intro.querySelector('button[aria-label="오프닝 애니메이션 다시 재생"]'), 'replay sits with the Hero copy');
+  assert.ok(intro.querySelector('button[aria-label="자동 전환 정지"]'), 'the word cycle can be paused');
+});
+
+test('with reduced motion the ransom word waits paused, then changes without stop-motion frames', async () => {
+  const content = getProfileContent('ko');
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  const props = {
+    canReplay: true,
+    content: { intro: content.intro, opening: content.opening, contactLabel: content.site.contact.title, connect: content.site.connect },
+    isFinal: true,
+    onOpenContact() {},
+    onReplay() {},
+  };
+  try {
+    await act(async () => { root.render(createElement(HeroIntro, props)); });
+    const word = () => container.querySelector('.hero-ransom-word');
+    assert.equal(word().dataset.role, 'artist');
+    const play = container.querySelector('button[aria-label="자동 전환 재생"]');
+    assert.ok(play, 'reduced motion starts paused');
+
+    await act(async () => { play.click(); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 2150)); });
+    assert.equal(word().dataset.role, 'educator');
+    assert.equal(word().dataset.frame, undefined, 'no stop-motion frames with reduced motion');
+    assert.equal(word().textContent, '설명');
+  } finally {
+    await act(async () => { root.unmount(); });
+    container.remove();
+  }
+});
+
+test('the identity panel links three roles to their resumes', () => {
+  const identity = parse(markup).querySelector('#identity');
+  for (const role of ['educator', 'developer', 'entrepreneur']) {
+    const link = identity.querySelector(`a[href="https://portfolio.yamang02.com/resume/${role}"]`);
+    assert.ok(link, `${role} resume link`);
+    assert.equal(link.getAttribute('target'), '_blank');
+  }
+  assert.match(identity.textContent, /설계하는 일은 Resume에 정리해 두었어요\./);
+  assert.equal(identity.querySelectorAll('a[href*="/resume/"]').length, 3, 'the artist role has no resume');
+});
+
 test('the hand and phone strip is clipped to the second divider and moves with the bottom band', () => {
   const html = renderToString(createElement(HeroForeground));
   const clip = /clip-path:\s*inset\(([^)]*)\)/.exec(html)?.[1];
@@ -91,6 +150,11 @@ test('the English prerender localizes the Hero copy and actions', () => {
   assert.match(intro.textContent, /Lee Jeongjun/);
   assert.equal(intro.querySelector('button[data-contact-entry]').textContent, 'Contact');
   assert.ok(page.querySelector('#opening a[href="/"][lang="ko"]'));
+  assert.equal(intro.querySelector('h1').textContent, 'Hello, I’m Lee Jeongjun');
+  assert.equal(intro.querySelector('.hero-line .sr-only').textContent, 'I imagine, explain, design, and build');
+  assert.equal(intro.querySelector('.hero-line [aria-hidden="true"]').textContent, 'I imagine');
+  // Nothing follows the English word, so its slot fits the word.
+  assert.equal(intro.querySelector('.hero-ransom-slot').getAttribute('style'), null);
 });
 
 test('the GNB follows Hero visibility after hydration and hands focus to the Hero when it hides', async () => {

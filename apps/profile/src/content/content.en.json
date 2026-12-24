@@ -10,6 +10,9 @@
   "intro": {
     "name": "Lee Jeongjun",
     "taglineSubject": "I",
+    "heroGreetingBefore": "Hello, I’m ",
+    "heroGreetingAfter": "",
+    "heroSentenceAfter": "",
     "tabListLabel": "Roles",
     "pauseLabel": "Pause role rotation",
     "playLabel": "Play role rotation",
@@ -17,7 +20,8 @@
       {
         "id": "artist",
         "label": "Artist",
-        "verb": "design",
+        "verb": "imagine",
+        "heroWord": "imagine",
         "fact": "SKKU Fine Arts Club (Seongmihwe)",
         "imageAlt": "Lee Jeongjun as an artist",
         "sceneFocus": "76% 66%",
@@ -28,6 +32,12 @@
         "id": "educator",
         "label": "Educator",
         "verb": "explain",
+        "heroWord": "explain",
+        "resume": {
+          "text": "My teaching work is collected in my resume (in Korean).",
+          "label": "View the educator resume",
+          "href": "https://portfolio.yamang02.com/resume/educator"
+        },
         "fact": "High school Korean teacher\nCoding educator",
         "imageAlt": "Lee Jeongjun as an educator",
         "sceneFocus": "66% 52%",
@@ -37,7 +47,13 @@
       {
         "id": "developer",
         "label": "Developer",
-        "verb": "code",
+        "verb": "design",
+        "heroWord": "design",
+        "resume": {
+          "text": "My design and engineering work is collected in my resume (in Korean).",
+          "label": "View the developer resume",
+          "href": "https://portfolio.yamang02.com/resume/developer"
+        },
         "fact": "ERP & Web\nDevelopment & Operations",
         "imageAlt": "Lee Jeongjun as a developer",
         "sceneFocus": "37% 42%",
@@ -47,7 +63,13 @@
       {
         "id": "entrepreneur",
         "label": "Entrepreneur",
-        "verb": "deliver",
+        "verb": "build",
+        "heroWord": "build",
+        "resume": {
+          "text": "What I build as a founder is collected in my resume (in Korean).",
+          "label": "View the entrepreneur resume",
+          "href": "https://portfolio.yamang02.com/resume/entrepreneur"
+        },
         "fact": "Founder of Yamang Solution",
         "imageAlt": "Lee Jeongjun as an entrepreneur",
         "sceneFocus": "43% 30%",

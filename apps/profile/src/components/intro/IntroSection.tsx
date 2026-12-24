@@ -6,6 +6,7 @@ import { useInView } from '../../hooks/useInView';
 import { useRoleCycle } from '../../hooks/useRoleCycle';
 import { RoleBento } from './RoleBento';
 import { RoleFact } from './RoleFact';
+import { RoleResume } from './RoleResume';
 import { RoleTabs } from './RoleTabs';
 
 interface IntroSectionProps {
@@ -146,6 +147,11 @@ export function IntroSection({ content }: IntroSectionProps) {
               activeIndex={cycle.activeIndex}
               className="mt-8 max-w-full text-left font-body text-sm font-normal leading-relaxed tracking-normal md:mt-10 md:text-base"
               isAnnounced={!cycle.isRunning}
+              roles={content.roles}
+            />
+            <RoleResume
+              activeIndex={cycle.activeIndex}
+              className="mt-6 max-w-full text-left tracking-normal"
               roles={content.roles}
             />
           </motion.div>

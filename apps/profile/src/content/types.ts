@@ -23,6 +23,10 @@ export interface ProfileIntroRole {
   readonly id: ProfileIntroRoleId;
   readonly label: string;
   readonly verb: string;
+  /** The word cut out like paper in the Hero sentence ("저는 [상상]합니다"). */
+  readonly heroWord: string;
+  /** Where the identity panel sends readers who want this role's resume. */
+  readonly resume?: ProfileIntroResumeLink;
   readonly fact: string;
   readonly imageAlt: string;
   readonly sceneFocus: string;
@@ -30,9 +34,18 @@ export interface ProfileIntroRole {
   readonly portraitZoom: number;
 }
 
+export interface ProfileIntroResumeLink {
+  readonly text: string;
+  readonly label: string;
+  readonly href: string;
+}
+
 export interface ProfileIntroContent {
   readonly name: string;
   readonly taglineSubject: string;
+  readonly heroGreetingBefore: string;
+  readonly heroGreetingAfter: string;
+  readonly heroSentenceAfter: string;
   readonly verbSeparator: string;
   readonly finalVerbSeparator: string;
   readonly tabListLabel: string;
