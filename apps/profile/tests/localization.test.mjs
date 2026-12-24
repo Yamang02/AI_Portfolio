@@ -50,12 +50,12 @@ test('server rendering and metadata use the same requested locale', () => {
   const koreanHtml = render('ko');
   const englishHtml = render('en');
 
-  assert.match(koreanHtml, /야망솔루션 홈페이지 열기/);
+  assert.match(koreanHtml, /메일 쓰기 창 열기/);
   // One language control: a globe, the current code, and the other language in its name.
   assert.match(koreanHtml, /href="\/en\/"[^>]*lang="en"[^>]*>(?:(?!<\/a>).)*>KO<\/span><span class="sr-only">, (?:<!-- -->)?English<\/span><\/a>/);
-  assert.match(englishHtml, /Open Yamang Solution website/);
+  assert.match(englishHtml, /opens the contact form/);
   assert.match(englishHtml, /href="\/"[^>]*lang="ko"[^>]*>(?:(?!<\/a>).)*>EN<\/span><span class="sr-only">, (?:<!-- -->)?한국어<\/span><\/a>/);
-  assert.doesNotMatch(englishHtml, /야망솔루션 홈페이지 열기/);
+  assert.doesNotMatch(englishHtml, /메일 쓰기 창 열기/);
 
   assert.equal(getMetadata('ko').ogLocale, 'ko_KR');
   assert.equal(getMetadata('en').ogLocale, 'en_US');

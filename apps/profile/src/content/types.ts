@@ -105,27 +105,23 @@ export interface ProfileSiteContent {
   readonly closeLabel: string;
   readonly connect: {
     readonly title: string;
-    readonly linksLabel: string;
     readonly portfolioHref: string;
     readonly portfolioLabel: string;
     readonly portfolioActionLabel: string;
-    readonly portfolioControlLabel: string;
-    readonly companyHref: string;
-    readonly companyLabel: string;
-    readonly companyActionLabel: string;
-    readonly companyControlLabel: string;
-    readonly contactLabel: string;
-    readonly contactActionLabel: string;
-    readonly contactControlLabel: string;
+    /** The name printed large on the card, then the other-language name and nickname under it. */
+    readonly name: string;
+    readonly altName: string;
+    readonly nickname: string;
+    /** Shown only after the page loads, so the prerendered HTML carries no address to harvest. */
+    readonly email: string;
+    readonly emailHint: string;
+    readonly linksLabel: string;
     readonly githubHref: string;
     readonly githubHandle: string;
-    readonly githubActionLabel: string;
-    readonly githubControlLabel: string;
+    readonly githubHint: string;
     readonly threadsHref: string;
-    readonly threadsLabel: string;
     readonly threadsHandle: string;
-    readonly threadsActionLabel: string;
-    readonly threadsControlLabel: string;
+    readonly threadsHint: string;
   };
   readonly footer: {
     readonly text: string;
