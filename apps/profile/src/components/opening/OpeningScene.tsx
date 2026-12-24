@@ -31,6 +31,7 @@ interface OpeningSceneProps {
   readonly content: ProfileOpening;
   readonly hero: HeroIntroContent;
   readonly languageNames: ProfileSiteContent['languageNames'];
+  readonly logoText: string;
   readonly locale: ProfileLocale;
   readonly onOpenContact: () => void;
 }
@@ -97,7 +98,7 @@ function playColumns(root: HTMLElement) {
   });
 }
 
-export function OpeningScene({ content, hero, languageNames, locale, onOpenContact }: OpeningSceneProps) {
+export function OpeningScene({ content, hero, languageNames, locale, logoText, onOpenContact }: OpeningSceneProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const contactIconRef = useRef<HTMLButtonElement>(null);
   const contactCtaRef = useRef<HTMLButtonElement>(null);
@@ -149,14 +150,14 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
     const active = document.activeElement;
     const hasLostFocus = active === null || active === document.body;
 
-    if (isFinal && contactIconFocusRef.current && (hasLostFocus || active === contactIconRef.current)) {
+    if (isFinal && isWide && contactIconFocusRef.current && (hasLostFocus || active === contactIconRef.current)) {
       contactIconFocusRef.current = false;
       contactCtaRef.current?.focus({ preventScroll: true });
     } else if (!isFinal && (active === contactCtaRef.current || replayFocusRef.current)) {
       replayFocusRef.current = false;
       contactIconRef.current?.focus({ preventScroll: true });
     }
-  }, [isFinal]);
+  }, [isFinal, isWide]);
 
   useEffect(() => {
     const updateOpeningPosition = () => setIsAtOpeningStart(window.scrollY <= 1);
@@ -433,24 +434,28 @@ export function OpeningScene({ content, hero, languageNames, locale, onOpenConta
       ref={sectionRef}
     >
       <div className="absolute inset-x-0 top-0 z-10">
-        <div className="mx-auto flex min-h-[54px] w-full max-w-7xl items-center justify-end gap-1 px-3 py-1 md:px-8">
-          <LanguageSwitch languageNames={languageNames} locale={locale} />
-          {!isFinal && (
+        <div className="mx-auto flex min-h-[54px] w-full max-w-7xl items-center justify-between gap-1 px-3 py-1 md:px-8 hero-wide:justify-end">
+          <span className="truncate font-headline text-base font-bold leading-[1.5] tracking-tighter text-on-surface dark:text-surface-bright hero-wide:hidden">
+            {logoText}
+          </span>
+          <div className="flex items-center gap-1">
+            <LanguageSwitch languageNames={languageNames} locale={locale} />
             <div
+              className={isFinal ? 'hero-wide:hidden' : undefined}
               onBlur={() => { contactIconFocusRef.current = false; }}
               onFocus={() => { contactIconFocusRef.current = true; }}
             >
               <ContactIconButton buttonRef={contactIconRef} label={hero.contactLabel} onClick={onOpenContact} />
             </div>
-          )}
+          </div>
         </div>
       </div>
       <div
-        className="hero-stage flex flex-1 flex-col items-center justify-center gap-8 px-4 pb-6 pt-[88px] hero-wide:flex-row hero-wide:gap-[clamp(4rem,6vw,6rem)] hero-wide:pb-[88px]"
+        className="hero-stage flex flex-1 flex-col items-center justify-center gap-5 px-4 pb-4 pt-[70px] hero-wide:flex-row hero-wide:gap-[clamp(4rem,6vw,6rem)] hero-wide:pb-[88px] hero-wide:pt-[88px]"
         data-final={isFinal ? 'true' : 'false'}
       >
         <motion.div
-          className="hero-poster relative mb-[52px] shrink-0 hero-wide:mb-0"
+          className="hero-poster relative shrink-0"
           layout
           style={{ aspectRatio: '1' }}
           transition={POSTER_LAYOUT_TRANSITION}

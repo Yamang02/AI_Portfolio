@@ -134,7 +134,7 @@ body {
 /* Hero poster size. The opening keeps the original centered square; on wide screens the
    final Hero shrinks it just enough to leave room for the copy on the right. */
 .hero-stage {
-  --hero-poster-size: min(calc(100vw - 32px), calc(100svh - 176px));
+  --hero-poster-size: min(calc(100vw - 32px), 46svh);
 }
 
 .hero-poster {
@@ -143,6 +143,10 @@ body {
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
+  .hero-stage {
+    --hero-poster-size: min(calc(100vw - 32px), calc(100svh - 176px));
+  }
+
   .hero-stage[data-final="true"] {
     --hero-poster-size: min(calc(100svh - 176px), calc(55vw - 48px));
   }
@@ -198,7 +202,7 @@ body {
 }
 
 .hero-line {
-  margin-top: 20px;
+  margin-top: 14px;
   font-size: var(--hero-line);
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -206,7 +210,7 @@ body {
 }
 
 .hero-actions {
-  margin-top: 44px;
+  margin-top: 28px;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
