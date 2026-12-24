@@ -62,13 +62,14 @@ test('type scale, numeric font and named display font follow the system', async 
 
   await page.goto('/teaching/workshop');
   const detailTitle = page.getByRole('heading', { name: '기록 워크숍', level: 1 });
+  // Detail h1 sits one step below the list h1 (2026-12-25 IA hierarchy decision).
   expect(await style(detailTitle)).toMatchObject({
-    size: narrow ? '30px' : '36px', line: narrow ? '36px' : '45px', weight: '700',
+    size: '30px', line: narrow ? '36px' : '37.5px', weight: '700',
   });
   const metadata = page.locator('main header [class*="metadata"]');
   expect(await style(metadata)).toMatchObject({ size: '14px', line: '21px', weight: '400', numeric: 'tabular-nums' });
   const sectionTitle = page.getByRole('heading', { name: '회차', level: 2 });
-  expect(await style(sectionTitle)).toMatchObject({ size: '20px', line: '27.5px', weight: '700' });
+  expect(await style(sectionTitle)).toMatchObject({ size: '24px', line: '33px', weight: '700' });
   expect((await style(sectionTitle)).family).toContain('Pretendard');
   await page.goto('/teaching/teaching-many-sessions');
   const sessionRow = page.locator('main [role="table"] summary[aria-controls]').first();

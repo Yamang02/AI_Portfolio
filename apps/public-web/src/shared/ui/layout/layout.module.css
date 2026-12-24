@@ -121,6 +121,8 @@
 .detailInfo > div { height: 100%; }
 .titleRow { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
 .titleRow h1 { grid-column: 2; margin: 0; }
+/* IA hierarchy (2026-12-25 user decision): an item's title sits one step below its area's list title. */
+.titleRow h1 { font-size: var(--ds-text-display-md-size); line-height: 1.25; font-weight: var(--ds-text-display-lg-weight); }
 .titleBack { grid-column: 1; grid-row: 1; height: 45px; }
 .titleRow :global(a) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ds-color-text-secondary); text-decoration: none; }
 .titleBack :global(svg) { transform: translateY(0.5px); }
@@ -171,9 +173,10 @@
 }
 .sectionHeader h2 {
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-heading-2-size);
-  line-height: var(--ds-text-heading-2-leading);
-  font-weight: var(--ds-text-heading-2-weight);
+  /* Section titles one step above card and row titles (heading-3, 18), 2026-12-25 user decision. */
+  font-size: var(--ds-text-heading-1-size);
+  line-height: var(--ds-text-heading-1-leading);
+  font-weight: var(--ds-text-heading-1-weight);
 }
 .section {
   display: flex;
@@ -196,7 +199,7 @@
 }
 .detailSkeleton { display: flex; flex-direction: column; gap: var(--ds-spacing-3); max-width: 720px; }
 .detailSkeleton div, .skeletonBody div { background: var(--ds-color-bg-muted); }
-.skeletonTitle { width: 60%; height: var(--ds-text-display-lg-size); }
+.skeletonTitle { width: 60%; height: var(--ds-text-display-md-size); }
 .skeletonMeta { width: 40%; height: var(--ds-text-body-sm-size); }
 .detailSkeleton > .skeletonBody { display: grid; gap: var(--ds-spacing-3); margin-top: var(--ds-spacing-8); background: none; }
 .skeletonBody div { height: var(--ds-text-body-md-size); }
