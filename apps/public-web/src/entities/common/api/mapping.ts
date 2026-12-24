@@ -18,7 +18,9 @@ type ApiContentReference = components["schemas"]["ContentReferenceResponseDto"];
 type ApiCategoryCount = components["schemas"]["CategoryCountResponseDto"];
 type ApiPerformance = components["schemas"]["PerformanceResponseDto"];
 type ApiSession = components["schemas"]["SessionResponseDto"];
-type ApiRelatedContent = components["schemas"]["RelatedContentResponseDto"];
+type ApiRelatedContent =
+  | components["schemas"]["RelatedContentDto"]
+  | components["schemas"]["RelatedContentResponseDto"];
 
 function mapApiPartialDate(date: ApiPartialDate): PartialDate {
   return { value: date.value, precision: date.precision };

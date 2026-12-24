@@ -105,6 +105,7 @@ apps/public-web/public/*
 !apps/profile/public/renewal/
 !apps/profile/public/renewal/**
 !apps/profile/public/robots.txt
+!apps/profile/public/llms.txt
 
 # Storybook build outputs
 .out

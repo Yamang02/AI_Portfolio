@@ -1,5 +1,6 @@
 import { Building2, IdCard } from 'lucide-react';
 import type { Activity } from '@/entities/activity';
+import { relatedContentHref } from '@/entities/common';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
@@ -37,7 +38,7 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
         <Markdown headingPrefix="overview-">{activity.description}</Markdown></div></Section>}
       {activity.sessions.length > 0 && <Sessions sessions={activity.sessions} />}
       {activity.related.length > 0 && <Section id="related" title="관련 콘텐츠"><TimelineList items={activity.related.map((item) => ({
-        href: `/${item.kind === 'project' ? 'projects' : item.kind}/${encodeURIComponent(item.publicId)}`,
+        href: relatedContentHref(item),
         title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
         content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
       }))} /></Section>}

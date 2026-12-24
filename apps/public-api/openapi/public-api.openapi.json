@@ -691,7 +691,10 @@
           "kind": {
             "enum": [
               "project",
-              "writing"
+              "writing",
+              "teaching",
+              "activity",
+              "event"
             ],
             "type": "string"
           },
@@ -1454,7 +1457,15 @@
           "coverUrl": {
             "type": "string"
           },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
           "excerpt": {
+            "type": "string"
+          },
+          "kdcCode": {
+            "description": "KDC three-digit class code.",
             "type": "string"
           },
           "publicId": {
@@ -1502,6 +1513,10 @@
               "essay",
               "note"
             ],
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
             "type": "string"
           }
         },

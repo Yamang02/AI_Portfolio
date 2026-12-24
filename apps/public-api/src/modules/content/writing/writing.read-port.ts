@@ -36,7 +36,7 @@ export interface WritingSummaryReadModel {
 }
 
 export interface WritingRelatedReadModel {
-  readonly kind: 'project' | 'writing';
+  readonly kind: 'project' | 'writing' | 'teaching' | 'activity' | 'event';
   readonly publicId: string;
   readonly title: string;
 }

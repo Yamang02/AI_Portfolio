@@ -1,0 +1,13 @@
+# 이정준 (Lee Jeongjun) — 야망솔루션 대표
+
+> 야망솔루션 대표 이정준의 소개 페이지입니다. 교육자, 개발자, 아티스트, 창업가로서의 이야기를 담았습니다.
+
+## 소개
+이정준은 야망솔루션 대표로, 웹 개발과 AI 활용 교육을 합니다. 바이브코딩 강의와 개발 외주가 가능합니다.
+
+## 주요 페이지
+- [프로필](https://www.yamang02.com/): 소개 페이지
+- [Profile (English)](https://www.yamang02.com/en/): English introduction page
+- [야망록](https://portfolio.yamang02.com/): 이력, 프로젝트, 글을 모은 아카이브
+- [이력](https://portfolio.yamang02.com/resume): 경력, 학력, 활동
+- [글](https://portfolio.yamang02.com/writing): 기술 글, 개발 일지, 수필, 메모
