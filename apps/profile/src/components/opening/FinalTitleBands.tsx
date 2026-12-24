@@ -75,7 +75,7 @@ export function FinalTitleBands({ readyTitleIds, accessibleLabel, immediate = fa
               width: `${OPENING_FRAME_LAYOUT.widthPercent}%`,
             }}
           >
-            <div className="hero-depth absolute inset-0" data-depth={band.id}>
+            <div className="absolute inset-0" data-depth={band.id}>
               {readyTitleIds.includes(band.id) ? (
                 <img
                   alt=""
