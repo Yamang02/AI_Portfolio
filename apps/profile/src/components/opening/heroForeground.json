@@ -1,0 +1,7 @@
+{
+  "source": "hero-hand-phone.png",
+  "output": "hero-foreground-strip.webp",
+  "sourceSize": 1254,
+  "stripTopRow": 583,
+  "stripBottomRow": 659
+}

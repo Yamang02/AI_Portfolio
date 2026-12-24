@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { OPENING_BAND_LAYOUT, OPENING_FRAME_LAYOUT } from './bandLayout';
 import { getOpeningAssetUrl } from './openingAssets';
 import { OPENING_TEMPO } from './openingTimeline';
@@ -23,16 +23,34 @@ export async function decodeFinalTitleImages(signal: AbortSignal): Promise<reado
 interface FinalTitleBandsProps {
   readonly readyTitleIds: readonly FinalTitleBandId[];
   readonly accessibleLabel: string;
+  /** Show both titles at once (reduced motion, or the visitor already scrolled past the opening). */
+  readonly immediate?: boolean;
+  /** Called once both titles are shown: the moment the final Hero layout may take over. */
+  readonly onComplete?: () => void;
 }
 
-export function FinalTitleBands({ readyTitleIds, accessibleLabel }: FinalTitleBandsProps) {
-  const [isTopVisible, setIsTopVisible] = useState(false);
-  const [isBottomVisible, setIsBottomVisible] = useState(false);
+export function FinalTitleBands({ readyTitleIds, accessibleLabel, immediate = false, onComplete }: FinalTitleBandsProps) {
+  const [isTopVisible, setIsTopVisible] = useState(immediate);
+  const [isBottomVisible, setIsBottomVisible] = useState(immediate);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
   const bands = OPENING_BAND_LAYOUT.filter(band => (
     (band.id === 'top' && isTopVisible) || (band.id === 'bottom' && isBottomVisible)
   ));
 
   useEffect(() => {
+    if (isBottomVisible) {
+      onCompleteRef.current?.();
+    }
+  }, [isBottomVisible]);
+
+  useEffect(() => {
+    if (immediate) {
+      setIsTopVisible(true);
+      setIsBottomVisible(true);
+      return;
+    }
+
     const { topDelayMs, bottomDelayMs } = OPENING_TEMPO.finalTitles;
     const topTimeout = window.setTimeout(() => setIsTopVisible(true), topDelayMs);
     const bottomTimeout = window.setTimeout(() => setIsBottomVisible(true), bottomDelayMs);
@@ -41,7 +59,7 @@ export function FinalTitleBands({ readyTitleIds, accessibleLabel }: FinalTitleBa
       window.clearTimeout(topTimeout);
       window.clearTimeout(bottomTimeout);
     };
-  }, []);
+  }, [immediate]);
 
   return (
     <>
@@ -57,22 +75,24 @@ export function FinalTitleBands({ readyTitleIds, accessibleLabel }: FinalTitleBa
               width: `${OPENING_FRAME_LAYOUT.widthPercent}%`,
             }}
           >
-            {readyTitleIds.includes(band.id) ? (
-              <img
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-fill"
-                decoding="async"
-                height={Math.round(1280 * band.heightPercent / OPENING_FRAME_LAYOUT.widthPercent)}
-                loading="eager"
-                src={getTitleUrl(band.id)}
-                width={1280}
-              />
-            ) : (
-              <span className="flex size-full items-center justify-center font-headline text-[clamp(0.75rem,3vw,2rem)] font-semibold tracking-[0.15em] text-white">
-                {FINAL_TITLES[band.id]}
-              </span>
-            )}
+            <div className="hero-depth absolute inset-0" data-depth={band.id}>
+              {readyTitleIds.includes(band.id) ? (
+                <img
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-fill"
+                  decoding="async"
+                  height={Math.round(1280 * band.heightPercent / OPENING_FRAME_LAYOUT.widthPercent)}
+                  loading="eager"
+                  src={getTitleUrl(band.id)}
+                  width={1280}
+                />
+              ) : (
+                <span className="flex size-full items-center justify-center font-headline text-[clamp(0.75rem,3vw,2rem)] font-semibold tracking-[0.15em] text-white">
+                  {FINAL_TITLES[band.id]}
+                </span>
+              )}
+            </div>
           </div>
         ))}
       </div>

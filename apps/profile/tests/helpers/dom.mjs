@@ -25,9 +25,10 @@ export function createDom({ html = '<div id="root"></div>', url = 'http://localh
     constructor(callback, options) {
       this.callback = callback;
       this.options = options;
+      this.targets = [];
       intersections.push(this);
     }
-    observe() {}
+    observe(target) { this.targets.push(target); }
     disconnect() { this.disconnected = true; }
     emit(entry) { this.callback([entry]); }
   }
