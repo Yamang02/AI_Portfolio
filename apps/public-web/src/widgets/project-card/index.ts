@@ -1,2 +1,2 @@
 export { ProjectCard } from './ProjectCard';
-export { FeaturedProjects } from './FeaturedProjects';
+export { FeaturedProjects, ProjectRows } from './FeaturedProjects';
