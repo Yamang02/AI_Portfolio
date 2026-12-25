@@ -18,13 +18,13 @@ test('resume header places the introduction and contact links in the intended or
   for (const address of await page.locator('[class*="printAddress"]').all()) await expect(address).toBeHidden();
   const summary = page.locator('[class*="summary"]').first();
   const [contactBox, summaryBox] = await Promise.all([contacts.boundingBox(), summary.boundingBox()]);
-  if (narrow) expect(contactBox!.y).toBeGreaterThan(summaryBox!.y + summaryBox!.height);
+  expect(summaryBox!.y).toBeGreaterThan(contactBox!.y + contactBox!.height);
   const entries = links;
   if (narrow) {
     for (let index = 1; index < await entries.count(); index++) {
       const [before, after] = await Promise.all([entries.nth(index - 1).boundingBox(), entries.nth(index).boundingBox()]);
-      if (Math.abs(before!.y - after!.y) < 1) expect(Math.abs(after!.x - before!.x - before!.width - 16)).toBeLessThanOrEqual(1);
-      else expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(48);
+      expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after!.x - before!.x - before!.width - 12)).toBeLessThanOrEqual(1);
     }
   }
   let commonFontSize = '';
@@ -61,36 +61,27 @@ test('resume header places the introduction and contact links in the intended or
   await expect(contacts.getByText('(yamang02.com)', { exact: false })).toBeVisible();
 });
 
-test('resume header aligns its columns at wide widths and stacks the introduction at narrow widths', async ({ page }) => {
+test('resume header centers the identity and links, with the summary block centered and its text left', async ({ page }) => {
   await page.goto('/resume');
   const contacts = page.locator('[class*="links"]').first();
   const name = page.locator('main h2').first();
-  const headline = name.locator('..').locator('p');
   const avatar = page.locator('[class*="avatar"]');
   const summary = page.locator('[class*="summary"]').first();
-  const tableHeader = page.locator('main section').first().locator('[class*="columnHeader"]').first();
-  const organizationColumn = tableHeader.locator('> span').nth(2);
+  const centerX = (box: { x: number; width: number }) => box.x + box.width / 2;
 
-  for (const width of [1440, 1024]) {
+  for (const width of [1440, 1024, 800, 375]) {
     await page.setViewportSize({ width, height: 1000 });
-    const [identityBox, nameBox, headlineBox, contactBox, summaryBox, avatarBox, organizationBox] = await Promise.all([
-      name.locator('..').boundingBox(), name.boundingBox(), headline.boundingBox(), contacts.boundingBox(), summary.boundingBox(), avatar.boundingBox(), organizationColumn.boundingBox(),
+    const [nameBox, contactBox, summaryBox, avatarBox] = await Promise.all([
+      name.boundingBox(), contacts.boundingBox(), summary.boundingBox(), avatar.boundingBox(),
     ]);
-    expect(Math.abs(contactBox!.x - organizationBox!.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(nameBox!.x - avatarBox!.x - avatarBox!.width - 32)).toBeLessThanOrEqual(2);
-    expect(identityBox!.x + identityBox!.width).toBeLessThanOrEqual(contactBox!.x);
-    expect(summaryBox!.x + summaryBox!.width).toBeLessThanOrEqual(contactBox!.x);
-    expect(summaryBox!.y - (headlineBox!.y + headlineBox!.height)).toBeLessThanOrEqual(20);
-  }
-
-  for (const width of [800, 375]) {
-    await page.setViewportSize({ width, height: 1000 });
-    const [summaryBox, avatarBox, contactBox] = await Promise.all([
-      summary.boundingBox(), avatar.boundingBox(), contacts.boundingBox(),
-    ]);
-    expect(summaryBox!.y).toBeGreaterThan(avatarBox!.y + avatarBox!.height);
-    expect(Math.abs(summaryBox!.x - avatarBox!.x)).toBeLessThanOrEqual(1);
-    expect(contactBox!.y).toBeGreaterThan(summaryBox!.y + summaryBox!.height);
+    expect(Math.abs(centerX(avatarBox!) - centerX(nameBox!))).toBeLessThanOrEqual(1);
+    expect(Math.abs(centerX(contactBox!) - centerX(avatarBox!))).toBeLessThanOrEqual(1);
+    expect(Math.abs(centerX(summaryBox!) - centerX(avatarBox!))).toBeLessThanOrEqual(1);
+    expect(avatarBox!.y + avatarBox!.height).toBeLessThanOrEqual(nameBox!.y);
+    expect(summaryBox!.y).toBeGreaterThan(contactBox!.y + contactBox!.height);
+    await expect(summary).toHaveCSS('text-align', 'left');
+    const linkBoxes = await Promise.all((await contacts.locator(':scope > a').all()).map((link) => link.boundingBox()));
+    for (const box of linkBoxes) expect(Math.abs(box!.y - linkBoxes[0]!.y)).toBeLessThanOrEqual(1);
   }
 });
 
