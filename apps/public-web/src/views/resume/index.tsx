@@ -9,7 +9,8 @@ import { byStartAscending, formatPeriod, LIST_PERIOD, titleWithinEvent } from '@
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
 import { DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { AssetMedia, shareImageUrl } from '@/shared/media';
-import { FeaturedProjects } from '@/widgets/project-card';
+import type { CategoryCount } from '@/entities/common';
+import { FeaturedProjects, TechLine } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -187,6 +188,7 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period, LIST_PERIOD)}</span>}
             <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
+            {row.technologies && row.technologies.length > 0 && <TechLine names={row.technologies} />}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
@@ -197,10 +199,12 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
   );
 }
 
-export function Resume({ data, animateTitle = true, featuredProjects }: Readonly<{
+export function Resume({ data, animateTitle = true, featuredProjects, technologies }: Readonly<{
   data: ResumePage;
   animateTitle?: boolean;
   featuredProjects?: readonly Project[];
+  /** 개발 page: the technologies most projects use, each linking to the filtered project list. */
+  technologies?: readonly CategoryCount[];
 }>) {
   const timelineSections = data.timelineSections
     ?? (data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : []);
@@ -245,11 +249,12 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               <div className={styles.identity}>
                 <p className={styles.roleTitle} aria-hidden={topLine ? undefined : true}>{topLine || '\u00a0'}</p>
                 <h2>{data.name}</h2>{data.page === 'timeline' && <p className={styles.headline}>{data.headline}</p>}
+                {/* External links belong to the person: one row under the tagline, on the name's left edge, no visible label (2026-12-25 user decision). */}
+                <ResumeContact links={data.links} title="외부 링크" className={styles.identityLinks} />
               </div>
               <p className={styles.summary}>{data.summary}</p>
             </div>
           </div>
-          <ResumeContact links={data.links} title="외부 링크" className={styles.headerLinks} />
         </div>
         <div className={styles.navigationLine}><nav aria-label="이력 페이지" className={styles.navigation}>
           <Link href={pages[0].href} aria-current={data.page === 'timeline' ? 'page' : undefined}>활동 이력</Link>
@@ -281,6 +286,11 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         className={styles.year} key={section.id}>
         {section.groups.map((group, i) => <Group key={i} group={group} />)}
       </YearGroup>)}</Section>}
+      {data.page === 'developer' && technologies && technologies.length > 0 && <Section title="주로 쓰는 기술">
+        <ul className={styles.stack} aria-label="주로 쓰는 기술">{technologies.map((technology) => <li key={technology.id}>
+          <Link href={`/projects?technology=${encodeURIComponent(technology.id)}`}>{technology.name}<span className={styles.stackCount}
+            aria-label={`프로젝트 ${technology.count}개`}>{technology.count}</span></Link></li>)}</ul>
+      </Section>}
       {visibleSections.map((section) => {
         if (data.page === 'timeline' || data.showTimelineFallback) return null;
         const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'entrepreneur-projects';

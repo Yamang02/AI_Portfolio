@@ -7,6 +7,7 @@ import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
 import { DefaultThumbnail, KIND_ICONS } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
+import { TechLine } from './TechLine';
 import styles from './project-card.module.css';
 
 type ProjectCardProps = Readonly<{
@@ -39,7 +40,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
           {period && <span className={styles.period}>{period}</span>}
         </div>
         <p className={styles.summary}>{project.summary}</p>
-        {/* No technology chips on cards (2026-12-25 user decision): list filters and the detail page carry them. */}
+        <TechLine names={project.technologies} />
       </div>
     </CardLink>
   </article>;
