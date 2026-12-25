@@ -1,4 +1,8 @@
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-spacing-6); }
+.grid .summary { min-height: 0; -webkit-line-clamp: 1; line-clamp: 1; font-size: var(--ds-text-body-sm-size); }
+.grid .titleLine { flex-direction: column; align-items: flex-start; gap: 2px; }
+.grid .titleLine > .period { margin-left: 0; font-size: var(--ds-text-caption-size); }
+.grid .titleLine > .cardTitle { width: 100%; font-size: var(--ds-text-body-md-size); }
 .card { min-width: 0; }
 .rows { display: flex; flex-direction: column; }
 .rows .card { padding: var(--ds-spacing-3) 0; border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
@@ -58,7 +62,7 @@
 @media (prefers-reduced-motion: reduce) {
   .titleText { animation: none !important; }
 }
-@media (max-width: 639px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-spacing-6) var(--ds-spacing-3); } .grid .summary { display: none; } }
 
 /* Third layer of a card: technologies at caption size, below summary (primary) and period (secondary). */
 .chips > * { font-size: var(--ds-text-caption-size); line-height: 20px; }
