@@ -22,9 +22,10 @@ html { color-scheme: light dark; }
 /* Layout (2026-12-25 user decision, design system §3): every screen is one 720 column; at 1280+ quiet rails
    (분류 on lists, 목차 on details) sit 48 outside it. Below 1280 the rails open from buttons. */
 :root { --layout-column: 720px; --layout-rail: 200px; --layout-rail-gap: 48px; }
-html { scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; overflow-x: clip; }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--ds-color-bg-base);
   color: var(--ds-color-text-primary);
   font-family: var(--ds-font-sans);
