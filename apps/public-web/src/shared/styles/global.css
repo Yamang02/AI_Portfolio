@@ -19,8 +19,9 @@
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
 html { color-scheme: light dark; }
-/* Layout (2026-12-25 user decision, design system §3): every screen is one 720 column; at 1280+ quiet rails
-   (분류 on lists, 목차 on details) sit 48 outside it. Below 1280 the rails open from buttons. */
+/* Layout (2026-12-25 user decision, design system §6): body is one 720 column;
+   lists get a left 분류 rail at 1280+, details a left metadata rail at 1024+
+   and a right toc rail at 1360+. Below those widths rails open from buttons. */
 :root { --layout-column: 720px; --layout-rail: 200px; --layout-rail-gap: 48px; }
 html { scrollbar-gutter: stable; overflow-x: clip; }
 body {

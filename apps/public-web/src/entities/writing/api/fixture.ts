@@ -8,7 +8,7 @@ export const writings: readonly Writing[] = [
     type: "article",
     title: "아카이브 만들기",
     summary: "작은 기록의 연결",
-    body: "## 시작\n기록을 연결합니다.",
+    body: "## 시작\n기록을 연결합니다.\n\n### 세부\n자세히 연결합니다.\n\n## 마무리\n마무리합니다.",
     publishedAt: "2024-05-01",
     kdcCode: "004.73",
     createdAt: "2024-04-20",

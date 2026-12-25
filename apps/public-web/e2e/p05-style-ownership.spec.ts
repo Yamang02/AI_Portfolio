@@ -35,6 +35,8 @@ test('P05: icon slot sizes and selected rail markers render at their owned value
 
   await page.goto('/projects/archive');
   if (testInfo.project.name === 'wide') {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/projects/archive');
     const toc = page.getByRole('complementary', { name: '목차' });
     await expectRailMarker(toc.locator('[aria-current]').first());
   } else {

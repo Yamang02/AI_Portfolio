@@ -34,6 +34,7 @@ test('component states, loading and frame spacing', async ({ page }) => {
 
 test('contents follows scrolling and stays expanded on wide screens', async ({ page }, testInfo) => {
   if (testInfo.project.name !== 'wide') return;
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/archive');
   const toc = page.getByRole('navigation', { name: '목차 항목' }).first();
   await page.locator('main').evaluate((main) => {
@@ -41,8 +42,8 @@ test('contents follows scrolling and stays expanded on wide screens', async ({ p
     spacer.style.height = '1200px';
     main.append(spacer);
   });
-  await page.locator('#related').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 100));
-  await expect(toc.getByRole('link', { name: '관련 콘텐츠' })).toHaveAttribute('aria-current', 'location');
+  await page.locator('#featured-writings').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 100));
+  await expect(toc.getByRole('link', { name: '대표 글' })).toHaveAttribute('aria-current', 'location');
   await page.locator('#overview-구조').evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 100));
   await expect(toc.getByRole('link', { name: '구조' })).toHaveAttribute('aria-current', 'location');
   await expect(page.getByRole('button', { name: /목차 접기|목차 펼치기/ })).toHaveCount(0);

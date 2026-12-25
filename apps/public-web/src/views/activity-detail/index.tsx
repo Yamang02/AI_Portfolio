@@ -3,7 +3,7 @@ import { relatedContentHref } from '@/entities/common';
 import { EventLink } from '@/features/event';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, TimelineList } from '@/shared/ui';
+import { CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, InfoRows, Section, TimelineList } from '@/shared/ui';
 import { ResourceLinks } from '@/shared/media';
 import { Sessions } from './Sessions';
 import { activitySections } from './toc';
@@ -17,11 +17,10 @@ export function ActivityDetail({ activity }: Readonly<{ activity: Activity }>) {
   const sections = activitySections(activity);
   const back = <div className={styles.back}><ActivityBack publicId={activity.publicId} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoLines}>
-      {/* Values only, in a fixed order: organizations, then roles after a gap (2026-12-25 user decision). */}
-      {activity.organizations.map((item) => <span key={item.id}>{item.name}</span>)}
-      {activity.roles.map((item, index) => <span key={item} className={index === 0 && activity.organizations.length > 0 ? detailStyles.infoGroupStart : undefined}>{item}</span>)}
-    </div> },
+    { label: '속성', content: (activity.organizations.length > 0 || activity.roles.length > 0) && <InfoRows rows={[
+      ...(activity.organizations.length ? [{ label: '기관', value: activity.organizations.map((item) => item.name).join(' · ') }] : []),
+      ...(activity.roles.length ? [{ label: '역할', value: activity.roles.join(' · ') }] : []),
+    ]} /> },
     { label: '실적', content: (activity.performance.count != null || activity.performance.hours != null) && <div className={styles.performance}>
       {activity.performance.count != null && <span>{activity.performance.count}회</span>}
       {activity.performance.hours != null && <span>{activity.performance.hours}시간</span>}

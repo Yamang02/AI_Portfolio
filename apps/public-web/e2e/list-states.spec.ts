@@ -95,10 +95,9 @@ test('포인터에 따른 선택지 높이와 패널 글자 및 아이콘 단계
   await page.getByRole('button', { name: /^정렬:/ }).click();
   await expect(page.locator('[popover]:popover-open button').first()).toHaveCSS('min-height', rowHeight);
   await page.goto('/projects/archive');
-  if (testInfo.project.name === 'narrow') {
-    await page.evaluate(() => window.scrollTo(0, 500));
-    await page.getByRole('button', { name: '목차 열기' }).click();
-  }
+  // Toc rail only at 1360+; wide (1280) and narrow both use the sheet.
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.getByRole('button', { name: '목차 열기' }).click();
   await expect(page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true }).getByRole('link').first())
     .toHaveCSS('min-height', rowHeight);
 });
