@@ -17,6 +17,8 @@
 .row { --writing-thumbnail-height: 90px; }
 .row :global([class*="content"]) { position: relative; }
 .band h2 { font-size: var(--ds-text-heading-3-size); line-height: var(--ds-text-heading-3-leading); font-weight: var(--ds-text-heading-3-weight); }
+.textOnly .writingSummary { padding-right: 0; }
+.textOnly .publishedAt { position: static; align-self: flex-end; }
 @media (max-width: 639px) {
   .row { --writing-thumbnail-height: 56px; }
   .writingSummary { padding-right: 84px; }

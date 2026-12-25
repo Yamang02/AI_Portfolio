@@ -4,7 +4,7 @@ import { Star, User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
-import { formatPeriod } from '@/shared/lib/format';
+import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
 import { Chip, DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
@@ -27,7 +27,7 @@ function CardLink({ href, restoreList, children }: Readonly<{ href: string; rest
 export function ProjectCard({ project, featured = false, restoreList = false }: ProjectCardProps) {
   const shown = project.technologies.slice(0, CARD_TECHNOLOGY_LIMIT);
   const hidden = project.technologies.slice(CARD_TECHNOLOGY_LIMIT);
-  const period = formatPeriod(project.period);
+  const period = formatPeriod(project.period, LIST_PERIOD);
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
@@ -47,10 +47,11 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
         </div>}
         <CardTitle title={project.title} />
         <p className={styles.summary}>{project.summary}</p>
-        {shown.length > 0 && <div className={styles.chips}>
+        {/* The chip line is always reserved so cards without technologies keep the same rhythm (2026-12-24). */}
+        <div className={styles.chips} aria-hidden={shown.length === 0 ? true : undefined}>
           {shown.map((technology) => <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}
           {hidden.length > 0 && <Chip variant="badge" kind="technology" title={hidden.join(', ')}>{`+${hidden.length}`}</Chip>}
-        </div>}
+        </div>
       </div>
     </CardLink>
   </article>;

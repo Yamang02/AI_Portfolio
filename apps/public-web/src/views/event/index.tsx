@@ -22,7 +22,7 @@ export async function EventContent({ event, dismiss = 'back' }: Readonly<{
     {event.activities.length > 0 && <ModalSection title="이 행사의 활동">
       <TimelineList items={byStartAscending(event.activities).map((item) => {
         const conversation = item.kind === 'teaching' && isConversationTeaching(item.roles);
-        const kindLabel = item.kind !== 'teaching' ? '활동' : conversation ? '멘토링·코칭·심사' : '강의';
+        const kindLabel = item.kind !== 'teaching' ? '활동' : conversation ? '멘토링' : '강의';
         const Icon = KIND_ICONS[item.kind === 'activity' ? 'activity' : conversation ? 'conversation' : 'teaching'];
         const period = formatPeriod(item.period);
         const showPeriod = period !== formatPeriod(event.period);

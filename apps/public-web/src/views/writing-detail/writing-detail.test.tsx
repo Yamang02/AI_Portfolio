@@ -46,7 +46,9 @@ describe('Writing publication metadata', () => {
     }));
     expect(html).toContain('004.73 · 컴퓨터과학');
     expect(html).toContain('>컴퓨터과학<');
-    expect(html).toContain('생성 2024.04.20 · 수정 2024.05.02');
+    expect(html).toContain('<h2>수정일</h2>');
+    expect(html).toContain('2024.05.02');
+    expect(html).not.toContain('생성');
   });
 
   it('lists the series in the panel with the current writing marked', async () => {

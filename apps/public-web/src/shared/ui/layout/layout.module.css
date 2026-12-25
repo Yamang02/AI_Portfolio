@@ -1,5 +1,5 @@
 .page {
-  max-width: 1280px;
+  max-width: calc(var(--layout-column) + 2 * var(--ds-spacing-6));
   margin: auto;
   padding: var(--ds-spacing-10) var(--ds-spacing-6) 0;
 }
@@ -117,34 +117,40 @@
   font-weight: var(--ds-text-body-md-weight);
   font-variant-numeric: tabular-nums;
 }
-.detailInfo { grid-column: 1; grid-row: 2; min-width: 0; margin-top: var(--ds-spacing-6); }
-.detailInfo > div { height: 100%; }
+.detailInfo { display: contents; }
+.detailInfo > div { display: contents; }
+.detailInfo [data-slot='info'] { grid-column: 1; grid-row: 2; min-width: 0; margin-top: var(--ds-spacing-6); }
+.detailInfo [data-slot='toc'] { grid-column: 1; grid-row: 4; min-width: 0; }
 .titleRow { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
 .titleRow h1 { grid-column: 2; margin: 0; }
+/* IA hierarchy (2026-12-25 user decision): an item's title sits one step below its area's list title. */
+.titleRow h1 { font-size: var(--ds-text-display-md-size); line-height: 1.25; font-weight: var(--ds-text-display-lg-weight); }
 .titleBack { grid-column: 1; grid-row: 1; height: 45px; }
 .titleRow :global(a) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ds-color-text-secondary); text-decoration: none; }
 .titleBack :global(svg) { transform: translateY(0.5px); }
 .titleRow :global(a:hover), .titleRow :global(a:focus-visible) { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .titleRow :global(a:focus-visible) { outline: 2px solid var(--ds-color-action-primary-default); outline-offset: -2px; }
-@media (min-width: 1024px) {
-  .detailGrid { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 48px; align-items: stretch; }
-  .detailintro, .detailsections { grid-column: 1; }
-  .detailInfo { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.detailsections { grid-row: 3; }
+@media (min-width: 1280px) {
+  /* The 720 column stays centred; the toc rail hangs into the right margin. */
+  .detailGrid { grid-template-columns: minmax(0, 1fr) var(--layout-rail); column-gap: var(--layout-rail-gap); align-items: stretch;
+    width: calc(100% + var(--layout-rail) + var(--layout-rail-gap)); margin-right: calc(-1 * (var(--layout-rail) + var(--layout-rail-gap))); }
+  .detailInfo [data-slot='toc'] { grid-column: 2; grid-row: 1 / span 3; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1024px) {
   .titleRow { display: block; }
   .titleRow h1 { margin: 0; }
   .titleBack { position: absolute; top: 0; left: -44px; }
   .titleRow :global(a) { justify-content: flex-end; padding-right: calc(var(--ds-spacing-2) * 2); }
 }
-@media (max-width: 1359px) {
+@media (max-width: 1023px) {
   .detailintro :global(header) > :global([class*="metadata"]) { margin-left: 44px; }
 }
 .titleBlock { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .eyebrow { display: flex; align-items: center; min-width: 0; margin-left: 44px; }
 .eyebrowContent { min-width: 0; overflow: hidden; }
 .eyebrowBack, .eyebrowNarrowOnly { display: none; }
-@media (min-width: 1360px) { .eyebrow { margin-left: 0; } }
+@media (min-width: 1024px) { .eyebrow { margin-left: 0; } }
 @media (max-width: 639px) {
   .eyebrow, .eyebrowNarrowOnly { display: flex; margin-left: 0; }
   .eyebrowBack { display: inline-flex; flex: none; }
@@ -171,9 +177,10 @@
 }
 .sectionHeader h2 {
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-heading-2-size);
-  line-height: var(--ds-text-heading-2-leading);
-  font-weight: var(--ds-text-heading-2-weight);
+  /* Section titles one step above card and row titles (heading-3, 18), 2026-12-25 user decision. */
+  font-size: var(--ds-text-heading-1-size);
+  line-height: var(--ds-text-heading-1-leading);
+  font-weight: var(--ds-text-heading-1-weight);
 }
 .section {
   display: flex;
@@ -194,3 +201,9 @@
 @media (max-width: 639px) {
   .list > div:first-child { margin-bottom: 6px; }
 }
+.detailSkeleton { display: flex; flex-direction: column; gap: var(--ds-spacing-3); max-width: 720px; }
+.detailSkeleton div, .skeletonBody div { background: var(--ds-color-bg-muted); }
+.skeletonTitle { width: 60%; height: var(--ds-text-display-md-size); }
+.skeletonMeta { width: 40%; height: var(--ds-text-body-sm-size); }
+.detailSkeleton > .skeletonBody { display: grid; gap: var(--ds-spacing-3); margin-top: var(--ds-spacing-8); background: none; }
+.skeletonBody div { height: var(--ds-text-body-md-size); }

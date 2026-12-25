@@ -1,5 +1,5 @@
 import { Music, Play } from 'lucide-react';
-import { cloudinaryPosterUrl, mediaKindFromUrl, mediaMimeType } from './media-type';
+import { cloudinaryPosterUrl, cloudinarySizedUrl, mediaKindFromUrl, mediaMimeType } from './media-type';
 import styles from './media.module.css';
 
 type AssetMediaPresentation = 'cover' | 'thumbnail' | 'inline';
@@ -17,7 +17,7 @@ export function AssetMedia({ url, label, className, presentation = 'inline' }: P
     const poster = cloudinaryPosterUrl(url);
     if (presentation === 'thumbnail') {
       return poster
-        ? <LetterboxFrame url={poster} label={label} className={className} />
+        ? <LetterboxFrame url={poster} label={label} className={className} presentation="thumbnail" />
         : <PlaceholderFrame label={label} className={className}><Play aria-hidden="true" /></PlaceholderFrame>;
     }
     return <video
@@ -39,18 +39,22 @@ export function AssetMedia({ url, label, className, presentation = 'inline' }: P
   if (presentation === 'inline') {
     if (kind === 'file') return <a href={url} target="_blank" rel="noopener noreferrer">{label ?? url}</a>;
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={[styles.inlineImage, className].filter(Boolean).join(' ')} src={url} alt={label ?? ''} />;
+    return <img className={[styles.inlineImage, className].filter(Boolean).join(' ')} src={url} alt={label ?? ''}
+      loading="lazy" decoding="async" />;
   }
-  return <LetterboxFrame url={url} label={label} className={className} />;
+  return <LetterboxFrame url={url} label={label} className={className} presentation={presentation} />;
 }
 
-function LetterboxFrame({ url, label, className }: Readonly<{ url: string; label?: string; className?: string }>) {
-  const backgroundImage = `url(${url})`;
-  return <div className={[styles.frame, className].filter(Boolean).join(' ')}
-    {...(label ? { role: 'img', 'aria-label': label } : {})}>
-    <div className={styles.backdrop} aria-hidden="true" style={{ backgroundImage }} />
-    <div className={styles.picture} style={{ backgroundImage }} />
-  </div>;
+// Contain on a flat bg-subtle frame: nothing is cropped and empty space is the same gray on every card
+// (2026-12-24 user decision, replacing the blurred backdrop). Thumbnails load lazily at card size.
+function LetterboxFrame({ url, label, className, presentation }: Readonly<{
+  url: string; label?: string; className?: string; presentation: 'cover' | 'thumbnail';
+}>) {
+  const thumbnail = presentation === 'thumbnail';
+  // eslint-disable-next-line @next/next/no-img-element
+  return <div className={[styles.frame, className].filter(Boolean).join(' ')}><img className={styles.picture}
+    src={cloudinarySizedUrl(url, thumbnail ? 800 : 1600)} alt={label ?? ''}
+    loading={thumbnail ? 'lazy' : 'eager'} decoding="async" /></div>;
 }
 
 function PlaceholderFrame({ label, className, children }: Readonly<{

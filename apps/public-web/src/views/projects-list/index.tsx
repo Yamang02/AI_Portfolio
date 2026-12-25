@@ -41,14 +41,20 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
     { key: 'technology', label: '기술', options: byUsage(result.categoryCounts.technology ?? []) },
   ];
   const featuredIds = new Set(featured.map((project) => project.publicId));
+  // With no conditions the 주요 프로젝트 band already shows the featured cards, so the list below shows the rest
+  // (2026-12-24 user decision). Any search or filter hides the band and lists every match again.
+  const bandShown = !hasConditions && featured.length > 0;
+  const rest = bandShown ? result.items.filter((item) => !featuredIds.has(item.publicId)) : result.items;
+  const items = rest.length > 0 ? rest : result.items;
+  const total = result.total - (result.items.length - items.length);
   return <ListLayout title={<MotionTitle title="프로젝트" />}
-    band={!hasConditions && featured.length > 0 && <div className={styles.featured}>
+    band={bandShown && <div className={styles.featured}>
       <Section title={<span className={styles.featuredTitle}>주요 프로젝트<Star size={20} aria-hidden="true" className={styles.featuredStar} /></span>}><FeaturedProjects projects={featured} /></Section>
     </div>}>
-    <ListControls query={query} config={config} categories={[]} filters={filters} total={result.total}
+    <ListControls query={query} config={config} categories={[]} filters={filters} total={total}
       overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
       <div className={styles.grid}>
-        {result.items.map((item) => <ProjectCard key={item.publicId} project={item}
+        {items.map((item) => <ProjectCard key={item.publicId} project={item}
           featured={featuredIds.has(item.publicId)} restoreList />)}
       </div>
     </ListControls>
