@@ -110,8 +110,8 @@ test('teaching rows reveal metadata in both views and preserve view query state'
   expect(metadataLabel!.width).toBeCloseTo(48, 0);
   const detail = panel.getByRole('link', { name: '상세 보기' });
   const [detailBox, panelBox] = await Promise.all([detail.boundingBox(), panel.boundingBox()]);
-  // The detail link starts where the panel's text starts: 24px in, under the title text (2026-12-25).
-  expect(Math.abs(detailBox!.x - panelBox!.x - 24)).toBeLessThanOrEqual(1);
+  // The detail link ends on the collapsed row's period edge: 18px chevron column + 12px gap in from the right (2026-12-25).
+  expect(Math.abs(panelBox!.x + panelBox!.width - 30 - detailBox!.x - detailBox!.width)).toBeLessThanOrEqual(1);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 
   if (testInfo.project.name === 'wide') {
@@ -130,7 +130,7 @@ test('teaching rows reveal metadata in both views and preserve view query state'
       expect(imageBox!.height).toBeCloseTo(135, 0);
       const detailLink = openPanel.getByRole('link', { name: '상세 보기' });
       const [linkBox, openPanelBox] = await Promise.all([detailLink.boundingBox(), openPanel.boundingBox()]);
-      expect(Math.abs(linkBox!.x - openPanelBox!.x - 24)).toBeLessThanOrEqual(1);
+      expect(Math.abs(openPanelBox!.x + openPanelBox!.width - 30 - linkBox!.x - linkBox!.width)).toBeLessThanOrEqual(1);
       if (view === 'table') {
         const yearGroups = page.locator('[role="rowgroup"]');
         const [headerBox, yearBox, rowBox] = await Promise.all([
