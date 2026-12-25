@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
 import { IconText } from './IconText';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
@@ -183,7 +183,90 @@ export function CategoryPanel({ children, open: controlledOpen, onOpenChange }: 
   );
 }
 
-type TocItem = Readonly<{ id: string; label: string }>;
+type TocItem = Readonly<{ id: string; label: string; level?: number }>;
+type TocBox = Readonly<{ top: number; height: number; x: number }>;
+
+/** One continuous rail line (2026-12-25 user decision): vertical at each
+ * heading depth, easing sideways in an S-curve where the depth changes —
+ * never a right-angle step or a horizontal connector. The active item's
+ * stretch of the same path is overdrawn in green. */
+function TocLinks({ items, current, onSelect }: Readonly<{
+  items: readonly TocItem[];
+  current: string;
+  onSelect: (id: string) => void;
+}>) {
+  const navRef = useRef<HTMLElement>(null);
+  const [boxes, setBoxes] = useState<readonly TocBox[]>([]);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const next = [...nav.querySelectorAll('a')].map((link) => ({
+        top: link.offsetTop,
+        height: link.offsetHeight,
+        x: (Number(link.dataset.level ?? 1) - 1) * 14 + 0.5,
+      }));
+      setBoxes((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [items]);
+  const totalHeight = boxes.length ? (boxes[boxes.length - 1]?.top ?? 0) + (boxes[boxes.length - 1]?.height ?? 0) : 0;
+  // x position of the line at height y: depth changes ease over a 16px
+  // window centred on the boundary between the two items.
+  const xAt = (y: number) => {
+    for (let i = 1; i < boxes.length; i += 1) {
+      const boundary = boxes[i]?.top ?? 0;
+      if (y < boundary - 8) return boxes[i - 1]?.x ?? 0.5;
+      if (y <= boundary + 8) {
+        const t = (y - (boundary - 8)) / 16;
+        const ease = t * t * (3 - 2 * t);
+        return (boxes[i - 1]?.x ?? 0.5) + ((boxes[i]?.x ?? 0.5) - (boxes[i - 1]?.x ?? 0.5)) * ease;
+      }
+    }
+    return boxes[boxes.length - 1]?.x ?? 0.5;
+  };
+  const path = (from: number, to: number) => {
+    if (to <= from) return '';
+    const points: string[] = [];
+    for (let y = from; y < to; y += 2) points.push(`${xAt(y).toFixed(2)},${y}`);
+    points.push(`${xAt(to).toFixed(2)},${to}`);
+    return `M${points.join(' L')}`;
+  };
+  const activeIndex = items.findIndex(({ id }) => id === current);
+  const activeBox = boxes[activeIndex];
+  return (
+    <nav aria-label="목차 항목" className={styles.tocLinks} ref={navRef}>
+      {boxes.length > 0 && (
+        <svg aria-hidden="true" className={styles.tocRail} width={Math.max(...boxes.map(({ x }) => x)) + 2} height={totalHeight}>
+          <path d={path(0, totalHeight)} className={styles.tocRailLine} />
+          {activeBox && (
+            <path
+              d={path(activeBox.top, activeBox.top + activeBox.height)}
+              className={styles.tocRailActive}
+            />
+          )}
+        </svg>
+      )}
+      {items.map(({ id, label, level = 1 }) => (
+        <a
+          key={id}
+          className={selection.railOption}
+          data-level={level}
+          style={{ '--toc-indent': `${(level - 1) * 14}px` } as CSSProperties}
+          href={`#${id}`}
+          aria-current={current === id ? 'location' : undefined}
+          onClick={() => onSelect(id)}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 
 export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
   const [open, setOpen] = useState(false);
@@ -200,21 +283,7 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, [items]);
-  const links = (
-    <nav aria-label="목차 항목" className={styles.tocLinks}>
-      {items.map(({ id, label }) => (
-        <a
-          key={id}
-          className={selection.railOption}
-          href={`#${id}`}
-          aria-current={current === id ? 'location' : undefined}
-          onClick={() => { setCurrent(id); setOpen(false); }}
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
-  );
+  const links = <TocLinks items={items} current={current} onSelect={(id) => { setCurrent(id); setOpen(false); }} />;
   if (items.length < 3) return null;
   return (
     <>

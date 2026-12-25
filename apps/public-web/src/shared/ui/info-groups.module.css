@@ -8,7 +8,23 @@
 .chips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .chips > * { max-width: 100%; }
 .chips :global(a), .chips :global(span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.divider { margin: var(--ds-spacing-6) 0; border: 0; border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default); }
-.tocGroup { position: sticky; top: var(--detail-toc-top); }
 .tocGroup h2 { margin: 0 0 var(--ds-spacing-2); color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); font-weight: 400; }
-@media (max-width: 1279px) { .tocGroup { position: static; } .tocGroup h2, .divider { display: none; } }
+/* 1024+: metadata is the left rail — label above value, no box.
+   Below that it collapses to the compact definition list above. */
+@media (min-width: 1024px) {
+  .groups { display: flex; flex-direction: column; gap: var(--ds-spacing-6); padding: 0; border: 0; }
+  .group { display: flex; flex-direction: column; gap: var(--ds-spacing-2); }
+  .group h2 { padding-top: 0; }
+}
+@media (max-width: 1359px) { .tocGroup h2 { display: none; } }
+
+/* 속성 rows: fixed label column, caption muted label + body-sm value.
+   Below 1024 they wrap inline as label+value pairs. */
+.rows { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--ds-spacing-2); align-items: baseline; }
+.row dt { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-caption-leading); font-weight: 400; }
+.row dd { margin: 0; min-width: 0; }
+@media (max-width: 1023px) {
+  .rows { flex-direction: row; flex-wrap: wrap; gap: 4px var(--ds-spacing-3); }
+  .row { display: inline-flex; gap: 6px; }
+}
