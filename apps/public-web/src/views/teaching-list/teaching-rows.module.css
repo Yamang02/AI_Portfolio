@@ -33,16 +33,18 @@
 .item [aria-expanded='true'] .chevron { transform: rotate(180deg); }
 /* The shared chevron is 18px: a matching column keeps it inside the right edge, 3px centers it on the 24px title line. */
 .row .chevron { margin-top: 3px; }
-/* Opened panel starts where the title text starts (16px icon + 8px gap) and stops short of the period column (2026-12-25). */
+/* Opened panel starts where the title text starts (16px icon + 8px gap); its text stops short of the period column, and
+   상세 보기 ends on the collapsed row's period edge (chevron column + gap in from the right) (2026-12-25 user decision). */
 .panel { margin: 0 0 16px; padding: 4px 0 0 24px; min-width: 0; }
-.panelContent { min-width: 0; max-width: 560px; }
+.panelContent { min-width: 0; }
+.panelContent > .description, .panelContent > .metadata { max-width: 560px; }
 .description { display: -webkit-box; overflow: hidden; margin: 0 0 12px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .metadata { display: grid; gap: 8px; margin: 0; }
 .metadataRow { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: start; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
 .metadataRow dt { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: 20px; font-weight: 400; }
 .metadataRow dd { min-width: 0; margin: 0; color: var(--ds-color-text-primary); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.detail { display: flex; width: fit-content; min-height: 32px; align-items: center; margin: 4px 0 0; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
+.detail { display: flex; width: fit-content; min-height: 32px; align-items: center; margin: 4px calc(18px + var(--ds-spacing-3)) 0 auto; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
 @media (max-width: 639px) {
   .row { grid-template-columns: minmax(0, 1fr) 18px; }
