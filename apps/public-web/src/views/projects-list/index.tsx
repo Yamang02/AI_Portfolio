@@ -1,11 +1,10 @@
-import { Star } from 'lucide-react';
 import { listFeaturedProjectsOrEmpty, listProjectMetadata, listProjects } from '@/entities/project/api';
 import { projectOptionLabel } from '@/entities/project/labels';
 import type { CategoryCount } from '@/entities/common';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ListControls, parseListQuery, type RawSearchParams } from '@/features/list-query';
-import { ListLayout, Section } from '@/shared/ui';
-import { FeaturedProjects, ProjectCard } from '@/widgets/project-card';
+import { ListLayout, Section, SectionHeader } from '@/shared/ui';
+import { ProjectGrid } from '@/widgets/project-card';
 import styles from './projects.module.css';
 
 function labelled(group: string, options: readonly CategoryCount[]): CategoryCount[] {
@@ -49,14 +48,14 @@ export async function ProjectsList({ searchParams }: Readonly<{ searchParams: Ra
   const total = result.total - (result.items.length - items.length);
   return <ListLayout title={<MotionTitle title="프로젝트" />}
     band={bandShown && <div className={styles.featured}>
-      <Section title={<span className={styles.featuredTitle}>주요 프로젝트<Star size={20} aria-hidden="true" className={styles.featuredStar} /></span>}><FeaturedProjects projects={featured} /></Section>
+      {/* The project page is the archive: 주요 is one row of the same three-column cards, without stars, and a
+          전체 프로젝트 header opens the rest (2026-12-25 user decision). 이력 stays the curated showcase. */}
+      <Section title="주요 프로젝트"><ProjectGrid projects={featured} /></Section>
+      <div className={styles.allHeader}><SectionHeader>전체 프로젝트</SectionHeader></div>
     </div>}>
     <ListControls query={query} config={config} categories={[]} filters={filters} total={total}
       overall={all.total} area="프로젝트가" ending={{ kind: 'all' }}>
-      <div className={styles.grid}>
-        {items.map((item) => <ProjectCard key={item.publicId} project={item}
-          featured={featuredIds.has(item.publicId)} restoreList />)}
-      </div>
+      <ProjectGrid projects={items} featuredIds={bandShown ? undefined : featuredIds} restoreList />
     </ListControls>
   </ListLayout>;
 }

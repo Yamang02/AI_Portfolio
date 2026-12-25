@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Star, User, Users } from 'lucide-react';
+import { Star } from 'lucide-react';
 import type { Project } from '@/entities/project';
-import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
-import { DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
+import { DefaultThumbnail, KIND_ICONS } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
+import { TechLine } from './TechLine';
 import styles from './project-card.module.css';
 
 type ProjectCardProps = Readonly<{
@@ -34,16 +34,13 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
         </span>}
       </div>
       <div className={styles.text}>
-        {(project.participation || period) && <div className={styles.meta}>
-          {project.participation && <IconText size="body-sm" className={styles.participation}
-            icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />}>
-            {participationLabels[project.participation]}
-          </IconText>}
+        {/* Title left, period at the line's right end; no participation line (2026-12-25 user decision, board 10). */}
+        <div className={styles.titleLine}>
+          <CardTitle title={project.title} />
           {period && <span className={styles.period}>{period}</span>}
-        </div>}
-        <CardTitle title={project.title} />
+        </div>
         <p className={styles.summary}>{project.summary}</p>
-        {/* No technology chips on cards (2026-12-25 user decision): list filters and the detail page carry them. */}
+        <TechLine names={project.technologies} />
       </div>
     </CardLink>
   </article>;

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getResumePage } from '@/entities/resume/api';
+import { listProjectMetadata } from '@/entities/project/api';
 import { Resume } from '@/views/resume';
 import { shareMetadata } from '@/shared/seo';
 
@@ -23,5 +24,15 @@ export default async function RolePage({ params }: Readonly<{ params: Promise<{ 
   if (role !== 'developer' && role !== 'educator' && role !== 'entrepreneur') notFound();
   const data = await getResumePage(role);
   if (!data) notFound();
-  return <Resume data={data} />;
+  return <Resume data={data} technologies={role === 'developer' ? await topTechnologies() : undefined} />;
+}
+
+/** The eight technologies most projects use (2026-12-25 user decision); the 개발 page goes on without them if the list fails. */
+async function topTechnologies() {
+  try {
+    const { categoryCounts } = await listProjectMetadata();
+    return [...(categoryCounts.technology ?? [])].sort((left, right) => right.count - left.count).slice(0, 8);
+  } catch {
+    return [];
+  }
 }
