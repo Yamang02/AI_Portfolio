@@ -100,8 +100,10 @@ function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<
 }>) {
   const career = row.kind === 'work' && Boolean(row.organization);
   const title = career ? { ...row, title: row.organization! } : row;
+  // Second line is "기관 · 역할" (or the issuer for 자격); the period sits at the title line's right end (2026-12-25 user decision).
   const organization = career || organizationColumn ? undefined : row.organization;
   const right = organizationColumn ? row.organization : row.role;
+  const subline = [organization, right].filter(Boolean).join(' · ');
   return (
     <div className={styles.row}>
       <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, mutedPeriod ? undefined : LIST_PERIOD)}</>}</span>
@@ -110,9 +112,8 @@ function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<
           <span className={styles.mobileLabel}>기록: </span><Kind kind={iconKind(row)} />
           <RowTitle row={title} />
         </div>
-        {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
+        {subline && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '기관·역할: '}</span>{subline}</span>}
       </div>
-      {right && <span className={styles.meta}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '역할: '}</span>{right}</span>}
       {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
         {row.projects.map((project) => <li key={project.href}>
           <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>

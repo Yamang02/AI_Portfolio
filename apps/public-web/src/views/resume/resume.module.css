@@ -120,13 +120,18 @@
 .chips > * { font-size: var(--ds-text-caption-size); line-height: 20px; }
 /* One 720 column (2026-12-25 user decision): the phone arrangement is the only arrangement. Rows stack
    (period, then title with the role inline, then highlights); only tab spacing still changes on phones. */
-.year { --year-row-ink-top-inset: 25.5px; }
+.year { --year-row-ink-top-inset: 12.5px; }
 .header { margin-top: -4px; }
 .columnHeader { display: none; }
 .mobileLabel { display: inline; }
 .careerRole { display: none; }
 .inlineRole { display: inline; }
-.row { grid-template-columns: 1fr; gap: var(--ds-spacing-2); }
+/* Rows (2026-12-25 user decision, board 10): title left, period at the title line's right end in muted figures;
+   the second line is 기관 · 역할 with linked projects right-aligned. Phones put the period just above the title. */
+.row { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-spacing-3); row-gap: 2px; align-items: start; }
+.row > .period { grid-column: 2; grid-row: 1; color: var(--ds-color-text-muted); line-height: 24px; white-space: nowrap; }
+.row > .rowBody { grid-column: 1; grid-row: 1 / span 2; }
+.row > .rowProjects { grid-column: 2; grid-row: 2; align-self: end; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px var(--ds-spacing-3); }
 /* 색인 rhythm (2026-12-25): rows inside the year timeline sit closer than career rows. */
 .year .row { padding: var(--ds-spacing-2) 0; }
 .rowProjects li { grid-template-columns: 1fr; gap: 0; }
@@ -145,7 +150,18 @@
 @media (min-width: 640px) {
   .avatar { width: 120px; height: 120px; }
 }
+@media (min-width: 640px) {
+  /* External links sit to the right of the name as a short column; the label is only for screen readers. */
+  .header { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-spacing-6); }
+  .header .headerLinks { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; }
+}
+.header .headerLinks > p:first-child { display: none; }
 @media (max-width: 639px) {
+  .year { --year-row-ink-top-inset: 11px; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .row > .period { grid-column: 1; grid-row: 1; font-size: var(--ds-text-caption-size); line-height: 16px; }
+  .row > .rowBody { grid-column: 1; grid-row: 2; }
+  .row > .rowProjects { grid-column: 1; grid-row: 3; }
   /* One underline-tab row on phones too (2026-12-24 user decision): 활동 이력 | 개발 교육 창업 fits 360px. */
   .navigation { gap: var(--ds-spacing-3); }
   .navigationLine { flex-direction: column; align-items: stretch; }
