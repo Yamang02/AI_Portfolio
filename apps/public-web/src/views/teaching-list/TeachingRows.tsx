@@ -45,7 +45,7 @@ function DisclosurePanel({ teaching }: Readonly<{
         </div>)}
       </dl>
       <ListDetailLink className={styles.detail} href={`/teaching/${encodeURIComponent(teaching.publicId)}`}>
-        상세 보기 <Chevron direction="right" />
+        상세 보기
       </ListDetailLink>
     </div>
   </div>;
