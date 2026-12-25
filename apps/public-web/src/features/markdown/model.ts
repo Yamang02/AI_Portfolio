@@ -74,16 +74,22 @@ export function markdownPlugin(options?: { prefix?: string }) {
   };
 }
 
-export function extractHeadings(markdown: string, prefix = ''): readonly { id: string; label: string }[] {
+export type HeadingItem = Readonly<{ id: string; label: string; level: number }>;
+
+/** Headings h2-h4 with relative levels: the shallowest depth present maps to
+ * baseLevel (1 for top-level body headings, 2 when nested under a section). */
+export function extractHeadings(markdown: string, prefix = '', baseLevel = 1): readonly HeadingItem[] {
   const tree = unified().use(remarkParse).use(remarkGfm).use(remarkDirective).parse(markdown) as Node;
   markdownPlugin({ prefix })(tree);
-  const result: { id: string; label: string }[] = [];
+  const found: { id: string; label: string; depth: number }[] = [];
   const visit = (node: Node) => {
-    if (node.type === 'heading' && (node.depth === 2 || node.depth === 3) && node.data?.hProperties?.id) {
-      result.push({ id: node.data.hProperties.id, label: nodeText(node) });
+    const depth = node.depth ?? 0;
+    if (node.type === 'heading' && depth >= 2 && depth <= 4 && node.data?.hProperties?.id) {
+      found.push({ id: node.data.hProperties.id, label: nodeText(node), depth });
     }
     node.children?.forEach(visit);
   };
   visit(tree);
-  return result;
+  const minDepth = found.length ? Math.min(...found.map(({ depth }) => depth)) : 2;
+  return found.map(({ id, label, depth }) => ({ id, label, level: baseLevel + depth - minDepth }));
 }

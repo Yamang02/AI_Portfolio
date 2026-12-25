@@ -478,7 +478,10 @@ async function measureRailStarts(page: Page, grammar: string, width: number) {
 
   if (grammar === 'detail') {
     const tocButton = page.getByRole('button', { name: /목차/ }).first();
-    if (width < 640 && await tocButton.count()) {
+    if (width < 1360 && width >= 640) {
+      // No toc rail below 1360 and the sheet button only shows after
+      // scrolling past the title; the rail marker is measured at 1440.
+    } else if (width < 640 && await tocButton.count()) {
       await tocButton.click();
       const dialog = page.getByRole('dialog', { name: '목차' });
       const tocOption = dialog.locator('a[aria-current="location"], a[aria-current="true"], [aria-current="page"]').first();

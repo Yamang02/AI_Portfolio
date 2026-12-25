@@ -153,7 +153,7 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     expect(Math.abs((titleBox!.y - shell!.y - shell!.height) - resumeOffset)).toBeLessThanOrEqual(2);
     expect(Math.abs(titleBox!.x - content!.x)).toBeLessThanOrEqual(1);
     await expect(page.getByRole('complementary', { name: '목차' })).toBeVisible();
-    const info = await page.locator('main [class*="detailInfo"]').boundingBox();
+    const info = await page.locator('main [data-slot="info"]').boundingBox();
     const tocGroup = page.locator('main [class*="tocGroup"]');
     const tocLabel = await tocGroup.getByRole('heading', { name: '목차' }).evaluate((element) => {
       const style = getComputedStyle(element);
@@ -170,10 +170,20 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
         })() };
     });
     expect(Math.abs(svgBox!.x + svgBox!.width - content!.x + 16)).toBeLessThanOrEqual(2);
-    expect(Math.abs(info!.x - content!.x - content!.width - 48)).toBeLessThanOrEqual(1);
+    // Metadata rail left of the body, toc rail right of it (2026-12-25).
+    expect(Math.abs(info!.x + info!.width + 48 - content!.x)).toBeLessThanOrEqual(1);
     expect(Math.abs(info!.width - 240)).toBeLessThanOrEqual(1);
+    const tocRail = await tocGroup.boundingBox();
+    expect(Math.abs(tocRail!.width - 200)).toBeLessThanOrEqual(1);
+    expect(Math.abs(tocRail!.x - content!.x - content!.width - 48)).toBeLessThanOrEqual(1);
+    expect(Math.abs(tocRail!.y - info!.y)).toBeLessThanOrEqual(4);
+    // 속성 values carry text labels, no icon-only or bare values.
+    const attributeLabels = await page.locator('main [data-slot="info"] dt').allTextContents();
+    expect(attributeLabels).toEqual(['참여', '역할']);
     const titleRowBox = await titleRow.boundingBox();
-    expect(Math.abs(info!.y - titleRowBox!.y)).toBeLessThanOrEqual(4);
+    // Sticky rails start at the fixed-bar offset (104), below the title top.
+    expect(info!.y - titleRowBox!.y).toBeGreaterThanOrEqual(16);
+    expect(info!.y - titleRowBox!.y).toBeLessThanOrEqual(24);
     expect(tocLabel.size).toBe(tocLabel.labelSize);
     expect(tocLabel.weight).toBe(tocLabel.labelWeight);
     expect(tocLabel.color).toBe(tocLabel.muted);
@@ -183,9 +193,8 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     const backBar = page.locator('main [class*="backBar"]');
     await page.evaluate(() => window.scrollTo(0, 500));
     const backBarBox = await backBar.boundingBox();
-    const detailPage = await page.locator('main [class*="detailPage"]').boundingBox();
-    expect(Math.abs(backBarBox!.x - detailPage!.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(backBarBox!.width - detailPage!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(backBarBox!.x - content!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(backBarBox!.width - content!.width)).toBeLessThanOrEqual(1);
     const backBarBackground = await backBar.evaluate((element) => {
       const style = getComputedStyle(element, '::before');
       return { left: Number.parseFloat(style.left), width: Number.parseFloat(style.width), root: document.documentElement.getBoundingClientRect().width };
@@ -196,6 +205,9 @@ test('R1-R5 detail grid, title back control, metadata and sticky TOC follow the 
     const toc = page.locator('main [class*="tocGroup"]');
     await expect(toc).toBeVisible();
     const tocBox = await toc.boundingBox();
+    // Both rails stick: metadata slot top matches the toc top after scrolling.
+    const infoBox = await page.locator('main [data-slot="info"]').boundingBox();
+    expect(Math.abs(infoBox!.y - tocBox!.y)).toBeLessThanOrEqual(4);
     const tocHeading = toc.locator('h2');
     const tocLabelBox = await tocHeading.boundingBox();
     const bottomBackBar = await backBar.boundingBox();
@@ -344,16 +356,13 @@ test('missing activity and event return HTTP 404', async ({ page }) => {
   expect((await page.goto('/events/missing'))?.status()).toBe(404);
 });
 
-test('table of contents navigates to existing sections', async ({ page }, testInfo) => {
+test('table of contents navigates to existing sections', async ({ page }) => {
   await page.goto('/projects/archive');
-  if (testInfo.project.name === 'narrow') {
-    await page.evaluate(() => window.scrollTo(0, 500));
-    await page.getByRole('button', { name: '목차 열기' }).click();
-    await page.getByRole('dialog', { name: '목차' }).getByRole('link', { name: '구조' }).click();
-    await expect(page.getByRole('dialog', { name: '목차' })).not.toBeVisible();
-  } else {
-    await page.getByRole('navigation', { name: '목차 항목' }).getByRole('link', { name: '구조' }).click();
-  }
+  // Toc rail only at 1360+; wide (1280) and narrow both use the sheet.
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.getByRole('button', { name: '목차 열기' }).click();
+  await page.getByRole('dialog', { name: '목차' }).getByRole('link', { name: '구조' }).click();
+  await expect(page.getByRole('dialog', { name: '목차' })).not.toBeVisible();
   await expect(page).toHaveURL(/#overview-%EA%B5%AC%EC%A1%B0$/i);
   await expect(page.locator('#overview-구조')).toBeVisible();
 });

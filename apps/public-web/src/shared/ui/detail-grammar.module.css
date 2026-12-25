@@ -9,9 +9,12 @@
 .lead { margin: 0; }
 .lead + * { margin-top: var(--ds-spacing-3); }
 .overview > :first-child { margin-top: 0; }
-.infoLines { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
-.infoGroupStart { margin-top: var(--ds-spacing-2); }
-.linkButtons { display: flex; flex-direction: column; gap: var(--ds-spacing-2); }
+/* Right information column (1024+): full-width stacked buttons. Below: content-width, wrapping. */
+.linkButtons { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2); }
+.linkButtons > * { min-width: 0; }
+.linkButtons > figure { flex: 1 1 100%; margin: 0; }
+@media (max-width: 1023px) { .linkButtons > a { width: auto; } }
+@media (min-width: 1024px) { .linkButtons { flex-direction: column; flex-wrap: nowrap; } }
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .infoChips > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .infoChips > span { display: block; }

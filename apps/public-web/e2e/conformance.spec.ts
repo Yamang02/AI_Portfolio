@@ -98,13 +98,12 @@ test('detail spacing and one responsive table of contents tree', async ({ page }
   await page.goto('/projects/archive');
   const toc = page.locator('main aside[aria-label="목차"]');
   await expect(toc).toHaveCount(1);
-  if (info.project.name === 'narrow') {
-    await page.evaluate(() => window.scrollTo(0, 500));
-    await page.getByRole('button', { name: '목차 열기' }).click();
-  }
+  // Toc rail only at 1360+; wide (1280) and narrow both use the sheet.
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.getByRole('button', { name: '목차 열기' }).click();
   const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
   await expect(nav.getByRole('link', { name: '구조', exact: true })).toBeVisible();
-  await expect(nav.getByRole('link', { name: '관련 콘텐츠', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: '대표 글', exact: true })).toBeVisible();
 
   const distances = await page.locator('main [class*="sections"] > section').evaluateAll((sections) => {
     const first = sections[0];
@@ -143,8 +142,9 @@ test('detail spacing and one responsive table of contents tree', async ({ page }
     return { labelX: headerRange.getBoundingClientRect().x, railTextX: linkRange.getBoundingClientRect().x,
       headerVisible: header.getBoundingClientRect().width > 0 };
   });
-  if (info.project.name === 'wide') expect(Math.abs(rail.railTextX - rail.labelX - 14)).toBeLessThanOrEqual(1);
-  else {
+  // Toc rail only at 1360+; at wide (1280) the sheet title replaces the rail label.
+  {
+    void info;
     expect(rail.headerVisible).toBe(false);
     const sheetTitle = page.getByRole('dialog', { name: '목차' }).locator('strong').first();
     await expect(sheetTitle).toHaveCSS('font-weight', '400');
