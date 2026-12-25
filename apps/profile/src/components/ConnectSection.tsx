@@ -46,7 +46,7 @@ export function ConnectSection({ content, onOpenContact }: ConnectSectionProps) 
 
   return (
     <section
-      className="relative isolate min-h-[100svh] portrait:aspect-[9/16] overflow-hidden bg-surface"
+      className="relative isolate min-h-[100svh] portrait:min-h-[max(100svh,177.78vw)] overflow-hidden bg-surface"
       aria-labelledby="connect-title"
       id="connect"
       ref={sectionRef}
