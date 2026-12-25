@@ -55,6 +55,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
   const seriesLine = seriesItems.length > 0 ? <div className={styles.seriesHeader}>{seriesItems.map((item) =>
     <Link key={item.publicId} href={`/writing?series=${encodeURIComponent(item.publicId)}`} title={item.title}>{item.title}</Link>)}
     {series && index >= 0 && <span className={styles.seriesPosition}>{index + 1}/{series.writingCount}</span>}</div> : null;
+  const updatedOn = writing.updatedAt?.slice(0, 10);
   const infoGroups = [
     ...(writing.kdcCode ? [{ label: '분류', content: <span title={kdcLabel(writing.kdcCode)}>
       <span className={styles.kdcWide}>{kdcLabel(writing.kdcCode)}</span>
@@ -74,7 +75,9 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
         </li>;
       })}
     </ol> }] : []),
-    ...(writing.createdAt || writing.updatedAt ? [{ label: '관리 정보', content: <span>{[writing.createdAt && `생성 ${writing.createdAt.replaceAll('-', '.')}`, writing.updatedAt && `수정 ${writing.updatedAt.replaceAll('-', '.')}`].filter(Boolean).join(' · ')}</span> }] : []),
+    // Publication date is in the header; only a later edit date is worth showing (2026-12-24 user decision).
+    ...(updatedOn && updatedOn !== writing.publishedAt?.slice(0, 10)
+      ? [{ label: '수정일', content: <time dateTime={updatedOn}>{updatedOn.replaceAll('-', '.')}</time> }] : []),
   ];
   const tocItems = headings.map(({ id, label }) => ({ id, label }));
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={tocItems} />}

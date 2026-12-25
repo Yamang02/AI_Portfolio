@@ -10,8 +10,9 @@
 @supports (background: color-mix(in srgb, white 80%, transparent)) and (backdrop-filter: blur(16px)) {
   .header { background: color-mix(in srgb, var(--ds-color-bg-base) 80%, transparent); backdrop-filter: blur(16px); }
 }
+/* One 720 column for everything (2026-12-25 user decision: mobile-first, wide screens read like a large phone). */
 .inner {
-  max-width: 1280px;
+  max-width: calc(var(--layout-column) + 2 * var(--ds-spacing-6));
   margin: auto;
   padding: 0 var(--ds-spacing-6);
   display: flex;
@@ -43,7 +44,7 @@
   font-weight: 600;
 }
 .footer {
-  max-width: 1232px;
+  max-width: var(--layout-column);
   margin: var(--ds-spacing-16) auto 0;
   padding: var(--ds-spacing-6) 0;
   border-top: var(--ds-border-width-thin) solid var(--ds-color-border-default);
@@ -54,7 +55,7 @@
   align-items: center;
   min-height: var(--ds-spacing-11);
 }
-@media (max-width: 1280px) {
+@media (max-width: 767px) {
   .footer { margin-left: var(--ds-spacing-6); margin-right: var(--ds-spacing-6); }
 }
 @media (max-width: 639px) {

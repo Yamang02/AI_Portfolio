@@ -5,11 +5,12 @@ import { EventLink } from '@/features/event';
 import { ResumeContact } from '@/features/contact';
 import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
-import { byStartAscending, formatPeriod, titleWithinEvent } from '@/shared/lib/format';
+import { byStartAscending, formatPeriod, LIST_PERIOD, titleWithinEvent } from '@/shared/lib/format';
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { AssetMedia, shareImageUrl } from '@/shared/media';
-import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
+import type { CategoryCount } from '@/entities/common';
+import { FeaturedProjects, TechLine } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -30,11 +31,11 @@ const roleTitles = { developer: '개발자', educator: '교육자', entrepreneur
 const kinds = {
   work: { label: '경력', Icon: KIND_ICONS.work },
   teaching: { label: '강의', Icon: KIND_ICONS.teaching },
-  conversation: { label: '멘토링·코칭·심사', Icon: KIND_ICONS.conversation },
+  conversation: { label: '멘토링', Icon: KIND_ICONS.conversation },
   activity: { label: '활동', Icon: KIND_ICONS.activity },
   event: { label: '행사', Icon: KIND_ICONS.event },
   project: { label: '프로젝트', Icon: KIND_ICONS.project },
-  course: { label: '과정', Icon: KIND_ICONS.course },
+  course: { label: '수강', Icon: KIND_ICONS.course },
   certification: { label: '자격', Icon: KIND_ICONS.certification },
   education: { label: '학력', Icon: KIND_ICONS.education },
 } as const;
@@ -81,12 +82,13 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
   const highlights = row.highlights?.slice(0, CAREER_HIGHLIGHT_LIMIT) ?? [];
   return (
     <div className={styles.row}>
-      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
+      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, LIST_PERIOD)}</>}</span>
       <div className={styles.rowBody}>
-        <span className={styles.rowTitle}><span className={styles.mobileLabel}>회사: </span>{row.organization ?? row.title}</span>
+        <span className={styles.rowTitle}><span className={styles.mobileLabel}>회사: </span>{row.organization ?? row.title}
+          {row.role && <span className={styles.inlineRole}><span className={styles.mobileLabel}>직무: </span>{row.role}</span>}</span>
         {highlights.length > 0 && <ul className={styles.highlights}>{highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
       </div>
-      {row.role && <span className={styles.meta}><span className={styles.mobileLabel}>직무: </span>{row.role}</span>}
+      {row.role && <span className={`${styles.meta} ${styles.careerRole}`}><span className={styles.mobileLabel}>직무: </span>{row.role}</span>}
     </div>
   );
 }
@@ -94,23 +96,25 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
 function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<{
   row: ResumeRow;
   organizationColumn?: boolean;
+  /** Records inside an event group: muted and kept at day precision, since days tell them apart. */
   mutedPeriod?: boolean;
 }>) {
   const career = row.kind === 'work' && Boolean(row.organization);
   const title = career ? { ...row, title: row.organization! } : row;
+  // Second line is "기관 · 역할" (or the issuer for 자격); the period sits at the title line's right end (2026-12-25 user decision).
   const organization = career || organizationColumn ? undefined : row.organization;
   const right = organizationColumn ? row.organization : row.role;
+  const subline = [organization, right].filter(Boolean).join(' · ');
   return (
     <div className={styles.row}>
-      <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period)}</>}</span>
+      <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, mutedPeriod ? undefined : LIST_PERIOD)}</>}</span>
       <div className={styles.rowBody}>
         <div className={styles.rowTitle}>
           <span className={styles.mobileLabel}>기록: </span><Kind kind={iconKind(row)} />
           <RowTitle row={title} />
         </div>
-        {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
+        {subline && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '기관·역할: '}</span>{subline}</span>}
       </div>
-      {right && <span className={styles.meta}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '역할: '}</span>{right}</span>}
       {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
         {row.projects.map((project) => <li key={project.href}>
           <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>
@@ -135,7 +139,7 @@ function sharedOrganization(rows: readonly ResumeRow[]): string | undefined {
 }
 
 function EventGroup({ event, rows }: Readonly<{ event: NonNullable<ResumeGroup['event']>; rows: readonly ResumeRow[] }>) {
-  const eventPeriod = formatPeriod(event.period);
+  const eventPeriod = formatPeriod(event.period, LIST_PERIOD);
   const organization = sharedOrganization(rows);
   return (
     <div className={styles.event}>
@@ -150,7 +154,7 @@ function EventGroup({ event, rows }: Readonly<{ event: NonNullable<ResumeGroup['
         </div>
       </div>
       <div className={styles.eventRows}>{byStartAscending(rows).map((row, i) => {
-        const samePeriod = formatPeriod(row.period) === eventPeriod;
+        const samePeriod = formatPeriod(row.period) === formatPeriod(event.period);
         return <Row key={`${row.title}-${i}`} mutedPeriod row={{
           ...row,
           title: titleWithinEvent(row.title, event.title, splitRoles(row.role)),
@@ -181,14 +185,10 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
           {row.coverUrl ? <AssetMedia url={row.coverUrl} presentation="thumbnail" /> :
             <DefaultThumbnail icon={<KIND_ICONS.project />} />}
           <div className={styles.projectText}>
-            {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period)}</span>}
+            {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period, LIST_PERIOD)}</span>}
             <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
-            {cards && row.technologies
-              && <div
-              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.slice(0, CARD_TECHNOLOGY_LIMIT).map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}
-              {row.technologies.length > CARD_TECHNOLOGY_LIMIT && <Chip variant="badge" kind="technology"
-                title={row.technologies.slice(CARD_TECHNOLOGY_LIMIT).join(', ')}>{`+${row.technologies.length - CARD_TECHNOLOGY_LIMIT}`}</Chip>}</div>}
+            {row.technologies && row.technologies.length > 0 && <TechLine names={row.technologies} />}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
@@ -199,10 +199,12 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
   );
 }
 
-export function Resume({ data, animateTitle = true, featuredProjects }: Readonly<{
+export function Resume({ data, animateTitle = true, featuredProjects, technologies }: Readonly<{
   data: ResumePage;
   animateTitle?: boolean;
   featuredProjects?: readonly Project[];
+  /** 개발 page: the technologies most projects use, each linking to the filtered project list. */
+  technologies?: readonly CategoryCount[];
 }>) {
   const timelineSections = data.timelineSections
     ?? (data.page === 'timeline' ? data.sections.filter((section) => section.id !== 'projects') : []);
@@ -230,6 +232,12 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
     ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.flatMap((row) =>
       row.projects?.length ? [iconKind(row), 'project' as const] : [iconKind(row)]),
   ])));
+  // The kind legend explains the 전체 이력 icons, so it sits on that section's header line (2026-12-25 user decision).
+  const legend = <Legend className={styles.legend} items={(Object.keys(kinds) as (keyof typeof kinds)[])
+    .filter((kind) => presentKinds.has(kind)).map((kind) => {
+      const { label, Icon } = kinds[kind];
+      return { key: kind, label, icon: <Icon aria-hidden="true" /> };
+    })} />;
   return (
     <ResumeLayout
       header={
@@ -241,11 +249,12 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               <div className={styles.identity}>
                 <p className={styles.roleTitle} aria-hidden={topLine ? undefined : true}>{topLine || '\u00a0'}</p>
                 <h2>{data.name}</h2>{data.page === 'timeline' && <p className={styles.headline}>{data.headline}</p>}
+                {/* External links belong to the person: one row under the tagline, on the name's left edge, no visible label (2026-12-25 user decision). */}
+                <ResumeContact links={data.links} title="외부 링크" className={styles.identityLinks} />
               </div>
               <p className={styles.summary}>{data.summary}</p>
             </div>
           </div>
-          <ResumeContact links={data.links} title="외부 링크" className={styles.headerLinks} />
         </div>
         <div className={styles.navigationLine}><nav aria-label="이력 페이지" className={styles.navigation}>
           <Link href={pages[0].href} aria-current={data.page === 'timeline' ? 'page' : undefined}>활동 이력</Link>
@@ -254,31 +263,34 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               {page.label}
             </Link>
           ))}</div>
-        </nav><Legend className={styles.legend} items={(Object.keys(kinds) as (keyof typeof kinds)[])
-          .filter((kind) => presentKinds.has(kind)).map((kind) => {
-            const { label, Icon } = kinds[kind];
-            return { key: kind, label, icon: <Icon aria-hidden="true" /> };
-          })} /></div></div></>
+        </nav></div></div></>
       }
       navigation={null}
     >
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && <>
         <Section title="경력"><CareerHeader />{workRows.map((row, i) => <CareerRow key={`${row.title}-${i}`} row={row} />)}</Section>
-        {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
-        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader labels={['기간', '자격', '발급기관']} />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} organizationColumn />)}</Section>}
+        {/* 학력·자격 as one section between 경력 and 주요 프로젝트 (2026-12-25 user decision): 학력 rows first, then 자격. */}
+        {(educationRows.length > 0 || certificationRows.length > 0) && <Section title="학력·자격" id="certifications"><ColumnHeader />
+          {educationRows.map((row, i) => <Row key={`education-${row.title}-${i}`} row={row} />)}
+          {certificationRows.map((row, i) => <Row key={`certification-${row.title}-${i}`} row={row} organizationColumn />)}</Section>}
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력"><ColumnHeader />{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
+        <Section title="전체 이력" action={legend}><ColumnHeader />{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
           className={styles.year} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}
         </YearGroup>)}</Section>
       </>}
-      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력">{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력" action={legend}>{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
         className={styles.year} key={section.id}>
         {section.groups.map((group, i) => <Group key={i} group={group} />)}
       </YearGroup>)}</Section>}
+      {data.page === 'developer' && technologies && technologies.length > 0 && <Section title="주로 쓰는 기술">
+        <ul className={styles.stack} aria-label="주로 쓰는 기술">{technologies.map((technology) => <li key={technology.id}>
+          <Link href={`/projects?technology=${encodeURIComponent(technology.id)}`}>{technology.name}<span className={styles.stackCount}
+            aria-label={`프로젝트 ${technology.count}개`}>{technology.count}</span></Link></li>)}</ul>
+      </Section>}
       {visibleSections.map((section) => {
         if (data.page === 'timeline' || data.showTimelineFallback) return null;
         const isProjectSection = data.source === 'api' ? section.type === 'project' : section.id === 'projects' || section.id === 'entrepreneur-projects';

@@ -1,4 +1,4 @@
-import { CircleCheck, IdCard, User, Users } from 'lucide-react';
+import { User, Users } from 'lucide-react';
 import type { Project } from '@/entities/project';
 import { participationLabels, statusLabels } from '@/entities/project/labels';
 import { ListBackLink } from '@/features/list-query';
@@ -6,7 +6,7 @@ import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
 import Link from 'next/link';
 import { writingTypeLabels } from '@/entities/writing/labels';
-import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, InternalLinkButton, KIND_ICONS, Section, SiteIconLink } from '@/shared/ui';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, SiteIconLink } from '@/shared/ui';
 import styles from './detail.module.css';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
@@ -22,17 +22,17 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
     ...(project.contributions ? extractHeadings(project.contributions, 'contributions-') : []),
     ...(project.featuredWritings.length ? [{ id: 'featured-writings', label: '대표 글' }] : []),
   ];
+  // No labels: defaults are hidden and the order is fixed (participation → status → roles), 2026-12-25 user decision.
+  // 완료 is implied by the period's end date and 진행 중 by "– 현재", so only an unusual status (보류) is written.
+  const showStatus = project.status === 'on_hold' || (project.status === 'in_progress' && !project.period.ongoing);
   const attributes = [
     project.participation && <IconText key="participation" icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />} size="body-sm">{participationLabels[project.participation]}</IconText>,
-    project.status && <IconText key="status" icon={<CircleCheck aria-hidden="true" />} size="body-sm">{statusLabels[project.status]}</IconText>,
-    ...project.roles.map((role) => <IconText key={role} icon={<IdCard aria-hidden="true" />} size="body-sm">{role}</IconText>),
+    showStatus && project.status && <span key="status">{statusLabels[project.status]}</span>,
+    ...project.roles.map((role) => <span key={role}>{role}</span>),
   ].filter(Boolean);
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
-    { label: '대표 글', content: project.featuredWritings.length > 0 && <div className={detailStyles.linkButtons}>{project.featuredWritings.map((item) =>
-      <InternalLinkButton key={item.publicId} href={writingHref(item.publicId)} label={item.title ?? writingTypeLabels[item.type]}
-        icon={<KIND_ICONS.writing aria-hidden="true" />} />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
     { label: '태그', content: project.tags.length > 0 && <div className={detailStyles.infoChips}>{project.tags.map((item, index) => <Chip key={`tag-${project.tagIds[index] ?? item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(project.tagIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];

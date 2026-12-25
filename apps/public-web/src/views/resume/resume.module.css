@@ -21,6 +21,7 @@
 .resumeSections > section:last-child > div > .columnHeader + .year { margin-top: var(--ds-spacing-6); }
 .srOnly, .mobileLabel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .mobileLabel { display: none; }
+.inlineRole { display: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); font-weight: 400; }
 .navigation a { text-align: center; padding: var(--ds-spacing-2) var(--ds-spacing-3); text-decoration: none; }
 .navigation a[aria-current='page'] { color: var(--ds-color-action-primary-default); font-weight: 600; }
 .roles {
@@ -116,47 +117,59 @@
 .project .projectText { display: flex; flex-direction: column; align-items: flex-start; }
 .projectLink:hover h3, .projectLink:focus-visible h3 { color: var(--ds-color-action-primary-default); }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-2); }
-@media (max-width: 639px) {
-  .year { --year-row-ink-top-inset: 29.5px; }
-  .header { margin-top: -4px; }
-  .navigation { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-spacing-2); }
-  .navigationLine { flex-direction: column; align-items: stretch; }
-  .legend { align-self: flex-start; }
-  .columnHeader { display: none; }
-  .mobileLabel { display: inline; }
-  .navigation > a { text-align: left; }
-  .roles { padding: 0; border: 0; }
-  .roles a { flex: 1; }
-  .row { grid-template-columns: 1fr; gap: var(--ds-spacing-2); }
-  .rowProjects li { grid-template-columns: 1fr; gap: 0; }
-  .rowProjectTitle, .eventRows .rowProjectTitle { grid-column: auto; margin-left: 0; }
-  .cards { grid-template-columns: 1fr; }
-  .event::before { display: none; }
-  .rowOrganization, .eventRows .rowOrganization { margin-left: 0; }
-  .eventRows { border-left: 1px solid var(--ds-color-action-primary-default); padding-left: 12px; }
-  .eventRows .rowTitle { margin-left: 0; }
-  .projectLink { grid-template-columns: 100px minmax(0, 1fr); gap: var(--ds-spacing-3); }
-}
-@media (max-width: 1023px) {
-  .header { grid-template-columns: minmax(0, 1fr); }
-  .profile { grid-template-columns: auto minmax(0, 1fr); }
-  .summary { grid-column: 1 / -1; grid-row: 2; }
-  .developerCards .card { grid-template-columns: 1fr; row-gap: 0; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
+.chips > * { font-size: var(--ds-text-caption-size); line-height: 20px; }
+/* One 720 column (2026-12-25 user decision): the phone arrangement is the only arrangement. Rows stack
+   (period, then title with the role inline, then highlights); only tab spacing still changes on phones. */
+.year { --year-row-ink-top-inset: 12.5px; }
+.header { margin-top: -4px; }
+.columnHeader { display: none; }
+.mobileLabel { display: inline; }
+.careerRole { display: none; }
+.inlineRole { display: inline; }
+/* Rows (2026-12-25 user decision, board 10): title left, period at the title line's right end in muted figures;
+   the second line is 기관 · 역할 with linked projects right-aligned. Phones put the period just above the title. */
+.row { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ds-spacing-3); row-gap: 2px; align-items: start; }
+.row > .period { grid-column: 2; grid-row: 1; color: var(--ds-color-text-muted); line-height: 24px; white-space: nowrap; }
+.row > .rowBody { grid-column: 1; grid-row: 1 / span 2; }
+.row > .rowProjects { grid-column: 2; grid-row: 2; align-self: end; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px var(--ds-spacing-3); }
+/* 색인 rhythm (2026-12-25): rows inside the year timeline sit closer than career rows. */
+.year .row { padding: var(--ds-spacing-2) 0; }
+.rowProjects li { grid-template-columns: 1fr; gap: 0; }
+.rowProjectTitle, .eventRows .rowProjectTitle { grid-column: auto; margin-left: 0; }
+/* Linked projects close their row, right-aligned (2026-12-25 user decision). */
+.rowProjectTitle, .eventRows .rowProjectTitle { justify-content: flex-end; }
+.rowProjectTitle a { min-width: 0; }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.developerCards { grid-template-columns: 1fr; }
+.developerCards .card { grid-template-columns: 1fr; row-gap: 0; }
+.event::before { display: none; }
+.rowOrganization, .eventRows .rowOrganization { margin-left: 0; }
+.eventRows { border-left: 1px solid var(--ds-color-action-primary-default); padding-left: 12px; }
+.eventRows .rowTitle { margin-left: 0; }
+.highlights { color: var(--ds-color-text-primary); }
+@media (min-width: 640px) {
   .avatar { width: 120px; height: 120px; }
 }
-@media (min-width: 1024px) {
-  .top { display: grid; grid-template-columns: var(--resume-grid-template); column-gap: var(--ds-spacing-3); row-gap: var(--ds-spacing-6); }
-  .header { display: contents; }
-  .navigationLine { grid-column: 1 / -1; grid-row: 2; }
-  .headerLinks { grid-column: 3; grid-row: 1; justify-self: start; align-self: start; margin-top: -8px; }
-  .profile { grid-column: 1 / 3; margin-top: -8px; grid-template-columns: calc(var(--resume-period-width) + var(--ds-spacing-3) - var(--ds-spacing-8)) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-row: 1; column-gap: var(--ds-spacing-8); }
-  .avatar { width: 160px; height: 160px; grid-column: 1; grid-row: 1 / span 2; }
-  .identity { grid-column: 2; grid-row: 1; }
-  .summary { grid-column: 2; grid-row: 2; align-self: start; }
-}
-
-@media (min-width: 640px) {
-  .row .period, .row .meta { position: relative; top: 1px; line-height: inherit; }
+/* External links: one row under the tagline on the name's left edge; the label is for screen readers only. */
+.identity .identityLinks { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-spacing-6); margin-top: var(--ds-spacing-2); }
+.identity .identityLinks > p:first-child { display: none; }
+/* 주로 쓰는 기술: names with project counts, each a link to the filtered project list. */
+.stack { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2) var(--ds-spacing-6); margin: 0; padding: 0; list-style: none; }
+.stack a { display: inline-flex; align-items: baseline; gap: 4px; min-height: 32px; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); text-decoration: none; }
+.stack a:hover, .stack a:focus-visible { color: var(--ds-color-action-primary-default); }
+.stackCount { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .year { --year-row-ink-top-inset: 11px; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .row > .period { grid-column: 1; grid-row: 1; font-size: var(--ds-text-caption-size); line-height: 16px; }
+  .row > .rowBody { grid-column: 1; grid-row: 2; }
+  .row > .rowProjects { grid-column: 1; grid-row: 3; }
+  /* One underline-tab row on phones too (2026-12-24 user decision): 활동 이력 | 개발 교육 창업 fits 360px. */
+  .navigation { gap: var(--ds-spacing-3); }
+  .navigationLine { flex-direction: column; align-items: stretch; }
+  .legend { align-self: flex-start; }
+  .navigation > a { text-align: left; }
+  .roles { padding-left: var(--ds-spacing-3); }
+  .cards { grid-template-columns: 1fr; }
+  .projectLink { grid-template-columns: 100px minmax(0, 1fr); gap: var(--ds-spacing-3); }
 }

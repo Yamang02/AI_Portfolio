@@ -1,4 +1,5 @@
-.layout { display: flex; gap: var(--ds-spacing-6); }
+.layout { display: flex; gap: var(--layout-rail-gap); }
+@media (min-width: 1280px) { .layout:has(> aside) { margin-left: calc(-1 * (var(--layout-rail) + var(--layout-rail-gap))); } }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-spacing-6); }
 .main > :nth-child(3) { margin-top: calc(-1 * var(--ds-spacing-3)); }
 .group { min-width: 0; border: 0; margin: 0; padding: 0; }
@@ -64,7 +65,7 @@
   .options { margin-top: -4px; }
   .group:not(.filterGroup) + .group:not(.filterGroup) { margin-top: 24px; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .layout { position: relative; display: block; }
   .layout > div:nth-child(2) { position: absolute; top: 0; left: 0; z-index: 1; }
   .layout:has(> div:nth-child(2) button) .main > :first-child { padding-left: var(--ds-spacing-11); }

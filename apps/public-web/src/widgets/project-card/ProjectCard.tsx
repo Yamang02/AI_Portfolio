@@ -1,21 +1,21 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Star, User, Users } from 'lucide-react';
+import { Star } from 'lucide-react';
 import type { Project } from '@/entities/project';
-import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
-import { formatPeriod } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
+import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
+import { DefaultThumbnail, KIND_ICONS } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
+import { TechLine } from './TechLine';
 import styles from './project-card.module.css';
-
-export const CARD_TECHNOLOGY_LIMIT = 3;
 
 type ProjectCardProps = Readonly<{
   project: Project;
   featured?: boolean;
   restoreList?: boolean;
+  /** How many technologies the one-line tech list names before "외 N". */
+  techLimit?: number;
 }>;
 
 function CardLink({ href, restoreList, children }: Readonly<{ href: string; restoreList: boolean; children: ReactNode }>) {
@@ -24,10 +24,8 @@ function CardLink({ href, restoreList, children }: Readonly<{ href: string; rest
     : <Link href={href} className={styles.link}>{children}</Link>;
 }
 
-export function ProjectCard({ project, featured = false, restoreList = false }: ProjectCardProps) {
-  const shown = project.technologies.slice(0, CARD_TECHNOLOGY_LIMIT);
-  const hidden = project.technologies.slice(CARD_TECHNOLOGY_LIMIT);
-  const period = formatPeriod(project.period);
+export function ProjectCard({ project, featured = false, restoreList = false, techLimit = 3 }: ProjectCardProps) {
+  const period = formatPeriod(project.period, LIST_PERIOD);
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
       <div className={styles.thumbnail}>
@@ -38,19 +36,13 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
         </span>}
       </div>
       <div className={styles.text}>
-        {(project.participation || period) && <div className={styles.meta}>
-          {project.participation && <IconText size="body-sm" className={styles.participation}
-            icon={project.participation === 'team' ? <Users aria-hidden="true" /> : <User aria-hidden="true" />}>
-            {participationLabels[project.participation]}
-          </IconText>}
+        {/* Title left, period at the line's right end; no participation line (2026-12-25 user decision, board 10). */}
+        <div className={styles.titleLine}>
+          <CardTitle title={project.title} />
           {period && <span className={styles.period}>{period}</span>}
-        </div>}
-        <CardTitle title={project.title} />
+        </div>
         <p className={styles.summary}>{project.summary}</p>
-        {shown.length > 0 && <div className={styles.chips}>
-          {shown.map((technology) => <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}
-          {hidden.length > 0 && <Chip variant="badge" kind="technology" title={hidden.join(', ')}>{`+${hidden.length}`}</Chip>}
-        </div>}
+        <TechLine names={project.technologies} limit={techLimit} />
       </div>
     </CardLink>
   </article>;

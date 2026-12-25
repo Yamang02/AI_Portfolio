@@ -96,6 +96,6 @@ test('resume header aligns its columns at wide widths and stacks the introductio
 
 test('resume timeline places education and certifications after work', async ({ page }) => {
   await page.goto('/resume');
-  await expect(page.locator('main section > div:first-child h2')).toHaveText(['경력', '학력', '자격', '주요 프로젝트', '전체 이력']);
+  await expect(page.locator('main section > div:first-child h2')).toHaveText(['경력', '학력·자격', '주요 프로젝트', '전체 이력']);
   await expect(page.locator('#certifications > div:last-child > div')).toHaveCount(2);
 });

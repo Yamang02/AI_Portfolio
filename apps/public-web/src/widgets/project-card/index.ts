@@ -1,2 +1,3 @@
-export { ProjectCard, CARD_TECHNOLOGY_LIMIT } from './ProjectCard';
-export { FeaturedProjects } from './FeaturedProjects';
+export { ProjectCard } from './ProjectCard';
+export { TechLine } from './TechLine';
+export { FeaturedProjects, ProjectGrid, ProjectRows } from './FeaturedProjects';

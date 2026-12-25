@@ -16,7 +16,7 @@ export function MarkdownMedia({ src, alt }: Readonly<{ src: string; alt: string 
       className={styles.imageButton} type="button" onClick={() => setOpen(true)}
       aria-label={`${alt || '이미지'} 확대`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
     </button>
     <Dialog open={open} onClose={() => setOpen(false)} label="이미지 확대">
       <button type="button" onClick={() => setOpen(false)}>닫기</button>
