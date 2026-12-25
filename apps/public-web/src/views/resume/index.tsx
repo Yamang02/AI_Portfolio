@@ -249,7 +249,6 @@ export function Resume({ data, animateTitle = true, featuredProjects, technologi
               <div className={styles.identity}>
                 <p className={styles.roleTitle} aria-hidden={topLine ? undefined : true}>{topLine || '\u00a0'}</p>
                 <h2>{data.name}</h2>{data.page === 'timeline' && <p className={styles.headline}>{data.headline}</p>}
-                {/* External links belong to the person: one row under the tagline, on the name's left edge, no visible label (2026-12-25 user decision). */}
                 <ResumeContact links={data.links} title="외부 링크" className={styles.identityLinks} />
               </div>
               <p className={styles.summary}>{data.summary}</p>
