@@ -10,10 +10,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const path = '/projects';
   return {
     title: '프로젝트',
-    description: '프로젝트 기록을 살펴봅니다.',
+    description: '이정준이 만들고 참여한 개발·교육·사업 프로젝트의 배경과 과정, 결과를 모은 기록입니다.',
     alternates: { canonical: path },
     robots: listRobots(params),
-    ...shareMetadata({ path, title: '프로젝트', description: '프로젝트 기록을 살펴봅니다.' }),
+    ...shareMetadata({ path, title: '프로젝트', description: '이정준이 만들고 참여한 개발·교육·사업 프로젝트의 배경과 과정, 결과를 모은 기록입니다.' }),
   };
 }
 
