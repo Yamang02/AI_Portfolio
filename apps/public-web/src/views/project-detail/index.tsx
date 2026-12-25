@@ -6,7 +6,7 @@ import { extractHeadings, Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
 import Link from 'next/link';
 import { writingTypeLabels } from '@/entities/writing/labels';
-import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, InternalLinkButton, KIND_ICONS, Section, SiteIconLink } from '@/shared/ui';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, IconText, Section, SiteIconLink } from '@/shared/ui';
 import styles from './detail.module.css';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
 
@@ -33,9 +33,6 @@ export function ProjectDetail({ project, writingCount = 0 }: Readonly<{ project:
   const infoGroups = [
     { label: '속성', content: <div className={detailStyles.infoLines}>{attributes}</div> },
     { label: '링크', content: <div className={detailStyles.linkButtons}>{project.links.map((link) => <SiteIconLink key={link.url} label={link.label} url={link.url} variant="button" />)}</div> },
-    { label: '대표 글', content: project.featuredWritings.length > 0 && <div className={detailStyles.linkButtons}>{project.featuredWritings.map((item) =>
-      <InternalLinkButton key={item.publicId} href={writingHref(item.publicId)} label={item.title ?? writingTypeLabels[item.type]}
-        icon={<KIND_ICONS.writing aria-hidden="true" />} />)}</div> },
     { label: '기술', content: <div className={detailStyles.infoChips}>{project.technologies.map((item, index) => <Chip key={`${project.technologyIds[index] ?? item}-${item}`} title={item} variant="link" kind="technology" href={`/projects?technology=${encodeURIComponent(project.technologyIds[index] ?? item)}`}>{item}</Chip>)}</div> },
     { label: '태그', content: project.tags.length > 0 && <div className={detailStyles.infoChips}>{project.tags.map((item, index) => <Chip key={`tag-${project.tagIds[index] ?? item}`} title={item} variant="link" kind="topic" href={`/writing?tag=${encodeURIComponent(project.tagIds[index] ?? item)}`}>{item}</Chip>)}</div> },
   ];

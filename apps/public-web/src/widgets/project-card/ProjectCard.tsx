@@ -5,12 +5,10 @@ import type { Project } from '@/entities/project';
 import { participationLabels } from '@/entities/project/labels';
 import { ListDetailLink } from '@/features/list-query';
 import { formatPeriod, LIST_PERIOD } from '@/shared/lib/format';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
+import { DefaultThumbnail, IconText, KIND_ICONS } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { CardTitle } from './CardTitle';
 import styles from './project-card.module.css';
-
-export const CARD_TECHNOLOGY_LIMIT = 3;
 
 type ProjectCardProps = Readonly<{
   project: Project;
@@ -25,8 +23,6 @@ function CardLink({ href, restoreList, children }: Readonly<{ href: string; rest
 }
 
 export function ProjectCard({ project, featured = false, restoreList = false }: ProjectCardProps) {
-  const shown = project.technologies.slice(0, CARD_TECHNOLOGY_LIMIT);
-  const hidden = project.technologies.slice(CARD_TECHNOLOGY_LIMIT);
   const period = formatPeriod(project.period, LIST_PERIOD);
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
@@ -47,11 +43,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
         </div>}
         <CardTitle title={project.title} />
         <p className={styles.summary}>{project.summary}</p>
-        {/* The chip line is always reserved so cards without technologies keep the same rhythm (2026-12-24). */}
-        <div className={styles.chips} aria-hidden={shown.length === 0 ? true : undefined}>
-          {shown.map((technology) => <Chip key={technology} variant="badge" kind="technology">{technology}</Chip>)}
-          {hidden.length > 0 && <Chip variant="badge" kind="technology" title={hidden.join(', ')}>{`+${hidden.length}`}</Chip>}
-        </div>
+        {/* No technology chips on cards (2026-12-25 user decision): list filters and the detail page carry them. */}
       </div>
     </CardLink>
   </article>;

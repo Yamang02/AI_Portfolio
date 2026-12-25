@@ -6,7 +6,7 @@ test('timeline pins work and recent projects above the full history', async ({ p
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/resume');
   const headings = page.locator('main section > div:first-child h2');
-  await expect(headings).toHaveText(['경력', '학력', '자격', '주요 프로젝트', '전체 이력']);
+  await expect(headings).toHaveText(['경력', '학력·자격', '주요 프로젝트', '전체 이력']);
   await expect(page.locator('[class*="_year"] h2').first()).toHaveText('2024');
   const workRows = page.locator('main section').first().locator(':scope > div:nth-child(2) > div[class*="_row"]');
   await expect(workRows).toHaveCount(2);
