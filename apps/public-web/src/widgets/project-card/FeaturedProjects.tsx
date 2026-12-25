@@ -28,7 +28,7 @@ export function ProjectGrid({ projects, featuredIds, restoreList = false }: Read
   if (!projects.length) return null;
   return <div className={styles.grid}>
     {projects.map((project) => <ProjectCard key={project.publicId} project={project}
-      featured={featuredIds?.has(project.publicId) ?? false} restoreList={restoreList} />)}
+      featured={featuredIds?.has(project.publicId) ?? false} restoreList={restoreList} techLimit={2} />)}
   </div>;
 }
 
