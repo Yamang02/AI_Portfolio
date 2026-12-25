@@ -131,12 +131,38 @@
 .titleRow :global(a:hover), .titleRow :global(a:focus-visible) { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .titleRow :global(a:focus-visible) { outline: 2px solid var(--ds-color-action-primary-default); outline-offset: -2px; }
 .detailsections { grid-row: 3; }
-@media (min-width: 1280px) {
-  /* The 720 column stays centred; the toc rail hangs into the right margin. */
-  .detailGrid { grid-template-columns: minmax(0, 1fr) var(--layout-rail); column-gap: var(--layout-rail-gap); align-items: stretch;
-    width: calc(100% + var(--layout-rail) + var(--layout-rail-gap)); margin-right: calc(-1 * (var(--layout-rail) + var(--layout-rail-gap))); }
-  .detailInfo [data-slot='toc'] { grid-column: 2; grid-row: 1 / span 3; }
+/* Metadata left, toc right (2026-12-25 user decision): 1024-1359 is
+   [metadata 240 | body 720], 1360+ adds the toc rail
+   [metadata 240 | body 720 | toc 200], gaps 48, the whole unit centred.
+   Rail slots are reserved even when empty, so the body start line stays
+   fixed within each tier. Both rails are sticky under the shell header and
+   scroll internally when taller than the viewport. */
+@media (min-width: 1024px) {
+  .detailGrid { grid-template-columns: 240px minmax(0, 1fr); column-gap: var(--layout-rail-gap); align-items: stretch;
+    width: calc(100% + 240px + var(--layout-rail-gap)); margin-left: calc(-1 * (240px + var(--layout-rail-gap)) / 2); }
+  .detailintro { grid-column: 2; grid-row: 1; }
+  .detailsections { grid-column: 2; grid-row: 2; }
+  .detailInfo [data-slot='info'], .detailInfo [data-slot='toc'] {
+    grid-row: 1 / span 2; align-self: start; position: sticky; top: var(--detail-toc-top);
+    max-height: calc(100dvh - var(--detail-toc-top) - var(--ds-spacing-6));
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin-top: 0;
+  }
+  .detailInfo [data-slot='info'] { grid-column: 1; }
+  /* Toc rail only at 1360+; below that the slot leaves the grid and its
+     fixed-bar button/sheet (inside the slot) still works. */
+  .detailInfo [data-slot='toc'] { position: absolute; max-height: none; overflow: visible; }
+  .backBar { margin-left: calc((240px + var(--layout-rail-gap)) / 2); }
 }
+@media (min-width: 1360px) {
+  .detailGrid { grid-template-columns: 240px minmax(0, 1fr) var(--layout-rail);
+    width: calc(100% + 240px + var(--layout-rail) + 2 * var(--layout-rail-gap));
+    margin-left: calc(-1 * (240px + var(--layout-rail) + 2 * var(--layout-rail-gap)) / 2); }
+  .detailInfo [data-slot='toc'] { position: sticky; grid-column: 3;
+    max-height: calc(100dvh - var(--detail-toc-top) - var(--ds-spacing-6)); overflow-y: auto; }
+  .backBar { margin-left: calc((240px - var(--layout-rail)) / 2); }
+}
+/* The back chevron hangs in the 48 gap left of the body at 1024+; below
+   that it keeps its 44px column in the title row. */
 @media (min-width: 1024px) {
   .titleRow { display: block; }
   .titleRow h1 { margin: 0; }

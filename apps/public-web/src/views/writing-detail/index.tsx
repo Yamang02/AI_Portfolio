@@ -2,13 +2,12 @@ import { writingTypeLabels } from '@/entities/writing/labels';
 import { kdcLabel, kdcName } from '@/entities/writing/kdc';
 import Link from 'next/link';
 import type { Writing } from '@/entities/writing';
-import { RELATED_CONTENT_KIND_LABELS, relatedContentHref, sortRelatedContent } from '@/entities/common';
-import type { RelatedContent } from '@/entities/common';
+import { relatedContentHref, sortRelatedContent } from '@/entities/common';
 import type { Series } from '@/entities/series';
 import { listWriting } from '@/entities/writing/api';
 import { ListBackLink } from '@/features/list-query';
 import { extractHeadings, Markdown } from '@/features/markdown';
-import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, KIND_ICONS, Section, TimelineList } from '@/shared/ui';
+import { Chip, DetailInfoPanel, DetailLayout, DetailTitle, Section, TimelineList } from '@/shared/ui';
 import { AssetMedia } from '@/shared/media';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import detailStyles from '@/shared/ui/detail-grammar.module.css';
@@ -27,26 +26,13 @@ async function seriesMembers(series: Series): Promise<readonly Writing[]> {
   return series.writingIds.flatMap((id) => byId.get(id) ?? []);
 }
 
-function RelatedCard({ item }: Readonly<{ item: RelatedContent }>) {
-  const Icon = KIND_ICONS[item.kind];
-  const content = <>
-    <span className={styles.relatedKind}><Icon aria-hidden="true" />{RELATED_CONTENT_KIND_LABELS[item.kind]}</span>
-    <span className={styles.relatedTitle} title={item.title}>{item.title}</span>
-  </>;
-  return <li className={styles.relatedCard}>
-    {item.kind === 'activity'
-      ? <ActivityLink publicId={item.publicId} className={styles.relatedLink}>{content}</ActivityLink>
-      : <Link href={relatedContentHref(item)} className={styles.relatedLink}>{content}</Link>}
-  </li>;
-}
-
 export async function WritingDetail({ writing, series }: Readonly<{ writing: Writing; series: Series | null }>) {
   const index = series?.writingIds.indexOf(writing.publicId) ?? -1;
   const members = series && index >= 0 ? await seriesMembers(series) : [];
   const related = sortRelatedContent(writing.related);
-  const headings = [...(writing.summary ? [{ id: 'summary', label: '요약' }] : []), ...extractHeadings(writing.body ?? ''),
-    ...(series && index >= 0 ? [{ id: 'series', label: '연재' }] : []),
-    ...(related.length > 0 ? [{ id: 'related', label: '관련 콘텐츠' }] : [])];
+  const headings = [...(writing.summary ? [{ id: 'summary', label: '요약', level: 1 }] : []), ...extractHeadings(writing.body ?? ''),
+    ...(series && index >= 0 ? [{ id: 'series', label: '연재', level: 1 }] : []),
+    ...(related.length > 0 ? [{ id: 'related', label: '관련 콘텐츠', level: 1 }] : [])];
   const neighbors = index >= 0 ? [members[index - 1], members[index + 1]] : [];
   const backLink = <ListBackLink listPath="/writing" detailPath={`/writing/${writing.publicId}`} />;
   const back = <div className={styles.back}>{backLink}</div>;
@@ -79,7 +65,7 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
     ...(updatedOn && updatedOn !== writing.publishedAt?.slice(0, 10)
       ? [{ label: '수정일', content: <time dateTime={updatedOn}>{updatedOn.replaceAll('-', '.')}</time> }] : []),
   ];
-  const tocItems = headings.map(({ id, label }) => ({ id, label }));
+  const tocItems = headings;
   return <DetailLayout back={back} info={<DetailInfoPanel groups={infoGroups} tocItems={tocItems} />}
     header={<header className={detailStyles.header}>
       <DetailTitle back={back} narrowBack={seriesLine ? backLink : labeledBack} eyebrow={seriesLine}><h1>{writing.title || '메모'}</h1></DetailTitle>
@@ -96,9 +82,11 @@ export async function WritingDetail({ writing, series }: Readonly<{ writing: Wri
         }] : [])} />
       </Section> : null}
       {related.length > 0 && <Section id="related" title="관련 콘텐츠">
-        <ul className={styles.relatedCards}>
-          {related.map((item) => <RelatedCard key={`${item.kind}-${item.publicId}`} item={item} />)}
-        </ul>
+        <TimelineList items={related.map((item) => ({
+          href: relatedContentHref(item),
+          title: item.title, kind: item.kind, date: item.date?.value.replaceAll('-', '.'),
+          content: item.kind === 'activity' ? <ActivityLink publicId={item.publicId}>{item.title}</ActivityLink> : undefined,
+        }))} />
       </Section>}
   </DetailLayout>;
 }

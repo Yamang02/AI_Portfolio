@@ -4,7 +4,7 @@ import { EventLink } from '@/features/event';
 import { ListBackLink } from '@/features/list-query';
 import { Markdown } from '@/features/markdown';
 import { formatPeriod } from '@/shared/lib/format';
-import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, Section, TeachingPerformanceBand, TimelineList } from '@/shared/ui';
+import { Chip, CoverImage, DetailInfoPanel, DetailLayout, DetailTitle, InfoRows, Section, TeachingPerformanceBand, TimelineList } from '@/shared/ui';
 import { ActivityLink } from '@/views/activity-detail/ActivityNavigation';
 import { ResourceLinks } from '@/shared/media';
 import { Sessions } from './Sessions';
@@ -16,11 +16,10 @@ export function TeachingDetail({ teaching }: Readonly<{ teaching: Teaching }>) {
   const sections = teachingSections(teaching);
   const back = <div className={styles.back}><ListBackLink listPath="/teaching" detailPath={`/teaching/${teaching.publicId}`} /></div>;
   const infoGroups = [
-    { label: '속성', content: <div className={detailStyles.infoLines}>
-      {/* Values only, in a fixed order: organizations, then roles after a gap (2026-12-25 user decision). */}
-      {teaching.organizations.map((item) => <span key={item.id}>{item.name}</span>)}
-      {teaching.roles.map((item, index) => <span key={item} className={index === 0 && teaching.organizations.length > 0 ? detailStyles.infoGroupStart : undefined}>{item}</span>)}
-    </div> },
+    { label: '속성', content: (teaching.organizations.length > 0 || teaching.roles.length > 0) && <InfoRows rows={[
+      ...(teaching.organizations.length ? [{ label: '기관', value: teaching.organizations.map((item) => item.name).join(' · ') }] : []),
+      ...(teaching.roles.length ? [{ label: '역할', value: teaching.roles.join(' · ') }] : []),
+    ]} /> },
     { label: '행사', content: teaching.events.map((item) => <EventLink key={item.id} publicId={item.id}>{item.name}</EventLink>) },
     { label: '자료', content: <div className={detailStyles.linkButtons}><ResourceLinks resources={teaching.resources} /></div> },
     { label: '주제', content: <div className={detailStyles.infoChips}>{teaching.topics.map((item) => <span key={item} title={item}><Chip variant="badge" kind="topic">{item}</Chip></span>)}</div> },

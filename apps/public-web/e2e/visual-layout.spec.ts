@@ -74,20 +74,34 @@ test('상세와 Resume의 섹션 제목 및 Markdown h2 위에는 선이 없다'
   }
 });
 
-test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', async ({ page }, testInfo) => {
+test('목차의 현재 링크와 다른 링크의 글자 위치가 같다', async ({ page }) => {
   await page.goto('/projects/archive');
-  if (testInfo.project.name === 'narrow') {
-    await page.evaluate(() => window.scrollTo(0, 500));
-    await page.getByRole('button', { name: '목차 열기' }).click();
-  }
+  // Toc rail only at 1360+; wide (1280) and narrow both use the sheet.
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.getByRole('button', { name: '목차 열기' }).click();
   const nav = page.getByRole('navigation', { name: '목차 항목' }).filter({ visible: true });
   const positions = await nav.locator('a').evaluateAll((elements) => elements.map((element) => {
     const range = document.createRange();
     range.selectNodeContents(element);
-    return range.getBoundingClientRect().left;
+    return { level: element.getAttribute('data-level'), left: range.getBoundingClientRect().left };
   }));
   expect(positions.length).toBeGreaterThan(1);
-  expect(Math.max(...positions) - Math.min(...positions)).toBeLessThanOrEqual(1);
+  // Same-level items share a text start; deeper levels step inward.
+  for (const level of ['1', '2']) {
+    const lefts = positions.filter((item) => item.level === level).map((item) => item.left);
+    if (lefts.length > 1) expect(Math.max(...lefts) - Math.min(...lefts)).toBeLessThanOrEqual(1);
+  }
+  // Heading hierarchy steps the rail line inward (2026-12-25): the nested
+  // heading carries data-level 2 and 14px more indent than level 1.
+  await page.goto('/writing/archive-story');
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.getByRole('button', { name: '목차 열기' }).click();
+  const sheetNav = page.getByRole('dialog', { name: '목차' }).getByRole('navigation', { name: '목차 항목' });
+  const levels = await sheetNav.locator('a').evaluateAll((links) =>
+    links.map((link) => [link.textContent, link.getAttribute('data-level'),
+      Number.parseFloat(getComputedStyle(link).paddingLeft)]));
+  expect(levels).toContainEqual(['세부', '2', 27]);
+  expect(levels).toContainEqual(['시작', '1', 13]);
 });
 
 test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) => {
@@ -105,14 +119,29 @@ test('패널 머리 줄은 본문 행에 맞는다', async ({ page }, testInfo) 
   const search = await page.getByRole('searchbox', { name: '검색' }).boundingBox();
   expect(Math.abs(category!.y - search!.y)).toBeLessThan(2);
   expect(categoryLabel!.x).toBeLessThan(category!.x);
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/archive');
   const tocGroup = page.locator('main [class*="tocGroup"]');
   const toc = await tocGroup.boundingBox();
   const tocLabel = await tocGroup.getByRole('heading', { name: '목차' }).boundingBox();
-  const info = await page.locator('main [class*="detailInfo"]').boundingBox();
+  const info = await page.locator('main [data-slot="info"]').boundingBox();
   const titleRow = await page.locator('main h1').boundingBox();
-  expect(Math.abs(info!.y - titleRow!.y)).toBeLessThanOrEqual(4);
+  expect(info!.y - titleRow!.y).toBeGreaterThanOrEqual(16);
+  expect(info!.y - titleRow!.y).toBeLessThanOrEqual(24);
   expect(tocLabel!.x).toBeGreaterThanOrEqual(toc!.x);
+  // Metadata left (240), toc right (200) of the 720 body.
+  expect(Math.abs(info!.width - 240)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toc!.width - 200)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toc!.x - info!.x - 240 - 48 - 720 - 48)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toc!.y - info!.y)).toBeLessThanOrEqual(4);
+  await page.setViewportSize({ width: 1100, height: 900 });
+  const info1100 = await page.locator('main [data-slot="info"]').boundingBox();
+  const body1100 = await page.locator('main [class*="detailintro"]').boundingBox();
+  expect(Math.abs(info1100!.width - 240)).toBeLessThanOrEqual(1);
+  expect(Math.abs(info1100!.x + info1100!.width + 48 - body1100!.x)).toBeLessThanOrEqual(1);
+  await expect(tocGroup.getByRole('heading', { name: '목차' })).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect(page.getByRole('button', { name: '목차 열기' })).toBeVisible();
 });
 
 test('분류 머리와 첫 묶음의 보이는 간격', async ({ page }, testInfo) => {

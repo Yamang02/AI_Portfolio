@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUpDown, ListFilter, PanelLeft, RotateCcw, Search, X } from 'lucide-react';
 import { IconText } from './IconText';
 import { IconButton, RemovableChip } from './InteractivePrimitives';
@@ -183,7 +183,7 @@ export function CategoryPanel({ children, open: controlledOpen, onOpenChange }: 
   );
 }
 
-type TocItem = Readonly<{ id: string; label: string }>;
+type TocItem = Readonly<{ id: string; label: string; level?: number }>;
 
 export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] }>) {
   const [open, setOpen] = useState(false);
@@ -200,19 +200,32 @@ export function TableOfContents({ items }: Readonly<{ items: readonly TocItem[] 
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, [items]);
+  // Stepped rail (2026-12-25 user decision): each item's vertical line sits
+  // at its heading depth, and a short horizontal connector joins the line
+  // to the previous depth where the hierarchy steps in or out.
   const links = (
     <nav aria-label="목차 항목" className={styles.tocLinks}>
-      {items.map(({ id, label }) => (
-        <a
-          key={id}
-          className={selection.railOption}
-          href={`#${id}`}
-          aria-current={current === id ? 'location' : undefined}
-          onClick={() => { setCurrent(id); setOpen(false); }}
-        >
-          {label}
-        </a>
-      ))}
+      {items.map(({ id, label, level = 1 }, index) => {
+        const indent = (level - 1) * 14;
+        const prevIndent = ((items[index - 1]?.level ?? level) - 1) * 14;
+        return (
+          <a
+            key={id}
+            className={selection.railOption}
+            data-level={level}
+            style={{
+              '--toc-indent': `${indent}px`,
+              '--toc-connector-left': `${Math.min(indent, prevIndent)}px`,
+              '--toc-connector-width': `${Math.abs(indent - prevIndent)}px`,
+            } as CSSProperties}
+            href={`#${id}`}
+            aria-current={current === id ? 'location' : undefined}
+            onClick={() => { setCurrent(id); setOpen(false); }}
+          >
+            {label}
+          </a>
+        );
+      })}
     </nav>
   );
   if (items.length < 3) return null;

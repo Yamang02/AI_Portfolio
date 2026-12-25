@@ -5,7 +5,7 @@ import { extractHeadings, Markdown } from './index';
 describe('public Markdown', () => {
   it('extracts stable unique headings', () => {
     expect(extractHeadings('## Hello\n\n## Hello\n\nPlain')).toEqual([
-      { id: 'hello', label: 'Hello' }, { id: 'hello-1', label: 'Hello' },
+      { id: 'hello', label: 'Hello', level: 1 }, { id: 'hello-1', label: 'Hello', level: 1 },
     ]);
   });
 
@@ -13,7 +13,7 @@ describe('public Markdown', () => {
     const source = ':::details[More]\n\n## Inside\n\n:::';
     const headings = extractHeadings(source);
     const html = renderToStaticMarkup(<Markdown>{source}</Markdown>);
-    expect(headings).toEqual([{ id: 'inside', label: 'Inside' }]);
+    expect(headings).toEqual([{ id: 'inside', label: 'Inside', level: 1 }]);
     expect(html).toContain('id="inside"');
   });
 
@@ -73,7 +73,9 @@ describe('public Markdown', () => {
     expect(gif).not.toContain('<video');
   });
 
-  it('collects only ## and ### headings for the table of contents', () => {
-    expect(extractHeadings('# 하나\n\n## 둘\n\n### 셋\n\n#### 넷').map((item) => item.label)).toEqual(['둘', '셋']);
+  it('collects ## to #### headings with relative levels for the table of contents', () => {
+    expect(extractHeadings('# 하나\n\n## 둘\n\n### 셋\n\n#### 넷\n\n##### 다섯')
+      .map(({ label, level }) => [label, level])).toEqual([['둘', 1], ['셋', 2], ['넷', 3]]);
+    expect(extractHeadings('### 셋\n\n#### 넷', '', 2).map((item) => item.level)).toEqual([2, 3]);
   });
 });

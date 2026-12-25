@@ -4,6 +4,7 @@ export * from './InteractivePrimitives';
 export * from './Overlays';
 export * from './Panels';
 export { DetailInfoPanel } from './DetailInfoPanel';
+export { InfoRows } from './InfoGroups';
 export { CoverImage } from './CoverImage';
 export { KIND_ICONS } from './kind-icons';
 export type { IconKind } from './kind-icons';

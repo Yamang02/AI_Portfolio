@@ -15,6 +15,15 @@ export function hasInfoContent(content: ReactNode): boolean {
   });
 }
 
+/** Attribute rows: every value carries a text label (2026-12-25 user decision —
+ * no icon-only or bare values mixed in the 속성 group). */
+export function InfoRows({ rows }: Readonly<{ rows: readonly Readonly<{ label: string; value: string }>[] }>) {
+  const present = rows.filter(({ value }) => value.trim().length > 0);
+  if (!present.length) return null;
+  return <dl className={styles.rows}>{present.map(({ label, value }) =>
+    <div key={label} className={styles.row}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
+}
+
 export function InfoGroups({ groups }: Readonly<{ groups: readonly InfoGroupItem[] }>) {
   const present = groups.filter(({ content }) => hasInfoContent(content));
   if (!present.length) return null;
