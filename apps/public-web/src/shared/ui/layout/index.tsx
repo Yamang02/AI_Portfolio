@@ -106,3 +106,18 @@ export function Section({ id, title, action, children }: Slots & Readonly<{
     </section>
   );
 }
+
+/** Shown while a detail page loads: title, meta line and body rows as still bg-muted bars (design system §8). */
+export function DetailSkeleton() {
+  return (
+    <main className={styles.page}>
+      <div className={`${styles.detail} ${styles.detailPage}`}>
+        <div role="status" aria-label="불러오는 중" className={styles.detailSkeleton}>
+          <div className={styles.skeletonTitle} />
+          <div className={styles.skeletonMeta} />
+          <div className={styles.skeletonBody}>{Array.from({ length: 4 }, (_, i) => <div key={i} />)}</div>
+        </div>
+      </div>
+    </main>
+  );
+}

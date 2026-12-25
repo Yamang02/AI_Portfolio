@@ -5,9 +5,17 @@ export function formatDate(date: DisplayDate): string {
   const length = date.precision === "year" ? 4 : date.precision === "month" ? 7 : 10;
   return date.value.slice(0, length).replaceAll("-", ".");
 }
-export function formatPeriod(period: DisplayPeriod): string {
-  const start = period.start ? formatDate(period.start) : undefined;
-  const end = period.end ? formatDate(period.end) : undefined;
+const PRECISION_ORDER: readonly DatePrecision[] = ["year", "month", "day"];
+function capped(date: DisplayDate, max: DatePrecision): DisplayDate {
+  return PRECISION_ORDER.indexOf(date.precision) > PRECISION_ORDER.indexOf(max) ? { ...date, precision: max } : date;
+}
+/** Period display for list rows and cards: month precision. */
+export const LIST_PERIOD = { maxPrecision: "month" } as const;
+/** Lists pass `{ maxPrecision: "month" }` so every row reads YYYY.MM; detail pages keep the stored day precision. */
+export function formatPeriod(period: DisplayPeriod, options: { readonly maxPrecision?: DatePrecision } = {}): string {
+  const max = options.maxPrecision ?? "day";
+  const start = period.start ? formatDate(capped(period.start, max)) : undefined;
+  const end = period.end ? formatDate(capped(period.end, max)) : undefined;
   if (start && end) return start === end ? start : `${start} – ${end}`;
   if (start) return period.ongoing ? `${start} – 현재` : start;
   return end ?? "—";

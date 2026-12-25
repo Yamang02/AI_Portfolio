@@ -11,6 +11,8 @@
   line-height: var(--ds-text-heading-2-leading);
   font-weight: 700;
 }
+/* 열람 rhythm (2026-12-25): a subheading opens a new stretch, so 40 above it. */
+.markdown > * + h2 { margin-top: var(--ds-spacing-10); }
 .markdown > h2 + * { margin-top: var(--ds-spacing-3); }
 .markdown > h3 {
   font-family: var(--ds-font-sans);

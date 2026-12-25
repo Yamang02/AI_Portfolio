@@ -14,6 +14,9 @@ describe("precision-aware dates", () => {
     expect(formatPeriod({})).toBe("—");
     const day = { value: "2026-11-14", precision: "day" } as const;
     expect(formatPeriod({ start: day, end: day })).toBe("2026.11.14");
+    expect(formatPeriod({ start: day, end: month }, { maxPrecision: "month" })).toBe("2026.11 – 2021.03");
+    expect(formatPeriod({ start: day, end: day }, { maxPrecision: "month" })).toBe("2026.11");
+    expect(formatPeriod({ start: year, ongoing: true }, { maxPrecision: "month" })).toBe("2020 – 현재");
   });
 });
 

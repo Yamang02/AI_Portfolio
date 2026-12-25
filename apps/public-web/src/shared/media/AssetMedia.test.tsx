@@ -31,11 +31,26 @@ describe('AssetMedia', () => {
     const gif = renderToStaticMarkup(
       <AssetMedia url={`${cloud}/image/upload/v1/anim.gif`} label="움직이는 그림" presentation="cover" />);
     expect(gif).not.toContain('<video');
-    expect(gif).toContain('role="img"');
-    expect(gif).toContain('anim.gif');
+    expect(gif).toContain('alt="움직이는 그림"');
+    expect(gif).toContain(`src="${cloud}/image/upload/v1/anim.gif"`);
     const inline = renderToStaticMarkup(<AssetMedia url={`${cloud}/image/upload/v1/anim.gif`} label="움직이는 그림" />);
     expect(inline).toContain('<img');
     expect(inline).toContain('alt="움직이는 그림"');
+  });
+
+  it('thumbnails load lazily at card size; covers load eagerly at page size', () => {
+    const thumb = renderToStaticMarkup(
+      <AssetMedia url={`${cloud}/image/upload/v1/shot.png`} label="화면" presentation="thumbnail" />);
+    expect(thumb).toContain(`src="${cloud}/image/upload/c_limit,w_800,f_auto,q_auto/v1/shot.png"`);
+    expect(thumb).toContain('loading="lazy"');
+    expect(thumb).not.toContain('blur');
+    const cover = renderToStaticMarkup(
+      <AssetMedia url={`${cloud}/image/upload/v1/shot.png`} label="화면" presentation="cover" />);
+    expect(cover).toContain('c_limit,w_1600');
+    expect(cover).toContain('loading="eager"');
+    const external = renderToStaticMarkup(
+      <AssetMedia url="https://example.org/shot.png" presentation="thumbnail" />);
+    expect(external).toContain('src="https://example.org/shot.png"');
   });
 
   it('thumbnail video shows the poster without interactive controls', () => {

@@ -46,12 +46,12 @@ export async function WritingList({ searchParams }: Readonly<{ searchParams: Raw
   </div>}>
     <ListControls query={{ ...query, page: result.page }} config={config} categories={categories} filters={filters}
       total={result.total} overall={all.total} area="글이" ending={{ kind: 'pages', size: 12, pageCount: result.pageCount }}>
-      <div>{result.items.map((item) => <article key={item.publicId} className={styles.row}>
+      <div>{result.items.map((item) => <article key={item.publicId}
+        className={[styles.row, !item.coverUrl && styles.textOnly].filter(Boolean).join(' ')}>
         <ListDetailLink href={`/writing/${encodeURIComponent(item.publicId)}${query.series ?
           `?series=${encodeURIComponent(query.series)}` : ''}`} className={styles.link}>
           <ListRow thumbnail={item.coverUrl ? <AssetMedia url={item.coverUrl} presentation="thumbnail" className={styles.image}
-            label={`${item.title ?? '메모'} 대표 이미지`} /> :
-            <DefaultThumbnail icon={<KIND_ICONS.writing />} />}
+            label={`${item.title ?? '메모'} 대표 이미지`} /> : undefined}
             caption={<>{labels[item.type]}{item.series.map((membership) =>
               ` · ${membership.title} ${String(membership.order).padStart(2, '0')}`)}</>}
             title={item.title ?? ''}

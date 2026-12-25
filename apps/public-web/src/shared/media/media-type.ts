@@ -59,3 +59,15 @@ export function shareImageUrl(url: string | undefined): string | undefined {
   if (kind === 'video') return cloudinaryPosterUrl(url);
   return undefined;
 }
+
+/**
+ * Asks Cloudinary for an image no wider than `width` in the browser's best format.
+ * Only plain delivery URLs (`/image|video/upload/v123/...`) are changed; URLs that already carry
+ * transformations, other hosts, GIF and SVG stay as they are.
+ */
+export function cloudinarySizedUrl(url: string, width: number): string {
+  if (!isCloudinaryUrl(url)) return url;
+  const extension = mediaExtension(url);
+  if (extension === 'gif' || extension === 'svg') return url;
+  return url.replace(/\/(image|video)\/upload\/(?=v\d+\/)/, `/$1/upload/c_limit,w_${width},f_auto,q_auto/`);
+}

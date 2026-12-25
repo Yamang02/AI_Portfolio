@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('resume titles, legends and column headers match each page', async ({ page }, testInfo) => {
   const cases = [
-    { path: '/resume', kinds: ['경력', '강의', '활동', '행사', '프로젝트', '자격', '학력'], headers: 5 },
+    { path: '/resume', kinds: ['경력', '강의', '활동', '행사', '프로젝트', '자격', '학력'], headers: 4 },
     { path: '/resume/developer', kinds: ['프로젝트'], headers: 0 },
     { path: '/resume/educator', kinds: ['강의', '행사', '학력'], headers: 3 },
     { path: '/resume/entrepreneur', kinds: ['프로젝트'], headers: 0 },
@@ -86,9 +86,8 @@ test('resume pages navigate at both viewport sizes and hide empty sections', asy
   await expect(page.locator('main section').filter({ has: page.getByRole('heading', { name: '학력' }) }).getByText('과정:')).toHaveCount(0);
   await page.goto('/resume');
   await expect(page.locator('main section h2').first()).toHaveText('경력');
-  await expect(page.locator('main section h2').nth(1)).toHaveText('학력');
-  await expect(page.locator('main section h2').nth(2)).toHaveText('자격');
-  await expect(page.locator('main section h2').nth(3)).toHaveText('주요 프로젝트');
+  await expect(page.locator('main section h2').nth(1)).toHaveText('학력·자격');
+  await expect(page.locator('main section h2').nth(2)).toHaveText('주요 프로젝트');
   await page.goto('/resume/entrepreneur');
   await expect(page.locator('main a[href="https://example.com"]')).toHaveCount(0);
 });

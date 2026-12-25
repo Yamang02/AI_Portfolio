@@ -9,7 +9,8 @@
 .lead { margin: 0; }
 .lead + * { margin-top: var(--ds-spacing-3); }
 .overview > :first-child { margin-top: 0; }
-.infoLines { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.infoLines { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--ds-text-body-sm-size); line-height: 20px; }
+.infoGroupStart { margin-top: var(--ds-spacing-2); }
 .linkButtons { display: flex; flex-direction: column; gap: var(--ds-spacing-2); }
 .infoChips { display: flex; flex-wrap: wrap; gap: 4px var(--ds-spacing-2); }
 .infoChips > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
