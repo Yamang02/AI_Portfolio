@@ -264,8 +264,10 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
       <div className={styles.resumeSections}>
       {data.page === 'timeline' && <>
         <Section title="경력"><CareerHeader />{workRows.map((row, i) => <CareerRow key={`${row.title}-${i}`} row={row} />)}</Section>
-        {educationRows.length > 0 && <Section title="학력"><ColumnHeader />{educationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} />)}</Section>}
-        {certificationRows.length > 0 && <Section title="자격" id="certifications"><ColumnHeader labels={['기간', '자격', '발급기관']} />{certificationRows.map((row, i) => <Row key={`${row.title}-${i}`} row={row} organizationColumn />)}</Section>}
+        {/* 학력·자격 as one section between 경력 and 주요 프로젝트 (2026-12-25 user decision): 학력 rows first, then 자격. */}
+        {(educationRows.length > 0 || certificationRows.length > 0) && <Section title="학력·자격" id="certifications"><ColumnHeader />
+          {educationRows.map((row, i) => <Row key={`education-${row.title}-${i}`} row={row} />)}
+          {certificationRows.map((row, i) => <Row key={`certification-${row.title}-${i}`} row={row} organizationColumn />)}</Section>}
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
