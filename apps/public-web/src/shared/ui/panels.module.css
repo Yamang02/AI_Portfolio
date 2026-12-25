@@ -166,6 +166,7 @@
   width: 100%;
 }
 .tocLinks {
+  position: relative;
   display: flex;
   flex-direction: column;
   font-size: var(--ds-text-body-sm-size);
@@ -178,19 +179,27 @@
   color: var(--ds-color-text-primary);
   text-decoration: none;
   padding-left: calc(var(--ds-border-width-thin) + var(--ds-spacing-3) + var(--toc-indent, 0px));
-  background-position: var(--toc-indent, 0px) 0;
-  background-repeat: no-repeat;
-  background-size: 1px 100%;
+  /* The rail is one continuous SVG path, not the per-item gradient. */
+  background: none;
 }
-/* Horizontal step joining this depth's line to the previous item's depth. */
-.tocLinks a::after {
-  content: '';
+.tocLinks a[aria-current]::before { content: none; }
+.tocRail {
   position: absolute;
   top: 0;
-  left: var(--toc-connector-left, 0px);
-  width: var(--toc-connector-width, 0px);
-  height: 1px;
-  background: var(--ds-color-border-default);
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.tocRailLine {
+  fill: none;
+  stroke: var(--ds-color-border-default);
+  stroke-width: 1;
+}
+.tocRailActive {
+  fill: none;
+  stroke: var(--ds-color-action-primary-default);
+  stroke-width: var(--ds-border-width-medium);
+  stroke-linecap: round;
 }
 .tocLinks a[data-level='2'] { color: var(--ds-color-text-secondary); }
 .tocLinks a[data-level='3'] {
@@ -198,7 +207,6 @@
   font-size: var(--ds-text-caption-size);
   line-height: var(--ds-text-caption-leading);
 }
-.tocLinks a[aria-current]::before { left: var(--toc-indent, 0px); }
 .tocLinks a[aria-current] {
   color: var(--ds-color-action-primary-default);
   font-weight: 600;
