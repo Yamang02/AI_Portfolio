@@ -219,7 +219,7 @@ test('event direct entry, modal pinning and timeline table details', async ({ pa
   const avatarIdentityAlignment = await page.evaluate(() => {
     const avatar = document.querySelector('main [class*="avatar"]')!.getBoundingClientRect();
     const identity = document.querySelector('main [class*="identity"]')!.getBoundingClientRect();
-    return Math.abs(avatar.top - identity.top);
+    return Math.abs(avatar.left + avatar.width / 2 - (identity.left + identity.width / 2));
   });
   await expect(resumeTitle).toBeVisible();
   await expect(identity).toBeVisible();
