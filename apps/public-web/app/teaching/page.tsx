@@ -10,10 +10,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const path = '/teaching';
   return {
     title: '교육',
-    description: '교육 기록을 살펴봅니다.',
+    description: '강의와 멘토링 등 이정준의 교육 활동 기록입니다. 바이브코딩 강의가 가능합니다.',
     alternates: { canonical: path },
     robots: listRobots(params),
-    ...shareMetadata({ path, title: '교육', description: '교육 기록을 살펴봅니다.' }),
+    ...shareMetadata({ path, title: '교육', description: '강의와 멘토링 등 이정준의 교육 활동 기록입니다. 바이브코딩 강의가 가능합니다.' }),
   };
 }
 

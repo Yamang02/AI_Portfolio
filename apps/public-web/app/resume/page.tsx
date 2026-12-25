@@ -1,8 +1,8 @@
 export const metadata = {
-  title: '이력',
-  description: '이력 기록을 살펴봅니다.',
+  title: '이정준의 이력',
+  description: '야망솔루션 대표 이정준의 개발·교육·사업 이력과 프로젝트, 강의, 글을 모은 기록입니다. 바이브코딩 강의와 개발 외주가 가능합니다.',
   alternates: { canonical: '/resume' },
-  ...shareMetadata({ path: '/resume', title: '이력', description: '이력 기록을 살펴봅니다.', type: 'profile' }),
+  ...shareMetadata({ path: '/resume', title: '이정준의 이력', description: '야망솔루션 대표 이정준의 개발·교육·사업 이력과 프로젝트, 강의, 글을 모은 기록입니다. 바이브코딩 강의와 개발 외주가 가능합니다.', type: 'profile' }),
 };
 
 import { notFound } from 'next/navigation';

@@ -82,13 +82,12 @@ function CareerRow({ row }: Readonly<{ row: ResumeRow }>) {
   const highlights = row.highlights?.slice(0, CAREER_HIGHLIGHT_LIMIT) ?? [];
   return (
     <div className={styles.row}>
-      <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, LIST_PERIOD)}</>}</span>
-      <div className={styles.rowBody}>
+      <div className={styles.rowHead}>
         <span className={styles.rowTitle}><span className={styles.mobileLabel}>회사: </span>{row.organization ?? row.title}
           {row.role && <span className={styles.inlineRole}><span className={styles.mobileLabel}>직무: </span>{row.role}</span>}</span>
-        {highlights.length > 0 && <ul className={styles.highlights}>{highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+        <span className={styles.period}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, LIST_PERIOD)}</>}</span>
       </div>
-      {row.role && <span className={`${styles.meta} ${styles.careerRole}`}><span className={styles.mobileLabel}>직무: </span>{row.role}</span>}
+      {highlights.length > 0 && <ul className={styles.highlights}>{highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
     </div>
   );
 }
@@ -107,19 +106,21 @@ function Row({ row, organizationColumn = false, mutedPeriod = false }: Readonly<
   const subline = [organization, right].filter(Boolean).join(' · ');
   return (
     <div className={styles.row}>
-      <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, mutedPeriod ? undefined : LIST_PERIOD)}</>}</span>
-      <div className={styles.rowBody}>
+      <div className={styles.rowHead}>
         <div className={styles.rowTitle}>
           <span className={styles.mobileLabel}>기록: </span><Kind kind={iconKind(row)} />
           <RowTitle row={title} />
         </div>
-        {subline && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '기관·역할: '}</span>{subline}</span>}
+        <span className={`${styles.period}${mutedPeriod ? ` ${styles.periodMuted}` : ''}`}>{row.showPeriod === false ? null : <><span className={styles.mobileLabel}>기간: </span>{formatPeriod(row.period, mutedPeriod ? undefined : LIST_PERIOD)}</>}</span>
       </div>
-      {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
-        {row.projects.map((project) => <li key={project.href}>
-          <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>
-        </li>)}
-      </ul> : null}
+      {subline || row.projects?.length ? <div className={styles.rowSub}>
+        {subline && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>{organizationColumn ? '발급기관: ' : '기관·역할: '}</span>{subline}</span>}
+        {row.projects?.length ? <ul className={styles.rowProjects} aria-label={`${title.title} 프로젝트`}>
+          {row.projects.map((project) => <li key={project.href}>
+            <span className={styles.rowProjectTitle}><Kind kind="project" /><Link href={project.href}>{project.title}</Link></span>
+          </li>)}
+        </ul> : null}
+      </div> : null}
     </div>
   );
 }
@@ -144,14 +145,14 @@ function EventGroup({ event, rows }: Readonly<{ event: NonNullable<ResumeGroup['
   return (
     <div className={styles.event}>
       <div className={styles.row}>
-        <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{eventPeriod}</span>
-        <div className={styles.rowBody}>
+        <div className={styles.rowHead}>
           <div className={styles.rowTitle}>
             <span className={styles.mobileLabel}>기록: </span><Kind kind="event" />
             <EventLink publicId={event.publicId}>{event.title}</EventLink>
           </div>
-          {organization && <span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span>}
+          <span className={styles.period}><span className={styles.mobileLabel}>기간: </span>{eventPeriod}</span>
         </div>
+        {organization && <div className={styles.rowSub}><span className={styles.rowOrganization}><span className={styles.mobileLabel}>기관: </span>{organization}</span></div>}
       </div>
       <div className={styles.eventRows}>{byStartAscending(rows).map((row, i) => {
         const samePeriod = formatPeriod(row.period) === formatPeriod(event.period);

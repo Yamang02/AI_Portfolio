@@ -11,10 +11,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const path = series ? `/writing?series=${encodeURIComponent(series)}` : '/writing';
   return {
     title: '글',
-    description: '글 기록을 살펴봅니다.',
+    description: '개발과 교육, 사업에 대해 이정준이 쓴 글 기록입니다.',
     alternates: { canonical: path },
     robots: listRobots(params, ['series']),
-    ...shareMetadata({ path, title: '글', description: '글 기록을 살펴봅니다.' }),
+    ...shareMetadata({ path, title: '글', description: '개발과 교육, 사업에 대해 이정준이 쓴 글 기록입니다.' }),
   };
 }
 
