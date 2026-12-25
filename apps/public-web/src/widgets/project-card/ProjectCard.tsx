@@ -14,6 +14,8 @@ type ProjectCardProps = Readonly<{
   project: Project;
   featured?: boolean;
   restoreList?: boolean;
+  /** How many technologies the one-line tech list names before "외 N". */
+  techLimit?: number;
 }>;
 
 function CardLink({ href, restoreList, children }: Readonly<{ href: string; restoreList: boolean; children: ReactNode }>) {
@@ -22,7 +24,7 @@ function CardLink({ href, restoreList, children }: Readonly<{ href: string; rest
     : <Link href={href} className={styles.link}>{children}</Link>;
 }
 
-export function ProjectCard({ project, featured = false, restoreList = false }: ProjectCardProps) {
+export function ProjectCard({ project, featured = false, restoreList = false, techLimit = 3 }: ProjectCardProps) {
   const period = formatPeriod(project.period, LIST_PERIOD);
   return <article className={styles.card}>
     <CardLink href={`/projects/${encodeURIComponent(project.publicId)}`} restoreList={restoreList}>
@@ -40,7 +42,7 @@ export function ProjectCard({ project, featured = false, restoreList = false }: 
           {period && <span className={styles.period}>{period}</span>}
         </div>
         <p className={styles.summary}>{project.summary}</p>
-        <TechLine names={project.technologies} />
+        <TechLine names={project.technologies} limit={techLimit} />
       </div>
     </CardLink>
   </article>;
