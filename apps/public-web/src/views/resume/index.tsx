@@ -7,9 +7,9 @@ import { MotionTitle } from '@/features/jamo-motion';
 import { ActivityLink } from '@/views/activity-detail';
 import { byStartAscending, formatPeriod, LIST_PERIOD, titleWithinEvent } from '@/shared/lib/format';
 import { isConversationTeaching, splitRoles } from '@/shared/lib/teaching-role';
-import { Chip, DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
+import { DefaultThumbnail, IconText, KIND_ICONS, Legend, ResumeLayout, Section, YearGroup } from '@/shared/ui';
 import { AssetMedia, shareImageUrl } from '@/shared/media';
-import { CARD_TECHNOLOGY_LIMIT, FeaturedProjects } from '@/widgets/project-card';
+import { FeaturedProjects } from '@/widgets/project-card';
 import styles from './resume.module.css';
 import yearTable from '@/shared/styles/year-table.module.css';
 
@@ -186,11 +186,6 @@ function Projects({ rows, cards, developer = false }: Readonly<{ rows: readonly 
             {row.showPeriod !== false && <span className={`${styles.period} ${cards || developer ? styles.cardPeriod : styles.projectPeriod}`}>{formatPeriod(row.period, LIST_PERIOD)}</span>}
             <h3 className={styles.projectTitle}>{cards || developer ? <RowTitle row={row} /> : row.title}</h3>
             {row.summary && <p className={styles.projectSummary}>{row.summary}</p>}
-            {cards && row.technologies
-              && <div
-              className={`${styles.chips} ${row.summary ? styles.cardChips : styles.cardChipsAfterTitle}`}>{row.technologies.slice(0, CARD_TECHNOLOGY_LIMIT).map((tech) => <Chip key={tech} variant="badge" kind="technology">{tech}</Chip>)}
-              {row.technologies.length > CARD_TECHNOLOGY_LIMIT && <Chip variant="badge" kind="technology"
-                title={row.technologies.slice(CARD_TECHNOLOGY_LIMIT).join(', ')}>{`+${row.technologies.length - CARD_TECHNOLOGY_LIMIT}`}</Chip>}</div>}
           </div>
         </>;
         return <article className={cards ? styles.card : styles.project} key={`${row.title}-${i}`}>
@@ -232,6 +227,12 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
     ...(group.event && group.rows.length ? ['event' as const] : []), ...group.rows.flatMap((row) =>
       row.projects?.length ? [iconKind(row), 'project' as const] : [iconKind(row)]),
   ])));
+  // The kind legend explains the 전체 이력 icons, so it sits on that section's header line (2026-12-25 user decision).
+  const legend = <Legend className={styles.legend} items={(Object.keys(kinds) as (keyof typeof kinds)[])
+    .filter((kind) => presentKinds.has(kind)).map((kind) => {
+      const { label, Icon } = kinds[kind];
+      return { key: kind, label, icon: <Icon aria-hidden="true" /> };
+    })} />;
   return (
     <ResumeLayout
       header={
@@ -256,11 +257,7 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
               {page.label}
             </Link>
           ))}</div>
-        </nav><Legend className={styles.legend} items={(Object.keys(kinds) as (keyof typeof kinds)[])
-          .filter((kind) => presentKinds.has(kind)).map((kind) => {
-            const { label, Icon } = kinds[kind];
-            return { key: kind, label, icon: <Icon aria-hidden="true" /> };
-          })} /></div></div></>
+        </nav></div></div></>
       }
       navigation={null}
     >
@@ -272,12 +269,12 @@ export function Resume({ data, animateTitle = true, featuredProjects }: Readonly
         {featuredProjects
           ? featuredProjects.length > 0 && <Section title="주요 프로젝트"><FeaturedProjects projects={featuredProjects} /></Section>
           : recentProjects.length > 0 && <Section title="주요 프로젝트"><Projects rows={recentProjects} cards /></Section>}
-        <Section title="전체 이력"><ColumnHeader />{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
+        <Section title="전체 이력" action={legend}><ColumnHeader />{fullHistorySections.map((section) => <YearGroup year={section.title ?? '—'}
           className={styles.year} key={section.id}>
           {section.groups.map((group, i) => <Group key={i} group={group} />)}
         </YearGroup>)}</Section>
       </>}
-      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력">{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
+      {data.page !== 'timeline' && data.showTimelineFallback && <Section title="전체 이력" action={legend}>{visibleTimelineSections.map((section) => <YearGroup year={section.title ?? '—'}
         className={styles.year} key={section.id}>
         {section.groups.map((group, i) => <Group key={i} group={group} />)}
       </YearGroup>)}</Section>}
