@@ -12,5 +12,5 @@
 .writingCardExcerpt { color: var(--ds-color-text-secondary); }
 @media (max-width: 639px) { .writingCards { grid-template-columns: minmax(0, 1fr); } }
 .allWritings { margin: var(--ds-spacing-6) 0 0; font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.allWritings a { color: var(--ds-color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.allWritings a { display: inline-flex; align-items: center; min-height: var(--ds-spacing-11); color: var(--ds-color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
 .allWritings a:hover, .allWritings a:focus-visible { color: var(--ds-color-action-primary-default); }

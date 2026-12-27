@@ -1,5 +1,6 @@
 import { Music, Play } from 'lucide-react';
 import { cloudinaryPosterUrl, cloudinarySizedUrl, mediaKindFromUrl, mediaMimeType } from './media-type';
+import { InlineImage } from './InlineImage';
 import styles from './media.module.css';
 
 type AssetMediaPresentation = 'cover' | 'thumbnail' | 'inline';
@@ -38,9 +39,7 @@ export function AssetMedia({ url, label, className, presentation = 'inline' }: P
   }
   if (presentation === 'inline') {
     if (kind === 'file') return <a href={url} target="_blank" rel="noopener noreferrer">{label ?? url}</a>;
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className={[styles.inlineImage, className].filter(Boolean).join(' ')} src={url} alt={label ?? ''}
-      loading="lazy" decoding="async" />;
+    return <InlineImage className={className} src={cloudinarySizedUrl(url, 1440)} alt={label ?? ''} />;
   }
   return <LetterboxFrame url={url} label={label} className={className} presentation={presentation} />;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AssetMedia, mediaKindFromUrl } from '@/shared/media';
+import { AssetMedia, InlineImage, cloudinarySizedUrl, mediaKindFromUrl } from '@/shared/media';
 import { Dialog } from '@/shared/ui';
 import styles from './markdown.module.css';
 
@@ -15,13 +15,12 @@ export function MarkdownMedia({ src, alt }: Readonly<{ src: string; alt: string 
     <button
       className={styles.imageButton} type="button" onClick={() => setOpen(true)}
       aria-label={`${alt || '이미지'} 확대`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <InlineImage src={cloudinarySizedUrl(src, 1440)} alt={alt} />
     </button>
     <Dialog open={open} onClose={() => setOpen(false)} label="이미지 확대">
       <button type="button" onClick={() => setOpen(false)}>닫기</button>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.expanded} src={src} alt={alt} />
+      <img className={styles.expanded} src={src} alt={alt} decoding="async" />
     </Dialog>
   </>;
 }
