@@ -2,6 +2,16 @@ name: CI
 
 # Verification gate for every PR into an integration/promotion branch.
 # The profile AWS workflows are deploy pipelines and stay untouched.
+#
+# Speed notes (measured 2026-12-29, runs around PR #242):
+# - Baseline wall clock was ~60-100s: per-job setup 11-16s, public-web build
+#   ~16s, public-api unit tests 14-20s, everything else <=6s.
+# - Checks are split into parallel jobs so the wall clock is the slowest
+#   single check (web build) plus setup, not the sum of all checks.
+#   Trade-off: total runner CPU grows (7 setups instead of 3).
+# - Each job first detects whether the PR diff can affect it; irrelevant
+#   jobs succeed in seconds. Promotion PRs (dev -> staging -> main) and
+#   unknown path categories always run the full gate.
 on:
   pull_request:
     branches: [dev, staging, main]
@@ -13,70 +23,151 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  WEB_REGEX: '^apps/public-web/|^apps/public-api/openapi/|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.github/(workflows/ci\.yml|actions/ci-setup/)'
+  API_REGEX: '^apps/public-api/|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.github/(workflows/ci\.yml|actions/ci-setup/)'
+  BOUNDARIES_REGEX: '^apps/public-(api|web)/(src|app)/|^\.dependency-cruiser|^package\.json$|^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$|^\.github/(workflows/ci\.yml|actions/ci-setup/)'
+
 jobs:
-  verify:
-    name: ${{ matrix.app }}
+  public-web-check:
+    name: public-web (typecheck+lint)
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        app: [public-api, public-web]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
         with:
-          package_json_file: package.json
-          run_install: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          install-filter: public-web...
+          relevant-regex: ${{ env.WEB_REGEX }}
+      - name: Restore ESLint cache
+        if: steps.setup.outputs.relevant == 'true'
+        uses: actions/cache@v4
         with:
-          node-version: '24'
-          cache: 'pnpm'
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+          path: apps/public-web/.eslintcache
+          key: eslint-web-${{ hashFiles('pnpm-lock.yaml', 'apps/public-web/eslint.config.mjs') }}-${{ hashFiles('apps/public-web/src/**', 'apps/public-web/app/**') }}
+          restore-keys: |
+            eslint-web-${{ hashFiles('pnpm-lock.yaml', 'apps/public-web/eslint.config.mjs') }}-
       - name: Typecheck
-        run: pnpm --filter ${{ matrix.app }} typecheck
-
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-web typecheck
       - name: Lint
-        run: pnpm --filter ${{ matrix.app }} lint
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-web lint
 
+  public-web-unit:
+    name: public-web (unit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
+        with:
+          install-filter: public-web...
+          relevant-regex: ${{ env.WEB_REGEX }}
       - name: Unit tests
-        run: pnpm --filter ${{ matrix.app }} test
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-web test
 
+  public-web-build:
+    name: public-web (build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
+        with:
+          install-filter: public-web...
+          relevant-regex: ${{ env.WEB_REGEX }}
+      - name: Restore Next.js build cache
+        if: steps.setup.outputs.relevant == 'true'
+        uses: actions/cache@v4
+        with:
+          path: apps/public-web/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/public-web/src/**', 'apps/public-web/app/**', 'apps/public-web/next.config.ts') }}
+          restore-keys: |
+            next-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Build
-        run: pnpm --filter ${{ matrix.app }} build
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-web build
+
+  public-api-check:
+    name: public-api (typecheck+lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
+        with:
+          install-filter: public-api...
+          relevant-regex: ${{ env.API_REGEX }}
+      - name: Restore ESLint cache
+        if: steps.setup.outputs.relevant == 'true'
+        uses: actions/cache@v4
+        with:
+          path: apps/public-api/.eslintcache
+          key: eslint-api-${{ hashFiles('pnpm-lock.yaml', 'apps/public-api/eslint.config.mjs') }}-${{ hashFiles('apps/public-api/src/**', 'apps/public-api/test/**') }}
+          restore-keys: |
+            eslint-api-${{ hashFiles('pnpm-lock.yaml', 'apps/public-api/eslint.config.mjs') }}-
+      - name: Typecheck
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-api typecheck
+      - name: Lint
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-api lint
+
+  public-api-unit:
+    name: public-api (unit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
+        with:
+          install-filter: public-api...
+          relevant-regex: ${{ env.API_REGEX }}
+      - name: Restore Jest cache
+        if: steps.setup.outputs.relevant == 'true'
+        uses: actions/cache@v4
+        with:
+          path: apps/public-api/.jest-cache
+          key: jest-api-${{ hashFiles('pnpm-lock.yaml', 'apps/public-api/jest.config.cjs') }}-${{ hashFiles('apps/public-api/src/**', 'apps/public-api/test/**') }}
+          restore-keys: |
+            jest-api-${{ hashFiles('pnpm-lock.yaml', 'apps/public-api/jest.config.cjs') }}-
+      - name: Unit tests
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-api test
+
+  public-api-build:
+    name: public-api (build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
+        with:
+          install-filter: public-api...
+          relevant-regex: ${{ env.API_REGEX }}
+      - name: Build
+        if: steps.setup.outputs.relevant == 'true'
+        run: pnpm --filter public-api build
 
   boundaries:
     name: boundaries (dependency-cruiser)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/ci-setup
         with:
-          package_json_file: package.json
-          run_install: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: 'pnpm'
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+          install-filter: .
+          relevant-regex: ${{ env.BOUNDARIES_REGEX }}
       - name: Boundary check (new violations only)
+        if: steps.setup.outputs.relevant == 'true'
         run: pnpm run boundaries:check
