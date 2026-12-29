@@ -74,4 +74,14 @@ runs:
     - name: Install dependencies (filtered)
       if: steps.changes.outputs.relevant == 'true'
       shell: bash
-      run: pnpm install --frozen-lockfile --filter '${{ inputs.install-filter }}'
+      env:
+        INSTALL_FILTER: ${{ inputs.install-filter }}
+      run: |
+        # '.' means the job inspects the whole workspace (boundaries):
+        # dependency-cruiser must resolve imports into app node_modules,
+        # so install everything instead of only the root package.
+        if [ "$INSTALL_FILTER" = "." ]; then
+          pnpm install --frozen-lockfile
+        else
+          pnpm install --frozen-lockfile --filter "$INSTALL_FILTER"
+        fi
