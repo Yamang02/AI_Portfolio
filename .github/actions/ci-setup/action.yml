@@ -27,15 +27,25 @@ runs:
         GH_TOKEN: ${{ github.token }}
         RELEVANT_REGEX: ${{ inputs.relevant-regex }}
         HEAD_REF: ${{ github.head_ref }}
+        BASE_REF: ${{ github.base_ref }}
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
         set -uo pipefail
         relevant=true
-        # Promotion PRs (dev -> staging -> main) always run the full gate.
-        if [ "$HEAD_REF" != "dev" ] && [ "$HEAD_REF" != "staging" ]; then
+        # Full gate is decided by the base branch: only PRs into dev may
+        # skip irrelevant jobs. Promotion PRs (dev -> staging -> main)
+        # and anything landing directly on staging/main always run
+        # everything, whatever the head branch is named.
+        # Known limit of relevance skipping: the compare diff is the
+        # three-dot (merge-base) diff, so breakage that only appears in
+        # the merge combination with a moved base surfaces at the
+        # promotion gate, not here.
+        if [ "$BASE_REF" = "dev" ] && [ "$HEAD_REF" != "dev" ] && [ "$HEAD_REF" != "staging" ]; then
+          # previous_filename is included so a rename out of a relevant
+          # path still counts as touching it.
           compare="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BASE_SHA}...${HEAD_SHA}" \
-            --jq '[.total_commits, (.files | length), (.files[].filename)] | @tsv' 2>/dev/null || true)"
+            --jq '[.total_commits, (.files | length), (.files[] | .filename, (.previous_filename // empty))] | @tsv' 2>/dev/null || true)"
           if [ -n "$compare" ]; then
             file_count="$(printf '%s' "$compare" | cut -f2)"
             files="$(printf '%s' "$compare" | cut -f3- | tr '\t' '\n')"
@@ -70,6 +80,15 @@ runs:
       if: steps.changes.outputs.relevant == 'true'
       shell: bash
       run: corepack enable
+
+    - name: Restore pnpm store cache
+      if: steps.changes.outputs.relevant == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.local/share/pnpm/store
+        key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-store-
 
     - name: Install dependencies (filtered)
       if: steps.changes.outputs.relevant == 'true'
