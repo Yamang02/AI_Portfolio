@@ -139,6 +139,21 @@
     "contact": {
       "eyebrow": "GET IN TOUCH",
       "title": "Contact",
+      "inquiryTypeLabel": "Inquiry type",
+      "inquiryTypes": [
+        {
+          "value": "강의",
+          "label": "Lecture"
+        },
+        {
+          "value": "외주",
+          "label": "Project"
+        },
+        {
+          "value": "기타",
+          "label": "Other"
+        }
+      ],
       "nameLabel": "Name",
       "namePlaceholder": "Your name",
       "emailLabel": "Email",
@@ -150,11 +165,17 @@
       "cancelLabel": "Cancel",
       "submitLabel": "Send message",
       "sendingLabel": "Sending...",
+      "retryLabel": "Try again",
       "loadFailedMessage": "The contact form could not be loaded. Refresh the page and try again.",
+      "inquiryTypeValidationMessage": "Please select an inquiry type.",
+      "nameValidationMessage": "Please enter your name.",
       "emailValidationMessage": "Enter a valid email address.",
-      "messageValidationMessage": "Your message must be at least 10 characters long.",
-      "successMessage": "Your message has been sent.",
-      "sendFailedMessage": "Your message could not be sent. Please try again.",
+      "subjectValidationMessage": "Please enter a subject.",
+      "messageValidationMessage": "Your message must be at least 10 characters long. (currently {count})",
+      "successTitle": "Message sent",
+      "successDescription": "Thank you for reaching out. A confirmation email has been sent to the address you entered.",
+      "sendFailedMessage": "Your message could not be sent. Your input is still here, so please try again.",
+      "directEmailLabel": "If it keeps failing, email me directly:",
       "toEmail": "contact@yamangsolution.com"
     },
     "closeLabel": "Close",
