@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 export interface ContactMessage {
   readonly from_name: string;
   readonly from_email: string;
+  readonly inquiry_type: string;
   readonly subject: string;
   readonly message: string;
 }

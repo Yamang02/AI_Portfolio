@@ -6,9 +6,10 @@
   background: var(--ds-color-bg-subtle); color: var(--ds-color-text-secondary);
 }
 
-.coverVideo { display: block; width: 100%; object-fit: contain; background: black; }
-.inlineVideo { display: block; max-width: 100%; height: auto; background: black; }
-.inlineImage { max-width: 100%; height: auto; }
+.coverVideo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: black; }
+.inlineVideo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: black; }
+.inlineImage { display: block; max-width: 100%; height: auto; }
+.inlineImageReserved { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--ds-color-bg-subtle); }
 
 .audio { width: 100%; max-width: 100%; }
 .coverAudio {

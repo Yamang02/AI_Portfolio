@@ -21,6 +21,9 @@
 .textOnly .publishedAt { position: static; align-self: flex-end; }
 @media (max-width: 639px) {
   .row { --writing-thumbnail-height: 56px; }
-  .writingSummary { padding-right: 84px; }
+  /* The date leaves the absolute thumbnail-bottom slot: at 100x56 that slot lands on the
+     title/summary lines, so phones use the text-only row grammar (date in flow, right end). */
+  .writingSummary { padding-right: 0; }
+  .publishedAt { position: static; align-self: flex-end; }
   .writingFooter { gap: 12px; }
 }

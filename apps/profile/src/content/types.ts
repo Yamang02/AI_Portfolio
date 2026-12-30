@@ -129,6 +129,8 @@ export interface ProfileSiteContent {
   readonly contact: {
     readonly eyebrow: string;
     readonly title: string;
+    readonly inquiryTypeLabel: string;
+    readonly inquiryTypes: readonly { readonly value: string; readonly label: string }[];
     readonly nameLabel: string;
     readonly namePlaceholder: string;
     readonly emailLabel: string;
@@ -140,11 +142,17 @@ export interface ProfileSiteContent {
     readonly cancelLabel: string;
     readonly submitLabel: string;
     readonly sendingLabel: string;
+    readonly retryLabel: string;
     readonly loadFailedMessage: string;
+    readonly inquiryTypeValidationMessage: string;
+    readonly nameValidationMessage: string;
     readonly emailValidationMessage: string;
+    readonly subjectValidationMessage: string;
     readonly messageValidationMessage: string;
-    readonly successMessage: string;
+    readonly successTitle: string;
+    readonly successDescription: string;
     readonly sendFailedMessage: string;
+    readonly directEmailLabel: string;
     readonly toEmail: string;
   };
 }

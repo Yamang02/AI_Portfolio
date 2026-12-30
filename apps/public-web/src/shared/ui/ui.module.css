@@ -57,7 +57,7 @@
 }
 .chip > svg { flex: none; width: 14px; height: 14px; }
 .chip[data-chip-kind='topic'] { color: var(--ds-color-text-secondary); }
-.chipLink { display: inline-flex; color: inherit; text-decoration: none; }
+.chipLink { display: inline-flex; align-items: center; min-height: var(--ds-spacing-11); color: inherit; text-decoration: none; }
 .chip[data-chip-variant='link'] { border: var(--ds-border-width-thin) solid var(--ds-color-border-default); background: transparent; color: var(--ds-color-text-primary); }
 .chipLink:hover .chip[data-chip-variant='link'], .chipLink:focus-visible .chip[data-chip-variant='link'] {
   border-color: var(--ds-color-action-primary-default);

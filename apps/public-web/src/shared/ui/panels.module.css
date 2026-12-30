@@ -127,11 +127,13 @@
   gap: var(--ds-spacing-2);
 }
 .listHeader { justify-content: flex-start; flex-wrap: nowrap; column-gap: var(--ds-spacing-6); min-height: 44px; }
-.listHeaderMain { display: flex; align-items: center; flex-wrap: nowrap; column-gap: var(--ds-spacing-2); min-width: 0; overflow: hidden; }
-.listHeader > .listHeaderMain { flex: 1; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.listHeaderMain { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--ds-spacing-2); row-gap: var(--ds-spacing-2); min-width: 0; }
+.listHeader > .listHeaderMain { flex: 1; min-width: 0; }
 .listHeader button[aria-label='조건 모두 해제'] { color: var(--ds-color-text-secondary); }
 .listHeader button[aria-label='조건 모두 해제']:hover, .listHeader button[aria-label='조건 모두 해제']:focus-visible { color: var(--ds-color-text-primary); }
-.conditionChips { display: flex; align-items: center; flex-wrap: nowrap; gap: var(--ds-spacing-2); min-width: 0; overflow: hidden; }
+/* Applied conditions wrap to the next line instead of clipping: a hidden chip is a
+   filter the reader cannot see or remove. */
+.conditionChips { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-spacing-2); min-width: 0; }
 .conditionChips :global(button) { flex: none; white-space: nowrap; }
 .panelBar > strong {
   font-family: var(--ds-font-sans);

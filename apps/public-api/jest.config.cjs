@@ -1,4 +1,6 @@
 module.exports = {
+  // Stable cache path so CI can restore the ts-jest transform cache.
+  cacheDirectory: '<rootDir>/.jest-cache',
   projects: [
     {
       displayName: 'unit',

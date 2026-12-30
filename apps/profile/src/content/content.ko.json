@@ -139,6 +139,21 @@
     "contact": {
       "eyebrow": "Get in touch",
       "title": "연락하기",
+      "inquiryTypeLabel": "문의 유형",
+      "inquiryTypes": [
+        {
+          "value": "강의",
+          "label": "강의"
+        },
+        {
+          "value": "외주",
+          "label": "외주"
+        },
+        {
+          "value": "기타",
+          "label": "기타"
+        }
+      ],
       "nameLabel": "이름",
       "namePlaceholder": "이름을 입력하세요",
       "emailLabel": "이메일",
@@ -150,11 +165,17 @@
       "cancelLabel": "취소",
       "submitLabel": "전송",
       "sendingLabel": "전송 중...",
+      "retryLabel": "다시 전송",
       "loadFailedMessage": "연락 폼을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
+      "inquiryTypeValidationMessage": "문의 유형을 선택해 주세요.",
+      "nameValidationMessage": "이름을 입력해 주세요.",
       "emailValidationMessage": "올바른 이메일 주소를 입력해주세요.",
-      "messageValidationMessage": "메시지는 최소 10자 이상 입력해주세요.",
-      "successMessage": "메시지가 성공적으로 전송되었습니다!",
-      "sendFailedMessage": "메시지 전송에 실패했습니다. 다시 시도해주세요.",
+      "subjectValidationMessage": "제목을 입력해 주세요.",
+      "messageValidationMessage": "메시지는 최소 10자 이상 입력해 주세요. (현재 {count}자)",
+      "successTitle": "보냈습니다",
+      "successDescription": "문의해 주셔서 감사합니다. 입력하신 이메일로 접수 확인 메일을 보냈습니다.",
+      "sendFailedMessage": "메시지 전송에 실패했습니다. 입력 내용은 그대로 있으니 다시 시도해 주세요.",
+      "directEmailLabel": "계속 실패하면 직접 보내주세요:",
       "toEmail": "contact@yamangsolution.com"
     },
     "closeLabel": "닫기",

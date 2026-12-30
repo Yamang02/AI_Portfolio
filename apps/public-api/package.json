@@ -11,7 +11,7 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint . --max-warnings 0 --cache --cache-strategy content --cache-location .eslintcache",
     "build:test": "tsc -p tsconfig.test.json",
     "test": "pnpm run build:test && jest --runInBand --selectProjects unit http",
     "test:integration": "pnpm run build:test && node test/integration/run.cjs",
