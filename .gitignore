@@ -339,3 +339,6 @@ docs/agent/codesight-context.txt
 
 # Generated Profile visual QA captures (not runtime assets)
 /apps/profile/artifacts/
+
+# CI/local tool caches
+.jest-cache/
