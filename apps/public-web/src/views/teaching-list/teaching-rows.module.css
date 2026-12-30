@@ -44,7 +44,7 @@
 .metadataRow dt { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); line-height: 20px; font-weight: 400; }
 .metadataRow dd { min-width: 0; margin: 0; color: var(--ds-color-text-primary); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.detail { display: flex; width: fit-content; min-height: 32px; align-items: center; margin: 4px calc(18px + var(--ds-spacing-3)) 0 auto; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
+.detail { display: flex; width: fit-content; min-height: var(--ds-spacing-11); align-items: center; margin: 0 calc(18px + var(--ds-spacing-3)) 0 auto; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
 @media (max-width: 639px) {
   .row { grid-template-columns: minmax(0, 1fr) 18px; }
