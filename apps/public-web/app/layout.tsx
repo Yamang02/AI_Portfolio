@@ -24,11 +24,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko">
+      <head>
+        <link rel="preload" href="/fonts/reatic/REATICFixed-Bold.otf" as="font" type="font/otf" crossOrigin="anonymous" />
+      </head>
       <body className={styles.root}>
         {GA_MEASUREMENT_ID ? (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="beforeInteractive" />
-            <Script id="ga4-init" strategy="beforeInteractive">
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
             </Script>
           </>
