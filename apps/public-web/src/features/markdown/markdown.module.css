@@ -46,5 +46,7 @@
 .code pre { overflow-x: auto; font-family: var(--ds-font-mono); }
 .diagram { overflow-x: auto; }
 .diagramFallback { max-height: var(--ds-spacing-16); overflow: auto; }
-.imageButton { background: white; border: 0; padding: 0; cursor: zoom-in; max-width: 100%; }
-.imageButton img, .expanded { max-width: 100%; height: auto; }
+.imageButton { display: block; width: 100%; background: transparent; border: 0; padding: 0; cursor: zoom-in; }
+.expanded { max-width: 100%; height: auto; }
+.code button { min-width: var(--ds-spacing-11); min-height: var(--ds-spacing-11); margin: -8px -8px -8px 0; padding: 0 var(--ds-spacing-2); border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.code button:hover, .code button:focus-visible { color: var(--ds-color-action-primary-default); }

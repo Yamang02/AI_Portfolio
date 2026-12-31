@@ -102,7 +102,7 @@
 .projectSummary { composes: bodySmSummaryLine bodySmSummaryAfterHeading3 from '../../shared/ui/text-stack.module.css'; margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm-size); }
 .cardChips { composes: bodySmAfterCardSummary from '../../shared/ui/text-stack.module.css'; }
 .cardChipsAfterTitle { composes: chipAfterCardTitle from '../../shared/ui/text-stack.module.css'; }
-.card .projectText h3 a { text-decoration: none; }
+.card .projectText h3 a { display: inline-flex; align-items: center; min-height: var(--ds-spacing-11); margin-block: -10px; text-decoration: none; }
 .card:hover .projectText h3 a, .card:focus-within .projectText h3 a { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .card, .project { min-width: 0; }
 .card img, .card > div:first-child { width: 100%; aspect-ratio: 16 / 9; }
@@ -152,7 +152,7 @@
 .identity .identityLinks > p:first-child { display: none; }
 /* 주로 쓰는 기술: names with project counts, each a link to the filtered project list. */
 .stack { display: flex; flex-wrap: wrap; gap: var(--ds-spacing-2) var(--ds-spacing-6); margin: 0; padding: 0; list-style: none; }
-.stack a { display: inline-flex; align-items: baseline; gap: 4px; min-height: 32px; color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); text-decoration: none; }
+.stack a { display: inline-flex; align-items: center; gap: 4px; min-height: var(--ds-spacing-11); color: var(--ds-color-text-primary); font-size: var(--ds-text-body-md-size); text-decoration: none; }
 .stack a:hover, .stack a:focus-visible { color: var(--ds-color-action-primary-default); }
 .stackCount { color: var(--ds-color-text-muted); font-size: var(--ds-text-caption-size); font-variant-numeric: tabular-nums; }
 @media (max-width: 639px) {

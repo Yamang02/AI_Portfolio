@@ -1,5 +1,6 @@
 export * from './layout';
 export * from './Primitives';
+export * from './Skeletons';
 export * from './InteractivePrimitives';
 export * from './Overlays';
 export * from './Panels';

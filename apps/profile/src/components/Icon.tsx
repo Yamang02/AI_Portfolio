@@ -1,11 +1,12 @@
 interface IconProps {
-  readonly name: 'home' | 'close';
+  readonly name: 'home' | 'close' | 'check';
   readonly className?: string;
 }
 
 const ICON_PATHS = {
   home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
   close: 'm6 6 12 12M6 18 18 6',
+  check: 'm4 12.5 5 5L20 6.5',
 } as const;
 
 export function Icon({ name, className = '' }: IconProps) {

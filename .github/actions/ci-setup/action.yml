@@ -1,0 +1,106 @@
+name: CI setup with change detection
+description: >-
+  Decides whether this job is relevant to the PR diff, and if so installs
+  Node 24 + pnpm (corepack) and only the workspace subtree the job needs.
+  Irrelevant jobs succeed immediately so check names stay green.
+
+inputs:
+  install-filter:
+    description: pnpm workspace filter to install (e.g. public-web... or .)
+    required: true
+  relevant-regex:
+    description: Extended regex; a changed file matching it makes the job relevant
+    required: true
+
+outputs:
+  relevant:
+    description: "'true' when the job must run its verification steps"
+    value: ${{ steps.changes.outputs.relevant }}
+
+runs:
+  using: composite
+  steps:
+    - name: Detect relevant changes
+      id: changes
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEVANT_REGEX: ${{ inputs.relevant-regex }}
+        HEAD_REF: ${{ github.head_ref }}
+        BASE_REF: ${{ github.base_ref }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -uo pipefail
+        relevant=true
+        # Full gate is decided by the base branch: only PRs into dev may
+        # skip irrelevant jobs. Promotion PRs (dev -> staging -> main)
+        # and anything landing directly on staging/main always run
+        # everything, whatever the head branch is named.
+        # Known limit of relevance skipping: the compare diff is the
+        # three-dot (merge-base) diff, so breakage that only appears in
+        # the merge combination with a moved base surfaces at the
+        # promotion gate, not here.
+        if [ "$BASE_REF" = "dev" ] && [ "$HEAD_REF" != "dev" ] && [ "$HEAD_REF" != "staging" ]; then
+          # previous_filename is included so a rename out of a relevant
+          # path still counts as touching it.
+          compare="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BASE_SHA}...${HEAD_SHA}" \
+            --jq '[.total_commits, (.files | length), (.files[] | .filename, (.previous_filename // empty))] | @tsv' 2>/dev/null || true)"
+          if [ -n "$compare" ]; then
+            file_count="$(printf '%s' "$compare" | cut -f2)"
+            files="$(printf '%s' "$compare" | cut -f3- | tr '\t' '\n')"
+            # The compare API caps the file list at 300; beyond that, run everything.
+            if [ "$file_count" -lt 300 ]; then
+              # Paths that cannot affect any CI job.
+              known_irrelevant='^docs/|\.md$|^\.agents/|^\.claude/|^agent-workflow/|^frontend/|^apps/profile/|^infrastructure/|^scripts/'
+              relevant=false
+              while IFS= read -r file; do
+                [ -z "$file" ] && continue
+                if printf '%s' "$file" | grep -Eq "$RELEVANT_REGEX"; then
+                  relevant=true; break
+                fi
+                # Unknown path category: fail open and run the job.
+                if ! printf '%s' "$file" | grep -Eq "$known_irrelevant"; then
+                  relevant=true; break
+                fi
+              done <<< "$files"
+            fi
+          fi
+        fi
+        echo "relevant=${relevant}" >> "$GITHUB_OUTPUT"
+        echo "Relevant to this PR: ${relevant}"
+
+    - name: Setup Node.js
+      if: steps.changes.outputs.relevant == 'true'
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Enable pnpm via corepack
+      if: steps.changes.outputs.relevant == 'true'
+      shell: bash
+      run: corepack enable
+
+    - name: Restore pnpm store cache
+      if: steps.changes.outputs.relevant == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.local/share/pnpm/store
+        key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-store-
+
+    - name: Install dependencies (filtered)
+      if: steps.changes.outputs.relevant == 'true'
+      shell: bash
+      env:
+        INSTALL_FILTER: ${{ inputs.install-filter }}
+      run: |
+        # '.' means the job inspects the whole workspace (boundaries):
+        # dependency-cruiser must resolve imports into app node_modules,
+        # so install everything instead of only the root package.
+        if [ "$INSTALL_FILTER" = "." ]; then
+          pnpm install --frozen-lockfile
+        else
+          pnpm install --frozen-lockfile --filter "$INSTALL_FILTER"
+        fi

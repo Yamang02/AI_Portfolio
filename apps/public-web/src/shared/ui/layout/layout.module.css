@@ -82,6 +82,11 @@
   white-space: nowrap;
 }
 .stickyTitle[hidden] { display: none; }
+/* Below 1360 the fixed 목차 button floats over the back bar's right end; reserve its
+   width so a long sticky title ellipsizes before it instead of sliding underneath. */
+@media (max-width: 1359px) {
+  main:has(button[aria-label='목차 열기']) .stickyTitle { padding-right: 84px; }
+}
 .detailGrid { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
 .intro {
   display: flex;
@@ -227,9 +232,3 @@
 @media (max-width: 639px) {
   .list > div:first-child { margin-bottom: 6px; }
 }
-.detailSkeleton { display: flex; flex-direction: column; gap: var(--ds-spacing-3); max-width: 720px; }
-.detailSkeleton div, .skeletonBody div { background: var(--ds-color-bg-muted); }
-.skeletonTitle { width: 60%; height: var(--ds-text-display-md-size); }
-.skeletonMeta { width: 40%; height: var(--ds-text-body-sm-size); }
-.detailSkeleton > .skeletonBody { display: grid; gap: var(--ds-spacing-3); margin-top: var(--ds-spacing-8); background: none; }
-.skeletonBody div { height: var(--ds-text-body-md-size); }

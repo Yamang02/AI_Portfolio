@@ -21,6 +21,11 @@
 .rows .chips { display: none; }
 @media (max-width: 639px) {
   .titleLine { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+  /* Row titles wrap to two lines on phones instead of a hard cut: the marquee reveal is
+     hover-only, so a nowrap title is unreachable by touch. */
+  .rows .cardTitle { width: 100%; display: -webkit-box; white-space: normal;
+    -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .rows .titleText { display: inline; width: auto; }
   .titleLine > .period { margin-left: 0; font-size: var(--ds-text-caption-size); }
   .rows .link { grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--ds-spacing-3); }
   .rows .summary { display: none; }
@@ -34,7 +39,7 @@
 .thumbnail > :not(.featuredMark) { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
 .featuredMark { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; }
 .featuredMark svg { fill: var(--ds-color-featured); stroke: var(--ds-color-featured); }
-.text { display: flex; flex-direction: column; padding-top: var(--ds-spacing-3); }
+.text { display: flex; flex-direction: column; min-width: 0; padding-top: var(--ds-spacing-3); }
 .cardTitle { composes: heading3Line from '../../shared/ui/text-stack.module.css'; min-width: 0; margin: 0; overflow: hidden; font-size: var(--ds-text-heading-3-size); text-overflow: ellipsis; white-space: nowrap; }
 .titleText { display: block; width: max-content; }
 .titleLine { display: flex; align-items: baseline; gap: var(--ds-spacing-3); min-width: 0; }

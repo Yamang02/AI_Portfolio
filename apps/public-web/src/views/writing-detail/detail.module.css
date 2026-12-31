@@ -1,11 +1,11 @@
 .seriesHeader { display: flex; flex-wrap: nowrap; gap: var(--ds-spacing-2); min-width: 0; color: var(--ds-color-action-primary-default); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
-.seriesHeader a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.seriesHeader a { display: inline-flex; align-items: center; min-height: var(--ds-spacing-11); margin-block: -11px; min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
 .seriesHeader > * + *::before { content: '·'; margin-right: var(--ds-spacing-2); }
 .seriesPosition { flex: none; font-variant-numeric: tabular-nums; }
-.seriesList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.seriesList li { display: flex; gap: var(--ds-spacing-2); min-width: 0; }
+.seriesList { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.seriesList li { display: flex; align-items: center; gap: var(--ds-spacing-2); min-width: 0; }
 .seriesNumber { flex: none; min-width: 1.5em; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; text-align: right; }
-.seriesList a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.seriesList a { display: inline-flex; align-items: center; min-height: var(--ds-spacing-11); min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
 .seriesList a:hover, .seriesList a:focus-visible { color: var(--ds-color-action-primary-default); }
 .seriesCurrent a { color: var(--ds-color-action-primary-default); font-weight: 600; }
 .seriesCurrent .seriesNumber { color: var(--ds-color-action-primary-default); font-weight: 600; }

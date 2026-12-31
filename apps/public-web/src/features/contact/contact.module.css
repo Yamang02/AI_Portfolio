@@ -1,5 +1,5 @@
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; grid-column: 1 / -1; grid-row: auto; }
-.textLink { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--ds-color-text-secondary); font: inherit; font-size: var(--ds-text-body-sm-size); text-decoration: none; cursor: pointer; }
+.textLink { display: inline-flex; align-items: center; gap: var(--ds-spacing-2); min-height: var(--ds-spacing-11); padding: 0; border: 0; background: transparent; color: var(--ds-color-text-secondary); font: inherit; font-size: var(--ds-text-body-sm-size); text-decoration: none; cursor: pointer; }
 .textLink svg { width: 16px; height: 16px; }
 .textLink:hover, .textLink:focus-visible { color: var(--ds-color-action-primary-default); text-decoration: none; }
 .linksTitle { flex-basis: 100%; margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-text-body-sm-size); line-height: var(--ds-text-body-sm-leading); }
@@ -10,7 +10,7 @@
 .dialogHead button, .address button { border: 0; background: transparent; color: var(--ds-color-text-secondary); min-width: 44px; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
 .dialogBody { padding: var(--ds-spacing-6); }
 .address { display: flex; align-items: center; gap: var(--ds-spacing-2); }
-.address button { min-width: 32px; min-height: 32px; }
+.address button { min-width: var(--ds-spacing-11); min-height: var(--ds-spacing-11); }
 .address button svg { width: 18px; height: 18px; }
 .live { color: var(--ds-color-text-secondary); }
 .dialogBody hr { border: 0; border-top: 1px solid var(--ds-color-border-default); margin: var(--ds-spacing-6) 0; }
