@@ -115,10 +115,24 @@
 .skeletons {
   display: grid;
   gap: var(--ds-spacing-3);
+  opacity: 0;
+  animation: skeleton-in 200ms ease-out 180ms forwards;
 }
 .skeletons div {
   height: var(--ds-spacing-11);
   background: var(--ds-color-bg-muted);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-in {
+  to { opacity: 1; }
+}
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeletons, .skeletons div { animation: none; }
+  .skeletons { opacity: 1; }
 }
 .loading {
   opacity: .5;
