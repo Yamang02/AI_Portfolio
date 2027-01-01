@@ -108,4 +108,38 @@ describe("Resume API projection", () => {
     ]);
     expect(getResumeSectionOrganizations(sections, "missing-key")).toEqual([]);
   });
+  it("shows teaching sections newest first whatever order Admin saved", () => {
+    const teaching = (title: string, start?: string) => ({
+      kind: "teaching", title, ...(start ? { period: { start: apiDate(start, start.length > 7 ? "day" : "month") } } : {}),
+    });
+    const page = mapApiResume({
+      ...readModel,
+      sections: [
+        { id: "section-teaching", key: "teaching", type: "teaching", title: "강의", groupBy: "event", groups: [
+          { rows: [teaching("Old lecture", "2025-03")] },
+          { rows: [teaching("Undated lecture")] },
+          { event: { publicId: "event-a", title: "Event A", period: { start: apiDate("2026-11", "month") } },
+            rows: [teaching("Event A day 1", "2026-11-02"), teaching("Event A day 2", "2026-11-20")] },
+          { rows: [teaching("New lecture", "2026-12")] },
+          { rows: [teaching("Mid lecture", "2026-06-15")] },
+        ] },
+        { id: "section-grouped", key: "teaching-career", type: "teaching", title: "그룹", groups: [
+          { title: "강의", rows: [teaching("Group 1 old", "2024-01"), teaching("Group 1 new", "2026-01")] },
+          { title: "멘토링", rows: [teaching("Group 2 newest", "2026-12")] },
+        ] },
+      ],
+    }, "educator", { developer: ["work"], educator: ["teaching", "teaching-career"], entrepreneur: [] });
+
+    const [flat, grouped] = page.sections;
+    expect(flat?.groups.map((group) => group.event?.title ?? group.rows[0]?.title)).toEqual([
+      "New lecture", "Event A", "Mid lecture", "Old lecture", "Undated lecture",
+    ]);
+    expect(grouped?.groups.map((group) => group.title)).toEqual(["강의", "멘토링"]);
+    expect(grouped?.groups[0]?.rows.map(({ title }) => title)).toEqual(["Group 1 new", "Group 1 old"]);
+    const developer = mapApiResume({ ...readModel, sections: [{ id: "section-work", key: "work", type: "work", title: "경력", groups: [
+      { rows: [{ kind: "work", title: "Older work", period: { start: apiDate("2020", "year") } },
+        { kind: "work", title: "Newer work", period: { start: apiDate("2022", "year") } }] },
+    ] }] }, "developer", { developer: ["work"], educator: [], entrepreneur: [] });
+    expect(developer.sections[0]?.groups[0]?.rows.map(({ title }) => title)).toEqual(["Older work", "Newer work"]);
+  });
 });
