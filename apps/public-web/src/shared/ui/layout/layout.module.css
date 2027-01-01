@@ -14,6 +14,7 @@
   gap: var(--ds-spacing-3);
 }
 .list > div:first-child + .listBody { margin-top: -20px; }
+.list > div:first-child h1 { font-family: var(--ds-font-point); }
 .detail {
   display: flex;
   flex-direction: column;
