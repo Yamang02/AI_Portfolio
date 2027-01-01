@@ -3,12 +3,11 @@ import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
-import type { PublicApiClient } from "@/shared/api";
 import { getDataMode } from "@/shared/config";
 import { assertFixtureAdapter, mapApiCategoryCounts, mapApiRelatedContent } from "@/entities/common/api";
 import { mapListQueryToApiParams } from "@/features/list-query";
 import { createListRequestCounter, fetchClampedListPage } from "@/shared/lib/list-query";
-import type { ApiListPage, ListRequestCounter } from "@/shared/lib/list-query";
+import type { ApiListPage, ListFreshness, ListRequestCounter } from "@/shared/lib/list-query";
 import type { Writing, WritingList, WritingQuery, WritingType } from "../model";
 import { listWritingFixture, writings } from "./fixture";
 
@@ -99,10 +98,11 @@ function writingBaseParams(query: WritingQuery) {
 }
 
 async function fetchWritingPage(
-  client: PublicApiClient,
   query: WritingQuery,
   request: Readonly<{ offset: number; limit: number }>,
+  freshness: ListFreshness,
 ): Promise<ApiListPage<Writing>> {
+  const client = createPublicApiClient({ freshness });
   const data = await requestPublicApi<WritingListDto>(() => client.GET("/api/v1/writings", {
     params: { query: { ...writingBaseParams(query), ...request } },
   }));
@@ -110,10 +110,9 @@ async function fetchWritingPage(
 }
 
 async function listWritingApi(query: WritingQuery = {}, requestCounter?: ListRequestCounter): Promise<WritingList> {
-  const client = createPublicApiClient();
   const counter = requestCounter ?? createListRequestCounter();
   const result = await fetchClampedListPage({
-    fetchPage: (request) => fetchWritingPage(client, query, request),
+    fetchPage: (request, freshness) => fetchWritingPage(query, request, freshness),
     page: query.page ?? 1,
     pageSize: 12,
     requestCounter: counter,

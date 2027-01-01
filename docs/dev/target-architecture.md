@@ -100,7 +100,7 @@ Public Query는 발행 상태와 공개 조건을 적용하고 명시적 Respons
 
 ## 7. Public Security / Cache
 
-Public API에는 관리자 인증·Mutation을 포함하지 않는다. Admin Cookie Session/Redis 운영은 Admin 소유 계약이다. 초기 Public API의 직접 외부 런타임 의존성은 PostgreSQL뿐이다. Redis Cloud, Cloudinary 관리 SDK/API Secret을 Public에 도입하지 않는다. 공개 전달 URL만 DB에서 소비하며 공개 미디어 로드는 Public Web과 Cloudinary CDN의 책임이다. 공개 서비스의 회원 인증과 JWT Access/Refresh Token은 도입하지 않는다. 동적 공개 콘텐츠의 Redis 및 Next.js 요청 간 영속 캐싱은 초기 범위에서 보류하고 성능 측정 후 검토한다. 정적 자원/CDN 및 요청 내 메모이제이션은 허용한다. 브라우저/공유 캐시에서도 오래된 동적 응답 재사용을 방지한다. 이미 전달된 복사본 회수는 보장하지 않는다. Rate Limiting 정책은 별도 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
+Public API에는 관리자 인증·Mutation을 포함하지 않는다. Admin Cookie Session/Redis 운영은 Admin 소유 계약이다. 초기 Public API의 직접 외부 런타임 의존성은 PostgreSQL뿐이다. Redis Cloud, Cloudinary 관리 SDK/API Secret을 Public에 도입하지 않는다. 공개 전달 URL만 DB에서 소비하며 공개 미디어 로드는 Public Web과 Cloudinary CDN의 책임이다. 공개 서비스의 회원 인증과 JWT Access/Refresh Token은 도입하지 않는다. 동적 공개 콘텐츠의 Redis 및 Next.js 요청 간 영속 캐싱은 초기 범위에서 보류하고 성능 측정 후 검토한다. 2026-12-22부터 Public Web은 Next.js fetch 캐시를 태그 무효화와 함께 사용하며 계약은 [Public API / Fixture 경계](./frontend/target-architecture.md#public-api--fixture-경계)가 소유한다. 정적 자원/CDN 및 요청 내 메모이제이션은 허용한다. 브라우저/공유 캐시에서도 오래된 동적 응답 재사용을 방지한다. 이미 전달된 복사본 회수는 보장하지 않는다. Rate Limiting 정책은 별도 유지하며 폐기된 Chatbot 전용 기능은 제외한다.
 
 공개/비공개 전환·삭제 이후 다음 조회의 정합성을 검증한다. Public의 보안·Rate Limit·Query 경계는 [Public API conventions](./backend/public-api-conventions.md)를 따른다. 배포 프록시 신뢰 범위 및 실제 외부 자산 접근은 후속 환경 검증 대상이다. Admin Cookie/CORS/CSRF·비밀번호·인증 endpoint는 이 저장소에서 정의하지 않는다.
 
