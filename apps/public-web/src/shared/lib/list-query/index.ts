@@ -73,7 +73,9 @@ export class ListQueryError extends Error {
 }
 
 export type ApiListRequest = Readonly<{ offset: number; limit: number }>;
-export type FetchApiListPage<TItem> = (request: ApiListRequest) => Promise<ApiListPage<TItem>>;
+/** `latest` asks the adapter to skip its cache; the list readers use it only to repair an inconsistent read. */
+export type ListFreshness = "cached" | "latest";
+export type FetchApiListPage<TItem> = (request: ApiListRequest, freshness: ListFreshness) => Promise<ApiListPage<TItem>>;
 
 export type ListBudget = Readonly<{
   maxDataRequests?: number;
@@ -130,12 +132,13 @@ async function requestListPage<TItem>(
   request: ApiListRequest,
   counter: ListRequestCounter,
   budget: Required<ListBudget>,
+  freshness: ListFreshness,
 ): Promise<ApiListPage<TItem>> {
   if (counter.dataRequests >= budget.maxDataRequests) {
     throw new ListQueryError("REQUEST_CAP_EXCEEDED", "The list request budget was exceeded.");
   }
   counter.dataRequests += 1;
-  const response = await fetchPage(request);
+  const response = await fetchPage(request, freshness);
   validateListPage(response, request);
   counter.dataRows += response.items.length;
   if (counter.dataRows > budget.maxRows) {
@@ -150,6 +153,20 @@ function assertStableTotal<TItem>(first: ApiListPage<TItem>, next: ApiListPage<T
   }
 }
 
+/**
+ * Each page is cached on its own, so pages read together can come from different moments (a scheduled publication, a
+ * lost invalidation). One uncached pass settles that; a list that still changes underneath stays a controlled error.
+ */
+async function readConsistently<TResult>(read: (freshness: ListFreshness) => Promise<TResult>): Promise<TResult> {
+  try {
+    return await read("cached");
+  } catch (error) {
+    if (!(error instanceof ListQueryError) || (error.code !== "TOTAL_CHANGED" && error.code !== "PARTIAL_RESPONSE")) throw error;
+    console.warn(JSON.stringify({ event: "list_read_inconsistent", code: error.code }));
+    return read("latest");
+  }
+}
+
 export async function fetchClampedListPage<TItem>(options: Readonly<{
   fetchPage: FetchApiListPage<TItem>;
   page: number;
@@ -161,25 +178,27 @@ export async function fetchClampedListPage<TItem>(options: Readonly<{
   const pageSize = checkedPageSize(options.pageSize);
   const requestCounter = options.requestCounter ?? createListRequestCounter();
   const budget = checkedBudget(options.budget ?? {});
-  const first = await requestListPage(options.fetchPage, { offset: 0, limit: pageSize }, requestCounter, budget);
-  const pageCount = Math.ceil(first.total / pageSize);
-  const page = pageCount === 0 ? 1 : Math.min(requestedPage, pageCount);
-  const offset = (page - 1) * pageSize;
-  if (!Number.isSafeInteger(offset)) {
-    throw new ListQueryError("INVALID_PAGE", "The requested page offset is not a safe integer.");
-  }
-  const selected = page === 1
-    ? first
-    : await requestListPage(options.fetchPage, { offset, limit: pageSize }, requestCounter, budget);
-  if (selected !== first) assertStableTotal(first, selected);
-  return {
-    items: selected.items,
-    total: first.total,
-    page,
-    pageCount,
-    categoryCounts: first.categoryCounts,
-    requestCounter,
-  };
+  return readConsistently(async (freshness) => {
+    const first = await requestListPage(options.fetchPage, { offset: 0, limit: pageSize }, requestCounter, budget, freshness);
+    const pageCount = Math.ceil(first.total / pageSize);
+    const page = pageCount === 0 ? 1 : Math.min(requestedPage, pageCount);
+    const offset = (page - 1) * pageSize;
+    if (!Number.isSafeInteger(offset)) {
+      throw new ListQueryError("INVALID_PAGE", "The requested page offset is not a safe integer.");
+    }
+    const selected = page === 1
+      ? first
+      : await requestListPage(options.fetchPage, { offset, limit: pageSize }, requestCounter, budget, freshness);
+    if (selected !== first) assertStableTotal(first, selected);
+    return {
+      items: selected.items,
+      total: first.total,
+      page,
+      pageCount,
+      categoryCounts: first.categoryCounts,
+      requestCounter,
+    };
+  });
 }
 
 export async function fetchCumulativeList<TItem>(options: Readonly<{
@@ -193,35 +212,37 @@ export async function fetchCumulativeList<TItem>(options: Readonly<{
   const pageSize = checkedPageSize(options.pageSize);
   const requestCounter = options.requestCounter ?? createListRequestCounter();
   const budget = checkedBudget(options.budget ?? {});
-  const first = await requestListPage(options.fetchPage, {
-    offset: 0,
-    limit: MAX_API_LIST_LIMIT,
-  }, requestCounter, budget);
-  const pageCount = Math.ceil(first.total / pageSize);
-  const page = pageCount === 0 ? 1 : Math.min(requestedPage, pageCount);
-  const rowsNeeded = pageCount === 0 ? 0 : Math.min(first.total, page * pageSize);
-  if (!Number.isSafeInteger(rowsNeeded)) {
-    throw new ListQueryError("INVALID_PAGE", "The requested cumulative range is not a safe integer.");
-  }
-  if (rowsNeeded > budget.maxRows) {
-    throw new ListQueryError("ROW_CAP_EXCEEDED", "The requested cumulative list exceeds the row budget.");
-  }
+  return readConsistently(async (freshness) => {
+    const first = await requestListPage(options.fetchPage, {
+      offset: 0,
+      limit: MAX_API_LIST_LIMIT,
+    }, requestCounter, budget, freshness);
+    const pageCount = Math.ceil(first.total / pageSize);
+    const page = pageCount === 0 ? 1 : Math.min(requestedPage, pageCount);
+    const rowsNeeded = pageCount === 0 ? 0 : Math.min(first.total, page * pageSize);
+    if (!Number.isSafeInteger(rowsNeeded)) {
+      throw new ListQueryError("INVALID_PAGE", "The requested cumulative range is not a safe integer.");
+    }
+    if (rowsNeeded > budget.maxRows) {
+      throw new ListQueryError("ROW_CAP_EXCEEDED", "The requested cumulative list exceeds the row budget.");
+    }
 
-  const items = [...first.items.slice(0, rowsNeeded)];
-  for (let offset = first.limit; offset < rowsNeeded; offset += MAX_API_LIST_LIMIT) {
-    const limit = Math.min(MAX_API_LIST_LIMIT, rowsNeeded - offset);
-    const next = await requestListPage(options.fetchPage, { offset, limit }, requestCounter, budget);
-    assertStableTotal(first, next);
-    items.push(...next.items);
-  }
-  return {
-    items,
-    total: first.total,
-    page,
-    pageCount,
-    categoryCounts: first.categoryCounts,
-    requestCounter,
-  };
+    const items = [...first.items.slice(0, rowsNeeded)];
+    for (let offset = first.limit; offset < rowsNeeded; offset += MAX_API_LIST_LIMIT) {
+      const limit = Math.min(MAX_API_LIST_LIMIT, rowsNeeded - offset);
+      const next = await requestListPage(options.fetchPage, { offset, limit }, requestCounter, budget, freshness);
+      assertStableTotal(first, next);
+      items.push(...next.items);
+    }
+    return {
+      items,
+      total: first.total,
+      page,
+      pageCount,
+      categoryCounts: first.categoryCounts,
+      requestCounter,
+    };
+  });
 }
 
 export async function fetchCompleteList<TItem>(options: Readonly<{
@@ -236,21 +257,23 @@ export async function fetchCompleteList<TItem>(options: Readonly<{
 }>> {
   const requestCounter = options.requestCounter ?? createListRequestCounter();
   const budget = checkedBudget(options.budget ?? {});
-  const first = await requestListPage(options.fetchPage, {
-    offset: 0,
-    limit: MAX_API_LIST_LIMIT,
-  }, requestCounter, budget);
-  if (first.total > budget.maxRows) {
-    throw new ListQueryError("ROW_CAP_EXCEEDED", "The complete list exceeds the row budget.");
-  }
-  const items = [...first.items];
-  for (let offset = first.limit; offset < first.total; offset += MAX_API_LIST_LIMIT) {
-    const limit = Math.min(MAX_API_LIST_LIMIT, first.total - offset);
-    const next = await requestListPage(options.fetchPage, { offset, limit }, requestCounter, budget);
-    assertStableTotal(first, next);
-    items.push(...next.items);
-  }
-  return { items, total: first.total, categoryCounts: first.categoryCounts, requestCounter };
+  return readConsistently(async (freshness) => {
+    const first = await requestListPage(options.fetchPage, {
+      offset: 0,
+      limit: MAX_API_LIST_LIMIT,
+    }, requestCounter, budget, freshness);
+    if (first.total > budget.maxRows) {
+      throw new ListQueryError("ROW_CAP_EXCEEDED", "The complete list exceeds the row budget.");
+    }
+    const items = [...first.items];
+    for (let offset = first.limit; offset < first.total; offset += MAX_API_LIST_LIMIT) {
+      const limit = Math.min(MAX_API_LIST_LIMIT, first.total - offset);
+      const next = await requestListPage(options.fetchPage, { offset, limit }, requestCounter, budget, freshness);
+      assertStableTotal(first, next);
+      items.push(...next.items);
+    }
+    return { items, total: first.total, categoryCounts: first.categoryCounts, requestCounter };
+  });
 }
 
 export async function fetchListMetadata<TItem>(options: Readonly<{
@@ -264,7 +287,7 @@ export async function fetchListMetadata<TItem>(options: Readonly<{
     throw new ListQueryError("METADATA_CAP_EXCEEDED", "List metadata may only be requested once.");
   }
   options.requestCounter.metadataRequests += 1;
-  const response = await options.fetchPage({ offset: 0, limit: 1 });
+  const response = await options.fetchPage({ offset: 0, limit: 1 }, "cached");
   validateListPage(response, { offset: 0, limit: 1 });
   return response;
 }

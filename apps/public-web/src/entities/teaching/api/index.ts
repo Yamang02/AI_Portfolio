@@ -9,7 +9,7 @@ import {
 } from "@/shared/api";
 import { getDataMode } from "@/shared/config";
 import { fetchCumulativeList, fetchListMetadata, createListRequestCounter } from "@/shared/lib/list-query";
-import type { ApiListPage } from "@/shared/lib/list-query";
+import type { ApiListPage, ListFreshness } from "@/shared/lib/list-query";
 import { mapListQueryToApiParams, parseListQuery } from "@/features/list-query";
 import type { RawSearchParams } from "@/features/list-query";
 import type { CategoryCount } from "@/entities/common";
@@ -84,10 +84,9 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
     return { query, list: { ...list, categoryCounts }, overallTotal: all.total };
   }
 
-  const client = createPublicApiClient();
   const requestCounter = createListRequestCounter();
-  const fetchPage = async ({ offset, limit }: Readonly<{ offset: number; limit: number }>): Promise<ApiListPage<components["schemas"]["TeachingSummaryResponseDto"]>> => {
-    const response = await requestPublicApi<ApiTeachingList>(() => client.GET("/api/v1/teachings", {
+  const fetchPage = async ({ offset, limit }: Readonly<{ offset: number; limit: number }>, freshness: ListFreshness): Promise<ApiListPage<components["schemas"]["TeachingSummaryResponseDto"]>> => {
+    const response = await requestPublicApi<ApiTeachingList>(() => createPublicApiClient({ freshness }).GET("/api/v1/teachings", {
       params: { query: { offset, limit } },
     }));
     return {
@@ -111,8 +110,8 @@ export async function loadTeachingList(rawSearchParams: RawSearchParams) {
   const search = apiParams.get("search");
   const sortBy = apiParams.get("sortBy") as "startDate" | null;
   const sortOrder = apiParams.get("sortOrder") as "asc" | "desc" | null;
-  const fetchFilteredPage = async ({ offset, limit }: Readonly<{ offset: number; limit: number }>) => {
-    const response = await requestPublicApi<ApiTeachingList>(() => client.GET("/api/v1/teachings", {
+  const fetchFilteredPage = async ({ offset, limit }: Readonly<{ offset: number; limit: number }>, freshness: ListFreshness) => {
+    const response = await requestPublicApi<ApiTeachingList>(() => createPublicApiClient({ freshness }).GET("/api/v1/teachings", {
       params: { query: {
         ...apiSelections,
         ...(search ? { search } : {}),

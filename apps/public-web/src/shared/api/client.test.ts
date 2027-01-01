@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import type { components } from "./generated/public-api";
 import { createPublicApiClientCore as createPublicApiClient } from "./client-core";
+import type { PublicApiFetch } from "./client-core";
+import { cacheTagsForPath } from "../cache/cache-tags";
 import { isPublicApiNotFound } from "./api-error";
 import { requestPublicApi } from "./envelope";
 
@@ -10,10 +12,9 @@ const success = (data: unknown) => new Response(JSON.stringify({ code: "SUCCESS"
 });
 
 describe("server-only Public API client contract", () => {
-  it("uses generated paths, unwraps only SUCCESS.data, and sends cached requests", async () => {
-    const fetch = vi.fn(async (request: Request) => {
+  it("uses generated paths, unwraps only SUCCESS.data, and hands the cache policy to fetch itself", async () => {
+    const fetch = vi.fn<PublicApiFetch>(async (request) => {
       expect(new URL(request.url).origin).toBe("https://api.example.test");
-      expect(request.cache).toBe("force-cache");
       return success({ name: "Public" });
     });
     const client = createPublicApiClient({ baseUrl: "https://api.example.test", fetch });
@@ -22,6 +23,20 @@ describe("server-only Public API client contract", () => {
     );
     expect(data).toEqual({ name: "Public" });
     expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0]![1]).toEqual({
+      cache: "force-cache",
+      next: { tags: cacheTagsForPath("/api/v1/resume"), revalidate: 300 },
+    });
+  });
+
+  it("skips the cache when the caller asks for the latest data or the cache is turned off", async () => {
+    const fetch = vi.fn<PublicApiFetch>(async () => success({ name: "Public" }));
+    await createPublicApiClient({ baseUrl: "https://api.example.test", fetch, freshness: "latest" }).GET("/api/v1/resume");
+    expect(fetch.mock.calls[0]![1]).toEqual({ cache: "no-store" });
+    vi.stubEnv("PUBLIC_CACHE_DISABLED", "true");
+    await createPublicApiClient({ baseUrl: "https://api.example.test", fetch }).GET("/api/v1/resume");
+    vi.unstubAllEnvs();
+    expect(fetch.mock.calls[1]![1]).toEqual({ cache: "no-store" });
   });
 
   it.each([
