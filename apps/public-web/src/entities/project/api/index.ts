@@ -3,7 +3,6 @@ import { cache } from "react";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
-import type { PublicApiClient } from "@/shared/api";
 import { getDataMode } from "@/shared/config";
 import { assertFixtureAdapter, mapApiCategoryCounts, mapApiLink, mapApiPeriod, mapApiRelatedContent } from "@/entities/common/api";
 import { mapListQueryToApiParams } from "@/features/list-query";
@@ -12,7 +11,7 @@ import {
   fetchCompleteList,
   fetchListMetadata,
 } from "@/shared/lib/list-query";
-import type { ApiListPage, ListRequestCounter } from "@/shared/lib/list-query";
+import type { ApiListPage, ListFreshness, ListRequestCounter } from "@/shared/lib/list-query";
 import type { Project, ProjectList, ProjectQuery } from "../model";
 import { listProjectsFixture, projects } from "./fixture";
 
@@ -100,10 +99,11 @@ function projectBaseParams(query: ProjectQuery) {
 }
 
 async function fetchProjectPage(
-  client: PublicApiClient,
   query: ProjectQuery,
   request: Readonly<{ offset: number; limit: number }>,
+  freshness: ListFreshness,
 ): Promise<ApiListPage<Project>> {
+  const client = createPublicApiClient({ freshness });
   const data = await requestPublicApi<ProjectListDto>(() => client.GET("/api/v1/projects", {
     params: { query: { ...projectBaseParams(query), ...request } },
   }));
@@ -111,20 +111,18 @@ async function fetchProjectPage(
 }
 
 async function listProjectsApi(query: ProjectQuery = {}, requestCounter?: ListRequestCounter): Promise<ProjectList> {
-  const client = createPublicApiClient();
   const counter = requestCounter ?? createListRequestCounter();
   const result = await fetchCompleteList({
-    fetchPage: (request) => fetchProjectPage(client, query, request),
+    fetchPage: (request, freshness) => fetchProjectPage(query, request, freshness),
     requestCounter: counter,
   });
   return { items: result.items, total: result.total, categoryCounts: mapApiCategoryCounts(result.categoryCounts as ProjectCategoryCounts) };
 }
 
 async function getProjectMetadataApi(): Promise<ProjectList> {
-  const client = createPublicApiClient();
   const requestCounter = createListRequestCounter();
   const page = await fetchListMetadata({
-    fetchPage: (request) => fetchProjectPage(client, {}, request),
+    fetchPage: (request, freshness) => fetchProjectPage({}, request, freshness),
     unfiltered: false,
     requestCounter,
   });
