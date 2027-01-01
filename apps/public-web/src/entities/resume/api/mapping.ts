@@ -74,7 +74,37 @@ function mapResumeGroup(dto: components["schemas"]["ResumeSectionGroupDto"]): Re
   };
 }
 
+/** Newest first by start (or end) date; undated rows go last. */
+function rowDateKey(row: ResumeRow): string {
+  return row.period.start?.value ?? row.period.end?.value ?? "";
+}
+
+function groupDateKey(group: ResumeGroup): string {
+  const keys = [...group.rows.map(rowDateKey), group.event?.period.start?.value ?? ""];
+  return keys.reduce((latest, key) => (key > latest ? key : latest), "");
+}
+
+function newestFirst<T>(items: readonly T[], key: (item: T) => string): T[] {
+  return [...items].sort((left, right) => key(right).localeCompare(key(left)));
+}
+
+/**
+ * Teaching sections show newest first whatever order Admin saved (2027-01-01 user decision).
+ * User-defined groups keep their saved order; rows, and derived event groups, are dated within each group.
+ */
+function sortTeachingSection(groups: readonly ResumeGroup[]): ResumeGroup[] {
+  const runs: ResumeGroup[][] = [];
+  for (const group of groups) {
+    const run = runs.at(-1);
+    if (run && run[0]?.title === group.title) run.push(group);
+    else runs.push([group]);
+  }
+  return runs.flatMap((run) => newestFirst(run, groupDateKey)
+    .map((group) => (group.event ? group : { ...group, rows: newestFirst(group.rows, rowDateKey) })));
+}
+
 function mapResumeSection(dto: ResumeSectionDto): ResumeSection {
+  const groups = dto.groups.map(mapResumeGroup);
   return {
     id: dto.id,
     key: getResumeSectionIdentifier(dto),
@@ -82,7 +112,7 @@ function mapResumeSection(dto: ResumeSectionDto): ResumeSection {
     type: dto.type,
     ...(dto.layout !== undefined ? { layout: dto.layout } : {}),
     ...(dto.groupBy !== undefined ? { groupBy: dto.groupBy } : {}),
-    groups: dto.groups.map(mapResumeGroup),
+    groups: dto.type === "teaching" ? sortTeachingSection(groups) : groups,
   };
 }
 
