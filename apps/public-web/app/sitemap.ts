@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import type { components } from '@/shared/api/generated/public-api';
 import { createPublicApiClient, requestPublicApi } from '@/shared/api';
 import { getDataMode } from '@/shared/config';
+import { fetchCompleteList } from '@/shared/lib/list-query';
 import { activities } from '@/entities/activity/api/fixture';
 import { events } from '@/entities/event/api/fixture';
 import { projects } from '@/entities/project/api/fixture';
@@ -9,15 +10,6 @@ import { teachings } from '@/entities/teaching/api/fixture';
 import { writings } from '@/entities/writing/api/fixture';
 
 import { SITE_ORIGIN } from '@/shared/seo';
-const PAGE_SIZE = 100;
-const MAX_PAGES = 10;
-
-type PublicList<T extends Readonly<{ publicId: string }>> = Readonly<{
-  items: readonly T[];
-  total: number;
-  offset: number;
-  limit: number;
-}>;
 
 type ResumeReadModel = components['schemas']['ResumeReadModelDto'];
 type TeachingList = components['schemas']['TeachingListResponseDto'];
@@ -41,18 +33,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 type SitemapPath = Readonly<{ path: string; lastModified?: string }>;
 
 async function apiPaths(): Promise<SitemapPath[]> {
-  const client = createPublicApiClient();
   const [projectIds, writingIds, teachingIds, resume] = await Promise.all([
-    readAllPublicIds((request) => requestPublicApi<ProjectList>(
-      () => client.GET('/api/v1/projects', { params: { query: request } }),
-    )),
-    readAllPublicIds((request) => requestPublicApi<WritingList>(
-      () => client.GET('/api/v1/writings', { params: { query: request } }),
-    )),
-    readAllPublicIds((request) => requestPublicApi<TeachingList>(
-      () => client.GET('/api/v1/teachings', { params: { query: request } }),
-    )),
-    requestPublicApi<ResumeReadModel>(() => client.GET('/api/v1/resume', {})),
+    fetchCompleteList({ fetchPage: (request, freshness) => requestPublicApi<ProjectList>(
+      () => createPublicApiClient({ freshness }).GET('/api/v1/projects', { params: { query: request } }),
+    ) }),
+    fetchCompleteList({ fetchPage: (request, freshness) => requestPublicApi<WritingList>(
+      () => createPublicApiClient({ freshness }).GET('/api/v1/writings', { params: { query: request } }),
+    ) }),
+    fetchCompleteList({ fetchPage: (request, freshness) => requestPublicApi<TeachingList>(
+      () => createPublicApiClient({ freshness }).GET('/api/v1/teachings', { params: { query: request } }),
+    ) }),
+    requestPublicApi<ResumeReadModel>(() => createPublicApiClient().GET('/api/v1/resume', {})),
   ]);
 
   const activityIds = new Set<string>();
@@ -75,27 +66,6 @@ async function apiPaths(): Promise<SitemapPath[]> {
     ...[...activityIds].map((publicId) => ({ path: `/activities/${encodeURIComponent(publicId)}` })),
     ...[...eventIds].map((publicId) => ({ path: `/events/${encodeURIComponent(publicId)}` })),
   ];
-}
-
-async function readAllPublicIds<T extends Readonly<{ publicId: string }>>(
-  fetchPage: (request: Readonly<{ offset: number; limit: number }>) => Promise<PublicList<T>>,
-): Promise<PublicList<T>> {
-  const firstPage = await fetchPage({ offset: 0, limit: PAGE_SIZE });
-  if (firstPage.total > PAGE_SIZE * MAX_PAGES) {
-    throw new Error('Public sitemap list exceeded its 1,000 item query limit.');
-  }
-  const items = [...firstPage.items];
-  for (let offset = items.length; offset < firstPage.total; offset += PAGE_SIZE) {
-    const page = await fetchPage({ offset, limit: PAGE_SIZE });
-    if (page.offset !== offset || page.limit !== PAGE_SIZE || page.items.length === 0) {
-      throw new Error('Public sitemap received an incomplete API page.');
-    }
-    items.push(...page.items);
-  }
-  if (items.length !== firstPage.total) {
-    throw new Error('Public sitemap did not receive the complete public list.');
-  }
-  return { ...firstPage, items };
 }
 
 function fixturePaths(): string[] {

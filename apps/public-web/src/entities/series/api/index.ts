@@ -2,11 +2,10 @@ import "server-only";
 
 import type { components } from "@/shared/api/generated/public-api";
 import { createPublicApiClient, isPublicApiNotFound, requestPublicApi } from "@/shared/api";
-import type { PublicApiClient } from "@/shared/api";
 import { getDataMode } from "@/shared/config";
 import { assertFixtureAdapter } from "@/entities/common/api";
 import { createListRequestCounter, fetchCompleteList } from "@/shared/lib/list-query";
-import type { ApiListPage } from "@/shared/lib/list-query";
+import type { ApiListPage, ListFreshness } from "@/shared/lib/list-query";
 import type { Series, SeriesSummary } from "../model";
 import { series } from "./fixture";
 
@@ -29,9 +28,10 @@ function mapDetail(dto: SeriesDetailDto): Series {
 }
 
 async function fetchSeriesPage(
-  client: PublicApiClient,
   request: Readonly<{ offset: number; limit: number }>,
+  freshness: ListFreshness,
 ): Promise<ApiListPage<SeriesSummary>> {
+  const client = createPublicApiClient({ freshness });
   const data = await requestPublicApi<SeriesListDto>(() => client.GET("/api/v1/series", {
     params: { query: request },
   }));
@@ -68,8 +68,7 @@ export async function listSeries(): Promise<readonly SeriesSummary[]> {
     return series;
   }
 
-  const client = createPublicApiClient();
   const requestCounter = createListRequestCounter();
-  const result = await fetchCompleteList({ fetchPage: (request) => fetchSeriesPage(client, request), requestCounter });
+  const result = await fetchCompleteList({ fetchPage: fetchSeriesPage, requestCounter });
   return result.items;
 }
