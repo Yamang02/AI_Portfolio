@@ -29,7 +29,8 @@
     "codesight:ensure": "node scripts/ensure-codesight.mjs",
     "codesight": "node scripts/run-codesight.mjs",
     "boundaries:check": "depcruise --config .dependency-cruiser.cjs --ignore-known .dependency-cruiser-known-violations.json apps/public-api/src apps/public-web/src apps/public-web/app",
-    "boundaries:baseline": "depcruise --config .dependency-cruiser.cjs --output-type baseline --output-to .dependency-cruiser-known-violations.json apps/public-api/src apps/public-web/src apps/public-web/app"
+    "boundaries:baseline": "depcruise --config .dependency-cruiser.cjs --output-type baseline --output-to .dependency-cruiser-known-violations.json apps/public-api/src apps/public-web/src apps/public-web/app",
+    "verify": "node scripts/verify.mjs"
   },
   "author": "이정준",
   "license": "MIT",
